@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1536" />
+<!-- Cover 1080x1536 for the sleeping calico-cat pillow, take 1, "Lullaby bulan bintang" look: a bedtime night sky
+     fades in from the top (stars + crescent moon) behind the script kicker and the rounded title; a sleepy "zzz"
+     drifts above the cat's ears; a soft navy band at the bottom carries two moon pills. Her face (x 500-880,
+     y 260-740 in this layout) and the cat's face are left clear; key text sits inside the 3:4 crop (y 48-1488).
+     Render: npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap   (see ../EDIT_PLAN.md) -->
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Fredoka"; src: url("fredoka-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Fredoka"; src: url("fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Caveat"; src: url("caveat-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  :root { --night: #1C2150; --lav: #C3B4F5; --cream: #FFF6E3; --amber: #FFC46B; --star: #FFE79A; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--night); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Fredoka", "Noto Color Emoji", sans-serif; color: var(--cream); }
+  /* frame.jpg is the 1080x1920 frame at 12.4s (cat in front on the left, her face upper right), shifted up 200px */
+  #photo { position: absolute; left: 0; top: -200px; width: 1080px; height: 1920px; }
+  #sky { position: absolute; left: 0; right: 0; top: 0; height: 470px;
+         background: linear-gradient(rgba(28, 33, 80, 0.97) 0%, rgba(28, 33, 80, 0.88) 38%, rgba(28, 33, 80, 0) 100%); }
+  #floor { position: absolute; left: 0; right: 0; bottom: 0; height: 330px;
+           background: linear-gradient(rgba(28, 33, 80, 0), rgba(28, 33, 80, 0.9) 45%, rgba(28, 33, 80, 0.97)); }
+  .st { position: absolute; filter: drop-shadow(0 0 8px rgba(255, 231, 154, 0.95)); }
+  #moon { position: absolute; right: 70px; top: 64px; filter: drop-shadow(0 0 22px rgba(255, 196, 107, 0.95)); }
+  #kick { position: absolute; left: 0; right: 0; top: 64px; text-align: center; font-family: "Caveat", cursive;
+          font-weight: 700; font-size: 54px; color: var(--lav); text-shadow: 0 0 16px rgba(195, 180, 245, 0.55); }
+  #title { position: absolute; left: 0; right: 0; top: 122px; text-align: center; font-weight: 700; font-size: 92px;
+           line-height: 1; letter-spacing: 0.5px; text-shadow: 0 6px 24px rgba(10, 12, 40, 0.6); }
+  #title b { color: var(--amber); text-shadow: 0 0 26px rgba(255, 196, 107, 0.65), 0 6px 24px rgba(10, 12, 40, 0.6); }
+  #zzz { position: absolute; left: 330px; top: 300px; font-weight: 700; color: var(--lav);
+         text-shadow: 0 0 14px rgba(195, 180, 245, 0.9), 0 3px 10px rgba(10, 12, 40, 0.6); }
+  #zzz span { display: inline-block; }
+  #pills { position: absolute; left: 0; right: 0; bottom: 92px; display: flex; justify-content: center; gap: 18px; }
+  .pill { display: flex; align-items: center; gap: 12px; padding: 14px 30px 16px 18px; border-radius: 999px;
+          background: rgba(28, 33, 80, 0.94); border: 2px solid rgba(255, 214, 150, 0.6); font-weight: 600; font-size: 40px;
+          white-space: nowrap; box-shadow: 0 0 30px rgba(255, 196, 107, 0.4), 0 12px 26px rgba(10, 12, 40, 0.45); }
+  .pill b { color: var(--amber); }
+  #sub { position: absolute; left: 0; right: 0; bottom: 200px; text-align: center; font-family: "Caveat", cursive;
+         font-weight: 700; font-size: 50px; color: var(--cream); text-shadow: 0 3px 14px rgba(10, 12, 40, 0.8); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
+  <img id="photo" src="frame.jpg" alt="" />
+  <div id="sky"></div>
+  <div id="floor"></div>
+  <div id="stars"></div>
+  <div id="moon"><svg width="86" height="86" viewBox="0 0 40 40"><path d="M27 4a17 17 0 1 0 9 24A14 14 0 0 1 27 4z" fill="#FFC46B"/></svg></div>
+  <div id="kick">untuk si kecil yang minat kucing</div>
+  <div id="title">Teman <b>Tidur</b> Si Comel</div>
+  <div id="zzz"><span style="font-size:40px">z</span><span style="font-size:54px;transform:translate(6px,-22px)">z</span><span style="font-size:70px;transform:translate(14px,-50px)">z</span></div>
+  <div id="sub">bantal kucing tidur · gebu &amp; lembut</div>
+  <div id="pills">
+    <div class="pill"><svg width="34" height="34" viewBox="0 0 40 40"><path d="M27 4a17 17 0 1 0 9 24A14 14 0 0 1 27 4z" fill="#FFC46B"/></svg>± <b>56 cm</b></div>
+    <div class="pill">😴 <b>Peluk</b> sampai lena</div>
+  </div>
+</div>
+<script>
+  const STAR = (s, c) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 0c1 6.5 5 10.5 12 12-7 1.5-11 5.5-12 12-1-6.5-5-10.5-12-12 7-1.5 11-5.5 12-12z" fill="${c}"/></svg>`;
+  const pts = [[60, 60, 22], [190, 40, 14], [330, 30, 18], [520, 44, 12], [700, 32, 16], [880, 210, 18], [970, 300, 12],
+               [80, 250, 14], [30, 380, 12], [150, 400, 16], [1010, 420, 14], [420, 250, 10]];
+  const box = document.getElementById("stars");
+  for (const [x, y, s] of pts) {
+    const d = document.createElement("div"); d.className = "st"; d.style.left = x + "px"; d.style.top = y + "px";
+    d.innerHTML = STAR(s, "#FFE79A"); box.appendChild(d);
+  }
+  Promise.all([document.fonts.load('700 90px "Fredoka"'), document.fonts.load('600 40px "Fredoka"'),
+               document.fonts.load('700 50px "Caveat"')]).then(() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 1 }, 0);
+    window.__timelines["cover"] = tl;
+  });
+</script>
+</body>
+</html>

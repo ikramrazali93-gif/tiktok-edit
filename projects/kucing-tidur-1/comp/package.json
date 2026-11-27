@@ -1,0 +1,8 @@
+{
+  "name": "kucing-tidur-1-comp",
+  "private": true,
+  "description": "HyperFrames graphics layer for the sleeping calico-cat pillow TikTok edit (take 1) (rendered by ../edit.py)",
+  "devDependencies": {
+    "hyperframes": "0.8.181"
+  }
+}

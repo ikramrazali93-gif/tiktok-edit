@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Bantal kucing tidur (sleeping calico cat), take 1 (IMG_3079), "Lullaby bulan bintang" look: bedtime night-light
+     cards (navy glass, warm amber glow, crescent-moon badge, a little "zzz" drifting up), slim moon pills,
+     captions on a soft navy pill with the spoken word glowing amber under a twinkling star, a moon riding a dotted
+     starry progress line, edge-only "lampu tidur" dims (vignette at the edges + stars twinkling along the top
+     edge) and a compact end card. Rounded type: Fredoka; script accents: Caveat (both OFL, licences in this folder).
+     Series rule: nothing in the centre KEEP_OUT box (x 160-920, y 480-1340), few compact labels, never on her face.
+     The cut video (base.mp4), timings and her head boxes come from edit.py via data.js; this file draws, animates
+     and places every graphic where it keeps clear of her face and of the centre. -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "Fredoka"; src: url("fredoka-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Fredoka"; src: url("fredoka-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Fredoka"; src: url("fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Caveat"; src: url("caveat-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  :root { --night: #1C2150; --night2: #2A3170; --lav: #C3B4F5; --cream: #FFF6E3; --amber: #FFC46B; --star: #FFE79A; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Fredoka", "Noto Color Emoji", sans-serif; color: var(--cream); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+  svg { display: block; }
+
+  /* night-light card: navy glass, warm glow, moon badge, script kicker, rounded headline, drifting zzz */
+  .hd { position: absolute; left: 0; top: 0; opacity: 0; }
+  .hd .card { position: relative; display: flex; align-items: center; gap: 16px; padding: 14px 28px 16px 16px;
+              border-radius: 30px; background: linear-gradient(160deg, rgba(42, 49, 112, 0.94), rgba(28, 33, 80, 0.94));
+              border: 2px solid rgba(255, 214, 150, 0.55);
+              box-shadow: 0 0 36px rgba(255, 196, 107, 0.40), 0 16px 34px rgba(10, 12, 40, 0.45); }
+  .hd .badge { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center;
+               background: radial-gradient(circle at 40% 35%, #FFE3A8, var(--amber) 70%);
+               box-shadow: 0 0 22px rgba(255, 196, 107, 0.75); }
+  .hd .txt { display: flex; flex-direction: column; }
+  .hd .kick { font-family: "Caveat", cursive; font-weight: 700; font-size: 32px; line-height: 0.9; color: var(--lav);
+              white-space: nowrap; margin-bottom: 2px; }
+  .hd .head { font-weight: 600; font-size: 50px; line-height: 1.02; white-space: nowrap; letter-spacing: 0.2px; }
+  .hd .head b { font-weight: 700; color: var(--amber); }
+  .hd .head .w { display: inline-block; }
+  .hd .head .emo { font-size: 0.86em; margin-left: 4px; }
+  .hd.nokick .kick { display: none; }
+  .hd .zzz { position: absolute; right: 10px; top: -40px; font-weight: 700; color: var(--lav); white-space: nowrap;
+             text-shadow: 0 0 12px rgba(195, 180, 245, 0.7); }
+  .hd .zzz span { display: inline-block; }
+
+  /* slim moon pill */
+  .ln { position: absolute; left: 0; top: 0; opacity: 0; display: flex; align-items: center; gap: 12px;
+        padding: 10px 24px 11px 14px; border-radius: 999px; white-space: nowrap;
+        background: rgba(28, 33, 80, 0.90); border: 1.5px solid rgba(255, 214, 150, 0.45);
+        box-shadow: 0 0 22px rgba(255, 196, 107, 0.30), 0 10px 24px rgba(10, 12, 40, 0.40); }
+  .ln .tx { font-weight: 600; font-size: 30px; line-height: 1; }
+  .ln .tx b { font-weight: 700; color: var(--amber); }
+  .ln .tx .emo { margin-left: 6px; }
+  .ln .tw { position: absolute; left: -10px; top: -12px; }
+
+  /* captions: soft navy pill, cream words, keywords lavender, spoken word amber + glow, star above it */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 14px; align-items: baseline;
+         padding: 10px 28px 14px; border-radius: 28px; background: rgba(28, 33, 80, 0.80);
+         font-weight: 600; font-size: 46px; line-height: 1.12; white-space: nowrap; color: var(--cream);
+         box-shadow: 0 10px 26px rgba(10, 12, 40, 0.35); }
+  .cap .word { position: relative; display: inline-block; }
+  .cap .word.key { color: var(--lav); }
+  .cap .st { position: absolute; left: 0; top: -9px; width: 22px; height: 22px; }
+
+  /* chrome: starry dotted progress line with a moon riding it, twinkling corner stars */
+  #prog { position: absolute; height: 6px; background-image: radial-gradient(circle, rgba(255, 246, 227, 0.55) 1.6px, transparent 2px);
+          background-size: 14px 6px; background-repeat: repeat-x; }
+  #prog .fill { position: absolute; inset: 0; background-image: radial-gradient(circle, var(--star) 2.2px, transparent 2.6px);
+                background-size: 14px 6px; background-repeat: repeat-x; transform-origin: 0 50%; }
+  #moon { position: absolute; width: 30px; height: 30px; filter: drop-shadow(0 0 8px rgba(255, 196, 107, 0.9)); }
+  .cstar { position: absolute; width: 18px; height: 18px; filter: drop-shadow(0 0 6px rgba(255, 231, 154, 0.9)); }
+
+  /* "lampu tidur" dim: edge vignette + stars along the top edge (centre untouched) */
+  .dim { position: absolute; inset: 0; opacity: 0;
+         background: radial-gradient(ellipse 72% 62% at 50% 50%, rgba(10, 12, 40, 0) 62%, rgba(10, 12, 40, 0.62) 100%); }
+  .tstar { position: absolute; width: 22px; height: 22px; opacity: 0; filter: drop-shadow(0 0 8px rgba(255, 231, 154, 0.95)); }
+
+  /* end card: compact night-light card on top + slim lines and a warm CTA pill at the bottom */
+  .ec { position: absolute; left: 0; top: 0; opacity: 0; display: flex; align-items: center; gap: 16px;
+        padding: 14px 30px 18px 18px; border-radius: 32px; white-space: nowrap;
+        background: linear-gradient(160deg, rgba(42, 49, 112, 0.96), rgba(28, 33, 80, 0.96));
+        border: 2px solid rgba(255, 214, 150, 0.6); box-shadow: 0 0 40px rgba(255, 196, 107, 0.45), 0 18px 40px rgba(10, 12, 40, 0.5); }
+  .ec .sc { font-family: "Caveat", cursive; font-weight: 700; font-size: 36px; line-height: 0.9; color: var(--lav); }
+  .ec .ti { font-weight: 700; font-size: 54px; line-height: 1.0; color: var(--cream); }
+  .ec .ti b { color: var(--amber); }
+  .ecb { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .ecb .l2 { background: rgba(28, 33, 80, 0.90); border-radius: 999px; padding: 8px 22px; font-weight: 600; font-size: 28px;
+             white-space: nowrap; border: 1.5px solid rgba(255, 214, 150, 0.45); }
+  .ecb .cta { background: var(--amber); color: var(--night); border-radius: 999px; padding: 10px 28px 12px; font-weight: 700;
+              font-size: 36px; white-space: nowrap; box-shadow: 0 0 26px rgba(255, 196, 107, 0.6), 0 12px 26px rgba(10, 12, 40, 0.35); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="24.000" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="24.000" muted playsinline></video>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 40;
+  const KO = E.keep_out;                                  // centre keep-out box [x0, y0, x1, y1]
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+  const MOON = (s, c) => `<svg width="${s}" height="${s}" viewBox="0 0 40 40"><path d="M27 4a17 17 0 1 0 9 24A14 14 0 0 1 27 4z" fill="${c}"/></svg>`;
+  const STAR = (s, c) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 0c1 6.5 5 10.5 12 12-7 1.5-11 5.5-12 12-1-6.5-5-10.5-12-12 7-1.5 11-5.5 12-12z" fill="${c}"/></svg>`;
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  // Every graphic gets the union of her head boxes over its time window (px, from edit.py). place() scans the
+  // safe area for the spot closest to the preferred position whose box keeps MARGIN px clear of her head, stays
+  // out of the centre keep-out box (labels), softly avoids the cat's sleepy face and never collides with a
+  // caption on screen at the time.
+  const MARGIN = 44, FACE_R = 90;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const faces = (o.faces || []).map(p => [p[0] - FACE_R, p[1] - FACE_R, p[0] + FACE_R, p[1] + FACE_R]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = S.l, x1 = Math.max(S.l, S.r - w), y0 = S.t + 14 + (o.top || 0), y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 4) {
+      for (let x = x0; x <= x1; x += 6) {
+        const r = [x, y - (o.top || 0), x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        if (!o.isCaption && !o.allowCentre) { const a = ovl(r, KO); if (a > 0) c += 1e7 + a * 10; }
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!o.isCaption) for (const fb of faces) { const a = ovl(r, fb); if (a > 0) c += 3e5 + a; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+
+  // ------------------------------------------------------------ captions
+  function caption(C) {
+    const cap = el("div", "cap");
+    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
+    const st = el("div", "st", cap, STAR(22, "#FFE79A"));
+    let fs = 46;
+    while (cap.offsetWidth > MAXW && fs > 32) { fs -= 2; cap.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8,
+                              isCaption: true });
+    cap.style.left = p.x + "px";
+    placed.push({ t0: C.t0 - 0.05, t1: C.t1, r: [p.x - 6, p.y - 10, p.x + cw + 6, p.y + ch + 6] });
+    C.placed = { x: p.x, y: p.y, w: cw, h: ch, clear: p.clear };
+    tl.fromTo(cap, { opacity: 0, y: p.y + 14 }, { opacity: 1, y: p.y, duration: 0.32, ease: "sine.out" }, C.t0);
+    const sx = s => s.offsetLeft + s.offsetWidth / 2 - 11;
+    tl.set(st, { x: sx(spans[0]), opacity: 1, scale: 0.6, rotation: 0 }, C.t0);
+    C.words.forEach((w, i) => {
+      const s = spans[i];
+      tl.to(st, { x: sx(s), duration: 0.22, ease: "sine.inOut" }, w.s);
+      tl.fromTo(st, { scale: 0.55, rotation: -20 }, { scale: 1, rotation: 20, duration: 0.3, ease: "sine.out" }, w.s);
+      tl.to(s, { color: "#FFC46B", textShadow: "0 0 18px rgba(255,196,107,0.85)", duration: 0.14 }, w.s);
+      const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
+      tl.to(s, { color: w.key ? "#C3B4F5" : "#FFF6E3", textShadow: "0 0 0 rgba(0,0,0,0)", duration: 0.14 }, off);
+    });
+    tl.to(cap, { opacity: 0, duration: 0.16 }, C.t1 - 0.16);
+  }
+
+  // ------------------------------------------------------------ night-light card
+  function words(html, parent) {
+    // keep "<b>A B</b>" runs together, split the rest into words
+    const ws = html.split(/\s+/).filter(Boolean), groups = [];
+    let cur = null;
+    for (const w of ws) {
+      if (cur) { cur += " " + w; if (w.includes("</b>")) { groups.push(cur); cur = null; } }
+      else if (w.includes("<b>") && !w.includes("</b>")) cur = w;
+      else groups.push(w);
+    }
+    if (cur) groups.push(cur);
+    return groups.map((g, i) => el("span", "w", parent, g + (i < groups.length - 1 ? "&nbsp;" : "")));
+  }
+
+  function headline(L) {
+    const box = el("div", "hd");
+    const c = el("div", "card", box);
+    const badge = el("div", "badge", c, MOON(38, "#1C2150"));
+    const txt = el("div", "txt", c);
+    const kick = el("div", "kick", txt, L.kick || "");
+    const head = el("div", "head", txt);
+    const parts = L.html.split("|").map(t => t.trim());
+    const ws = words(parts[0], head);
+    const br = parts.length > 1 ? el("br", "", head) : null;
+    if (parts.length > 1) ws.push(...words(parts[1], head));
+    if (L.emoji) ws.push(el("span", "w emo", head, L.emoji));
+    const zz = el("div", "zzz", box, "<span>z</span><span>z</span><span>z</span>");
+    const zs = [...zz.children];
+    zs.forEach((z, i) => { z.style.fontSize = (22 + i * 7) + "px"; });
+    // one line first (if no "|" split), then two lines, then compact (no moon badge) two-liners
+    const one = parts.length === 1;
+    const configs = [
+      ...(one ? [{ kick: true, fs: 50, two: false, badge: true }, { kick: false, fs: 44, two: false, badge: true }] : []),
+      { kick: true, fs: 48, two: true, badge: true }, { kick: true, fs: 42, two: true, badge: true },
+      { kick: true, fs: 42, two: true, badge: false }, { kick: false, fs: 40, two: true, badge: false },
+      { kick: false, fs: 34, two: true, badge: false },
+    ];
+    let pick = null;
+    const apply = cf => {
+      box.classList.toggle("nokick", !cf.kick || !L.kick);
+      badge.style.display = cf.badge ? "" : "none";
+      if (br) br.style.display = cf.two ? "" : "none";
+      c.style.paddingLeft = cf.badge ? "16px" : "26px";
+    };
+    for (const cf of configs) {
+      apply(cf);
+      let fs = cf.fs;
+      head.style.fontSize = fs + "px";
+      while (c.offsetWidth > MAXW && fs > 30) { fs -= 2; head.style.fontSize = fs + "px"; }
+      const w = c.offsetWidth, h = c.offsetHeight;
+      // reserve 40px above the card for the drifting zzz
+      const p = place(w + 4, h + 4, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: CX, py: L.py,
+                                      wy: 1, wx: 0.5, top: 40 });
+      const cand = { cf, fs, w, h, p };
+      if (p.clear) { pick = cand; break; }
+      if (!pick || p.c < pick.p.c) pick = cand;
+    }
+    apply(pick.cf);
+    head.style.fontSize = pick.fs + "px";
+    const { w, h, p } = pick;
+    const x = p.x + 2, y = p.y + 2;
+    placed.push({ t0: L.t0, t1: L.t1, r: [x, y - 40, x + w, y + h] });
+    L.placed = { x, y, w, h, clear: p.clear, fs: pick.fs, kick: pick.cf.kick };
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+    tl.set(box, { opacity: 1 }, L.t0);
+    tl.fromTo(c, { opacity: 0, y: 26, scale: 0.94, filter: "blur(6px)" },
+                 { opacity: 1, y: 0, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "sine.out" }, L.t0);
+    tl.fromTo(badge, { rotation: -40, scale: 0.6 }, { rotation: 0, scale: 1, duration: 0.8, ease: "back.out(1.6)" }, L.t0 + 0.05);
+    tl.fromTo(kick, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.5, ease: "sine.out" }, L.t0 + 0.2);
+    tl.fromTo(ws, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.5, stagger: 0.08, ease: "sine.out" }, L.t0 + 0.25);
+    const dur = L.t1 - L.t0;
+    zs.forEach((z, i) => {
+      tl.fromTo(z, { opacity: 0, y: 10, x: 0 }, { opacity: 1, y: -6 - i * 6, x: 4 + i * 5, duration: 0.6, ease: "sine.out" }, L.t0 + 0.4 + i * 0.22);
+      tl.to(z, { y: -18 - i * 6, duration: Math.max(0.3, dur - 1.4), ease: "sine.inOut" }, L.t0 + 1.0 + i * 0.22);
+    });
+    tl.to(c, { boxShadow: "0 0 52px rgba(255,196,107,0.62), 0 16px 34px rgba(10,12,40,0.45)", duration: 0.9,
+               yoyo: true, repeat: Math.max(1, Math.floor(dur / 0.9) - 1), ease: "sine.inOut" }, L.t0 + 0.6);
+    tl.to(box, { opacity: 0, y: "-=10", duration: 0.32, ease: "sine.in" }, L.t1 - 0.32);
+  }
+
+  // ------------------------------------------------------------ slim moon pill
+  function line(L) {
+    const b = el("div", "ln");
+    el("div", "", b, MOON(30, "#FFC46B"));
+    const tx = el("div", "tx", b, L.html + (L.emoji ? `<span class="emo">${L.emoji}</span>` : ""));
+    const tw = el("div", "tw", b, STAR(24, "#FFE79A"));
+    let fs = 30;
+    while (b.offsetWidth > MAXW && fs > 20) { fs -= 1; tx.style.fontSize = fs + "px"; }
+    const w = b.offsetWidth, h = b.offsetHeight;
+    const p = place(w + 8, h + 16, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: S.l + w / 2 + 10, py: L.py,
+                                     wy: 1, wx: 0.3 });
+    const x = p.x + 4, y = p.y + 12;
+    placed.push({ t0: L.t0, t1: L.t1, r: [x - 10, y - 12, x + w, y + h] });
+    L.placed = { x, y, w, h, clear: p.clear, fs };
+    b.style.left = x + "px";
+    b.style.top = y + "px";
+    tl.fromTo(b, { opacity: 0, y: 16, filter: "blur(4px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "sine.out" }, L.t0);
+    tl.fromTo(tw, { scale: 0, rotation: -45 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2)" }, L.t0 + 0.2);
+    const dur = L.t1 - L.t0;
+    tl.to(tw, { scale: 0.6, opacity: 0.6, duration: 0.5, yoyo: true, repeat: Math.max(1, Math.floor(dur / 0.5) - 2),
+                ease: "sine.inOut" }, L.t0 + 0.7);
+    tl.to(b, { opacity: 0, duration: 0.26 }, L.t1 - 0.26);
+  }
+
+  // ------------------------------------------------------------ "lampu tidur" dim (edges only)
+  function turn(T) {
+    const d = el("div", "dim");
+    tl.fromTo(d, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.inOut" }, T.t - 0.2);
+    tl.to(d, { opacity: 0, duration: 0.6, ease: "sine.inOut" }, T.t + 0.35);
+    const n = 7, span = S.r - S.l - 60;
+    for (let i = 0; i < n; i++) {
+      const s = el("div", "tstar", fx, STAR(22, "#FFE79A"));
+      s.style.left = (S.l + 20 + span * i / (n - 1)) + "px";
+      s.style.top = (S.t + 26 + (i % 2) * 22) + "px";
+      tl.fromTo(s, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, T.t - 0.1 + i * 0.05);
+      tl.to(s, { opacity: 0, scale: 0.4, duration: 0.35, ease: "sine.in" }, T.t + 0.6 + i * 0.04);
+    }
+  }
+
+  // ------------------------------------------------------------ chrome: starry progress line + moon, corner stars
+  function chrome() {
+    const v = el("div", "", fx);
+    v.id = "prog";
+    v.style.left = S.l + "px"; v.style.top = (S.t + 4) + "px"; v.style.width = (S.r - S.l) + "px";
+    const f = el("div", "fill", v);
+    tl.fromTo(f, { scaleX: 0 }, { scaleX: 1, duration: E.total, ease: "none" }, 0);
+    const m = el("div", "", fx, MOON(30, "#FFC46B"));
+    m.id = "moon";
+    m.style.top = (S.t - 8) + "px";
+    tl.fromTo(m, { x: S.l - 15 }, { x: S.r - 15, duration: E.total, ease: "none" }, 0);
+    tl.to(m, { rotation: 18, duration: 1.6, yoyo: true, repeat: Math.floor(E.total / 1.6), ease: "sine.inOut" }, 0);
+  }
+
+  // ------------------------------------------------------------ end card
+  function endcard(N) {
+    const card = el("div", "ec", fx);
+    el("div", "", card, `<div style="width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#FFE3A8,#FFC46B 70%);box-shadow:0 0 22px rgba(255,196,107,0.75)">${MOON(38, "#1C2150")}</div>`);
+    const tx = el("div", "", card);
+    el("div", "sc", tx, N.script);
+    const ti = el("div", "ti", tx, N.title);
+    let fs = 54;
+    while (card.offsetWidth > MAXW && fs > 36) { fs -= 2; ti.style.fontSize = fs + "px"; }
+    const pc0 = place(card.offsetWidth, card.offsetHeight, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: S.t + 120, wy: 1, wx: 0.5 });
+    card.style.left = pc0.x + "px"; card.style.top = pc0.y + "px";
+    placed.push({ t0: N.t0, t1: N.t1, r: [pc0.x, pc0.y, pc0.x + card.offsetWidth, pc0.y + card.offsetHeight] });
+    const bt = el("div", "ecb", fx);
+    const rows = [el("div", "l2", bt, N.lines), el("div", "cta", bt, N.cta)];
+    const bw = bt.offsetWidth, bh = bt.offsetHeight;
+    const pb = place(bw, bh, { t0: N.t0 + 0.3, t1: N.t1, heads: N.heads, px: S.l + bw / 2 + 10, py: S.b - bh / 2, wy: 1, wx: 0.3 });
+    bt.style.left = pb.x + "px"; bt.style.top = pb.y + "px";
+    N.placed = { card: { x: pc0.x, y: pc0.y, w: card.offsetWidth, h: card.offsetHeight, clear: pc0.clear },
+                 bottom: { x: pb.x, y: pb.y, w: bw, h: bh, clear: pb.clear } };
+    tl.fromTo(card, { opacity: 0, y: 24, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.8, ease: "sine.out" }, N.t0 + 0.05);
+    tl.set(bt, { opacity: 1 }, N.t0 + 0.3);
+    tl.fromTo(rows, { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.15, ease: "sine.out" }, N.t0 + 0.3);
+    tl.to(rows[1], { scale: 1.05, duration: 0.55, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "0 50%" }, N.t0 + 1.0);
+  }
+
+  function build() {
+    chrome();
+    E.captions.forEach(caption);                 // captions first: labels then steer around them
+    E.labels.forEach(L => (L.style === "head" ? headline : line)(L));
+    endcard(E.end);
+    E.turns.forEach(turn);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed),
+                           end: E.end.placed };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('500 30px "Fredoka"'), document.fonts.load('600 60px "Fredoka"'),
+               document.fonts.load('700 60px "Fredoka"'), document.fonts.load('700 40px "Caveat"')]).then(build);
+})();
+</script>
+</body>
+</html>
