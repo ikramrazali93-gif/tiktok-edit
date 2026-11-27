@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1536" />
+<!-- Cover 1080x1536 for kucing bambam, take 1, "Sketchbook pensel warna" look: the photo inside a hand-drawn pencil
+     frame with sketchbook rings on top, a paper card with the hook in the sky top-left, a size slip with tape on her
+     green shirt, and small doodles. Her face (x 650-970, y 168-570 in this layout) and the cat are left clear; key
+     text sits inside the 3:4 crop (y 48-1488).
+     Render: npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap   (see ../EDIT_PLAN.md) -->
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Patrick Hand"; src: url("patrick-hand-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Caveat"; src: url("caveat-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  :root { --paper: #FBF6EC; --graphite: #3A3330; --pink: #E27D97; --pinkd: #C24F6E; --brown: #9C5A3C;
+          --hatch: rgba(226, 125, 151, 0.55); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--paper); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Patrick Hand", "Noto Color Emoji", sans-serif;
+          color: var(--graphite); }
+  .grain { background-color: var(--paper);
+           background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.25  0 0 0 0.09 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+  /* frame at 34.2s (cat left, her thumbs up right), shifted up 120px, inside a paper margin */
+  #photo { position: absolute; left: 26px; top: 26px; width: 1028px; height: 1484px; overflow: hidden; }
+  #photo img { position: absolute; left: -26px; top: -146px; width: 1080px; height: 1920px; }
+  svg.pen { position: absolute; left: 0; top: 0; width: 1080px; height: 1536px; overflow: visible; }
+  svg.pen path { fill: none; stroke: var(--graphite); stroke-linecap: round; stroke-linejoin: round; }
+  .rings { position: absolute; left: 70px; right: 70px; top: 6px; display: flex; justify-content: space-between; }
+  .rings i { width: 18px; height: 40px; border: 4px solid #6B625C; border-radius: 10px; background: rgba(251, 246, 236, 0.6); }
+  .card { position: absolute; left: 58px; top: 78px; transform: rotate(-2deg); padding: 18px 30px 22px;
+          box-shadow: 0 18px 36px rgba(40, 28, 20, 0.28); }
+  .card .t { font-size: 78px; line-height: 1.02; white-space: nowrap; }
+  .card .hatch { background: repeating-linear-gradient(-58deg, var(--hatch) 0 4px, transparent 4px 9px); padding: 0 10px;
+                 border-radius: 4px; color: var(--pinkd); }
+  .card .k { margin-top: 10px; font-family: "Caveat", cursive; font-weight: 700; font-size: 44px; color: var(--brown); }
+  .slip { position: absolute; right: 52px; top: 1000px; transform: rotate(4deg); padding: 10px 26px 14px;
+          box-shadow: 0 12px 26px rgba(40, 28, 20, 0.26); text-align: center; }
+  .slip .n { font-family: "Caveat", cursive; font-weight: 700; font-size: 58px; line-height: 1; }
+  .slip .u { font-size: 30px; color: #5A514C; }
+  .tape { position: absolute; width: 96px; height: 30px; background: rgba(242, 178, 127, 0.8); box-shadow: 0 2px 4px rgba(0,0,0,0.15); }
+  .bottom { position: absolute; left: 52px; bottom: 74px; transform: rotate(-1.5deg); padding: 10px 26px 14px;
+            box-shadow: 0 12px 26px rgba(40, 28, 20, 0.26); font-size: 42px; white-space: nowrap; }
+  .bottom b { font-weight: 400; color: var(--pinkd); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
+  <div id="photo"><img src="frame.jpg" alt="" /></div>
+  <svg class="pen" id="pen"></svg>
+  <div class="rings"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="card grain">
+    <div class="t">Anak peluk apa<br><span class="hatch">malam-malam?</span> 🌙</div>
+    <div class="k">kucing bambam · bulu fluffy 🐾</div>
+  </div>
+  <div class="slip grain"><div class="tape" style="left:-24px;top:-12px;transform:rotate(-28deg)"></div>
+    <div class="n">± 70–75 cm</div><div class="u">bantal peluk 📏</div></div>
+  <div class="bottom grain">Ganti bantal peluk <b>lama anak</b> 😴</div>
+</div>
+<script>
+  // hand-drawn pencil frame around the photo + a few doodles, deterministic jitter
+  let seed = 11;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const j = a => (rnd() - 0.5) * 2 * a;
+  function line(x0, y0, x1, y1, wob) {
+    const n = Math.max(3, Math.round(Math.hypot(x1 - x0, y1 - y0) / 90));
+    let d = `M${x0 + j(3)},${y0 + j(3)}`;
+    for (let i = 1; i <= n; i++) d += ` L${(x0 + (x1 - x0) * i / n + j(wob)).toFixed(1)},${(y0 + (y1 - y0) * i / n + j(wob)).toFixed(1)}`;
+    return d;
+  }
+  const pen = document.getElementById("pen");
+  const add = (d, w, op, col) => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", d); p.setAttribute("stroke-width", w); p.setAttribute("opacity", op); if (col) p.style.stroke = col; pen.appendChild(p); };
+  for (const [wob, w, op] of [[2, 4, 1], [3, 2, 0.55]]) {
+    add([line(20, 24, 1060, 24, wob), line(1056, 20, 1056, 1514, wob), line(1060, 1512, 20, 1512, wob), line(24, 1516, 24, 20, wob)].join(" "), w, op);
+  }
+  // doodles: paw near the card, whiskers + heart near the slip
+  const paw = (cx, cy, s) => [`M${cx + 11 * s},${cy} a${11 * s},${11 * s} 0 1,0 0.1,0`,
+    ...[[-16, -16], [-4, -26], [8, -26], [19, -16]].map(([dx, dy]) => `M${cx + dx * s + 5 * s},${cy + dy * s} a${5 * s},${5 * s} 0 1,0 0.1,0`)].join(" ");
+  add(paw(118, 1150, 1.6), 4, 0.9, "#9C5A3C");
+  add(`M860,960 q14,-22 28,0 q14,22 28,0`, 4, 0.9, "#E27D97");
+  add(`M80,1300 c-10,-22 22,-34 30,-12 c8,-22 40,-10 30,12 l-30,30 z`, 4, 0.9, "#E27D97");
+  Promise.all([document.fonts.load('400 60px "Patrick Hand"'), document.fonts.load('700 50px "Caveat"')]).then(() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 1 }, 0);
+    window.__timelines["cover"] = tl;
+  });
+</script>
+</body>
+</html>

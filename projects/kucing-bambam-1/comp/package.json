@@ -1,0 +1,8 @@
+{
+  "name": "kucing-bambam-1-comp",
+  "private": true,
+  "description": "HyperFrames graphics layer for the kucing bambam (take 1) TikTok edit (rendered by ../edit.py)",
+  "devDependencies": {
+    "hyperframes": "0.8.181"
+  }
+}
