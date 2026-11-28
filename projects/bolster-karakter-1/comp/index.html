@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Bolster karakter ungu & pink, take 1 (IMG_3082), "Gothic-cute ungu pink" look: soft gothic-kawaii.
+     Ink-plum cards with a white lace scallop trim and two tiny bat wings that flap in, glossy candy outlines
+     (ink stroke + white inner highlight), lilac pill tags with a heart badge that swing in like a hanging charm,
+     captions on an ink-plum pill with a dotted lace edge where the spoken word turns candy pink under a little
+     heart, edge-only accents (a tiny bat crossing a top corner, pink stars twinkling in the left margin, a soft
+     plum vignette), a lilac progress line with a heart riding it, and a compact lace end card.
+     Type: Fredoka + Nunito (OFL, licences in this folder).
+     Series rule: nothing in the centre KEEP_OUT box (x 160-920, y 480-1340), few compact labels, never on her face.
+     The cut video (base.mp4), timings and her head boxes come from edit.py via data.js; this file draws, animates
+     and places every graphic where it keeps clear of her face and of the centre. -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "Fredoka"; src: url("Fredoka-Bold.ttf") format("truetype"); font-weight: 700; }
+  @font-face { font-family: "Nunito"; src: url("nunito-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Nunito"; src: url("nunito-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  :root { --ink: #24132F; --ink2: #3A2150; --lilac: #C8A6F5; --lilac2: #A47BE6; --pink: #FF7CC0; --candy: #FFC4E3;
+          --cream: #FFF6FB; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Nunito", "Noto Color Emoji", sans-serif; color: var(--cream); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+  svg { display: block; overflow: visible; }
+
+  /* ink-plum lace card: white scallop trim (SVG behind), glossy candy outline, bat wings at the top corners */
+  .hd { position: absolute; left: 0; top: 0; opacity: 0; }
+  .hd .swing { position: relative; transform-origin: 50% -30px; }
+  .hd .lace { position: absolute; left: -12px; top: -12px; }
+  .hd .card { position: relative; display: flex; align-items: center; gap: 16px; padding: 16px 34px 18px 18px;
+              border-radius: 30px; background: linear-gradient(160deg, var(--ink2), var(--ink) 70%);
+              box-shadow: inset 0 0 0 3px rgba(255,255,255,0.85), inset 0 0 0 7px var(--ink), inset 0 0 0 9px var(--pink),
+                          0 14px 30px rgba(20, 6, 30, 0.45); }
+  .hd .gloss { position: absolute; left: 14px; right: 14px; top: 8px; height: 30%; border-radius: 22px;
+               background: linear-gradient(rgba(255,255,255,0.20), rgba(255,255,255,0)); }
+  .hd .eb { flex: none; width: 76px; height: 70px; display: grid; place-items: center; font-size: 36px; position: relative; }
+  .hd .eb svg { position: absolute; inset: 0; }
+  .hd .eb span { position: relative; top: -2px; }
+  .hd .txt { display: flex; flex-direction: column; }
+  .hd .kick { font-weight: 800; font-size: 27px; line-height: 1.1; color: var(--lilac); letter-spacing: 1px; white-space: nowrap; }
+  .hd .head { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 56px; line-height: 1.05; white-space: nowrap; color: #fff; }
+  .hd .head b { color: var(--pink); }
+  .hd .head .w { display: inline-block; }
+  .hd.nokick .kick { display: none; }
+  .wing { position: absolute; top: -26px; width: 64px; height: 34px; }
+  .wing.l { left: -30px; transform-origin: 90% 80%; }
+  .wing.r { right: -30px; transform-origin: 10% 80%; }
+
+  /* lilac pill tag with a candy outline and a heart badge: swings in like a hanging charm */
+  .ln { position: absolute; left: 0; top: 0; opacity: 0; }
+  .ln .pill { position: relative; display: flex; align-items: center; gap: 10px; padding: 9px 26px 11px 10px;
+              border-radius: 999px; white-space: nowrap;
+              background: linear-gradient(180deg, #E2CCFF, var(--lilac) 60%, var(--lilac2));
+              box-shadow: inset 0 0 0 3px var(--ink), inset 0 4px 0 6px rgba(255,255,255,0.35), 0 10px 22px rgba(20, 6, 30, 0.40);
+              transform-origin: 30px 50%; }
+  .ln .eb { flex: none; width: 56px; height: 52px; display: grid; place-items: center; font-size: 27px; position: relative; }
+  .ln .eb svg { position: absolute; inset: 0; }
+  .ln .eb span { position: relative; top: -2px; }
+  .ln .tx { font-weight: 800; font-size: 36px; line-height: 1; color: var(--ink); }
+  .ln .tx b { color: #C2186B; }
+
+  /* captions: ink-plum pill with a dotted lace edge; keywords lilac; spoken word candy pink under a heart */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 14px; align-items: baseline;
+         padding: 10px 28px 14px; border-radius: 26px; background: rgba(36, 19, 47, 0.90);
+         outline: 3px dotted rgba(255, 196, 227, 0.95); outline-offset: -9px;
+         font-weight: 800; font-size: 44px; line-height: 1.12; white-space: nowrap; color: #fff;
+         box-shadow: 0 10px 24px rgba(20, 6, 30, 0.40), inset 0 0 0 2px rgba(255,255,255,0.25); }
+  .cap .word { position: relative; display: inline-block; }
+  .cap .word.key { color: var(--lilac); }
+  .cap .cb { position: absolute; left: 0; top: -18px; width: 24px; height: 22px; opacity: 0; }
+
+  /* chrome: lilac progress line + a heart riding it */
+  #prog { position: absolute; height: 5px; border-radius: 3px; background: rgba(36, 19, 47, 0.45); }
+  #prog .fill { position: absolute; inset: 0; border-radius: 3px; transform-origin: 0 50%;
+                background: linear-gradient(90deg, var(--lilac2), var(--lilac), var(--pink)); }
+  #pheart { position: absolute; width: 34px; height: 32px; }
+
+  /* edge accents: soft plum vignette, a tiny bat crossing a top corner, stars twinkling in the left margin */
+  .dim { position: absolute; inset: 0; opacity: 0;
+         background: radial-gradient(ellipse 74% 64% at 50% 50%, rgba(36, 19, 47, 0) 62%, rgba(58, 33, 80, 0.55) 100%); }
+  .bat { position: absolute; left: 0; top: 0; width: 74px; height: 40px; opacity: 0; }
+  .star { position: absolute; left: 0; top: 0; opacity: 0; }
+
+  /* end card: compact lace card on top + a tag line and a pink CTA pill at the bottom */
+  .ec { position: absolute; left: 0; top: 0; opacity: 0; }
+  .ec .card { position: relative; display: flex; align-items: center; gap: 16px; padding: 18px 36px 20px 18px;
+              border-radius: 32px; white-space: nowrap; background: linear-gradient(160deg, var(--ink2), var(--ink) 70%);
+              box-shadow: inset 0 0 0 3px rgba(255,255,255,0.85), inset 0 0 0 7px var(--ink), inset 0 0 0 9px var(--pink),
+                          0 14px 30px rgba(20, 6, 30, 0.45); }
+  .ec .sc { font-weight: 800; font-size: 26px; line-height: 1.1; color: var(--lilac); letter-spacing: 1px; }
+  .ec .ti { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 58px; line-height: 1.04; color: #fff; }
+  .ec .ti b { color: var(--pink); }
+  .ecb { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .ecb .l2 { border-radius: 999px; padding: 9px 26px 10px; font-weight: 800; font-size: 28px; white-space: nowrap; color: var(--ink);
+             background: linear-gradient(180deg, #E2CCFF, var(--lilac));
+             box-shadow: inset 0 0 0 3px var(--ink), 0 8px 18px rgba(20, 6, 30, 0.35); }
+  .ecb .cta { position: relative; overflow: hidden; border-radius: 999px; padding: 12px 32px 14px; font-weight: 800; font-size: 36px;
+              white-space: nowrap; color: #fff; background: linear-gradient(180deg, #FF9FD0, var(--pink) 55%, #E0479A);
+              box-shadow: inset 0 0 0 3px var(--ink), inset 0 5px 0 6px rgba(255,255,255,0.28), 0 12px 26px rgba(120, 20, 70, 0.40); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="20.353" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="20.353" muted playsinline></video>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 40;
+  const KO = E.keep_out;                                  // centre keep-out box [x0, y0, x1, y1]
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+  // small SVG pieces
+  const HEART = (w, h, fill, stroke) => `<svg width="${w}" height="${h}" viewBox="0 0 26 24"><path d="M13 22.5 C5 16.5 1 12.2 1 7.4 C1 3.6 3.9 1 7.2 1 C9.6 1 11.6 2.4 13 4.4 C14.4 2.4 16.4 1 18.8 1 C22.1 1 25 3.6 25 7.4 C25 12.2 21 16.5 13 22.5 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="7.6" cy="6.4" rx="2.6" ry="1.5" fill="#fff" opacity="0.75" transform="rotate(-25 7.6 6.4)"/></svg>`;
+  const WING = (flip) => `<svg width="64" height="34" viewBox="0 0 64 34" style="${flip ? "transform:scaleX(-1)" : ""}"><path d="M62 30 C54 30 50 24 44 24 C40 24 38 28 32 28 C30 22 24 18 18 20 C16 12 8 8 2 10 C10 2 26 0 40 6 C50 10 58 18 62 30 Z" fill="#24132F" stroke="#FFC4E3" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
+  const BAT = `<svg width="74" height="40" viewBox="0 0 74 40"><path d="M37 14 C33 14 31 18 31 22 C26 16 18 14 10 18 C12 10 4 6 0 8 C8 0 24 0 33 9 C34 7 35 5 37 4 C39 5 40 7 41 9 C50 0 66 0 74 8 C70 6 62 10 64 18 C56 14 48 16 43 22 C43 18 41 14 37 14 Z" fill="#24132F" stroke="#FFC4E3" stroke-width="2.2" stroke-linejoin="round"/><circle cx="34.5" cy="13" r="1.4" fill="#FF7CC0"/><circle cx="39.5" cy="13" r="1.4" fill="#FF7CC0"/></svg>`;
+  const STAR = (s, fill) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="${fill}" stroke="#24132F" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
+  // white lace scallop trim around a w x h rounded card (drawn behind it, 12px larger all round)
+  function laceSVG(w, h, r) {
+    const W = w + 24, H = h + 24, step = 22, rr = 9;
+    let dots = "";
+    const edge = (x0, y0, x1, y1) => {
+      const len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(len / step));
+      for (let i = 0; i <= n; i++) {
+        const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n;
+        dots += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${rr}"/>`;
+      }
+    };
+    const o = 12 + r * 0.45;
+    edge(o, 12, W - o, 12); edge(o, H - 12, W - o, H - 12);
+    edge(12, o, 12, H - o); edge(W - 12, o, W - 12, H - o);
+    return `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><g fill="#FFF6FB" stroke="#FF7CC0" stroke-width="2">${dots}</g>` +
+           `<rect x="8" y="8" width="${W - 16}" height="${H - 16}" rx="${r + 4}" fill="#FFF6FB"/>` +
+           `<g fill="#FF7CC0">${dots.replace(/r="9"/g, 'r="2.4"')}</g></svg>`;
+  }
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  // Every graphic gets the union of her head boxes over its time window (px, from edit.py). place() scans the
+  // safe area for the spot closest to the preferred position whose box keeps MARGIN px clear of her head, stays
+  // out of the centre keep-out box (labels), softly avoids the characters' faces and never collides with a
+  // caption on screen at the time.
+  const MARGIN = 44, FACE_R = 90;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const faces = (o.faces || []).map(p => [p[0] - FACE_R, p[1] - FACE_R, p[0] + FACE_R, p[1] + FACE_R]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = S.l, x1 = Math.max(S.l, S.r - w), y0 = S.t + 14 + (o.top || 0), y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 4) {
+      for (let x = x0; x <= x1; x += 6) {
+        const r = [x, y - (o.top || 0), x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        if (!o.isCaption && !o.allowCentre) { const a = ovl(r, o.ko || KO); if (a > 0) c += 1e7 + a * 10; }
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!o.isCaption) for (const fb of faces) { const a = ovl(r, fb); if (a > 0) c += 3e5 + a; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+
+  // ------------------------------------------------------------ captions
+  function caption(C) {
+    const cap = el("div", "cap");
+    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
+    const cb = el("div", "cb", cap, HEART(24, 22, "#FF7CC0", "#24132F"));
+    let fs = 44;
+    while (cap.offsetWidth > MAXW && fs > 32) { fs -= 2; cap.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8,
+                              isCaption: true });
+    cap.style.left = p.x + "px";
+    placed.push({ t0: C.t0 - 0.05, t1: C.t1, r: [p.x - 8, p.y - 18, p.x + cw + 8, p.y + ch + 8] });
+    C.placed = { x: p.x, y: p.y, w: cw, h: ch, clear: p.clear };
+    tl.fromTo(cap, { opacity: 0, y: p.y + 12, rotation: -2 }, { opacity: 1, y: p.y, rotation: 0, duration: 0.32, ease: "back.out(2.2)" }, C.t0);
+    const sx = s => s.offsetLeft + s.offsetWidth / 2 - 12;
+    tl.set(cb, { x: sx(spans[0]), opacity: 1, scale: 0.6 }, C.t0);
+    C.words.forEach((w, i) => {
+      const s = spans[i];
+      tl.to(cb, { x: sx(s), duration: 0.2, ease: "sine.inOut" }, w.s);
+      tl.fromTo(cb, { scale: 0.4, y: 5 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(3)" }, w.s);
+      tl.to(s, { color: "#FF7CC0", duration: 0.1 }, w.s);
+      const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
+      tl.to(s, { color: w.key ? "#C8A6F5" : "#FFFFFF", duration: 0.12 }, off);
+    });
+    tl.to(cap, { opacity: 0, duration: 0.16 }, C.t1 - 0.16);
+  }
+
+  // ------------------------------------------------------------ lace card with bat wings
+  function words(html, parent) {
+    const ws = html.split(/\s+/).filter(Boolean), groups = [];
+    let cur = null;
+    for (const w of ws) {
+      if (cur) { cur += " " + w; if (w.includes("</b>")) { groups.push(cur); cur = null; } }
+      else if (w.includes("<b>") && !w.includes("</b>")) cur = w;
+      else groups.push(w);
+    }
+    if (cur) groups.push(cur);
+    return groups.map((g, i) => el("span", "w", parent, g + (i < groups.length - 1 ? "&nbsp;" : "")));
+  }
+
+  // two tiny stars twinkling beside a label (accents near the label only)
+  function sideStars(box, w, h, t0, t1) {
+    [[w + 6, -18, 26, "#FFC4E3"], [-22, h - 14, 20, "#C8A6F5"]].forEach(([x, y, s, f], i) => {
+      const st = el("div", "star", box, STAR(s, f));
+      st.style.left = x + "px"; st.style.top = y + "px";
+      tl.fromTo(st, { opacity: 0, scale: 0.2, rotation: -60 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.45, ease: "back.out(3)" }, t0 + 0.35 + i * 0.15);
+      tl.to(st, { scale: 0.75, duration: 0.5, yoyo: true, repeat: Math.max(1, Math.floor((t1 - t0 - 1) / 0.5)), ease: "sine.inOut" }, t0 + 0.8 + i * 0.15);
+      tl.to(st, { opacity: 0, duration: 0.15 }, t1 - 0.2);
+    });
+  }
+
+  function headline(L) {
+    const box = el("div", "hd");
+    const sw = el("div", "swing", box);
+    const laceHost = el("div", "lace", sw);
+    const c = el("div", "card", sw);
+    el("div", "gloss", c);
+    const eb = el("div", "eb", c, HEART(76, 70, "#FF7CC0", "#FFF6FB") + `<span>${L.emoji || "💜"}</span>`);
+    const txt = el("div", "txt", c);
+    const kick = el("div", "kick", txt, L.kick || "");
+    const head = el("div", "head", txt);
+    const parts = L.html.split("|").map(t => t.trim());
+    const ws = words(parts[0], head);
+    if (parts.length > 1) { el("br", "", head); ws.push(...words(parts[1], head)); }
+    const wl = el("div", "wing l", sw, WING(false)), wr = el("div", "wing r", sw, WING(true));
+    const configs = [
+      { kick: true, fs: 56, badge: true }, { kick: true, fs: 48, badge: true }, { kick: false, fs: 48, badge: true },
+      { kick: true, fs: 44, badge: false }, { kick: false, fs: 40, badge: false }, { kick: false, fs: 34, badge: false },
+    ];
+    let pick = null;
+    const apply = cf => {
+      box.classList.toggle("nokick", !cf.kick || !L.kick);
+      eb.style.display = cf.badge ? "" : "none";
+      c.style.paddingLeft = cf.badge ? "18px" : "34px";
+    };
+    for (const cf of configs) {
+      apply(cf);
+      let fs = cf.fs;
+      head.style.fontSize = fs + "px";
+      while (c.offsetWidth > MAXW - 60 && fs > 30) { fs -= 2; head.style.fontSize = fs + "px"; }
+      const w = c.offsetWidth, h = c.offsetHeight;
+      // footprint: card + lace (12px) + wings sticking out (30px sides, 26px top)
+      const p = place(w + 64, h + 52, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: CX, py: L.py,
+                                       wy: 1, wx: 0.5, top: 6 });
+      const cand = { cf, fs, w, h, p };
+      if (p.clear) { pick = cand; break; }
+      if (!pick || p.c < pick.p.c) pick = cand;
+    }
+    apply(pick.cf);
+    head.style.fontSize = pick.fs + "px";
+    const { w, h, p } = pick;
+    laceHost.innerHTML = laceSVG(w, h, 30);
+    const x = p.x + 32, y = p.y + 38;
+    placed.push({ t0: L.t0, t1: L.t1, r: [x - 32, y - 38, x + w + 32, y + h + 14] });
+    L.placed = { x: x - 32, y: y - 38, w: w + 64, h: h + 52, clear: p.clear, fs: pick.fs, kick: pick.cf.kick };
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+    sideStars(box, w, h, L.t0, L.t1);
+    tl.set(box, { opacity: 1 }, L.t0);
+    // swing in like a hanging charm (rotation settles with an elastic ease), wings flap, words pop
+    tl.fromTo(sw, { opacity: 0, rotation: -14, y: -24 }, { opacity: 1, rotation: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.45)" }, L.t0);
+    tl.fromTo([wl, wr], { scaleY: 0.2, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.3, ease: "back.out(3)" }, L.t0 + 0.12);
+    tl.to(wl, { rotation: -14, duration: 0.14, yoyo: true, repeat: 3, ease: "sine.inOut" }, L.t0 + 0.4);
+    tl.to(wr, { rotation: 14, duration: 0.14, yoyo: true, repeat: 3, ease: "sine.inOut" }, L.t0 + 0.4);
+    tl.fromTo(eb, { scale: 0.2, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.55, ease: "back.out(3)" }, L.t0 + 0.12);
+    tl.fromTo(kick, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.35, ease: "sine.out" }, L.t0 + 0.2);
+    tl.fromTo(ws, { opacity: 0, y: 12, rotation: -6 }, { opacity: 1, y: 0, rotation: 0, duration: 0.4, stagger: 0.08, ease: "back.out(2.4)" }, L.t0 + 0.24);
+    const dur = L.t1 - L.t0;
+    tl.to(sw, { rotation: 2.2, duration: 0.9, yoyo: true, repeat: Math.max(1, Math.floor(dur / 0.9) - 1), ease: "sine.inOut" }, L.t0 + 0.9);
+    tl.to(sw, { rotation: 10, y: -14, opacity: 0, duration: 0.22, ease: "power2.in" }, L.t1 - 0.22);
+  }
+
+  // ------------------------------------------------------------ lilac pill tag (hanging-charm swing)
+  function line(L) {
+    const b = el("div", "ln");
+    const pill = el("div", "pill", b);
+    el("div", "eb", pill, HEART(56, 52, "#FF7CC0", "#24132F") + `<span>${L.emoji || "💜"}</span>`);
+    const tx = el("div", "tx", pill, L.html);
+    let fs = 36;
+    while (pill.offsetWidth > MAXW && fs > 24) { fs -= 1; tx.style.fontSize = fs + "px"; }
+    const w = pill.offsetWidth, h = pill.offsetHeight;
+    // 1st choice: the top band; if her head blocks it, the slim gap just above the caption (below the centre box)
+    let p = place(w + 10, h + 10, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: S.l + w / 2 + 10, py: L.py,
+                                    wy: 1, wx: 0.3 });
+    if (!p.clear) {
+      // (it may graze the bottom 24px of the centre box: that strip is her robe / the bolsters' lower ends)
+      const q = place(w + 10, h + 6, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: S.l + w / 2 + 10,
+                                       py: KO[3] + (h + 6) / 2 - 10, wy: 1, wx: 0.3,
+                                       ko: [KO[0], KO[1], KO[2], KO[3] - 24] });
+      if (q.clear || q.c < p.c) p = q;
+    }
+    const x = p.x + 5, y = p.y + 5;
+    placed.push({ t0: L.t0, t1: L.t1, r: [x - 5, y - 5, x + w + 5, y + h + 5] });
+    L.placed = { x: x - 5, y: y - 5, w: w + 10, h: h + 10, clear: p.clear, fs };
+    b.style.left = x + "px";
+    b.style.top = y + "px";
+    tl.set(b, { opacity: 1 }, L.t0);
+    tl.fromTo(pill, { opacity: 0, scale: 0.4, rotation: -18 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.8, ease: "elastic.out(1, 0.5)" }, L.t0);
+    const dur = L.t1 - L.t0;
+    tl.to(pill, { rotation: -2, duration: 0.8, yoyo: true, repeat: Math.max(1, Math.floor(dur / 0.8) - 1), ease: "sine.inOut" }, L.t0 + 0.8);
+    tl.to(pill, { scale: 0.8, rotation: 8, duration: 0.14, ease: "power2.in" }, L.t1 - 0.16);
+    tl.to(b, { opacity: 0, duration: 0.12, ease: "power2.in" }, L.t1 - 0.12);
+  }
+
+  // ------------------------------------------------------------ edge accents (top corners + left margin only)
+  function turn(T) {
+    const d = el("div", "dim");
+    tl.fromTo(d, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "sine.inOut" }, T.t - 0.15);
+    tl.to(d, { opacity: 0, duration: 0.6, ease: "sine.inOut" }, T.t + 0.4);
+    // a tiny bat flutters across the top band (above her head boxes is not guaranteed: it stays in the corners)
+    const bat = el("div", "bat", fx, BAT);
+    const y = S.t + 26, xs = [S.l - 20, S.l + 150];
+    tl.set(bat, { x: xs[0], y, opacity: 0 }, T.t - 0.1);
+    tl.to(bat, { opacity: 1, duration: 0.12 }, T.t - 0.1);
+    tl.to(bat, { x: xs[1], duration: 0.8, ease: "sine.inOut" }, T.t - 0.1);
+    tl.to(bat, { y: y - 16, duration: 0.2, yoyo: true, repeat: 3, ease: "sine.inOut" }, T.t - 0.1);
+    tl.to(bat, { scaleY: 0.55, duration: 0.07, yoyo: true, repeat: 9, ease: "none", transformOrigin: "50% 40%" }, T.t - 0.1);
+    tl.to(bat, { opacity: 0, duration: 0.15 }, T.t + 0.6);
+    // pink / lilac stars twinkling in the left margin (x < 160, away from the right UI column)
+    [[S.l + 8, S.b - 380, 30, "#FFC4E3"], [S.l + 52, S.b - 300, 22, "#C8A6F5"], [S.l + 16, S.b - 220, 26, "#FF7CC0"],
+     [S.l + 60, S.b - 150, 18, "#FFF6FB"]].forEach(([x, yy, s, f], i) => {
+      const st = el("div", "star", fx, STAR(s, f));
+      st.style.left = x + "px"; st.style.top = yy + "px";
+      const t0 = T.t - 0.05 + i * 0.08;
+      tl.fromTo(st, { opacity: 0, scale: 0.2, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)" }, t0);
+      tl.to(st, { opacity: 0, scale: 0.4, duration: 0.25 }, t0 + 0.75);
+    });
+  }
+
+  // ------------------------------------------------------------ chrome: lilac progress line + a heart riding it
+  function chrome() {
+    const v = el("div", "", fx);
+    v.id = "prog";
+    v.style.left = S.l + "px"; v.style.top = (S.t + 4) + "px"; v.style.width = (S.r - S.l) + "px";
+    const f = el("div", "fill", v);
+    tl.fromTo(f, { scaleX: 0 }, { scaleX: 1, duration: E.total, ease: "none" }, 0);
+    const m = el("div", "", fx, HEART(34, 32, "#FF7CC0", "#24132F"));
+    m.id = "pheart";
+    m.style.top = (S.t - 12) + "px";
+    tl.fromTo(m, { x: S.l - 17 }, { x: S.r - 17, duration: E.total, ease: "none" }, 0);
+    tl.to(m, { scale: 1.15, duration: 0.45, yoyo: true, repeat: Math.floor(E.total / 0.45), ease: "sine.inOut" }, 0);
+  }
+
+  // ------------------------------------------------------------ end card
+  function endcard(N) {
+    const box = el("div", "ec", fx);
+    const sw = el("div", "swing", box);
+    sw.style.position = "relative"; sw.style.transformOrigin = "50% -30px";
+    const laceHost = el("div", "", sw);
+    laceHost.style.position = "absolute"; laceHost.style.left = "-12px"; laceHost.style.top = "-12px";
+    const card = el("div", "card", sw);
+    el("div", "", card, `<div style="position:relative;width:76px;height:70px;display:grid;place-items:center;font-size:36px">${HEART(76, 70, "#FF7CC0", "#FFF6FB").replace("<svg", '<svg style="position:absolute;inset:0"')}<span style="position:relative;top:-2px">💜</span></div>`);
+    const tx = el("div", "", card);
+    el("div", "sc", tx, N.script);
+    const ti = el("div", "ti", tx, N.title);
+    let fs = 58;
+    while (card.offsetWidth > MAXW - 60 && fs > 36) { fs -= 2; ti.style.fontSize = fs + "px"; }
+    const cw = card.offsetWidth, chh = card.offsetHeight;
+    laceHost.innerHTML = laceSVG(cw, chh, 32);
+    const pc0 = place(cw + 44, chh + 44, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: S.t + 120, wy: 1, wx: 0.5 });
+    box.style.left = (pc0.x + 22) + "px"; box.style.top = (pc0.y + 22) + "px";
+    placed.push({ t0: N.t0, t1: N.t1, r: [pc0.x, pc0.y, pc0.x + cw + 44, pc0.y + chh + 44] });
+    const bt = el("div", "ecb", fx);
+    const rows = [el("div", "l2", bt, N.lines), el("div", "cta", bt, N.cta)];
+    const bw = bt.offsetWidth, bh = bt.offsetHeight;
+    const pb = place(bw, bh, { t0: N.t0 + 0.3, t1: N.t1, heads: N.heads, px: S.l + bw / 2 + 10, py: S.b - bh / 2, wy: 1, wx: 0.3 });
+    bt.style.left = pb.x + "px"; bt.style.top = pb.y + "px";
+    N.placed = { card: { x: pc0.x, y: pc0.y, w: cw + 44, h: chh + 44, clear: pc0.clear },
+                 bottom: { x: pb.x, y: pb.y, w: bw, h: bh, clear: pb.clear } };
+    sideStars(box, cw, chh, N.t0, N.t1 + 2);
+    tl.set(box, { opacity: 1 }, N.t0 + 0.05);
+    tl.fromTo(sw, { opacity: 0, rotation: -12, y: -20 }, { opacity: 1, rotation: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.45)" }, N.t0 + 0.05);
+    tl.set(bt, { opacity: 1 }, N.t0 + 0.3);
+    tl.fromTo(rows, { opacity: 0, scale: 0.4, rotation: -10, transformOrigin: "0 50%" }, { opacity: 1, scale: 1, rotation: 0, duration: 0.7, stagger: 0.14, ease: "elastic.out(1, 0.55)" }, N.t0 + 0.3);
+    tl.to(rows[1], { scale: 1.06, duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "0 50%" }, N.t0 + 1.1);
+  }
+
+  function build() {
+    chrome();
+    E.captions.forEach(caption);                 // captions first: labels then steer around them
+    E.labels.forEach(L => (L.style === "head" ? headline : line)(L));
+    endcard(E.end);
+    E.turns.forEach(turn);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed),
+                           end: E.end.placed };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('700 60px "Fredoka"'), document.fonts.load('700 40px "Nunito"'),
+               document.fonts.load('800 40px "Nunito"')]).then(build);
+})();
+</script>
+</body>
+</html>

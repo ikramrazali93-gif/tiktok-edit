@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Kucing bambam, take 4 (IMG_3074), "Bento kawaii" look: rounded bento-box compartment tags (rice-cream box with a
+     coloured side compartment holding the emoji, soy-brown outline, Mochiy Pop One text), small onigiri / sakura /
+     star doodles that pop at the tag corners, small rice-ball signs with a nori band, a rice-white caption pill where
+     a tamagoyaki block squishes in behind the spoken word, a mint progress track with an onigiri riding it, edge-only
+     sakura petals + a soft peach corner glow for section changes, and a compact two-row bento end card.
+     User rules: nothing in the centre KEEP_OUT box (x 160-920, y 480-1340), few compact labels, never on her face.
+     The cut video (base.mp4), timings and her head boxes come from edit.py via data.js; this file draws, animates
+     and places every graphic where it keeps clear of her face and of the centre. -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "Mochiy Pop One"; src: url("mochiy-pop-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Fredoka"; src: url("fredoka-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Fredoka"; src: url("fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  :root { --rice: #FFF9EE; --soy: #5A3A2A; --peach: #FFC2A8; --peach-d: #F2805F; --mint: #B4E8D2; --mint-d: #4FB48E;
+          --sakura: #FFCFDE; --sakura-d: #EE7FA6; --tamago: #FFD86B; --tamago-d: #F5A623; --nori: #2F3D34; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Fredoka", "Noto Color Emoji", sans-serif; font-weight: 700; color: var(--soy); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+
+  /* bento compartment tag: [coloured emoji compartment | rice text compartment], soy outline, hard cute shadow */
+  .tag { position: absolute; left: 0; top: 0; opacity: 0; }
+  .tag .box { position: relative; display: flex; align-items: stretch; border: 5px solid var(--soy); border-radius: 30px;
+              background: var(--rice); overflow: hidden; box-shadow: 0 8px 0 rgba(90, 58, 42, 0.28); }
+  .tag .cell { display: flex; align-items: center; justify-content: center; padding: 0 16px; border-right: 5px solid var(--soy); }
+  .tag .cell .emo { font-size: 50px; line-height: 1; display: inline-block; }
+  .tag.peach .cell { background: var(--peach); }  .tag.mint .cell { background: var(--mint); }  .tag.sakura .cell { background: var(--sakura); }
+  .tag .tx { padding: 14px 26px 16px 20px; font-family: "Mochiy Pop One", "Fredoka", sans-serif; font-weight: 400;
+             font-size: 46px; line-height: 1.16; white-space: nowrap; }
+  .tag .tx .w { display: inline-block; white-space: nowrap; }
+  .tag.peach .tx .key { color: var(--peach-d); }  .tag.mint .tx .key { color: var(--mint-d); }  .tag.sakura .tx .key { color: var(--sakura-d); }
+  /* rice-grain dots on the rice compartment */
+  .tag .tx { background-image: radial-gradient(rgba(90, 58, 42, 0.07) 2px, transparent 2.5px); background-size: 18px 14px; }
+  .doodle { position: absolute; width: 58px; height: 58px; overflow: visible; }
+
+  /* rice-ball sign: rice pill with a nori band holding the emoji */
+  .sign { position: absolute; left: 0; top: 0; opacity: 0; }
+  .sign .pl { position: relative; display: flex; align-items: center; border: 4px solid var(--soy); border-radius: 999px;
+              background: var(--rice); overflow: hidden; box-shadow: 0 6px 0 rgba(90, 58, 42, 0.26); white-space: nowrap; }
+  .sign .nori { align-self: stretch; display: flex; align-items: center; padding: 0 12px 0 16px; background: var(--nori); }
+  .sign .nori .emo { font-size: 34px; line-height: 1; }
+  .sign .tx { padding: 8px 22px 10px 14px; font-family: "Mochiy Pop One", "Fredoka", sans-serif; font-weight: 400;
+              font-size: 36px; line-height: 1.1; }
+  .sign.peach .tx b { color: var(--peach-d); font-weight: 400; }  .sign.mint .tx b { color: var(--mint-d); font-weight: 400; }
+  .sign.sakura .tx b { color: var(--sakura-d); font-weight: 400; }
+
+  /* captions: rice-white pill, soy words, a tamagoyaki block squishes in behind the spoken word */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 14px; align-items: baseline;
+         padding: 10px 30px 14px; font-size: 50px; line-height: 1.12; white-space: nowrap;
+         background: var(--rice); border: 4px solid var(--soy); border-radius: 40px; box-shadow: 0 7px 0 rgba(90, 58, 42, 0.3); }
+  .cap .word { position: relative; display: inline-block; z-index: 1; }
+  .cap .word.key { color: var(--peach-d); }
+  .cap .hl { position: absolute; z-index: 0; border-radius: 14px; transform-origin: 50% 100%; opacity: 0;
+             background: linear-gradient(180deg, var(--tamago) 0 62%, var(--tamago-d) 62% 70%, var(--tamago) 70% 100%); }
+
+  /* progress: mint track with a peach fill and an onigiri riding the end */
+  #prog { position: absolute; height: 14px; border-radius: 7px; background: rgba(180, 232, 210, 0.75); border: 3px solid var(--soy); overflow: visible; }
+  #prog .ln { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 6px; transform-origin: 0 50%; background: var(--peach); }
+  #prog svg { position: absolute; top: -20px; width: 44px; height: 44px; overflow: visible; }
+
+  /* section change: sakura petals drift down the left margin + soft peach glow in the top-left corner */
+  .petal { position: absolute; width: 30px; height: 30px; opacity: 0; overflow: visible; }
+  .glow { position: absolute; left: -260px; top: -260px; width: 620px; height: 620px; border-radius: 50%; opacity: 0;
+          background: radial-gradient(circle, rgba(255, 194, 168, 0.75) 0%, rgba(255, 207, 222, 0.35) 45%, transparent 70%); }
+
+  /* end card: two-row bento box (title compartment over three chip compartments) + tamago CTA pill */
+  .bento { position: absolute; left: 0; top: 0; opacity: 0; }
+  .bento .lid { position: relative; border: 6px solid var(--soy); border-radius: 36px; background: var(--rice); overflow: hidden;
+                box-shadow: 0 10px 0 rgba(90, 58, 42, 0.3); }
+  .bento .top { padding: 20px 34px 16px; text-align: center; white-space: nowrap;
+                background-image: radial-gradient(rgba(90, 58, 42, 0.07) 2px, transparent 2.5px); background-size: 18px 14px; }
+  .bento .t { font-family: "Mochiy Pop One", "Fredoka", sans-serif; font-weight: 400; font-size: 78px; line-height: 1.05; color: var(--soy); }
+  .bento .s { margin-top: 6px; font-size: 32px; font-weight: 600; color: var(--soy); }
+  .bento .row { display: flex; border-top: 6px solid var(--soy); }
+  .bento .chip { flex: 1; padding: 10px 14px 12px; text-align: center; font-size: 30px; font-weight: 700; white-space: nowrap; }
+  .bento .chip + .chip { border-left: 6px solid var(--soy); }
+  .bento .chip.peach { background: var(--peach); } .bento .chip.mint { background: var(--mint); } .bento .chip.sakura { background: var(--sakura); }
+  .cta { position: absolute; left: 0; top: 0; opacity: 0; display: flex; align-items: center; gap: 10px; padding: 12px 34px 16px;
+         background: var(--tamago); border: 5px solid var(--soy); border-radius: 999px; white-space: nowrap;
+         box-shadow: 0 7px 0 rgba(90, 58, 42, 0.3); }
+  .cta .tx { font-family: "Mochiy Pop One", "Fredoka", sans-serif; font-weight: 400; font-size: 42px; color: var(--soy); }
+  .cta .tx b { color: #C2410C; font-weight: 400; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="28.000" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="28.000" muted playsinline></video>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 40;
+  const KO = E.keep_out;                                  // centre keep-out box [x0, y0, x1, y1]
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+  const sv = (tag, attrs, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+  // deterministic jitter so every render is identical
+  let seed = 17;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const j = a => (rnd() - 0.5) * 2 * a;
+
+  // ------------------------------------------------------------ little doodles (onigiri, sakura, star)
+  const SOY = "#5A3A2A";
+  function onigiri(parent, size) {
+    const s = sv("svg", { viewBox: "0 0 60 60", width: size, height: size }, parent);
+    sv("path", { d: "M30 4 C36 4 56 38 56 46 C56 54 50 56 30 56 C10 56 4 54 4 46 C4 38 24 4 30 4 Z", fill: "#FFFFFF", stroke: SOY, "stroke-width": 4, "stroke-linejoin": "round" }, s);
+    sv("rect", { x: 19, y: 38, width: 22, height: 18, rx: 3, fill: "#2F3D34" }, s);
+    sv("circle", { cx: 23, cy: 30, r: 2.6, fill: SOY }, s); sv("circle", { cx: 37, cy: 30, r: 2.6, fill: SOY }, s);
+    sv("path", { d: "M27 34 Q30 37 33 34", fill: "none", stroke: SOY, "stroke-width": 2.4, "stroke-linecap": "round" }, s);
+    sv("circle", { cx: 18, cy: 35, r: 3, fill: "#FFB3C4" }, s); sv("circle", { cx: 42, cy: 35, r: 3, fill: "#FFB3C4" }, s);
+    return s;
+  }
+  function sakura(parent, size, fill) {
+    const s = sv("svg", { viewBox: "-30 -30 60 60", width: size, height: size }, parent);
+    for (let i = 0; i < 5; i++)
+      sv("path", { d: "M0 -2 C-9 -10 -8 -24 0 -26 C2 -22 4 -22 6 -25 C11 -18 8 -8 0 -2 Z", fill: fill || "#FFC4D6", stroke: SOY, "stroke-width": 2.4,
+                   "stroke-linejoin": "round", transform: `rotate(${i * 72})` }, s);
+    sv("circle", { cx: 0, cy: 0, r: 4.5, fill: "#FFD86B", stroke: SOY, "stroke-width": 2 }, s);
+    return s;
+  }
+  function star(parent, size) {
+    const s = sv("svg", { viewBox: "-30 -30 60 60", width: size, height: size }, parent);
+    const pts = [];
+    for (let i = 0; i < 10; i++) { const r = i % 2 ? 11 : 26, a = Math.PI / 5 * i - Math.PI / 2; pts.push(`${(r * Math.cos(a)).toFixed(1)},${(r * Math.sin(a)).toFixed(1)}`); }
+    sv("polygon", { points: pts.join(" "), fill: "#FFD86B", stroke: SOY, "stroke-width": 3, "stroke-linejoin": "round" }, s);
+    return s;
+  }
+  const DOODLES = [onigiri, (p, z) => sakura(p, z), star];
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  // Every graphic gets the union of her head boxes over its time window (px, from edit.py). place() scans the
+  // safe area for the spot closest to the preferred position whose box keeps MARGIN px clear of her head, stays
+  // out of the centre keep-out box, steers off the cat's printed face, and never collides with a caption or label
+  // on screen at the time.
+  const MARGIN = 44;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const faces = (o.faces || []).map(p => [p[0] - 70, p[1] - 70, p[0] + 70, p[1] + 70]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = S.l, x1 = Math.max(S.l, S.r - w), y0 = S.t + 24, y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 4) {
+      for (let x = x0; x <= x1; x += 6) {
+        const r = [x, y, x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        if (!o.isCaption) { const k = o.koTrim ? [KO[0], KO[1], KO[2], KO[3] - o.koTrim] : KO;
+                            const a = ovl(r, k); if (a > 0) c += 1e7 + a * 10; }
+        for (const fb of faces) { const a = ovl(r, fb); if (a > 0) c += 2e5 + a * 3; }
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+
+  // ------------------------------------------------------------ captions
+  function caption(C) {
+    const cap = el("div", "cap");
+    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
+    let fs = 50;
+    while (cap.offsetWidth > MAXW && fs > 36) { fs -= 2; cap.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+    cap.style.left = p.x + "px";
+    placed.push({ t0: C.t0 - 0.05, t1: C.t1 + 0.05, r: [p.x - 6, p.y - 6, p.x + cw + 6, p.y + ch + 12] });
+    C.placed = { x: p.x, y: p.y, w: cw, h: ch, clear: p.clear };
+    tl.fromTo(cap, { opacity: 0, y: p.y + 16, scaleX: 1.08, scaleY: 0.86 },
+                   { opacity: 1, y: p.y, scaleX: 1, scaleY: 1, duration: 0.3, ease: "back.out(2.2)" }, C.t0);
+    // a tamagoyaki block squishes in behind the spoken word
+    C.words.forEach((w, i) => {
+      const s = spans[i];
+      const hl = el("div", "hl", cap);
+      hl.style.left = (s.offsetLeft - 9) + "px"; hl.style.width = (s.offsetWidth + 18) + "px";
+      hl.style.top = (s.offsetTop + 4) + "px"; hl.style.height = (s.offsetHeight - 4) + "px";
+      tl.fromTo(hl, { opacity: 0, scaleY: 0.3, scaleX: 1.15 }, { opacity: 1, scaleY: 1, scaleX: 1, duration: 0.14, ease: "back.out(3)" }, w.s);
+      const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
+      tl.to(hl, { opacity: 0, duration: 0.08 }, off);
+    });
+    tl.to(cap, { opacity: 0, y: p.y + 10, scaleY: 0.9, duration: 0.14 }, C.t1 - 0.14);
+  }
+
+  // ------------------------------------------------------------ label text: <b>..</b> runs become coloured key words
+  function words(html, parent, cls) {
+    const ws = html.split(/\s+/).filter(Boolean), groups = [];
+    let cur = null;
+    for (const w of ws) {
+      if (cur) { cur += " " + w; if (w.includes("</b>")) { groups.push(cur); cur = null; } }
+      else if (w.includes("<b>") && !w.includes("</b>")) cur = w;
+      else groups.push(w);
+    }
+    if (cur) groups.push(cur);
+    return groups.map((g, i) => {
+      const lit = g.includes("<b>");
+      const txt = g.replace(/<\/?b>/g, "");
+      const sp = el("span", "w" + (lit && cls ? " " + cls : ""), parent, txt);
+      if (i < groups.length - 1) parent.appendChild(document.createTextNode(" "));
+      return sp;
+    });
+  }
+
+  // ------------------------------------------------------------ bento compartment tag
+  // Sizes and line wraps are tried in order; among the spots that keep clear of her face, the centre and the
+  // captions, the one closest to the top band wins (bigger text breaks ties).
+  function tag(L, idx) {
+    const root = el("div", "tag " + (L.tone || "peach"));
+    const box = el("div", "box", root);
+    const cell = el("div", "cell", box);
+    const emo = el("span", "emo", cell, L.emoji || "🍙");
+    const tx = el("div", "tx", box);
+    const ws = words(L.html, tx, "key");
+    const configs = [{ fs: 48, wrap: 0 }, { fs: 46, wrap: 330 }, { fs: 44, wrap: 0 }, { fs: 42, wrap: 300 }, { fs: 40, wrap: 0 },
+                     { fs: 40, wrap: 260 }, { fs: 38, wrap: 240 }, { fs: 36, wrap: 0 }, { fs: 36, wrap: 220 }, { fs: 34, wrap: 200 },
+                     { fs: 32, wrap: 0 }, { fs: 32, wrap: 180 }];
+    let pick = null;
+    for (const cf of configs) {
+      tx.style.fontSize = cf.fs + "px";
+      emo.style.fontSize = Math.round(cf.fs * 1.05) + "px";
+      tx.style.whiteSpace = cf.wrap ? "normal" : "nowrap";
+      tx.style.maxWidth = cf.wrap ? cf.wrap + "px" : "none";
+      tx.style.width = cf.wrap ? "max-content" : "";
+      const w = box.offsetWidth, h = box.offsetHeight;
+      if (w > MAXW) continue;
+      // tags may use the bottom 60px of the centre box, just above the captions, when her head fills the top band
+      const p = place(w + 36, h + 40, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: CX, py: L.py, wy: 1, wx: 0.5, koTrim: 60 });
+      const score = p.c + (48 - cf.fs) * 10 + (cf.wrap ? 30 : 0);
+      const cand = { cf, w, h, p, score };
+      if (!pick || (p.clear && !pick.p.clear) || (p.clear === pick.p.clear && score < pick.score)) pick = cand;
+    }
+    tx.style.fontSize = pick.cf.fs + "px";
+    emo.style.fontSize = Math.round(pick.cf.fs * 1.05) + "px";
+    tx.style.whiteSpace = pick.cf.wrap ? "normal" : "nowrap";
+    tx.style.maxWidth = pick.cf.wrap ? pick.cf.wrap + "px" : "none";
+    tx.style.width = pick.cf.wrap ? "max-content" : "";
+    const { w, h, p } = pick;
+    const x = p.x + 8, y = p.y + 22;          // room for the doodle on the top-right corner and the shadow
+    placed.push({ t0: L.t0, t1: L.t1, r: [p.x, p.y, p.x + w + 36, p.y + h + 40] });
+    L.placed = { x, y, w, h, clear: p.clear, fs: pick.cf.fs, wrap: pick.cf.wrap };
+    root.style.left = x + "px"; root.style.top = y + "px";
+    // doodle pops on the top-right corner (inside the placed box, so never on her face or in the centre)
+    const dd = el("div", "doodle", root);
+    dd.style.left = (w - 30) + "px"; dd.style.top = "-26px";
+    DOODLES[idx % 3](dd, 58);
+    const rot = j(2.2);
+    // squishy bento landing: drops in squashed, overshoots, settles; the emoji bounces, the words pop in
+    tl.set(root, { opacity: 0 }, 0);
+    tl.fromTo(root, { opacity: 0, y: -30, scaleX: 1.18, scaleY: 0.7, rotation: rot, transformOrigin: "50% 100%" },
+                    { opacity: 1, y: 0, scaleX: 1, scaleY: 1, rotation: rot, duration: 0.5, ease: "elastic.out(1, 0.5)" }, L.t0);
+    tl.fromTo(emo, { scale: 0, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.42, ease: "back.out(2.6)" }, L.t0 + 0.12);
+    tl.fromTo(ws, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.16, stagger: 0.06, ease: "back.out(2)" }, L.t0 + 0.14);
+    tl.fromTo(dd, { scale: 0, rotation: -60 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.8)" }, L.t0 + 0.3);
+    // a gentle breathing squish while it is on
+    tl.to(root, { scaleY: 1.03, scaleX: 0.985, duration: 0.6, yoyo: true, repeat: Math.max(1, Math.floor((L.t1 - L.t0 - 0.9) / 0.6)),
+                  ease: "sine.inOut" }, L.t0 + 0.55);
+    tl.to(dd, { rotation: 14, duration: 0.5, yoyo: true, repeat: Math.max(1, Math.floor((L.t1 - L.t0 - 0.9) / 0.5)), ease: "sine.inOut" }, L.t0 + 0.7);
+    tl.to(root, { opacity: 0, scaleX: 1.12, scaleY: 0.6, y: 12, duration: 0.18, ease: "power2.in" }, L.t1 - 0.18);
+  }
+
+  // ------------------------------------------------------------ rice-ball sign with a nori band
+  function sign(L) {
+    const box = el("div", "sign " + (L.tone || "peach"));
+    const pl = el("div", "pl", box);
+    const nori = el("div", "nori", pl);
+    el("span", "emo", nori, L.emoji || "🍙");
+    const tx = el("div", "tx", pl);
+    tx.innerHTML = L.html;
+    const configs = [{ fs: 38 }, { fs: 34 }, { fs: 31 }, { fs: 28 }];
+    let pick = null;
+    for (const cf of configs) {
+      tx.style.fontSize = cf.fs + "px";
+      const w = pl.offsetWidth, h = pl.offsetHeight;
+      if (w > MAXW) continue;
+      // small signs may use the bottom 50px of the centre box, just above the captions (as in the kusyen series)
+      const p = place(w + 16, h + 20, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: CX, py: L.py, wy: 1, wx: 0.4, koTrim: 50 });
+      const score = p.c + (38 - cf.fs) * 12;
+      if (!pick || (p.clear && !pick.p.clear) || (p.clear === pick.p.clear && score < pick.score)) pick = { cf, w, h, p, score };
+    }
+    tx.style.fontSize = pick.cf.fs + "px";
+    const { w, h, p } = pick;
+    const x = p.x + 8, y = p.y + 6;
+    placed.push({ t0: L.t0, t1: L.t1, r: [x - 8, y - 6, x + w + 8, y + h + 14] });
+    L.placed = { x, y, w, h, clear: p.clear, fs: pick.cf.fs };
+    box.style.left = x + "px"; box.style.top = y + "px";
+    tl.set(box, { opacity: 0 }, 0);
+    tl.fromTo(box, { opacity: 0, scale: 0.4, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.36, ease: "back.out(2.6)", transformOrigin: "50% 60%" }, L.t0);
+    tl.to(box, { y: -5, duration: 0.5, yoyo: true, repeat: Math.max(1, Math.floor((L.t1 - L.t0 - 0.6) / 0.5)), ease: "sine.inOut" }, L.t0 + 0.4);
+    tl.to(box, { opacity: 0, scale: 0.6, duration: 0.14 }, L.t1 - 0.14);
+  }
+
+  // ------------------------------------------------------------ section change: petals down the left margin + corner glow
+  const PETALS = ["#FFC4D6", "#FFDCE6", "#FFB3C9"];
+  function turn(T) {
+    const g = el("div", "glow");
+    tl.fromTo(g, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.25, ease: "power2.out" }, T.t - 0.08);
+    tl.to(g, { opacity: 0, duration: 0.4 }, T.t + 0.25);
+    // petals drift down the left margin only (x < 150, never into the centre)
+    for (let i = 0; i < 6; i++) {
+      const p = el("div", "petal");
+      sakura(p, 30, PETALS[i % 3]);
+      const x = 14 + rnd() * 110, y0 = S.t + 20 + rnd() * 120, at = T.t - 0.06 + i * 0.07;
+      p.style.left = x + "px";
+      tl.fromTo(p, { opacity: 0, y: y0, x: 0, rotation: j(60) },
+                   { opacity: 1, y: y0 + 230, x: j(26), rotation: j(220), duration: 0.85, ease: "sine.inOut" }, at);
+      tl.to(p, { opacity: 0, duration: 0.18 }, at + 0.72);
+    }
+  }
+
+  // ------------------------------------------------------------ progress: mint track, peach fill, onigiri rider
+  function chrome() {
+    const v = el("div", "", fx);
+    v.id = "prog";
+    v.style.left = S.l + "px"; v.style.top = (S.t + 4) + "px"; v.style.width = (S.r - S.l - 30) + "px";
+    const ln = el("div", "ln", v);
+    const rider = onigiri(v, 44);
+    tl.fromTo(ln, { scaleX: 0 }, { scaleX: 1, duration: E.total, ease: "none" }, 0);
+    tl.fromTo(rider, { x: -22 }, { x: S.r - S.l - 30 - 22, duration: E.total, ease: "none" }, 0);
+    tl.to(rider, { rotation: 10, duration: 0.35, yoyo: true, repeat: Math.floor(E.total / 0.35), ease: "sine.inOut" }, 0);
+  }
+
+  // ------------------------------------------------------------ end card: two-row bento box + tamago CTA pill
+  function endcard(N) {
+    const b = el("div", "bento");
+    const lid = el("div", "lid", b);
+    const top = el("div", "top", lid);
+    const t = el("div", "t", top, N.title);
+    const s = el("div", "s", top, N.sub);
+    const row = el("div", "row", lid);
+    const tones = ["peach", "mint", "sakura"];
+    const chips = N.chips.map((c, i) => el("div", "chip " + tones[i % 3], row, c));
+    let fs = 78;
+    while (lid.offsetWidth > MAXW - 20 && fs > 50) { fs -= 4; t.style.fontSize = fs + "px"; }
+    let p = place(lid.offsetWidth + 40, lid.offsetHeight + 50, { t0: N.t0, t1: N.t1, heads: N.heads, faces: N.faces, px: CX, py: S.t + 160, wy: 1, wx: 0.5 });
+    while (!p.clear && fs > 50) {
+      fs -= 6; t.style.fontSize = fs + "px"; s.style.fontSize = Math.round(fs * 0.42) + "px";
+      chips.forEach(c => (c.style.fontSize = Math.round(fs * 0.38) + "px"));
+      p = place(lid.offsetWidth + 40, lid.offsetHeight + 50, { t0: N.t0, t1: N.t1, heads: N.heads, faces: N.faces, px: CX, py: S.t + 160, wy: 1, wx: 0.5 });
+    }
+    const bw = lid.offsetWidth, bh = lid.offsetHeight;
+    const bx = p.x + 20, by = p.y + 20;
+    b.style.left = bx + "px"; b.style.top = by + "px";
+    placed.push({ t0: N.t0, t1: N.t1, r: [p.x, p.y, p.x + bw + 40, p.y + bh + 50] });
+    // doodles sitting on the lid corners
+    const d1 = el("div", "doodle", b); d1.style.left = "-26px"; d1.style.top = "-30px"; onigiri(d1, 64);
+    const d2 = el("div", "doodle", b); d2.style.left = (bw - 34) + "px"; d2.style.top = "-28px"; sakura(d2, 60);
+    const c = el("div", "cta");
+    const ctx = el("div", "tx", c);
+    ctx.innerHTML = N.cta.replace("beg kuning", "<b>beg kuning</b>");
+    const cw = c.offsetWidth, ch = c.offsetHeight;
+    const pc = place(cw, ch + 8, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: S.b - ch / 2 - 10, wy: 1, wx: 0.3 });
+    c.style.left = pc.x + "px"; c.style.top = pc.y + "px";
+    N.placed = { bento: { x: bx, y: by, w: bw, h: bh, clear: p.clear }, cta: { x: pc.x, y: pc.y, w: cw, h: ch, clear: pc.clear } };
+    tl.set(b, { opacity: 0 }, 0);
+    tl.fromTo(b, { opacity: 0, y: -50, scaleX: 1.2, scaleY: 0.7, transformOrigin: "50% 100%" },
+                 { opacity: 1, y: 0, scaleX: 1, scaleY: 1, duration: 0.6, ease: "elastic.out(1, 0.55)" }, N.t0 + 0.02);
+    tl.fromTo(chips, { scale: 0 }, { scale: 1, duration: 0.3, stagger: 0.1, ease: "back.out(2.6)" }, N.t0 + 0.35);
+    tl.fromTo([d1, d2], { scale: 0, rotation: -50 }, { scale: 1, rotation: 0, duration: 0.4, stagger: 0.12, ease: "back.out(2.8)" }, N.t0 + 0.5);
+    tl.set(c, { opacity: 0 }, 0);
+    tl.fromTo(c, { opacity: 0, y: 30, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, N.t0 + 0.55);
+    tl.to(c, { scale: 1.05, duration: 0.4, yoyo: true, repeat: 2, ease: "sine.inOut", transformOrigin: "50% 50%" }, N.t0 + 1.1);
+  }
+
+  function build() {
+    chrome();
+    E.captions.forEach(caption);                 // captions first: labels then steer around them
+    let ti = 0;
+    E.labels.forEach(L => (L.style === "tag" ? tag(L, ti++) : sign(L)));
+    endcard(E.end);
+    E.turns.forEach(turn);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed), end: E.end.placed };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('400 46px "Mochiy Pop One"'), document.fonts.load('700 50px "Fredoka"'),
+               document.fonts.load('600 32px "Fredoka"')]).then(build);
+})();
+</script>
+</body>
+</html>
