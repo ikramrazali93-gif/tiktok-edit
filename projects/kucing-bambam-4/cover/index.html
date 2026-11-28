@@ -3,82 +3,125 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1536" />
-<!-- Cover 1080x1536 for kucing bambam, take 3, "Scrapbook kertas & selotip" look: frame at 36.4s (the cat on the left,
-     her face on the right waving), mounted like a scrapbook photo on cream paper with a torn edge and washi tape on
-     the corners. A torn-paper card "Stop scroll! / tengok muka ni" sits in the trees above the cat, a red ink stamp
-     "geng pencinta kucing" on her blue coat at the bottom right. Her face (x 430-1080, y 150-880 in this layout) and
-     the cat are left clear; key text sits inside the 3:4 crop (y 48-1488).
+<!-- Cover 1080x1536 for kucing bambam, take 4, "Bento kawaii" look: the whole cover is a soy-brown bento box with three
+     compartments. Top-left (rice): the title "Bilik anak / kosong?" in Mochiy Pop One with a tamagoyaki block behind
+     "kosong?" and "ceriakan bilik si kecil" under it. Top-right (mint): three small chips tidur / peluk / minum susu.
+     The big bottom compartment holds the frame at 30.5s (her waving on the right, the cat held in front), so no text
+     sits over her face (cover x 496-1064, y 285-867) or the cat (x 220-714, y 532-1514). Only a small sakura sticker
+     "tak kira umur" sits on her coat at the bottom right, plus an onigiri doodle in the trees top-left of the photo.
+     Key text is inside the 3:4 crop (y 48-1488).
      Render: npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap   (see ../EDIT_PLAN.md) -->
 <script src="gsap.min.js"></script>
 <style>
-  @font-face { font-family: "Courier Prime"; src: url("courier-prime-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
-  @font-face { font-family: "Caveat"; src: url("caveat-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Mochiy Pop One"; src: url("mochiy-pop-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
   @font-face { font-family: "Fredoka"; src: url("fredoka-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
-  :root { --cream: #FFF8EC; --kraft: #D9B48A; --ink: #3B2A20; --red: #D2485A; }
+  @font-face { font-family: "Fredoka"; src: url("fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  :root { --rice: #FFF9EE; --soy: #5A3A2A; --peach: #FFC2A8; --peach-d: #F2805F; --mint: #B4E8D2; --mint-d: #4FB48E;
+          --sakura: #FFCFDE; --sakura-d: #EE7FA6; --tamago: #FFD86B; --tamago-d: #F5A623; --nori: #2F3D34; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 1080px; height: 1536px; overflow: hidden; background: #F3E4CC; }
-  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Fredoka", "Noto Color Emoji", sans-serif;
-          font-weight: 600; color: var(--ink);
-          background: #F3E4CC; background-image: radial-gradient(rgba(120, 80, 40, 0.14) 1.2px, transparent 1.8px); background-size: 9px 9px; }
-  /* the photo is "mounted" on the paper page with a torn inner edge */
-  #photo { position: absolute; left: 26px; top: 26px; right: 26px; bottom: 26px; overflow: hidden;
-           filter: drop-shadow(0 6px 10px rgba(40, 25, 15, 0.35)); }
-  #photo .in { position: absolute; inset: 0; overflow: hidden; }
-  #photo img { position: absolute; left: -26px; top: -106px; width: 1080px; height: 1920px; }
-  .washi { position: absolute; height: 46px; opacity: 0.93;
-           -webkit-mask: linear-gradient(90deg, transparent 0, #000 7px, #000 calc(100% - 7px), transparent 100%); }
-  .washi.pink { background: repeating-linear-gradient(-45deg, rgba(246,169,192,0.95) 0 12px, rgba(255,214,226,0.95) 12px 24px); }
-  .washi.mint { background: radial-gradient(circle at 9px 9px, rgba(255,255,255,0.9) 4px, transparent 4.5px) 0 0 / 20px 20px,
-                            rgba(166,222,200,0.95); }
-  .card { position: absolute; left: 66px; top: 84px; padding: 26px 30px 26px; transform: rotate(-3deg);
-          filter: drop-shadow(0 8px 10px rgba(40, 25, 15, 0.4)); }
-  .card .bgp { position: absolute; inset: 0; background: var(--cream);
-               background-image: repeating-linear-gradient(0deg, transparent 0 45px, rgba(140, 180, 220, 0.3) 45px 47px); }
-  .card .a { position: relative; font-family: "Caveat", cursive; font-weight: 700; font-size: 104px; line-height: 0.9; color: var(--red); }
-  .card .b { position: relative; margin-top: 10px; font-family: "Courier Prime", monospace; font-weight: 700; font-size: 44px; line-height: 1.1; }
-  .card .washi { width: 170px; left: -40px; top: -16px; transform: rotate(-14deg); }
-  .stamp { position: absolute; right: 62px; top: 1258px; padding: 12px 14px; background: var(--cream); transform: rotate(-4deg);
-           filter: drop-shadow(0 5px 7px rgba(40, 25, 15, 0.35)); }
-  .stamp .st { padding: 6px 14px 8px; border: 4px double var(--red); border-radius: 8px; color: var(--red); text-align: center;
-               font-family: "Courier Prime", monospace; font-weight: 700; font-size: 32px; line-height: 1.1; text-transform: uppercase; }
-  .stamp .washi { width: 110px; right: -26px; top: -18px; transform: rotate(20deg); }
-  .no { position: absolute; left: 70px; top: 1372px; padding: 6px 18px 8px; border: 4px solid var(--red); border-radius: 50%;
-        color: var(--red); font-family: "Courier Prime", monospace; font-weight: 700; font-size: 34px; transform: rotate(-10deg);
-        background: rgba(255, 248, 236, 0.85); }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--soy); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; color: var(--soy);
+          font-family: "Fredoka", "Noto Color Emoji", sans-serif; font-weight: 700;
+          background: linear-gradient(160deg, #6B4532 0%, #4E3123 100%); }
+  /* lacquer sheen dots on the box */
+  #root::before { content: ""; position: absolute; inset: 0;
+                  background-image: radial-gradient(rgba(255, 220, 190, 0.09) 1.6px, transparent 2.2px); background-size: 14px 14px; }
+  .comp { position: absolute; border: 6px solid #3E271B; border-radius: 34px; overflow: hidden;
+          box-shadow: inset 0 6px 0 rgba(0, 0, 0, 0.12), 0 3px 0 rgba(255, 220, 190, 0.18); }
+  #title { left: 22px; top: 22px; width: 704px; height: 268px; background: var(--rice); padding: 12px 30px 0; }
+  #title::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+                  background-image: radial-gradient(rgba(90, 58, 42, 0.06) 2px, transparent 2.5px); background-size: 18px 18px; }
+  #title .l1 { position: relative; width: max-content; font-family: "Mochiy Pop One", sans-serif; font-weight: 400; font-size: 80px; line-height: 1.12;
+               white-space: nowrap; }
+  #title .l2 { position: relative; z-index: 0; display: inline-block; margin-top: 2px; font-family: "Mochiy Pop One", sans-serif; font-weight: 400;
+               font-size: 104px; line-height: 1.0; white-space: nowrap; color: var(--peach-d); padding: 0 14px; }
+  #title .l2 .hl { position: absolute; left: 0; right: 0; top: 18%; bottom: 4%; border-radius: 18px; z-index: -1;
+                   border: 4px solid var(--soy);
+                   background: linear-gradient(180deg, var(--tamago) 0 60%, var(--tamago-d) 60% 68%, var(--tamago) 68% 100%); }
+  #title .l2 .tx { position: relative; -webkit-text-stroke: 3px var(--soy); paint-order: stroke fill; }
+  #title .sub { position: relative; margin-top: 6px; font-size: 29px; font-weight: 600; color: #7A5442; white-space: nowrap; }
+  #title .doodle { position: absolute; right: 20px; bottom: 18px; }
+  #uses { left: 742px; top: 22px; width: 316px; height: 268px; background: var(--mint);
+          display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 12px; }
+  #uses .chip { display: flex; align-items: center; gap: 8px; padding: 6px 20px 8px; border: 4px solid var(--soy); border-radius: 999px;
+                background: var(--rice); font-size: 36px; line-height: 1.1; white-space: nowrap; box-shadow: 0 5px 0 rgba(90, 58, 42, 0.25); }
+  #uses .chip b { color: var(--mint-d); font-weight: 700; }
+  #uses .chip:nth-child(2) b { color: var(--peach-d); }  #uses .chip:nth-child(3) b { color: var(--sakura-d); }
+  #photo { left: 22px; top: 306px; width: 1036px; height: 1208px; background: #9DB08E; }
+  #photo img { position: absolute; left: -8px; top: -365px; width: 1048px; height: 1862px; }
+  .sticker { position: absolute; display: flex; align-items: center; border: 4px solid var(--soy); border-radius: 999px;
+             background: var(--rice); overflow: hidden; box-shadow: 0 6px 0 rgba(90, 58, 42, 0.3); white-space: nowrap; }
+  .sticker .cell { align-self: stretch; display: flex; align-items: center; padding: 0 12px 0 16px; background: var(--sakura);
+                   border-right: 4px solid var(--soy); font-size: 30px; }
+  .sticker .tx { padding: 6px 18px 9px 12px; font-family: "Mochiy Pop One", sans-serif; font-weight: 400; font-size: 30px; }
+  .sticker .tx b { color: var(--sakura-d); font-weight: 400; }
+  .doodle-abs { position: absolute; filter: drop-shadow(0 4px 0 rgba(90, 58, 42, 0.25)); }
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
-  <div id="photo"><div class="in"><img src="frame.jpg" alt="" /></div></div>
-  <div class="washi pink" style="left:-20px;top:20px;width:200px;transform:rotate(-38deg)"></div>
-  <div class="washi mint" style="right:-24px;top:26px;width:200px;transform:rotate(36deg)"></div>
-  <div class="washi mint" style="left:-26px;bottom:34px;width:190px;transform:rotate(34deg)"></div>
-  <div class="washi pink" style="right:-22px;bottom:30px;width:200px;transform:rotate(-34deg)"></div>
-  <div class="card">
-    <div class="bgp"></div>
-    <div class="washi pink"></div>
-    <div class="a">Stop scroll!</div>
-    <div class="b">tengok muka ni 🥹</div>
+  <div id="photo" class="comp"><img src="frame.jpg" alt="" /></div>
+  <div id="title" class="comp">
+    <div class="l1">Bilik anak</div>
+    <div class="l2"><span class="hl"></span><span class="tx">kosong?</span></div>
+    <div class="sub">ceriakan bilik si kecil 🌸</div>
   </div>
-  <div class="stamp"><div class="washi mint"></div><div class="st">Geng pencinta<br>kucing 🐾</div></div>
-  <div class="no">± 70–75 cm</div>
+  <div id="uses" class="comp">
+    <div class="chip">😴 <b>tidur</b></div>
+    <div class="chip">🤗 <b>peluk</b></div>
+    <div class="chip">🍼 <b>minum susu</b></div>
+  </div>
+  <div class="sticker" id="age" style="left:712px;top:1350px;transform:rotate(-4deg)">
+    <div class="cell">👶</div><div class="tx">tak kira <b>umur</b></div>
+  </div>
 </div>
 <script>
-  // torn paper edges (deterministic)
-  let seed = 5;
-  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
-  function torn(node, depth) {
-    const pts = [], n = 22;
-    for (let i = 0; i <= n; i++) pts.push(`${(i / n * 100).toFixed(1)}% ${(rnd() * depth).toFixed(2)}%`);
-    for (let i = 0; i <= n; i++) pts.push(`${(100 - rnd() * depth * 0.6).toFixed(2)}% ${(i / n * 100).toFixed(1)}%`);
-    for (let i = n; i >= 0; i--) pts.push(`${(i / n * 100).toFixed(1)}% ${(100 - rnd() * depth).toFixed(2)}%`);
-    for (let i = n; i >= 0; i--) pts.push(`${(rnd() * depth * 0.6).toFixed(2)}% ${(i / n * 100).toFixed(1)}%`);
-    node.style.clipPath = `polygon(${pts.join(",")})`;
+  const NS = "http://www.w3.org/2000/svg", SOY = "#5A3A2A";
+  const sv = (tag, attrs, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+  function onigiri(parent, size) {
+    const s = sv("svg", { viewBox: "0 0 60 60", width: size, height: size }, parent);
+    sv("path", { d: "M30 4 C36 4 56 38 56 46 C56 54 50 56 30 56 C10 56 4 54 4 46 C4 38 24 4 30 4 Z", fill: "#FFFFFF", stroke: SOY, "stroke-width": 4, "stroke-linejoin": "round" }, s);
+    sv("rect", { x: 19, y: 38, width: 22, height: 18, rx: 3, fill: "#2F3D34" }, s);
+    sv("circle", { cx: 23, cy: 30, r: 2.6, fill: SOY }, s); sv("circle", { cx: 37, cy: 30, r: 2.6, fill: SOY }, s);
+    sv("path", { d: "M27 34 Q30 37 33 34", fill: "none", stroke: SOY, "stroke-width": 2.4, "stroke-linecap": "round" }, s);
+    sv("circle", { cx: 18, cy: 35, r: 3, fill: "#FFB3C4" }, s); sv("circle", { cx: 42, cy: 35, r: 3, fill: "#FFB3C4" }, s);
+    return s;
   }
-  torn(document.querySelector("#photo .in"), 0.9);
-  torn(document.querySelector(".card .bgp"), 4);
-  torn(document.querySelector(".stamp"), 5);
-  Promise.all([document.fonts.load('700 100px "Caveat"'), document.fonts.load('700 44px "Courier Prime"')]).then(() => {
+  function sakura(parent, size, fill) {
+    const s = sv("svg", { viewBox: "-30 -30 60 60", width: size, height: size }, parent);
+    for (let i = 0; i < 5; i++)
+      sv("path", { d: "M0 -2 C-9 -10 -8 -24 0 -26 C2 -22 4 -22 6 -25 C11 -18 8 -8 0 -2 Z", fill: fill || "#FFC4D6", stroke: SOY, "stroke-width": 2.4,
+                   "stroke-linejoin": "round", transform: `rotate(${i * 72})` }, s);
+    sv("circle", { cx: 0, cy: 0, r: 4.5, fill: "#FFD86B", stroke: SOY, "stroke-width": 2 }, s);
+    return s;
+  }
+  const root = document.getElementById("root");
+  const place = (fn, x, y, size, rot) => {
+    const d = document.createElement("div");
+    d.className = "doodle-abs";
+    d.style.left = x + "px"; d.style.top = y + "px"; d.style.transform = `rotate(${rot}deg)`;
+    fn(d, size);
+    root.appendChild(d);
+  };
+  const td = document.createElement("div"); td.className = "doodle";
+  sakura(td, 64); document.getElementById("title").appendChild(td);
+  place(onigiri, 52, 340, 96, -10);                                  // trees, top-left of the photo
+  place((p, z) => sakura(p, z, "#FFFFFF"), 974, 1268, 58, 12);       // above the sticker, on her coat
+
+  Promise.all([document.fonts.load('400 80px "Mochiy Pop One"'), document.fonts.load('700 36px "Fredoka"'),
+               document.fonts.load('600 32px "Fredoka"')]).then(() => {
+    // shrink-to-fit inside the title compartment (keeps clear of the sakura doodle on the right)
+    const box = document.getElementById("title"), maxW = box.clientWidth - 60 - 70;
+    for (const sel of [".l1", ".l2"]) {
+      const n = box.querySelector(sel);
+      let fs = parseFloat(getComputedStyle(n).fontSize);
+      while (n.scrollWidth > maxW && fs > 40) { fs -= 2; n.style.fontSize = fs + "px"; }
+    }
     const tl = gsap.timeline({ paused: true });
     tl.to({}, { duration: 1 }, 0);
     window.__timelines["cover"] = tl;
