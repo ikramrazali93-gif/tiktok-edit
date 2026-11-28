@@ -35,18 +35,18 @@
   /* lollipop title card */
   #title { position: absolute; left: 0; right: 0; top: 78px; display: flex; justify-content: center; }
   #title .wrap { position: relative; transform: rotate(-2.5deg); }
-  #title .card { position: relative; display: flex; align-items: center; gap: 18px; padding: 18px 46px 24px 18px; border-radius: 999px;
+  #title .card { position: relative; display: flex; align-items: center; gap: 18px; padding: 16px 44px 22px 16px; border-radius: 999px;
                  white-space: nowrap; background: linear-gradient(170deg, var(--gum2), var(--gum) 45%, var(--lilac) 100%);
                  box-shadow: inset 0 0 0 7px var(--sugar), inset 0 0 0 11px var(--berry), 0 0 0 5px var(--berry),
                              0 16px 0 -2px rgba(106, 31, 85, 0.35), 0 22px 36px rgba(106, 31, 85, 0.35); }
   #title .gloss { position: absolute; left: 50px; right: 60px; top: 13px; height: 24%; border-radius: 999px;
                   background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0)); }
-  #title .eb { flex: none; position: relative; width: 132px; height: 132px; display: grid; place-items: center; font-size: 60px; }
+  #title .eb { flex: none; position: relative; width: 116px; height: 116px; display: grid; place-items: center; font-size: 54px; }
   #title .eb svg { position: absolute; inset: 0; }
   #title .eb span { position: relative; top: -2px; }
-  #title .kick { font-weight: 800; font-size: 38px; line-height: 1.05; color: var(--sugar); letter-spacing: 1px;
+  #title .kick { font-weight: 800; font-size: 33px; line-height: 1.05; color: var(--sugar); letter-spacing: 1px;
                  text-shadow: 0 3px 0 var(--berry2); }
-  #title .ti { font-family: "Sniglet", sans-serif; font-weight: 800; font-size: 96px; line-height: 1.0; color: #fff;
+  #title .ti { font-family: "Sniglet", sans-serif; font-weight: 800; font-size: 80px; line-height: 1.0; color: #fff;
                -webkit-text-stroke: 3px var(--berry); paint-order: stroke fill; text-shadow: 0 6px 0 var(--berry); }
   #title .ti b { color: var(--lemon); font-weight: 800; }
   /* jelly-bean tags on the bolster bodies */
@@ -83,20 +83,20 @@
 <script>
   const root = document.getElementById("root");
   const SWIRL = (s, a, b) => {
-    let p = "";
-    for (let i = 0; i < 4; i++) {
-      const r0 = 4 + i * 4.2, r1 = r0 + 2.1;
-      p += `<path d="M12 ${12 - r0} A${r0} ${r0} 0 0 1 12 ${12 + r0}" fill="none" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/>` +
-           `<path d="M12 ${12 + r1} A${r1} ${r1} 0 0 1 12 ${12 - r1}" fill="none" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/>`;
+    let d = "M12 12";
+    for (let k = 1; k <= 72; k++) {
+      const t = k / 72 * Math.PI * 6, r = 10.4 * k / 72;
+      d += ` L${(12 + r * Math.cos(t)).toFixed(2)} ${(12 + r * Math.sin(t)).toFixed(2)}`;
     }
-    return `<svg width="${s}" height="${s}" viewBox="-1 -1 26 26"><circle cx="12" cy="12" r="12" fill="${b}" stroke="#6A1F55" stroke-width="1.8"/>${p}` +
+    return `<svg width="${s}" height="${s}" viewBox="-1 -1 26 26"><circle cx="12" cy="12" r="12" fill="${b}" stroke="#6A1F55" stroke-width="1.8"/>` +
+           `<path d="${d}" fill="none" stroke="${a}" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>` +
            `<ellipse cx="7.5" cy="6.5" rx="3.2" ry="1.8" fill="#fff" opacity="0.8" transform="rotate(-30 7.5 6.5)"/></svg>`;
   };
   const LOLLY = (s, a, b, rot) => `<svg width="${s}" height="${s * 1.9}" viewBox="0 0 26 50" style="transform:rotate(${rot}deg)">` +
     `<rect x="11" y="22" width="4" height="27" rx="2" fill="#FFFDF7" stroke="#6A1F55" stroke-width="1.4"/>` +
     `<g transform="translate(0 -1)">${SWIRL(26, a, b).replace(/<\/?svg[^>]*>/g, "")}</g></svg>`;
   const CANDY = (s, f) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M2 12 L6 8 L6 16 Z M22 12 L18 8 L18 16 Z" fill="${f}" stroke="#6A1F55" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="6.5" fill="${f}" stroke="#6A1F55" stroke-width="1.8"/><path d="M8.5 10 Q12 7 15.5 10" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
-  document.getElementById("tbadge").insertAdjacentHTML("afterbegin", SWIRL(132, "#FF6FB5", "#FFFDF7"));
+  document.getElementById("tbadge").insertAdjacentHTML("afterbegin", SWIRL(116, "#FF6FB5", "#FFFDF7"));
   document.querySelectorAll(".bean .eb").forEach((e, i) => e.insertAdjacentHTML("afterbegin", SWIRL(66, i ? "#9A78F2" : "#36C4A2", "#FFFDF7")));
   const put = (x, y, html) => { const d = document.createElement("div"); d.className = "deco"; d.style.left = x + "px"; d.style.top = y + "px";
                                 d.innerHTML = html; root.insertBefore(d, document.getElementById("frame")); };
@@ -114,7 +114,7 @@
       d.style.left = x + "px"; d.style.top = y + "px"; d.style.background = COL[i % COL.length];
       d.style.transform = `rotate(${r}deg)`; root.insertBefore(d, document.getElementById("frame"));
     });
-  Promise.all([document.fonts.load('800 96px "Sniglet"'), document.fonts.load('800 40px "Baloo"')]).then(() => {
+  Promise.all([document.fonts.load('800 80px "Sniglet"'), document.fonts.load('800 40px "Baloo"')]).then(() => {
     const tl = gsap.timeline({ paused: true });
     tl.to({}, { duration: 1 }, 0);
     window.__timelines["cover"] = tl;

@@ -1,44 +1,46 @@
-# Caption & hashtag TikTok: Bolster karakter ungu & pink, video 1 (Gothic-cute ungu pink)
+# Caption & hashtag TikTok: Bolster karakter ungu & pink, video 2 (Candy pop gula-gula)
 
-Caption tak ikut skrip sebiji-sebiji: ambil 1–2 isi dari video (hadiah birthday untuk anak yang minat karakter comel,
-gebu & lembut sedap dipeluk) dan tambah idea yang berguna: **biar anak pilih warna sendiri**, adik-beradik ambil
-satu sorang supaya tak berebut, pilih saiz ikut badan anak, ikat reben terus jadi hadiah surprise. Tiada harga, tiada
-nama karakter atau jenama, tiada spec yang dia tak sebut (dia sebut warna pink & purple, saiz 60cm & 80cm, gebu,
-lembut).
+Caption tak ikut skrip sebiji-sebiji: ambil 1–2 isi dari video (bantal yang buat budak-budak senyum; boleh jadi
+hadiah bukan untuk anak sendiri je, tapi anak buah dan anak murid) dan tambah idea yang berguna: **bila nak bagi**
+(hari jadi anak buah, balik kampung, hadiah hujung tahun untuk murid), pilih saiz ikut umur budak, tip balut
+hadiah, dan jadi hiasan katil. Sudut ni lain dari video 1 (hadiah birthday anak sendiri, pilih ungu/pink). Tiada
+harga, tiada nama karakter atau jenama, tiada spec yang dia tak sebut (dia sebut 80cm & 60cm, comel, lembut,
+fluffy/gebu; warna ungu & pink nampak dalam video).
 
 ## Caption utama (copy-paste)
 
 ```
-Birthday anak dah dekat? Ni idea hadiah yang confirm dia peluk tiap malam 🎂🖤💜
+Hadiah yang confirm buat budak-budak tersenyum lebar 😆🍭
 
-Anak yang minat karakter comel mesti senyum sampai telinga:
-💜 Ada warna ungu & pink, biar anak pilih sendiri
-👭 Ada adik-beradik? Ambil satu sorang, tak payah berebut 😆
-📏 Ada saiz 60cm & 80cm, pilih ikut besar badan anak
-☁️ Gebu & lembut, sedap dipeluk masa tidur atau tengok kartun
-🎁 Ikat reben sikit, terus jadi hadiah surprise
+Bukan untuk anak sendiri je tau 👇
+🎁 Anak buah: simpan buat hadiah hari jadi, atau bawa masa balik kampung
+📚 Anak murid: hadiah budak rajin atau hadiah hujung tahun
+💜 Warna ungu & pink, karakter comel yang budak-budak suka
+📏 Ada 2 saiz: 80cm & 60cm. Yang 60cm ngam untuk budak kecil
+☁️ Fluffy, gebu-gebas, lembut bila dipeluk
+🎀 Tip: ikat reben dan selit kad kecil, terus siap jadi hadiah
 
-Kalau anak korang, dia pilih ungu ke pink? Komen bawah 👇
+Korang nak hadiahkan pada siapa: anak, anak buah atau anak murid? Komen 👇
 👉 Tekan beg kuning 🛒
 
-#bantalpeluk #bolster #bantalgolek #hadiahbirthday #hadiahanak #bantalcomel #barangcomel #purpleaesthetic #pinkaesthetic #temantidur #plushie #tiktokshopmalaysia
+#bantalpeluk #bolster #bantalgolek #bantalcomel #ideahadiah #hadiahbudak #anakbuah #cikgumalaysia #barangcomel #plushie #softtoy #tiktokshopmalaysia
 ```
 
 ## Caption pendek (alternatif)
 
 ```
-Idea hadiah birthday anak 🎂 Bolster comel ungu & pink, 60cm & 80cm, gebu & lembut. Anak korang pilih yang mana? 👉 Tekan beg kuning 🛒
+Hadiah senyum untuk anak, anak buah & anak murid 🍭 Bolster comel ungu & pink, 80cm & 60cm, fluffy & gebu. Nak bagi siapa? 👉 Tekan beg kuning 🛒
 
-#hadiahbirthday #bantalpeluk #bolster #barangcomel #tiktokshopmalaysia
+#ideahadiah #bantalpeluk #bolster #barangcomel #tiktokshopmalaysia
 ```
 
 ## Kenapa hashtag ni
 
 | Kumpulan | Hashtag | Tujuan |
 |---|---|---|
-| Produk (carian) | `#bantalpeluk` `#bolster` `#bantalgolek` `#plushie` | orang cari bantal peluk / bolster |
-| Sudut video | `#hadiahbirthday` `#hadiahanak` `#temantidur` | ibu bapa cari idea hadiah anak |
-| Gaya | `#bantalcomel` `#barangcomel` `#purpleaesthetic` `#pinkaesthetic` | peminat barang comel warna ungu & pink |
+| Produk (carian) | `#bantalpeluk` `#bolster` `#bantalgolek` `#plushie` `#softtoy` | orang cari bantal peluk / bolster / patung lembut |
+| Sudut video | `#ideahadiah` `#hadiahbudak` `#anakbuah` `#cikgumalaysia` | mak cik, pak cik dan cikgu cari hadiah budak |
+| Gaya | `#bantalcomel` `#barangcomel` | peminat barang comel |
 | Jualan | `#tiktokshopmalaysia` | pembeli TikTok Shop |
 
 Tiada hashtag nama karakter: kedua-dua karakter tu mirip karakter berlesen, jadi jangan tambah nama mereka (atau
@@ -46,10 +48,10 @@ jenama) dalam caption, hashtag atau komen pin.
 
 ## Cover
 
-`cover.jpg` (**1080×1536**), dibina dengan HyperFrames (`cover/index.html`) daripada frame master 25.9s (dua-dua
-bolster di depan, dia menjenguk di tengah). Kad renda ungu-hitam dengan dua sayap kelawar kecil di langit:
-"*idea hadiah birthday anak* / Ungu **atau** Pink? 🎂", bingkai garis titik pink, bintang kecil di tepi frame sahaja,
-dan dua pil di bawah atas badan bolster: "📏 60cm · **80cm**" (lilac) dan "🤗 Gebu & lembut" (pink). Jalur renda
-hitam di bawah sekali. Muka dia dan muka kedua-dua karakter tak ditutup; tiada nama tercetak pada kain yang nampak;
-teks utama dalam kawasan 3:4 (y 48–1488). Masa post, pilih **Edit cover → Upload/From gallery** dan pilih
-`cover.jpg`.
+`cover.jpg` (**1080×1536**), dibina dengan HyperFrames (`cover/index.html`) daripada frame master 36.5s (dua-dua
+bolster dekat kamera, dia senyum di belakang). Kad lollipop pink-ke-lilac dengan rim gula putih dan lencana
+lollipop berpusar 🎁 di langit: "*anak · anak buah · anak murid* / Hadiah **senyum!**", bingkai jalur candy-cane
+pink-putih di tepi, lollipop kecil, gula-gula dan sprinkle di tepi frame sahaja, dan dua tag jelly-bean di bawah atas
+badan bolster: "📏 80cm · **60cm**" (mint) dan "☁️ Gebu & **lembut**" (lilac). Cover tunjuk 1536px atas frame sahaja,
+jadi nama bersulam di bahagian bawah kain tak masuk. Muka dia dan muka kedua-dua karakter tak ditutup; teks utama
+dalam kawasan 3:4 (y 48–1488). Masa post, pilih **Edit cover → Upload/From gallery** dan pilih `cover.jpg`.

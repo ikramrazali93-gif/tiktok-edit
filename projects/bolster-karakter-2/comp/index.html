@@ -118,8 +118,8 @@
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="30.563" data-width="1080" data-height="1920">
-  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="30.563" muted playsinline></video>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30.030" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="30.030" muted playsinline></video>
   <div id="fx"></div>
 </div>
 <script>
@@ -137,13 +137,13 @@
   };
   // small SVG pieces: a swirl lollipop disc, a round candy, a lollipop on a stick
   const SWIRL = (s, a, b) => {
-    let p = "";
-    for (let i = 0; i < 4; i++) {
-      const r0 = 4 + i * 4.2, r1 = r0 + 2.1;
-      p += `<path d="M12 ${12 - r0} A${r0} ${r0} 0 0 1 12 ${12 + r0}" fill="none" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/>` +
-           `<path d="M12 ${12 + r1} A${r1} ${r1} 0 0 1 12 ${12 - r1}" fill="none" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/>`;
+    let d = "M12 12";
+    for (let k = 1; k <= 72; k++) {
+      const t = k / 72 * Math.PI * 6, r = 10.4 * k / 72;
+      d += ` L${(12 + r * Math.cos(t)).toFixed(2)} ${(12 + r * Math.sin(t)).toFixed(2)}`;
     }
-    return `<svg width="${s}" height="${s}" viewBox="-1 -1 26 26"><circle cx="12" cy="12" r="12" fill="${b}" stroke="#6A1F55" stroke-width="1.8"/>${p}` +
+    return `<svg width="${s}" height="${s}" viewBox="-1 -1 26 26"><circle cx="12" cy="12" r="12" fill="${b}" stroke="#6A1F55" stroke-width="1.8"/>` +
+           `<path d="${d}" fill="none" stroke="${a}" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>` +
            `<ellipse cx="7.5" cy="6.5" rx="3.2" ry="1.8" fill="#fff" opacity="0.8" transform="rotate(-30 7.5 6.5)"/></svg>`;
   };
   const CANDY = (s, f) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M2 12 L6 8 L6 16 Z M22 12 L18 8 L18 16 Z" fill="${f}" stroke="#6A1F55" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="6.5" fill="${f}" stroke="#6A1F55" stroke-width="1.8"/><path d="M8.5 10 Q12 7 15.5 10" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;

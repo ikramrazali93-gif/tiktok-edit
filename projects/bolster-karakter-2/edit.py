@@ -46,6 +46,7 @@ SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
 # Cut: "ampun/hampir" (unclear, 12.75-13.45), the pause in "pula, | anak murid", the drawn-out "kan" (22.1-23.0),
 # the "ha" + pause in "sangat-sangat | lembut", the pause after "80cm", the hummed "tantantan" (30.1-32.4), the
 # price line "Harga pula tengah promo, tak mahal pun, jimat-jimat je harga ni" (34.1-39.2), the tail.
+# (the end card reuses the cut "kan" moment 22.1-23.0 as silent slow-mo)
 # v: list of (src_in, src_out, speed, zoom); a: 'same' (follow v at 1x), None (silence) or list of (src_in, src_out)
 BLOCKS = [
     # HOOK (her own opening, walking up to the camera): "Tak sangka bantal ni boleh buat orang senyum tau."
@@ -64,8 +65,9 @@ BLOCKS = [
     dict(name="size", a="same", v=[(25.20, 27.10, 1, 1.0), (27.58, 30.10, 1, 1.0)]),
     # "Fluffy, gebu-gebas!"  (humming before it cut; price line after it cut)
     dict(name="fluffy", a="same", v=[(32.45, 34.08, 1, 1.0)]),
-    # end card over her holding both bolsters, gentle slow-mo (silent)
-    dict(name="end", a=None, v=[(38.90, 40.30, 0.6, 1.0)]),
+    # end card over her holding both bolsters, gentle slow-mo (silent): the unused "kan" moment (22.1-23.0), where her
+    # head sits lower than at the very end of the clip, so the sweet-shop sign fits in the sky above her
+    dict(name="end", a=None, v=[(22.10, 23.00, 0.5, 1.0)]),
 ]
 
 FIX = {"ini": "ni", "tahu": "tau", "bantai": "bantal"}
@@ -260,7 +262,7 @@ def caption_chunks(words):
 
 # ---------------------------------------------------------------- graphics (data for comp/index.html)
 def graphics():
-    """Few, compact labels (user rule): 3 lollipop cards ("head") and 4 jelly-bean tags ("line"), preferring the top
+    """Few, compact labels (user rule): 2 lollipop cards ("head") and 5 jelly-bean tags ("line"), preferring the top
     band (sky/trees above her head; they drop to the slim gap just above the captions when her head fills the top
     band). Nothing is drawn in the centre KEEP_OUT box; section changes are an edge-only accent (candy-cane sticks
     sliding down the left margin + sprinkles raining there), no wipes."""
@@ -298,7 +300,7 @@ def graphics():
         emoji="📚", style="line", vol=0.26)
     turn("size")
     # "Ni yang size 80cm, yang sebelah ni size 60cm."
-    lab(0.05, BT["size"]["dur"] - 0.04, "80cm · <b>60cm</b>", "2 saiz", emoji="📏", block="size", vol=0.28)
+    lab(0.05, BT["size"]["dur"] - 0.04, "2 saiz · <b>80cm · 60cm</b>", emoji="📏", style="line", block="size", vol=0.28)
     # "Fluffy, gebu-gebas!"
     lab(0.04, BT["fluffy"]["dur"] - 0.03, "Fluffy, <b>gebu!</b>", emoji="☁️", style="line", block="fluffy", vol=0.26)
     e0 = BT["end"]["t0"]
