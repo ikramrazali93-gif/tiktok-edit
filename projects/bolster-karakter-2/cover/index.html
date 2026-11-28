@@ -3,106 +3,118 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1536" />
-<!-- Cover 1080x1536 for the purple & pink character bolsters, take 1, "Gothic-cute ungu pink" look: an ink-plum lace
-     title card with two bat wings in the sky ("idea hadiah birthday anak" / "Ungu atau Pink?"), a dotted pink frame
-     line, small stars at the edges, two lilac pill tags low on the bolster bodies, and an ink lace band along the
-     bottom edge (it also keeps the printed names on the fabric out of the cover). Her face (x 440-760, y 450-1050
-     in this layout) and the two characters' faces (around x 270, y 740 and x 860, y 890) are left clear; key text
-     sits inside the 3:4 crop (y 48-1488). No character names anywhere.
+<!-- Cover 1080x1536 for the purple & pink character bolsters, take 2, "Candy pop gula-gula" look: a lollipop title
+     card in the sky above her head ("anak · anak buah · anak murid" / "Hadiah senyum!"), a candy-cane striped
+     frame around the edges, swirl lollipops and sugar sprinkles at the edges only, and two jelly-bean tags low on the
+     bolster bodies. frame.jpg is the master frame at 36.5s (both bolsters close, she smiles behind them); the cover
+     shows its top 1536px, so the embroidered names lower down on the fabric stay out of the cover.
+     Her face (x 285-750, y 360-800 here) and the two characters' faces (around x 60-360, y 1035-1185 and
+     x 630-945, y 990-1260) are left clear; key text sits inside the 3:4 crop (y 48-1488). No character names.
      Render: npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap   (see ../EDIT_PLAN.md) -->
 <script src="gsap.min.js"></script>
 <style>
-  @font-face { font-family: "Fredoka"; src: url("Fredoka-Bold.ttf") format("truetype"); font-weight: 700; }
-  @font-face { font-family: "Nunito"; src: url("nunito-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
-  :root { --ink: #24132F; --ink2: #3A2150; --lilac: #C8A6F5; --lilac2: #A47BE6; --pink: #FF7CC0; --candy: #FFC4E3; }
+  @font-face { font-family: "Sniglet"; src: url("sniglet-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Baloo"; src: url("baloo-2-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Baloo"; src: url("baloo-2-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  :root { --berry: #6A1F55; --berry2: #8E2D72; --gum: #FF6FB5; --gum2: #FF9FCF; --blush: #FFD3EA; --lilac: #B99CFF;
+          --lilac2: #9A78F2; --mint: #7FE3C9; --mint2: #36C4A2; --sugar: #FFFDF7; --lemon: #FFE27A; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 1080px; height: 1536px; overflow: hidden; background: #24132F; }
-  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Nunito", "Noto Color Emoji", sans-serif; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: #FFD3EA; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Baloo", "Noto Color Emoji", sans-serif; }
   svg { display: block; overflow: visible; }
-  /* frame.jpg is the 1080x1920 master frame at 25.9s (both bolsters in front, she peeks in the middle), shifted up 10px */
-  #photo { position: absolute; left: 0; top: -10px; width: 1080px; height: 1920px; }
-  #veil { position: absolute; left: 0; right: 0; top: 0; height: 420px;
-          background: linear-gradient(rgba(36, 19, 47, 0.45), rgba(36, 19, 47, 0)); }
-  #frame { position: absolute; inset: 22px; border-radius: 40px; border: 4px dotted rgba(255, 196, 227, 0.95);
-           box-shadow: inset 0 0 0 3px rgba(36, 19, 47, 0.6); }
-  /* title: ink-plum lace card with bat wings */
-  #title { position: absolute; left: 0; right: 0; top: 100px; display: flex; justify-content: center; }
-  #title .wrap { position: relative; transform: rotate(-2deg); }
-  #title .lace { position: absolute; left: -14px; top: -14px; }
-  #title .card { position: relative; display: flex; align-items: center; gap: 22px; padding: 22px 48px 26px 24px; border-radius: 40px;
-                 white-space: nowrap; background: linear-gradient(160deg, var(--ink2), var(--ink) 70%);
-                 box-shadow: inset 0 0 0 4px rgba(255,255,255,0.85), inset 0 0 0 9px var(--ink), inset 0 0 0 12px var(--pink),
-                             0 18px 36px rgba(20, 6, 30, 0.5); }
-  #title .eb { position: relative; width: 112px; height: 104px; display: grid; place-items: center; font-size: 52px; }
+  #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  #veil { position: absolute; left: 0; right: 0; top: 0; height: 360px;
+          background: linear-gradient(rgba(255, 211, 234, 0.55), rgba(255, 211, 234, 0)); }
+  /* candy-cane striped frame at the very edges */
+  #frame { position: absolute; inset: 0; border: 18px solid transparent; border-radius: 0;
+           background: repeating-linear-gradient(-45deg, var(--gum) 0 22px, #fff 22px 44px) border-box;
+           -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0);
+           -webkit-mask-composite: xor; mask-composite: exclude; }
+  #frame2 { position: absolute; inset: 18px; border-radius: 26px; box-shadow: 0 0 0 4px var(--berry), inset 0 0 0 3px rgba(255,255,255,0.6); }
+  #corner { position: absolute; inset: 0; }
+  /* lollipop title card */
+  #title { position: absolute; left: 0; right: 0; top: 78px; display: flex; justify-content: center; }
+  #title .wrap { position: relative; transform: rotate(-2.5deg); }
+  #title .card { position: relative; display: flex; align-items: center; gap: 18px; padding: 18px 46px 24px 18px; border-radius: 999px;
+                 white-space: nowrap; background: linear-gradient(170deg, var(--gum2), var(--gum) 45%, var(--lilac) 100%);
+                 box-shadow: inset 0 0 0 7px var(--sugar), inset 0 0 0 11px var(--berry), 0 0 0 5px var(--berry),
+                             0 16px 0 -2px rgba(106, 31, 85, 0.35), 0 22px 36px rgba(106, 31, 85, 0.35); }
+  #title .gloss { position: absolute; left: 50px; right: 60px; top: 13px; height: 24%; border-radius: 999px;
+                  background: linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0)); }
+  #title .eb { flex: none; position: relative; width: 132px; height: 132px; display: grid; place-items: center; font-size: 60px; }
   #title .eb svg { position: absolute; inset: 0; }
-  #title .eb span { position: relative; top: -3px; }
-  #title .kick { font-weight: 800; font-size: 36px; color: var(--lilac); line-height: 1.1; letter-spacing: 1px; }
-  #title .ti { font-family: "Fredoka", sans-serif; font-weight: 700; font-size: 96px; line-height: 1.0; color: #fff; }
-  #title .ti b { color: var(--pink); }
-  .wing { position: absolute; top: -40px; width: 96px; height: 51px; }
-  .wing.l { left: -48px; transform: rotate(-12deg); }
-  .wing.r { right: -48px; transform: rotate(12deg); }
-  /* tags on the bolster bodies */
-  #tags { position: absolute; left: 0; right: 0; top: 1330px; display: flex; justify-content: center; gap: 22px; }
-  .pill { display: flex; align-items: center; gap: 12px; padding: 12px 34px 14px 12px; border-radius: 999px; white-space: nowrap;
-          font-weight: 800; font-size: 44px; color: var(--ink);
-          background: linear-gradient(180deg, #E2CCFF, var(--lilac) 60%, var(--lilac2));
-          box-shadow: inset 0 0 0 4px var(--ink), inset 0 5px 0 7px rgba(255,255,255,0.35), 0 12px 24px rgba(20, 6, 30, 0.45); }
-  .pill.pk { background: linear-gradient(180deg, #FFB8DD, var(--pink) 60%, #E0479A); color: #fff; }
-  .pill b { color: #C2186B; }
-  .pill .eb { position: relative; width: 64px; height: 60px; display: grid; place-items: center; font-size: 32px; }
-  .pill .eb svg { position: absolute; inset: 0; }
-  .pill .eb span { position: relative; top: -2px; }
-  /* ink lace band along the bottom edge */
-  #band { position: absolute; left: 0; right: 0; bottom: 0; height: 70px; background: var(--ink); }
-  #scallop { position: absolute; left: 0; bottom: 56px; }
-  .star { position: absolute; }
+  #title .eb span { position: relative; top: -2px; }
+  #title .kick { font-weight: 800; font-size: 38px; line-height: 1.05; color: var(--sugar); letter-spacing: 1px;
+                 text-shadow: 0 3px 0 var(--berry2); }
+  #title .ti { font-family: "Sniglet", sans-serif; font-weight: 800; font-size: 96px; line-height: 1.0; color: #fff;
+               -webkit-text-stroke: 3px var(--berry); paint-order: stroke fill; text-shadow: 0 6px 0 var(--berry); }
+  #title .ti b { color: var(--lemon); font-weight: 800; }
+  /* jelly-bean tags on the bolster bodies */
+  #tags { position: absolute; left: 0; right: 0; top: 1350px; display: flex; justify-content: center; gap: 26px; }
+  .bean { position: relative; display: flex; align-items: center; gap: 12px; padding: 10px 36px 14px 12px; white-space: nowrap;
+          border-radius: 999px 999px 999px 999px / 60% 60% 80% 80%; font-weight: 800; font-size: 46px; line-height: 1; color: var(--berry);
+          box-shadow: inset 0 0 0 5px var(--berry), inset 0 -9px 0 5px rgba(106,31,85,0.18), 0 11px 0 -2px rgba(106,31,85,0.35),
+                      0 16px 26px rgba(106, 31, 85, 0.35); }
+  .bean.mint { background: linear-gradient(180deg, #C9F7EA, var(--mint) 55%, var(--mint2)); transform: rotate(-3deg); }
+  .bean.lilac { background: linear-gradient(180deg, #E9DEFF, var(--lilac) 55%, var(--lilac2)); transform: rotate(2.5deg); }
+  .bean b { color: #D6127A; }
+  .bean .shine { position: absolute; left: 26px; top: 8px; width: 46%; height: 11px; border-radius: 999px; background: rgba(255,255,255,0.75); }
+  .bean .eb { flex: none; position: relative; width: 66px; height: 66px; display: grid; place-items: center; font-size: 33px; }
+  .bean .eb svg { position: absolute; inset: 0; }
+  .bean .eb span { position: relative; top: -1px; }
+  .deco { position: absolute; }
+  .spr { position: absolute; width: 30px; height: 11px; border-radius: 6px; box-shadow: 0 0 0 2.5px var(--berry); }
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
   <img id="photo" src="frame.jpg" alt="" />
   <div id="veil"></div>
-  <div id="band"></div>
-  <div id="scallop"></div>
-  <div id="frame"></div>
-  <div id="title"><div class="wrap"><div class="lace"></div><div class="card">
-    <div class="eb" id="tbadge"><span>🎂</span></div>
-    <div><div class="kick">idea hadiah birthday anak</div><div class="ti">Ungu <b>atau</b> Pink?</div></div></div>
-    <div class="wing l" id="wl"></div><div class="wing r" id="wr"></div></div></div>
+  <div id="title"><div class="wrap"><div class="card"><div class="gloss"></div>
+    <div class="eb" id="tbadge"><span>🎁</span></div>
+    <div><div class="kick">anak · anak buah · anak murid</div><div class="ti">Hadiah <b>senyum!</b></div></div></div></div></div>
   <div id="tags">
-    <div class="pill"><div class="eb"><span>📏</span></div>60cm · <b>80cm</b></div>
-    <div class="pill pk"><div class="eb"><span>🤗</span></div>Gebu &amp; lembut</div>
+    <div class="bean mint"><div class="shine"></div><div class="eb"><span>📏</span></div>80cm · <b>60cm</b></div>
+    <div class="bean lilac"><div class="shine"></div><div class="eb"><span>☁️</span></div>Gebu &amp; <b>lembut</b></div>
   </div>
+  <div id="frame"></div>
+  <div id="frame2"></div>
 </div>
 <script>
   const root = document.getElementById("root");
-  const HEART = (w, h, fill, stroke) => `<svg width="${w}" height="${h}" viewBox="0 0 26 24"><path d="M13 22.5 C5 16.5 1 12.2 1 7.4 C1 3.6 3.9 1 7.2 1 C9.6 1 11.6 2.4 13 4.4 C14.4 2.4 16.4 1 18.8 1 C22.1 1 25 3.6 25 7.4 C25 12.2 21 16.5 13 22.5 Z" fill="${fill}" stroke="${stroke}" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="7.6" cy="6.4" rx="2.6" ry="1.5" fill="#fff" opacity="0.75" transform="rotate(-25 7.6 6.4)"/></svg>`;
-  const WING = flip => `<svg width="96" height="51" viewBox="0 0 64 34" style="${flip ? "transform:scaleX(-1)" : ""}"><path d="M62 30 C54 30 50 24 44 24 C40 24 38 28 32 28 C30 22 24 18 18 20 C16 12 8 8 2 10 C10 2 26 0 40 6 C50 10 58 18 62 30 Z" fill="#24132F" stroke="#FFC4E3" stroke-width="2.4" stroke-linejoin="round"/></svg>`;
-  const STAR = (s, fill) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 1 L14.6 9.4 L23 12 L14.6 14.6 L12 23 L9.4 14.6 L1 12 L9.4 9.4 Z" fill="${fill}" stroke="#24132F" stroke-width="1.6" stroke-linejoin="round"/></svg>`;
-  document.getElementById("tbadge").insertAdjacentHTML("afterbegin", HEART(112, 104, "#FF7CC0", "#FFF6FB"));
-  document.querySelectorAll(".pill .eb").forEach((e, i) => e.insertAdjacentHTML("afterbegin", HEART(64, 60, i ? "#C8A6F5" : "#FF7CC0", "#24132F")));
-  document.getElementById("wl").innerHTML = WING(false);
-  document.getElementById("wr").innerHTML = WING(true);
-  // ink scallops above the bottom band
-  let sc = "";
-  for (let x = 0; x <= 1080; x += 36) sc += `<circle cx="${x + 18}" cy="18" r="18"/><circle cx="${x + 18}" cy="18" r="4" fill="#FF7CC0"/>`;
-  document.getElementById("scallop").innerHTML = `<svg width="1080" height="36"><g fill="#24132F">${sc}</g></svg>`;
-  // stars at the edges only (off her face, the characters' faces and the title)
-  [[48, 470, 46, "#FFC4E3"], [96, 560, 28, "#C8A6F5"], [990, 470, 40, "#FF7CC0"], [960, 580, 26, "#FFF6FB"],
-   [44, 1180, 34, "#C8A6F5"], [1000, 1220, 32, "#FFC4E3"], [70, 60, 30, "#FF7CC0"], [990, 70, 34, "#C8A6F5"]].forEach(([x, y, s, f]) => {
-    const d = document.createElement("div"); d.className = "star"; d.style.left = x + "px"; d.style.top = y + "px";
-    d.innerHTML = STAR(s, f); root.appendChild(d);
-  });
-  Promise.all([document.fonts.load('700 96px "Fredoka"'), document.fonts.load('800 40px "Nunito"')]).then(() => {
-    // white lace scallop trim behind the title card
-    const card = document.querySelector("#title .card"), w = card.offsetWidth, h = card.offsetHeight;
-    const W = w + 28, H = h + 28, step = 26, rr = 11;
-    let dots = "";
-    const edge = (x0, y0, x1, y1) => { const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / step));
-      for (let i = 0; i <= n; i++) dots += `<circle cx="${(x0 + (x1 - x0) * i / n).toFixed(1)}" cy="${(y0 + (y1 - y0) * i / n).toFixed(1)}" r="${rr}"/>`; };
-    edge(30, 14, W - 30, 14); edge(30, H - 14, W - 30, H - 14); edge(14, 30, 14, H - 30); edge(W - 14, 30, W - 14, H - 30);
-    document.querySelector("#title .lace").innerHTML = `<svg width="${W}" height="${H}"><g fill="#FFF6FB" stroke="#FF7CC0" stroke-width="2">${dots}</g><rect x="9" y="9" width="${W - 18}" height="${H - 18}" rx="44" fill="#FFF6FB"/><g fill="#FF7CC0">${dots.replace(/r="11"/g, 'r="3"')}</g></svg>`;
+  const SWIRL = (s, a, b) => {
+    let p = "";
+    for (let i = 0; i < 4; i++) {
+      const r0 = 4 + i * 4.2, r1 = r0 + 2.1;
+      p += `<path d="M12 ${12 - r0} A${r0} ${r0} 0 0 1 12 ${12 + r0}" fill="none" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/>` +
+           `<path d="M12 ${12 + r1} A${r1} ${r1} 0 0 1 12 ${12 - r1}" fill="none" stroke="${a}" stroke-width="2.4" stroke-linecap="round"/>`;
+    }
+    return `<svg width="${s}" height="${s}" viewBox="-1 -1 26 26"><circle cx="12" cy="12" r="12" fill="${b}" stroke="#6A1F55" stroke-width="1.8"/>${p}` +
+           `<ellipse cx="7.5" cy="6.5" rx="3.2" ry="1.8" fill="#fff" opacity="0.8" transform="rotate(-30 7.5 6.5)"/></svg>`;
+  };
+  const LOLLY = (s, a, b, rot) => `<svg width="${s}" height="${s * 1.9}" viewBox="0 0 26 50" style="transform:rotate(${rot}deg)">` +
+    `<rect x="11" y="22" width="4" height="27" rx="2" fill="#FFFDF7" stroke="#6A1F55" stroke-width="1.4"/>` +
+    `<g transform="translate(0 -1)">${SWIRL(26, a, b).replace(/<\/?svg[^>]*>/g, "")}</g></svg>`;
+  const CANDY = (s, f) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M2 12 L6 8 L6 16 Z M22 12 L18 8 L18 16 Z" fill="${f}" stroke="#6A1F55" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="12" r="6.5" fill="${f}" stroke="#6A1F55" stroke-width="1.8"/><path d="M8.5 10 Q12 7 15.5 10" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`;
+  document.getElementById("tbadge").insertAdjacentHTML("afterbegin", SWIRL(132, "#FF6FB5", "#FFFDF7"));
+  document.querySelectorAll(".bean .eb").forEach((e, i) => e.insertAdjacentHTML("afterbegin", SWIRL(66, i ? "#9A78F2" : "#36C4A2", "#FFFDF7")));
+  const put = (x, y, html) => { const d = document.createElement("div"); d.className = "deco"; d.style.left = x + "px"; d.style.top = y + "px";
+                                d.innerHTML = html; root.insertBefore(d, document.getElementById("frame")); };
+  // lollipops + candies at the edges only (off her face, the characters' faces and the title)
+  put(36, 420, LOLLY(78, "#FF6FB5", "#FFFDF7", -14));
+  put(966, 430, LOLLY(70, "#9A78F2", "#FFFDF7", 12));
+  put(44, 1250, CANDY(62, "#7FE3C9"));
+  put(980, 1290, CANDY(58, "#FFE27A"));
+  // sugar sprinkles: sky corners + side margins
+  const COL = ["#FF6FB5", "#7FE3C9", "#B99CFF", "#FFE27A", "#FFFDF7"];
+  [[60, 300, 30], [130, 360, -40], [44, 640, 70], [110, 720, 15], [990, 330, -25], [930, 372, 50], [1000, 640, -60],
+   [940, 720, 20], [60, 1150, -30], [1000, 1180, 40], [70, 1470, 10], [990, 1460, -20], [480, 1480, 35], [600, 1470, -15]]
+    .forEach(([x, y, r], i) => {
+      const d = document.createElement("div"); d.className = "spr";
+      d.style.left = x + "px"; d.style.top = y + "px"; d.style.background = COL[i % COL.length];
+      d.style.transform = `rotate(${r}deg)`; root.insertBefore(d, document.getElementById("frame"));
+    });
+  Promise.all([document.fonts.load('800 96px "Sniglet"'), document.fonts.load('800 40px "Baloo"')]).then(() => {
     const tl = gsap.timeline({ paused: true });
     tl.to({}, { duration: 1 }, 0);
     window.__timelines["cover"] = tl;

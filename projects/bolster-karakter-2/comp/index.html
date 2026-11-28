@@ -7,8 +7,8 @@
      Lollipop cards (bubblegum pink to lilac, thick white sugar rim, a swirl lollipop badge holding the emoji) that
      squish in, jelly-bean tags (mint / pink / lilac capsules with a glossy highlight) that pop in like a gummy,
      sugar sprinkles bursting beside the labels only, captions on a white pill with a candy-cane striped rim where the
-     spoken word turns bubblegum pink under a tiny round candy, edge-only accents (candy-cane stripes sliding along
-     the top edge + sprinkles raining down the left margin), a candy-cane progress bar with a lollipop riding it, and
+     spoken word turns bubblegum pink under a tiny round candy, edge-only accents (two candy-cane sticks sliding down
+     the left margin + sprinkles raining down there), a candy-cane progress bar with a lollipop riding it, and
      a compact sweet-shop end card with a striped awning.
      Type: Sniglet + Baloo 2 (OFL, licences in this folder).
      Series rule: nothing in the centre KEEP_OUT box (x 160-920, y 480-1340), few compact labels, never on her face.
@@ -87,7 +87,7 @@
                 background: repeating-linear-gradient(-45deg, var(--gum) 0 10px, #fff 10px 20px); }
   #plolly { position: absolute; width: 40px; height: 54px; }
 
-  /* edge accents: candy-cane stripes sliding along the top edge, sprinkles raining down the left margin */
+  /* edge accents: candy-cane sticks sliding down the left margin, sprinkles raining down there */
   .cane { position: absolute; height: 22px; border-radius: 12px; opacity: 0;
           background: repeating-linear-gradient(-45deg, var(--gum) 0 16px, #fff 16px 32px);
           box-shadow: 0 0 0 3px var(--berry), 0 6px 12px rgba(106,31,85,0.25); }
@@ -118,8 +118,8 @@
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="20.000" data-width="1080" data-height="1920">
-  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="20.000" muted playsinline></video>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30.563" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="30.563" muted playsinline></video>
   <div id="fx"></div>
 </div>
 <script>
@@ -328,7 +328,7 @@
     tl.to(b, { opacity: 0, duration: 0.12, ease: "power2.in" }, L.t1 - 0.12);
   }
 
-  // ------------------------------------------------------------ edge accents (top edge + left margin only)
+  // ------------------------------------------------------------ edge accents (left margin only)
   function turn(T) {
     // two short candy-cane sticks slide down the left margin (x < 160: outside the centre box, off her face)
     [[S.l + 4, 0], [S.l + 46, 1]].forEach(([x, i]) => {
