@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1536" />
+<!-- Cover 1080x1536 for kucing bambam, take 2, "Neon malam Tokyo" look: frame at 14.3s (cat centre-right, her face at
+     the left edge), a night-tinted vignette at the edges, a double neon-tube frame, a neon sign title in the sky
+     above her head, and a small neon pill on her green shirt. Her face (x 0-330, y 400-960 in this layout) and the cat
+     are left clear; key text sits inside the 3:4 crop (y 48-1488).
+     Render: npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap   (see ../EDIT_PLAN.md) -->
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Tilt Neon"; src: url("tilt-neon-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Fredoka"; src: url("fredoka-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  :root { --pink: #FF3EA5; --cyan: #2EF2FF; --violet: #8B5CFF; --glass: rgba(14, 9, 34, 0.74); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: #07051a; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Fredoka", "Noto Color Emoji", sans-serif;
+          font-weight: 600; color: #fff; }
+  #photo { position: absolute; inset: 0; overflow: hidden; }
+  #photo img { position: absolute; left: 0; top: -110px; width: 1080px; height: 1920px; }
+  /* night tint on the edges only, so the cat and her face keep their real colours */
+  .vig { position: absolute; inset: 0; box-shadow: inset 0 0 120px rgba(20, 6, 50, 0.85), inset 0 0 260px rgba(60, 10, 90, 0.35); }
+  .frame { position: absolute; border-radius: 30px; }
+  .f1 { inset: 18px; border: 5px solid var(--pink); box-shadow: 0 0 12px var(--pink), 0 0 30px var(--pink), inset 0 0 12px var(--pink); }
+  .f2 { inset: 34px; border: 3px solid var(--cyan); box-shadow: 0 0 10px var(--cyan), inset 0 0 8px var(--cyan); opacity: 0.85; }
+  .neon { font-family: "Tilt Neon", "Fredoka", sans-serif; font-weight: 400; color: #FFF4FA; }
+  .title { position: absolute; left: 66px; top: 74px; padding: 18px 30px 22px; border-radius: 26px; background: var(--glass);
+           border: 4px solid var(--pink); transform: rotate(-3deg);
+           box-shadow: 0 0 14px var(--pink), 0 0 40px rgba(255, 62, 165, 0.6), inset 0 0 20px rgba(255, 62, 165, 0.45); }
+  .title .a { font-size: 96px; line-height: 1; text-shadow: 0 0 5px #fff, 0 0 14px var(--pink), 0 0 32px var(--pink), 0 0 56px var(--pink); }
+  .title .b { margin-top: 10px; font-size: 46px; line-height: 1.05; color: #fff; }
+  .title .b span { color: #9EF8FF; text-shadow: 0 0 8px var(--cyan), 0 0 20px var(--cyan); }
+  .pill { position: absolute; left: 58px; top: 1300px; padding: 10px 26px 14px; border-radius: 44px; background: var(--glass);
+          border: 3px solid var(--cyan); transform: rotate(2deg); white-space: nowrap;
+          box-shadow: 0 0 10px var(--cyan), 0 0 26px rgba(46, 242, 255, 0.5), inset 0 0 12px rgba(46, 242, 255, 0.4); }
+  .pill .t { font-size: 46px; }
+  .pill .t b { font-family: "Tilt Neon", sans-serif; font-weight: 400; color: #FFE6F4; text-shadow: 0 0 8px var(--pink), 0 0 20px var(--pink); }
+  svg.ic { position: absolute; overflow: visible; }
+  svg.ic path { fill: none; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
+  <div id="photo"><img src="frame.jpg" alt="" /></div>
+  <div class="vig"></div>
+  <div class="frame f1"></div><div class="frame f2"></div>
+  <div class="title">
+    <div class="a neon">Tak sangka! 😮</div>
+    <div class="b">anak buah terus <span class="neon">tersenyum</span></div>
+  </div>
+  <div class="pill"><div class="t">🎁 Hadiah <b>birthday</b></div></div>
+  <!-- neon cat-ears + heart icons in the sky corners -->
+  <svg class="ic" style="left:880px;top:96px;width:120px;height:120px" viewBox="0 0 64 64">
+    <path d="M32 54 C10 38 6 26 14 18 C22 10 30 16 32 22 C34 16 42 10 50 18 C58 26 54 38 32 54 Z"
+          style="stroke:#2EF2FF;filter:drop-shadow(0 0 5px #2EF2FF) drop-shadow(0 0 14px #2EF2FF)"/>
+  </svg>
+  <svg class="ic" style="left:930px;top:1360px;width:90px;height:90px" viewBox="0 0 64 64">
+    <path d="M10 52 L16 14 L30 32 L34 32 L48 14 L54 52" style="stroke:#FF3EA5;filter:drop-shadow(0 0 5px #FF3EA5) drop-shadow(0 0 14px #FF3EA5)"/>
+  </svg>
+</div>
+<script>
+  Promise.all([document.fonts.load('400 90px "Tilt Neon"'), document.fonts.load('600 46px "Fredoka"')]).then(() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 1 }, 0);
+    window.__timelines["cover"] = tl;
+  });
+</script>
+</body>
+</html>

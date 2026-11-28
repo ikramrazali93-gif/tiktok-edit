@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Kucing bambam, take 2 (IMG_3072), "Neon malam Tokyo" look: dark glass tags with glowing neon-tube text (pink /
+     cyan) that flicker on like a sign switching on, small neon line icons (cat ears, heart, cake, spark) drawn on
+     with a glow, a dark glass caption strip where the spoken word lights up in neon with a tube underline, a neon
+     progress line, edge-only neon-line flickers + rain streaks for section changes, and a compact neon-sign end card.
+     User rules: nothing in the centre KEEP_OUT box (x 160-920, y 480-1340), few compact labels, never on her face.
+     The cut video (base.mp4), timings and her head boxes come from edit.py via data.js; this file draws, animates
+     and places every graphic where it keeps clear of her face and of the centre. -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "Tilt Neon"; src: url("tilt-neon-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Fredoka"; src: url("fredoka-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Fredoka"; src: url("fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  :root { --pink: #FF3EA5; --cyan: #2EF2FF; --glass: rgba(14, 9, 34, 0.74); --ink: #FFFFFF; --violet: #8B5CFF; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Fredoka", "Noto Color Emoji", sans-serif; font-weight: 600; color: var(--ink); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+  .glow-pink { --tone: var(--pink); }
+  .glow-cyan { --tone: var(--cyan); }
+  .neon { font-family: "Tilt Neon", "Fredoka", sans-serif; font-weight: 400; color: #FFF6FB;
+          text-shadow: 0 0 4px #fff, 0 0 10px var(--tone), 0 0 22px var(--tone), 0 0 40px var(--tone); }
+
+  /* neon tag: dark glass box, neon-tube border, neon key words, line icon on the corner */
+  .tag { position: absolute; left: 0; top: 0; opacity: 0; }
+  .tag .gl { position: relative; padding: 10px 20px 13px; border-radius: 18px; background: var(--glass);
+             border: 3px solid var(--tone); white-space: nowrap;
+             box-shadow: 0 0 10px var(--tone), 0 0 28px color-mix(in srgb, var(--tone) 55%, transparent),
+                         inset 0 0 14px color-mix(in srgb, var(--tone) 45%, transparent); }
+  .tag .tx { font-size: 56px; line-height: 1.1; letter-spacing: 0.3px; }
+  .tag .tx .w { display: inline-block; white-space: nowrap; }
+  .tag .tx .neon { font-size: 1.08em; }
+  .tag .tx .emo { font-size: 0.82em; margin-left: 8px; display: inline-block; text-shadow: none; }
+  svg.icon { position: absolute; right: -16px; top: -22px; width: 46px; height: 46px; overflow: visible; }
+  svg.icon path, svg.icon circle { fill: none; stroke: var(--tone); stroke-width: 3.6; stroke-linecap: round;
+             stroke-linejoin: round; filter: drop-shadow(0 0 4px var(--tone)) drop-shadow(0 0 10px var(--tone)); }
+
+  /* small neon sign: slimmer glass pill, Tilt Neon text */
+  .sign { position: absolute; left: 0; top: 0; opacity: 0; }
+  .sign .gl { display: flex; align-items: center; gap: 10px; padding: 6px 22px 10px; border-radius: 40px; background: var(--glass);
+              border: 2px solid var(--tone); white-space: nowrap;
+              box-shadow: 0 0 8px var(--tone), inset 0 0 10px color-mix(in srgb, var(--tone) 40%, transparent); }
+  .sign .tx { font-size: 44px; line-height: 1.1; color: #fff; width: max-content; }
+  .sign .tx b { font-weight: 400; }
+  .sign .emo { font-size: 34px; }
+
+  /* captions: dark glass strip, white words, cyan keywords, the spoken word lights up pink with a tube underline */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 14px; align-items: baseline;
+         padding: 8px 24px 16px; font-size: 50px; line-height: 1.12; white-space: nowrap; border-radius: 14px;
+         background: rgba(10, 7, 26, 0.66); border: 1.5px solid rgba(46, 242, 255, 0.35);
+         box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35); }
+  .cap .word { position: relative; display: inline-block; }
+  .cap .word.key { color: #9EF8FF; }
+  .cap svg.tube { position: absolute; left: 0; top: 0; overflow: visible; }
+  .cap svg.tube path { fill: none; stroke: var(--pink); stroke-width: 5; stroke-linecap: round;
+                       filter: drop-shadow(0 0 4px var(--pink)) drop-shadow(0 0 9px var(--pink)); }
+
+  /* neon progress line + edge flicker + rain */
+  #prog { position: absolute; height: 5px; }
+  #prog .ln { position: absolute; inset: 0; border-radius: 3px; transform-origin: 0 50%;
+              background: linear-gradient(90deg, var(--pink), var(--violet), var(--cyan));
+              box-shadow: 0 0 8px var(--pink), 0 0 16px var(--cyan); }
+  #prog .dot { position: absolute; top: -6px; width: 17px; height: 17px; border-radius: 50%; background: #fff;
+               box-shadow: 0 0 8px #fff, 0 0 18px var(--cyan), 0 0 30px var(--cyan); }
+  .edgeglow { position: absolute; inset: 0; opacity: 0;
+              box-shadow: inset 0 0 60px rgba(255, 62, 165, 0.75), inset 0 0 140px rgba(139, 92, 255, 0.45); }
+  svg.edge { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  svg.edge path { fill: none; stroke-width: 5; stroke-linecap: round;
+                  filter: drop-shadow(0 0 5px currentColor) drop-shadow(0 0 12px currentColor); }
+  .rain { position: absolute; width: 2px; background: linear-gradient(180deg, transparent, rgba(158, 248, 255, 0.85)); opacity: 0; }
+
+  /* end card: compact neon sign at the top + CTA pill at the bottom */
+  .sb { position: absolute; left: 0; top: 0; opacity: 0; }
+  .sb .gl { padding: 16px 32px 18px; border-radius: 24px; background: var(--glass); border: 3px solid var(--pink);
+            text-align: center; white-space: nowrap;
+            box-shadow: 0 0 12px var(--pink), 0 0 34px rgba(255, 62, 165, 0.55), inset 0 0 18px rgba(255, 62, 165, 0.4); }
+  .sb .t { font-size: 80px; line-height: 1.0; }
+  .sb .s { margin-top: 6px; font-size: 32px; color: #CFFBFF; }
+  .cta { position: absolute; left: 0; top: 0; opacity: 0; display: flex; align-items: center; gap: 10px;
+         padding: 8px 28px 12px; border-radius: 40px; background: var(--glass); border: 2.5px solid var(--cyan);
+         white-space: nowrap; box-shadow: 0 0 10px var(--cyan), inset 0 0 12px rgba(46, 242, 255, 0.4); }
+  .cta .tx { font-size: 46px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="30.050" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="30.050" muted playsinline></video>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 40;
+  const KO = E.keep_out;                                  // centre keep-out box [x0, y0, x1, y1]
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const NS = "http://www.w3.org/2000/svg";
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+  const sv = (tag, attrs, parent) => {
+    const n = document.createElementNS(NS, tag);
+    for (const k in attrs) n.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(n);
+    return n;
+  };
+  // deterministic jitter so every render draws the same pencil lines
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const j = a => (rnd() - 0.5) * 2 * a;
+
+  function drawOn(path, at, dur) {
+    const L = path.getTotalLength();
+    path.style.strokeDasharray = `${L} ${L}`;
+    tl.fromTo(path, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: dur, ease: "power1.inOut" }, at);
+  }
+  // ------------------------------------------------------------ face- and centre-aware placement
+  // Every graphic gets the union of her head boxes over its time window (px, from edit.py). place() scans the
+  // safe area for the spot closest to the preferred position whose box keeps MARGIN px clear of her head, stays
+  // out of the centre keep-out box and never collides with a caption or label on screen at the time.
+  const MARGIN = 44;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = S.l, x1 = Math.max(S.l, S.r - w), y0 = S.t + 24, y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 4) {
+      for (let x = x0; x <= x1; x += 6) {
+        const r = [x, y, x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        if (!o.isCaption) { const k = o.koTrim ? [KO[0], KO[1], KO[2], KO[3] - o.koTrim] : KO;
+                            const a = ovl(r, k); if (a > 0) c += 1e7 + a * 10; }
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+
+  // ------------------------------------------------------------ captions
+  function caption(C) {
+    const cap = el("div", "cap");
+    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
+    let fs = 50;
+    while (cap.offsetWidth > MAXW && fs > 36) { fs -= 2; cap.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+    cap.style.left = p.x + "px";
+    placed.push({ t0: C.t0 - 0.05, t1: C.t1 + 0.05, r: [p.x - 6, p.y - 6, p.x + cw + 6, p.y + ch + 6] });
+    C.placed = { x: p.x, y: p.y, w: cw, h: ch, clear: p.clear };
+    tl.fromTo(cap, { opacity: 0, y: p.y + 10 }, { opacity: 1, y: p.y, duration: 0.2, ease: "power2.out" }, C.t0);
+    // the spoken word lights up neon pink, with a glowing tube underline that switches on under it
+    C.words.forEach((w, i) => {
+      const s = spans[i];
+      const ww = s.offsetWidth, x = s.offsetLeft, y = s.offsetTop + s.offsetHeight - 4;
+      const svg = sv("svg", { class: "tube", width: ww + 8, height: 12 }, cap);
+      svg.style.left = (x - 4) + "px"; svg.style.top = (y - 4) + "px";
+      const path = sv("path", { d: `M4,6 L${ww + 4},6` }, svg);
+      tl.set(path, { opacity: 0 }, C.t0);
+      tl.to(path, { keyframes: [{ opacity: 1, duration: 0.03 }, { opacity: 0.3, duration: 0.03 }, { opacity: 1, duration: 0.04 }] }, w.s);
+      tl.to(s, { color: "#FFE6F4", textShadow: "0 0 4px #fff, 0 0 12px #FF3EA5, 0 0 26px #FF3EA5", duration: 0.06 }, w.s);
+      const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
+      tl.to(s, { color: w.key ? "#9EF8FF" : "#FFFFFF", textShadow: "0 0 0px rgba(0,0,0,0)", duration: 0.12 }, off);
+      tl.to(path, { opacity: 0.25, duration: 0.12 }, off);
+    });
+    tl.to(cap, { opacity: 0, duration: 0.14 }, C.t1 - 0.14);
+  }
+
+  // ------------------------------------------------------------ label text: <b>..</b> runs become neon words
+  function words(html, parent, cls) {
+    const ws = html.split(/\s+/).filter(Boolean), groups = [];
+    let cur = null;
+    for (const w of ws) {
+      if (cur) { cur += " " + w; if (w.includes("</b>")) { groups.push(cur); cur = null; } }
+      else if (w.includes("<b>") && !w.includes("</b>")) cur = w;
+      else groups.push(w);
+    }
+    if (cur) groups.push(cur);
+    return groups.map((g, i) => {
+      const lit = g.includes("<b>");
+      const txt = g.replace(/<\/?b>/g, "");
+      const sp = el("span", "w" + (lit && cls ? " " + cls : ""), parent, txt);
+      if (i < groups.length - 1) parent.appendChild(document.createTextNode(" "));
+      return sp;
+    });
+  }
+
+  // a neon sign switching on: a few quick flickers before it holds
+  function flickerOn(node, at) {
+    tl.set(node, { opacity: 0 }, 0);
+    tl.to(node, { keyframes: [{ opacity: 1, duration: 0.04 }, { opacity: 0.15, duration: 0.05 }, { opacity: 0.9, duration: 0.04 },
+                              { opacity: 0.35, duration: 0.05 }, { opacity: 1, duration: 0.06 }], ease: "none" }, at);
+  }
+
+  // neon line icons (64x64 viewBox), drawn on
+  const ICON = {
+    ears:  ['<path d="M10 52 L16 14 L30 32 L34 32 L48 14 L54 52"/>', '<path d="M24 44 Q32 50 40 44"/>'],
+    heart: ['<path d="M32 54 C10 38 6 26 14 18 C22 10 30 16 32 22 C34 16 42 10 50 18 C58 26 54 38 32 54 Z"/>'],
+    cake:  ['<path d="M12 54 L52 54 L52 34 L12 34 Z"/>', '<path d="M12 42 Q22 48 32 42 Q42 36 52 42"/>',
+            '<path d="M32 34 L32 20"/>', '<path d="M32 12 Q36 16 32 19 Q28 16 32 12 Z"/>'],
+    spark: ['<path d="M32 6 L36 26 L56 32 L36 38 L32 58 L28 38 L8 32 L28 26 Z"/>'],
+  };
+  function icon(kind, parent, at) {
+    const svg = sv("svg", { class: "icon", viewBox: "0 0 64 64" }, parent);
+    svg.innerHTML = ICON[kind].join("");
+    [...svg.children].forEach((p, i) => drawOn(p, at + i * 0.08, 0.32));
+    return svg;
+  }
+
+  // ------------------------------------------------------------ neon tag
+  // Sizes and line wraps are tried in order; among the spots that keep clear of her face, the centre and the
+  // captions, the one closest to the top band wins (bigger text breaks ties).
+  function tag(L) {
+    const box = el("div", "tag glow-" + L.tone);
+    const gl = el("div", "gl", box);
+    const tx = el("div", "tx", gl);
+    const ws = words(L.html, tx, "neon");
+    const emo = L.emoji ? el("span", "emo", tx, L.emoji) : null;
+    if (L.icon) icon(L.icon, gl, L.t0 + 0.3);
+    const configs = [{ fs: 58, wrap: 0 }, { fs: 58, wrap: 360 }, { fs: 54, wrap: 330 }, { fs: 50, wrap: 300 },
+                     { fs: 50, wrap: 0 }, { fs: 46, wrap: 270 }, { fs: 44, wrap: 230 }, { fs: 42, wrap: 0 },
+                     { fs: 42, wrap: 210 }, { fs: 40, wrap: 200 }, { fs: 38, wrap: 190 }, { fs: 36, wrap: 170 }];
+    let pick = null;
+    for (const cf of configs) {
+      tx.style.fontSize = cf.fs + "px";
+      tx.style.whiteSpace = cf.wrap ? "normal" : "nowrap";
+      tx.style.maxWidth = cf.wrap ? cf.wrap + "px" : "none";
+      tx.style.width = cf.wrap ? "max-content" : "";
+      let fs = cf.fs;
+      while (gl.offsetWidth > MAXW && fs > 34) { fs -= 2; tx.style.fontSize = fs + "px"; }
+      const w = gl.offsetWidth, h = gl.offsetHeight;
+      const p = place(w + 20, h + 24, { t0: L.t0, t1: L.t1, heads: L.heads, px: CX, py: L.py, wy: 1, wx: 0.5 });
+      const score = p.c + (58 - fs) * 10 + (cf.wrap ? 30 : 0);
+      const cand = { cf, fs, w, h, p, score };
+      if (!pick || (p.clear && !pick.p.clear) || (p.clear === pick.p.clear && score < pick.score)) pick = cand;
+    }
+    tx.style.fontSize = pick.fs + "px";
+    tx.style.whiteSpace = pick.cf.wrap ? "normal" : "nowrap";
+    tx.style.maxWidth = pick.cf.wrap ? pick.cf.wrap + "px" : "none";
+    tx.style.width = pick.cf.wrap ? "max-content" : "";
+    const { w, h, p } = pick;
+    const x = p.x + 2, y = p.y + 20;          // room for the icon on the top-right corner
+    placed.push({ t0: L.t0, t1: L.t1, r: [p.x, p.y, p.x + w + 20, p.y + h + 24] });
+    L.placed = { x, y, w, h, clear: p.clear, fs: pick.fs, wrap: pick.cf.wrap };
+    box.style.left = x + "px"; box.style.top = y + "px";
+    flickerOn(box, L.t0);
+    tl.fromTo(gl, { scale: 0.96, transformOrigin: "30% 50%" }, { scale: 1, duration: 0.3, ease: "power2.out" }, L.t0);
+    tl.fromTo(ws, { opacity: 0.25 }, { opacity: 1, duration: 0.06, stagger: 0.07, ease: "none" }, L.t0 + 0.2);
+    if (emo) tl.fromTo(emo, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, L.t0 + 0.25 + ws.length * 0.07);
+    // a soft hum: the glow breathes a little while it is on
+    tl.to(gl, { opacity: 0.88, duration: 0.5, yoyo: true, repeat: Math.max(1, Math.floor((L.t1 - L.t0 - 0.8) / 0.5)), ease: "sine.inOut" }, L.t0 + 0.5);
+    tl.to(box, { keyframes: [{ opacity: 0.3, duration: 0.05 }, { opacity: 0.8, duration: 0.04 }, { opacity: 0, duration: 0.1 }] }, L.t1 - 0.19);
+  }
+
+  // ------------------------------------------------------------ small neon sign
+  function sign(L) {
+    const box = el("div", "sign glow-" + L.tone);
+    const gl = el("div", "gl", box);
+    const tx = el("div", "tx", gl);
+    tx.innerHTML = L.html.replace(/<b>(.*?)<\/b>/g, '<b class="neon">$1</b>');
+    if (L.emoji) el("div", "emo", gl, L.emoji);
+    // sizes / wraps tried in order: a clear spot beats a bigger size; among clear spots, bigger text wins
+    const configs = [{ fs: 46, wrap: 0 }, { fs: 46, wrap: 300 }, { fs: 42, wrap: 0 }, { fs: 42, wrap: 270 },
+                     { fs: 38, wrap: 0 }, { fs: 38, wrap: 240 }, { fs: 34, wrap: 220 }];
+    let pick = null;
+    for (const cf of configs) {
+      tx.style.fontSize = cf.fs + "px";
+      tx.style.whiteSpace = cf.wrap ? "normal" : "nowrap";
+      tx.style.maxWidth = cf.wrap ? cf.wrap + "px" : "none";
+      const w = gl.offsetWidth, h = gl.offsetHeight;
+      if (w > MAXW) continue;
+      // small signs may use the bottom 50px of the centre box, just above the captions (as in the kusyen series)
+      const p = place(w + 16, h + 16, { t0: L.t0, t1: L.t1, heads: L.heads, px: CX, py: L.py, wy: 1, wx: 0.4, koTrim: 50 });
+      const score = p.c + (46 - cf.fs) * 12 + (cf.wrap ? 20 : 0);
+      if (!pick || (p.clear && !pick.p.clear) || (p.clear === pick.p.clear && score < pick.score)) pick = { cf, w, h, p, score };
+    }
+    tx.style.fontSize = pick.cf.fs + "px";
+    tx.style.whiteSpace = pick.cf.wrap ? "normal" : "nowrap";
+    tx.style.maxWidth = pick.cf.wrap ? pick.cf.wrap + "px" : "none";
+    const { w, h, p } = pick;
+    const x = p.x + 8, y = p.y + 8;
+    placed.push({ t0: L.t0, t1: L.t1, r: [x - 8, y - 8, x + w + 8, y + h + 8] });
+    L.placed = { x, y, w, h, clear: p.clear, fs: pick.cf.fs, wrap: pick.cf.wrap };
+    box.style.left = x + "px"; box.style.top = y + "px";
+    flickerOn(box, L.t0);
+    tl.fromTo(gl, { x: -16 }, { x: 0, duration: 0.25, ease: "power3.out" }, L.t0);
+    tl.to(box, { keyframes: [{ opacity: 0.3, duration: 0.05 }, { opacity: 0.8, duration: 0.04 }, { opacity: 0, duration: 0.1 }] }, L.t1 - 0.19);
+  }
+
+  // ------------------------------------------------------------ section change: neon lines flicker on the edges + rain
+  function turn(T) {
+    const g = el("div", "edgeglow");
+    tl.to(g, { keyframes: [{ opacity: 0.55, duration: 0.05 }, { opacity: 0.15, duration: 0.05 }, { opacity: 0.45, duration: 0.05 },
+                           { opacity: 0, duration: 0.3 }] }, T.t - 0.05);
+    const svg = sv("svg", { class: "edge" }, fx);
+    const y = S.t + 30;
+    const top = sv("path", { d: `M${S.l},${y} L${S.r},${y}` }, svg);
+    top.style.color = "#FF3EA5"; top.style.stroke = "#FF3EA5";
+    const side = sv("path", { d: `M${S.l - 30},${S.t + 70} L${S.l - 30},${S.t + 460}` }, svg);
+    side.style.color = "#2EF2FF"; side.style.stroke = "#2EF2FF";
+    drawOn(top, T.t - 0.08, 0.3);
+    drawOn(side, T.t - 0.02, 0.3);
+    tl.to([top, side], { keyframes: [{ opacity: 0.2, duration: 0.05 }, { opacity: 1, duration: 0.05 }, { opacity: 0, duration: 0.3 }] }, T.t + 0.45);
+    // a few rain streaks in the left margin only (never in the centre)
+    for (let i = 0; i < 7; i++) {
+      const r = el("div", "rain");
+      const x = 14 + rnd() * 120, h = 60 + rnd() * 90;
+      r.style.left = x + "px"; r.style.height = h + "px";
+      const y0 = S.t + 40 + rnd() * 300, at = T.t - 0.05 + i * 0.05;
+      tl.fromTo(r, { opacity: 0, y: y0 }, { opacity: 0.9, y: y0 + 180, duration: 0.35, ease: "none" }, at);
+      tl.to(r, { opacity: 0, duration: 0.12 }, at + 0.35);
+    }
+  }
+
+  // ------------------------------------------------------------ neon progress line with a glowing dot
+  function chrome() {
+    const v = el("div", "", fx);
+    v.id = "prog";
+    v.style.left = S.l + "px"; v.style.top = (S.t + 8) + "px"; v.style.width = (S.r - S.l) + "px";
+    const ln = el("div", "ln", v), dot = el("div", "dot", v);
+    tl.fromTo(ln, { scaleX: 0 }, { scaleX: 1, duration: E.total, ease: "none" }, 0);
+    tl.fromTo(dot, { x: -8 }, { x: S.r - S.l - 8, duration: E.total, ease: "none" }, 0);
+  }
+
+  // ------------------------------------------------------------ end card: neon sign + CTA pill
+  function endcard(N) {
+    const b = el("div", "sb");
+    const gl = el("div", "gl", b);
+    const t = el("div", "t neon glow-pink", gl, N.title);
+    const s = el("div", "s", gl, N.sub);
+    let fs = 80;
+    while (gl.offsetWidth > MAXW && fs > 50) { fs -= 4; t.style.fontSize = fs + "px"; }
+    let p = place(gl.offsetWidth + 8, gl.offsetHeight + 20, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: S.t + 150, wy: 1, wx: 0.5 });
+    while (!p.clear && fs > 50) {
+      fs -= 6; t.style.fontSize = fs + "px"; s.style.fontSize = Math.round(fs * 0.4) + "px";
+      p = place(gl.offsetWidth + 8, gl.offsetHeight + 20, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: S.t + 150, wy: 1, wx: 0.5 });
+    }
+    const bw = gl.offsetWidth, bh = gl.offsetHeight;
+    b.style.left = (p.x + 4) + "px"; b.style.top = (p.y + 10) + "px";
+    placed.push({ t0: N.t0, t1: N.t1, r: [p.x, p.y, p.x + bw + 8, p.y + bh + 20] });
+    const c = el("div", "cta");
+    const ctx = el("div", "tx", c);
+    words(N.cta.replace("beg kuning", "<b>beg kuning</b>"), ctx, "");
+    const cw = c.offsetWidth, ch = c.offsetHeight;
+    const pc = place(cw, ch, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: S.b - ch / 2 - 10, wy: 1, wx: 0.3 });
+    c.style.left = pc.x + "px"; c.style.top = pc.y + "px";
+    N.placed = { book: { x: p.x + 4, y: p.y + 10, w: bw, h: bh, clear: p.clear }, cta: { x: pc.x, y: pc.y, w: cw, h: ch, clear: pc.clear } };
+    flickerOn(b, N.t0 + 0.05);
+    tl.fromTo(gl, { scale: 0.94 }, { scale: 1, duration: 0.4, ease: "power2.out" }, N.t0 + 0.05);
+    flickerOn(c, N.t0 + 0.45);
+    tl.to(c, { scale: 1.04, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "50% 50%" }, N.t0 + 1.2);
+  }
+
+  function build() {
+    chrome();
+    E.captions.forEach(caption);                 // captions first: labels then steer around them
+    E.labels.forEach(L => (L.style === "tag" ? tag : sign)(L));
+    endcard(E.end);
+    E.turns.forEach(turn);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed), end: E.end.placed };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('400 56px "Tilt Neon"'), document.fonts.load('600 50px "Fredoka"')]).then(build);
+})();
+</script>
+</body>
+</html>
