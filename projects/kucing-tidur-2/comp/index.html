@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Bantal kucing tidur (sleeping calico cat, floral body), take 2 (IMG_3080), "Teh petang bunga vintaj" look:
+     afternoon-tea vintage florals. Cream lace-doily cards with a scalloped edge, a little teacup badge, a rose
+     script kicker and a Playfair headline; slim sage "tea-bag tag" pills hanging on a string; ditsy five-petal
+     flowers (the same tiny print as the cat's body) blooming at card corners; captions on a cream pill with a
+     dusty-rose double rule, the spoken word turning rose under a small floating flower; a vine progress line with a
+     teacup riding it; edge-only "garland" accents (corner flower sprigs + a soft cream vignette) and a compact
+     doily end card. Type: Playfair Display, Dancing Script, Nunito (all OFL, licences in this folder).
+     Series rule: nothing in the centre KEEP_OUT box (x 160-920, y 480-1340), few compact labels, never on her face.
+     The cut video (base.mp4), timings and her head boxes come from edit.py via data.js; this file draws, animates
+     and places every graphic where it keeps clear of her face and of the centre. -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "Playfair"; src: url("playfair-display-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "Playfair"; src: url("playfair-display-latin-600-italic.woff2") format("woff2"); font-weight: 600; font-style: italic; }
+  @font-face { font-family: "Playfair"; src: url("playfair-display-latin-700-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; }
+  @font-face { font-family: "Dancing"; src: url("dancing-script-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Nunito"; src: url("nunito-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Nunito"; src: url("nunito-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  :root { --cream: #FBF4E6; --paper: #FFF9EE; --tea: #5B3F33; --rose: #C2707E; --rose2: #E3A3AC; --sage: #6F8C6B;
+          --sage2: #A9BFA3; --gold: #C9A45C; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Nunito", "Noto Color Emoji", sans-serif; color: var(--tea); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+  svg { display: block; }
+
+  /* lace-doily card: cream paper, scalloped lace edge (SVG behind), teacup badge, rose script kicker, Playfair headline */
+  .hd { position: absolute; left: 0; top: 0; opacity: 0; }
+  .hd .card { position: relative; display: flex; align-items: center; gap: 16px; padding: 18px 30px 20px 20px;
+              border-radius: 22px; background: var(--paper);
+              box-shadow: 0 14px 30px rgba(60, 38, 28, 0.30); }
+  .hd .lace { position: absolute; inset: -11px; z-index: -1; }
+  .hd .rule { position: absolute; inset: 7px; border-radius: 16px; border: 1.5px dashed rgba(194, 112, 126, 0.55); pointer-events: none; }
+  .hd .badge { flex: none; width: 70px; height: 70px; border-radius: 50%; display: grid; place-items: center;
+               background: radial-gradient(circle at 40% 35%, #F7E3E6, var(--rose2) 75%);
+               border: 2px solid rgba(194, 112, 126, 0.6); }
+  .hd .txt { display: flex; flex-direction: column; }
+  .hd .kick { font-family: "Dancing", cursive; font-weight: 700; font-size: 36px; line-height: 0.95; color: var(--rose);
+              white-space: nowrap; margin-bottom: 2px; }
+  .hd .head { font-family: "Playfair", serif; font-weight: 700; font-size: 50px; line-height: 1.05; white-space: nowrap;
+              color: var(--tea); }
+  .hd .head b { font-style: italic; font-weight: 700; color: var(--rose); }
+  .hd .head .w { display: inline-block; }
+  .hd .head .emo { font-size: 0.82em; margin-left: 4px; font-style: normal; }
+  .hd.nokick .kick { display: none; }
+  .hd .fl { position: absolute; }
+
+  /* sage tea-bag tag hanging on a string */
+  .ln { position: absolute; left: 0; top: 0; opacity: 0; }
+  .ln .tag { position: relative; display: flex; align-items: center; gap: 10px; padding: 10px 24px 12px 34px;
+             border-radius: 8px 14px 14px 8px; white-space: nowrap; background: var(--sage); color: var(--cream);
+             box-shadow: 0 10px 22px rgba(40, 50, 36, 0.32); }
+  .ln .hole { position: absolute; left: 11px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+              background: var(--paper); box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25); }
+  .ln .tx { font-weight: 800; font-size: 30px; line-height: 1; }
+  .ln .tx b { color: #F6E2A6; }
+  .ln .tx .emo { margin-left: 6px; }
+  .ln .str { position: absolute; left: 16px; top: -40px; width: 2px; height: 40px; background: rgba(251, 244, 230, 0.9);
+             box-shadow: 0 0 3px rgba(0, 0, 0, 0.35); transform-origin: 50% 0; }
+
+  /* captions: cream pill with a dusty-rose double rule; keywords sage; spoken word rose under a little flower */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 14px; align-items: baseline;
+         padding: 10px 28px 14px; border-radius: 26px; background: rgba(255, 249, 238, 0.94);
+         border: 2px solid rgba(194, 112, 126, 0.75); outline: 1.5px solid rgba(194, 112, 126, 0.45); outline-offset: 4px;
+         font-weight: 800; font-size: 44px; line-height: 1.12; white-space: nowrap; color: var(--tea);
+         box-shadow: 0 10px 24px rgba(60, 38, 28, 0.28); }
+  .cap .word { position: relative; display: inline-block; }
+  .cap .word.key { color: var(--sage); }
+  .cap .fl { position: absolute; left: 0; top: -14px; width: 24px; height: 24px; }
+
+  /* chrome: vine progress line with little flowers + a teacup riding it */
+  #prog { position: absolute; height: 4px; border-radius: 2px; background: rgba(251, 244, 230, 0.45); }
+  #prog .fill { position: absolute; inset: 0; border-radius: 2px; background: var(--sage2); transform-origin: 0 50%; }
+  #cup { position: absolute; width: 38px; height: 30px; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35)); }
+  .vfl { position: absolute; width: 14px; height: 14px; }
+
+  /* garland accent: soft cream vignette at the edges + flower sprigs blooming in the corners (centre untouched) */
+  .dim { position: absolute; inset: 0; opacity: 0;
+         background: radial-gradient(ellipse 74% 64% at 50% 50%, rgba(251, 244, 230, 0) 64%, rgba(251, 244, 230, 0.55) 100%); }
+  .spr { position: absolute; opacity: 0; }
+
+  /* end card: compact doily card on top + tea-tag line and a rose CTA pill at the bottom */
+  .ec { position: absolute; left: 0; top: 0; opacity: 0; }
+  .ec .card { position: relative; display: flex; align-items: center; gap: 16px; padding: 18px 32px 22px 20px;
+              border-radius: 24px; background: var(--paper); white-space: nowrap; box-shadow: 0 16px 34px rgba(60, 38, 28, 0.34); }
+  .ec .lace { position: absolute; inset: -11px; z-index: -1; }
+  .ec .rule { position: absolute; inset: 7px; border-radius: 18px; border: 1.5px dashed rgba(194, 112, 126, 0.55); }
+  .ec .sc { font-family: "Dancing", cursive; font-weight: 700; font-size: 38px; line-height: 0.95; color: var(--rose); }
+  .ec .ti { font-family: "Playfair", serif; font-weight: 700; font-size: 54px; line-height: 1.04; color: var(--tea); }
+  .ec .ti b { font-style: italic; color: var(--rose); }
+  .ecb { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .ecb .l2 { background: var(--sage); color: var(--cream); border-radius: 8px 14px 14px 8px; padding: 9px 24px 10px; font-weight: 800;
+             font-size: 28px; white-space: nowrap; box-shadow: 0 8px 18px rgba(40, 50, 36, 0.3); }
+  .ecb .cta { background: var(--rose); color: var(--paper); border-radius: 999px; padding: 11px 30px 13px; font-weight: 800;
+              font-size: 36px; white-space: nowrap; box-shadow: 0 12px 26px rgba(120, 50, 60, 0.35); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="32.170" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="32.170" muted playsinline></video>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 40;
+  const KO = E.keep_out;                                  // centre keep-out box [x0, y0, x1, y1]
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+  // ditsy five-petal flower (like the print on the cat's body)
+  const FLOWER = (s, c, mid) => {
+    let p = "";
+    for (let i = 0; i < 5; i++) {
+      const a = (i * 72 - 90) * Math.PI / 180, x = 12 + Math.cos(a) * 5.6, y = 12 + Math.sin(a) * 5.6;
+      p += `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4.6" fill="${c}"/>`;
+    }
+    return `<svg width="${s}" height="${s}" viewBox="0 0 24 24">${p}<circle cx="12" cy="12" r="3" fill="${mid || "#F6E2A6"}"/></svg>`;
+  };
+  const LEAF = (s, c, rot) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="transform:rotate(${rot || 0}deg)"><path d="M3 21C3 11 10 4 21 3c-1 11-8 18-18 18z" fill="${c}"/><path d="M5 19C9 14 13 10 18 6" stroke="rgba(255,255,255,0.45)" stroke-width="1.2" fill="none"/></svg>`;
+  const CUP = (w, c) => `<svg width="${w}" height="${Math.round(w * 0.8)}" viewBox="0 0 40 32"><path d="M4 8h24v8a12 12 0 0 1-24 0z" fill="${c}"/><path d="M28 10h3a5 5 0 0 1 0 10h-4" fill="none" stroke="${c}" stroke-width="3"/><rect x="1" y="27" width="32" height="3.4" rx="1.7" fill="${c}"/><path d="M12 6c-2-2 2-3 0-5M18 6c-2-2 2-3 0-5" stroke="${c}" stroke-width="1.6" fill="none" opacity="0.7"/></svg>`;
+  // scalloped lace edge as an SVG sized to a card
+  function lace(w, h, fill) {
+    const r = 11, step = 22;
+    let d = "";
+    for (let x = r; x <= w - r + 1; x += step) d += `<circle cx="${x}" cy="${r}" r="${r}"/><circle cx="${x}" cy="${h - r}" r="${r}"/>`;
+    for (let y = r + step; y <= h - r - step + 1; y += step) d += `<circle cx="${r}" cy="${y}" r="${r}"/><circle cx="${w - r}" cy="${y}" r="${r}"/>`;
+    let holes = "";
+    for (let x = r; x <= w - r + 1; x += step) holes += `<circle cx="${x}" cy="${r - 2}" r="2.4"/><circle cx="${x}" cy="${h - r + 2}" r="2.4"/>`;
+    for (let y = r + step; y <= h - r - step + 1; y += step) holes += `<circle cx="${r - 2}" cy="${y}" r="2.4"/><circle cx="${w - r + 2}" cy="${y}" r="2.4"/>`;
+    return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><g fill="${fill}">${d}<rect x="${r}" y="${r}" width="${w - 2 * r}" height="${h - 2 * r}"/></g><g fill="rgba(194,112,126,0.35)">${holes}</g></svg>`;
+  }
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  // Every graphic gets the union of her head boxes over its time window (px, from edit.py). place() scans the
+  // safe area for the spot closest to the preferred position whose box keeps MARGIN px clear of her head, stays
+  // out of the centre keep-out box (labels), softly avoids the cat's sleepy face and never collides with a
+  // caption on screen at the time.
+  const MARGIN = 44, FACE_R = 90;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const faces = (o.faces || []).map(p => [p[0] - FACE_R, p[1] - FACE_R, p[0] + FACE_R, p[1] + FACE_R]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = S.l, x1 = Math.max(S.l, S.r - w), y0 = S.t + 14 + (o.top || 0), y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 4) {
+      for (let x = x0; x <= x1; x += 6) {
+        const r = [x, y - (o.top || 0), x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        if (!o.isCaption && !o.allowCentre) { const a = ovl(r, o.ko || KO); if (a > 0) c += 1e7 + a * 10; }
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!o.isCaption) for (const fb of faces) { const a = ovl(r, fb); if (a > 0) c += 3e5 + a; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+
+  // ------------------------------------------------------------ captions
+  function caption(C) {
+    const cap = el("div", "cap");
+    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
+    const fl = el("div", "fl", cap, FLOWER(24, "#C2707E"));
+    let fs = 44;
+    while (cap.offsetWidth > MAXW && fs > 32) { fs -= 2; cap.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8,
+                              isCaption: true });
+    cap.style.left = p.x + "px";
+    placed.push({ t0: C.t0 - 0.05, t1: C.t1, r: [p.x - 8, p.y - 12, p.x + cw + 8, p.y + ch + 8] });
+    C.placed = { x: p.x, y: p.y, w: cw, h: ch, clear: p.clear };
+    tl.fromTo(cap, { opacity: 0, y: p.y + 12 }, { opacity: 1, y: p.y, duration: 0.34, ease: "sine.out" }, C.t0);
+    const sx = s => s.offsetLeft + s.offsetWidth / 2 - 12;
+    tl.set(fl, { x: sx(spans[0]), opacity: 1, scale: 0.6, rotation: 0 }, C.t0);
+    C.words.forEach((w, i) => {
+      const s = spans[i];
+      tl.to(fl, { x: sx(s), duration: 0.24, ease: "sine.inOut" }, w.s);
+      tl.fromTo(fl, { scale: 0.5, rotation: -40 }, { scale: 1, rotation: 30, duration: 0.34, ease: "sine.out" }, w.s);
+      tl.to(s, { color: "#C2707E", duration: 0.14 }, w.s);
+      const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
+      tl.to(s, { color: w.key ? "#6F8C6B" : "#5B3F33", duration: 0.14 }, off);
+    });
+    tl.to(cap, { opacity: 0, duration: 0.18 }, C.t1 - 0.18);
+  }
+
+  // ------------------------------------------------------------ lace-doily card
+  function words(html, parent) {
+    // keep "<b>A B</b>" runs together, split the rest into words
+    const ws = html.split(/\s+/).filter(Boolean), groups = [];
+    let cur = null;
+    for (const w of ws) {
+      if (cur) { cur += " " + w; if (w.includes("</b>")) { groups.push(cur); cur = null; } }
+      else if (w.includes("<b>") && !w.includes("</b>")) cur = w;
+      else groups.push(w);
+    }
+    if (cur) groups.push(cur);
+    return groups.map((g, i) => el("span", "w", parent, g + (i < groups.length - 1 ? "&nbsp;" : "")));
+  }
+
+  function headline(L) {
+    const box = el("div", "hd");
+    const c = el("div", "card", box);
+    const lc = el("div", "lace", c);
+    el("div", "rule", c);
+    const badge = el("div", "badge", c, CUP(40, "#8E4E5A"));
+    const txt = el("div", "txt", c);
+    const kick = el("div", "kick", txt, L.kick || "");
+    const head = el("div", "head", txt);
+    const parts = L.html.split("|").map(t => t.trim());
+    const ws = words(parts[0], head);
+    const br = parts.length > 1 ? el("br", "", head) : null;
+    if (parts.length > 1) ws.push(...words(parts[1], head));
+    if (L.emoji) ws.push(el("span", "w emo", head, L.emoji));
+    // ditsy flowers + a leaf blooming at two corners of the card
+    const f1 = el("div", "fl", box, FLOWER(34, "#C2707E")), f2 = el("div", "fl", box, FLOWER(26, "#E3A3AC")),
+          f3 = el("div", "fl", box, LEAF(26, "#6F8C6B", 20));
+    // one line first (if no "|" split), then two lines, then compact (no badge) two-liners
+    const one = parts.length === 1;
+    const configs = [
+      ...(one ? [{ kick: true, fs: 50, two: false, badge: true }, { kick: false, fs: 44, two: false, badge: true }] : []),
+      { kick: true, fs: 48, two: true, badge: true }, { kick: true, fs: 42, two: true, badge: true },
+      { kick: true, fs: 42, two: true, badge: false }, { kick: false, fs: 40, two: true, badge: false },
+      { kick: false, fs: 34, two: true, badge: false },
+    ];
+    let pick = null;
+    const apply = cf => {
+      box.classList.toggle("nokick", !cf.kick || !L.kick);
+      badge.style.display = cf.badge ? "" : "none";
+      if (br) br.style.display = cf.two ? "" : "none";
+      c.style.paddingLeft = cf.badge ? "20px" : "30px";
+    };
+    for (const cf of configs) {
+      apply(cf);
+      let fs = cf.fs;
+      head.style.fontSize = fs + "px";
+      while (c.offsetWidth > MAXW - 22 && fs > 30) { fs -= 2; head.style.fontSize = fs + "px"; }
+      const w = c.offsetWidth + 22, h = c.offsetHeight + 22;          // lace edge sticks out 11px each side
+      const p = place(w + 4, h + 4, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: CX, py: L.py,
+                                      wy: 1, wx: 0.5, top: 12 });
+      const cand = { cf, fs, w, h, p };
+      if (p.clear) { pick = cand; break; }
+      if (!pick || p.c < pick.p.c) pick = cand;
+    }
+    apply(pick.cf);
+    head.style.fontSize = pick.fs + "px";
+    const cw = c.offsetWidth, chh = c.offsetHeight;
+    lc.innerHTML = lace(cw + 22, chh + 22, "#FFF9EE");
+    f1.style.left = (cw - 6) + "px"; f1.style.top = "-26px";
+    f2.style.left = (cw + 18) + "px"; f2.style.top = "-4px";
+    f3.style.left = "-18px"; f3.style.top = (chh - 8) + "px";
+    const { w, h, p } = pick;
+    const x = p.x + 13, y = p.y + 13;
+    placed.push({ t0: L.t0, t1: L.t1, r: [x - 11, y - 24, x + w, y + h] });
+    L.placed = { x: x - 11, y: y - 11, w, h, clear: p.clear, fs: pick.fs, kick: pick.cf.kick };
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+    tl.set(box, { opacity: 1 }, L.t0);
+    tl.fromTo(c, { opacity: 0, y: 22, rotation: -2.5, scale: 0.96 },
+                 { opacity: 1, y: 0, rotation: 0, scale: 1, duration: 0.75, ease: "sine.out" }, L.t0);
+    tl.fromTo(badge, { rotation: -25, scale: 0.6 }, { rotation: 0, scale: 1, duration: 0.8, ease: "back.out(1.5)" }, L.t0 + 0.08);
+    tl.fromTo(kick, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.55, ease: "sine.out" }, L.t0 + 0.22);
+    tl.fromTo(ws, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.09, ease: "sine.out" }, L.t0 + 0.28);
+    [f1, f2, f3].forEach((f, i) => {
+      tl.fromTo(f, { opacity: 0, scale: 0, rotation: -60 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.8)" }, L.t0 + 0.35 + i * 0.12);
+    });
+    const dur = L.t1 - L.t0;
+    tl.to(f1, { rotation: 25, duration: 1.4, yoyo: true, repeat: Math.max(1, Math.floor(dur / 1.4) - 1), ease: "sine.inOut" }, L.t0 + 1.0);
+    tl.to(box, { opacity: 0, y: "-=8", duration: 0.34, ease: "sine.in" }, L.t1 - 0.34);
+  }
+
+  // ------------------------------------------------------------ sage tea-bag tag on a string
+  function line(L) {
+    const b = el("div", "ln");
+    const str = el("div", "str", b);
+    const tag = el("div", "tag", b);
+    el("div", "hole", tag);
+    const tx = el("div", "tx", tag, L.html + (L.emoji ? `<span class="emo">${L.emoji}</span>` : ""));
+    let fs = 30;
+    while (tag.offsetWidth > MAXW && fs > 20) { fs -= 1; tx.style.fontSize = fs + "px"; }
+    const w = tag.offsetWidth, h = tag.offsetHeight;
+    // 1st choice: hanging on its string in the top band; if her head blocks it, drop the string and sit the tag in
+    // the slim gap just above the caption (below the centre box)
+    let p = place(w + 8, h + 46, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: S.l + w / 2 + 10, py: L.py,
+                                   wy: 1, wx: 0.3 });
+    let hang = 42;
+    if (!p.clear) {
+      // (it may graze the bottom 24px of the centre box: that strip is her robe / the pillow's lower edge)
+      const q = place(w + 8, h + 6, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: S.l + w / 2 + 10,
+                                      py: KO[3] + (h + 6) / 2 - 10, wy: 1, wx: 0.3,
+                                      ko: [KO[0], KO[1], KO[2], KO[3] - 24] });
+      if (q.clear || q.c < p.c) { p = q; hang = 2; str.style.display = "none"; }
+    }
+    const x = p.x + 4, y = p.y + hang;
+    placed.push({ t0: L.t0, t1: L.t1, r: [x - 4, y - hang, x + w, y + h] });
+    L.placed = { x, y: y - hang + 2, w, h: h + hang - 2, clear: p.clear, fs };
+    b.style.left = x + "px";
+    b.style.top = y + "px";
+    tl.set(b, { opacity: 1 }, L.t0);
+    tl.fromTo(str, { scaleY: 0 }, { scaleY: 1, duration: 0.35, ease: "sine.out" }, L.t0);
+    tl.fromTo(tag, { opacity: 0, y: -26, rotation: -7, transformOrigin: "16px -40px" },
+                   { opacity: 1, y: 0, rotation: 0, duration: 0.8, ease: "elastic.out(1, 0.55)" }, L.t0 + 0.05);
+    const dur = L.t1 - L.t0;
+    tl.to(tag, { rotation: 2.2, duration: 1.1, yoyo: true, repeat: Math.max(1, Math.floor(dur / 1.1) - 1),
+                 ease: "sine.inOut", transformOrigin: "16px -40px" }, L.t0 + 0.85);
+    tl.to(b, { opacity: 0, duration: 0.28 }, L.t1 - 0.28);
+  }
+
+  // ------------------------------------------------------------ garland accent (edges only)
+  function turn(T) {
+    const d = el("div", "dim");
+    tl.fromTo(d, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "sine.inOut" }, T.t - 0.2);
+    tl.to(d, { opacity: 0, duration: 0.6, ease: "sine.inOut" }, T.t + 0.4);
+    // four corner sprigs: flowers + leaves blooming in, never past the edges of the safe area
+    const corners = [[S.l - 10, S.t + 10, 1, 1], [S.r - 140, S.t + 10, -1, 1], [S.l - 10, S.b - 120, 1, -1], [S.r - 140, S.b - 120, -1, -1]];
+    corners.forEach(([cx, cy, sx, sy], k) => {
+      const g = el("div", "spr", fx);
+      g.style.left = cx + "px"; g.style.top = cy + "px";
+      g.style.width = "150px"; g.style.height = "110px";
+      const items = [[10, 20, FLOWER(40, "#C2707E")], [56, 6, FLOWER(30, "#E3A3AC")], [92, 30, FLOWER(24, "#FBF4E6", "#C2707E")],
+                     [28, 60, LEAF(34, "#6F8C6B", 30)], [70, 50, LEAF(28, "#A9BFA3", -20)]];
+      items.forEach(([ix, iy, svg], i) => {
+        const n = el("div", "", g, svg);
+        n.style.position = "absolute";
+        n.style.left = (sx > 0 ? ix : 150 - ix - 40) + "px";
+        n.style.top = (sy > 0 ? iy : 110 - iy - 40) + "px";
+        tl.fromTo(n, { scale: 0, rotation: -50 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, T.t - 0.1 + i * 0.05 + k * 0.04);
+      });
+      tl.set(g, { opacity: 1 }, T.t - 0.12);
+      tl.to(g, { opacity: 0, duration: 0.4, ease: "sine.in" }, T.t + 0.75 + k * 0.03);
+    });
+  }
+
+  // ------------------------------------------------------------ chrome: vine progress line + teacup riding it
+  function chrome() {
+    const v = el("div", "", fx);
+    v.id = "prog";
+    v.style.left = S.l + "px"; v.style.top = (S.t + 4) + "px"; v.style.width = (S.r - S.l) + "px";
+    const f = el("div", "fill", v);
+    tl.fromTo(f, { scaleX: 0 }, { scaleX: 1, duration: E.total, ease: "none" }, 0);
+    // tiny flowers along the vine that bloom as the bar passes them
+    const n = 9, span = S.r - S.l;
+    for (let i = 1; i < n; i++) {
+      const s = el("div", "vfl", fx, FLOWER(14, i % 2 ? "#E3A3AC" : "#FBF4E6", "#C2707E"));
+      s.style.left = (S.l + span * i / n - 7) + "px";
+      s.style.top = (S.t - 1) + "px";
+      tl.fromTo(s, { scale: 0.3, opacity: 0.5 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2)" }, E.total * i / n);
+    }
+    const m = el("div", "", fx, CUP(38, "#FBF4E6"));
+    m.id = "cup";
+    m.style.top = (S.t - 22) + "px";
+    tl.fromTo(m, { x: S.l - 19 }, { x: S.r - 19, duration: E.total, ease: "none" }, 0);
+    tl.to(m, { rotation: 6, duration: 1.4, yoyo: true, repeat: Math.floor(E.total / 1.4), ease: "sine.inOut" }, 0);
+  }
+
+  // ------------------------------------------------------------ end card
+  function endcard(N) {
+    const box = el("div", "ec", fx);
+    const card = el("div", "card", box);
+    const lc = el("div", "lace", card);
+    el("div", "rule", card);
+    el("div", "", card, `<div style="width:70px;height:70px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#F7E3E6,#E3A3AC 75%);border:2px solid rgba(194,112,126,0.6)">${CUP(40, "#8E4E5A")}</div>`);
+    const tx = el("div", "", card);
+    el("div", "sc", tx, N.script);
+    const ti = el("div", "ti", tx, N.title);
+    let fs = 54;
+    while (card.offsetWidth > MAXW - 22 && fs > 36) { fs -= 2; ti.style.fontSize = fs + "px"; }
+    const cw = card.offsetWidth, chh = card.offsetHeight;
+    lc.innerHTML = lace(cw + 22, chh + 22, "#FFF9EE");
+    const pc0 = place(cw + 26, chh + 26, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: S.t + 120, wy: 1, wx: 0.5 });
+    box.style.left = (pc0.x + 13) + "px"; box.style.top = (pc0.y + 13) + "px";
+    placed.push({ t0: N.t0, t1: N.t1, r: [pc0.x, pc0.y, pc0.x + cw + 26, pc0.y + chh + 26] });
+    const bt = el("div", "ecb", fx);
+    const rows = [el("div", "l2", bt, N.lines), el("div", "cta", bt, N.cta)];
+    const bw = bt.offsetWidth, bh = bt.offsetHeight;
+    const pb = place(bw, bh, { t0: N.t0 + 0.3, t1: N.t1, heads: N.heads, px: S.l + bw / 2 + 10, py: S.b - bh / 2, wy: 1, wx: 0.3 });
+    bt.style.left = pb.x + "px"; bt.style.top = pb.y + "px";
+    N.placed = { card: { x: pc0.x, y: pc0.y, w: cw + 26, h: chh + 26, clear: pc0.clear },
+                 bottom: { x: pb.x, y: pb.y, w: bw, h: bh, clear: pb.clear } };
+    tl.set(box, { opacity: 1 }, N.t0 + 0.05);
+    tl.fromTo(card, { opacity: 0, y: 20, rotation: -2, scale: 0.95 }, { opacity: 1, y: 0, rotation: 0, scale: 1, duration: 0.8, ease: "sine.out" }, N.t0 + 0.05);
+    tl.set(bt, { opacity: 1 }, N.t0 + 0.3);
+    tl.fromTo(rows, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.15, ease: "sine.out" }, N.t0 + 0.3);
+    tl.to(rows[1], { scale: 1.05, duration: 0.55, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "0 50%" }, N.t0 + 1.0);
+  }
+
+  function build() {
+    chrome();
+    E.captions.forEach(caption);                 // captions first: labels then steer around them
+    E.labels.forEach(L => (L.style === "head" ? headline : line)(L));
+    endcard(E.end);
+    E.turns.forEach(turn);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed),
+                           end: E.end.placed };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('700 60px "Playfair"'), document.fonts.load('italic 700 60px "Playfair"'),
+               document.fonts.load('700 40px "Dancing"'), document.fonts.load('700 40px "Nunito"'),
+               document.fonts.load('800 40px "Nunito"')]).then(build);
+})();
+</script>
+</body>
+</html>

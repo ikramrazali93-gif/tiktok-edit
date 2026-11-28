@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1536" />
+<!-- Cover 1080x1536 for the sleeping calico-cat pillow, take 2, "Teh petang bunga vintaj" look: a cream lace-doily
+     banner in the sky (rose script kicker + Playfair title "Hadiah comel untuk anak buah"), ditsy five-petal flower
+     sprigs in the corners, a thin dashed rose border, and two sage tea-bag tags at the bottom. Her face (x 650-1050,
+     y 430-890 in this layout) and the cat's face (around x 380, y 580) are left clear; key text sits inside the 3:4
+     crop (y 48-1488).
+     Render: npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap   (see ../EDIT_PLAN.md) -->
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Playfair"; src: url("playfair-display-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+  @font-face { font-family: "Playfair"; src: url("playfair-display-latin-700-italic.woff2") format("woff2"); font-weight: 700; font-style: italic; }
+  @font-face { font-family: "Dancing"; src: url("dancing-script-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Nunito"; src: url("nunito-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  :root { --paper: #FFF9EE; --tea: #5B3F33; --rose: #C2707E; --rose2: #E3A3AC; --sage: #6F8C6B; --cream: #FBF4E6; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--cream); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Nunito", "Noto Color Emoji", sans-serif; }
+  /* frame.jpg is the 1080x1920 master frame at 2.0s (cat on the left, she points at it), shifted up 150px */
+  #photo { position: absolute; left: 0; top: -150px; width: 1080px; height: 1920px; }
+  #veil { position: absolute; left: 0; right: 0; top: 0; height: 380px;
+          background: linear-gradient(rgba(251, 244, 230, 0.55), rgba(251, 244, 230, 0)); }
+  #floor { position: absolute; left: 0; right: 0; bottom: 0; height: 260px;
+           background: linear-gradient(rgba(251, 244, 230, 0), rgba(251, 244, 230, 0.72) 60%, rgba(251, 244, 230, 0.9)); }
+  #border { position: absolute; inset: 20px; border: 3px dashed rgba(194, 112, 126, 0.7); border-radius: 28px; }
+  #banner { position: absolute; left: 50%; top: 66px; transform: translateX(-50%) rotate(-1.5deg); }
+  #banner .card { position: relative; padding: 22px 46px 28px; background: var(--paper); border-radius: 26px; text-align: center;
+                  box-shadow: 0 18px 36px rgba(60, 38, 28, 0.30); white-space: nowrap; }
+  #banner .lace { position: absolute; inset: -13px; z-index: -1; }
+  #banner .rule { position: absolute; inset: 9px; border-radius: 18px; border: 2px dashed rgba(194, 112, 126, 0.55); }
+  #banner .kick { font-family: "Dancing", cursive; font-weight: 700; font-size: 40px; color: var(--rose); line-height: 1; }
+  #banner .ti { font-family: "Playfair", serif; font-weight: 700; font-size: 72px; color: var(--tea); line-height: 1.02; }
+  #banner .ti b { font-style: italic; color: var(--rose); }
+  .spr { position: absolute; }
+  #tags { position: absolute; left: 0; right: 0; bottom: 74px; display: flex; justify-content: center; gap: 18px; }
+  .tag { position: relative; display: flex; align-items: center; gap: 10px; padding: 14px 30px 16px 44px; border-radius: 10px 18px 18px 10px;
+         background: var(--sage); color: var(--cream); font-weight: 800; font-size: 38px; white-space: nowrap;
+         box-shadow: 0 12px 24px rgba(40, 50, 36, 0.32); }
+  .tag .hole { position: absolute; left: 14px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: var(--paper); }
+  .tag b { color: #F6E2A6; }
+  #quote { position: absolute; left: 46px; top: 1246px; padding: 14px 30px 18px; background: var(--paper); border-radius: 24px;
+           border: 2px solid rgba(194, 112, 126, 0.7); font-family: "Playfair", serif; font-weight: 700; font-style: italic;
+           font-size: 42px; color: var(--rose); transform: rotate(-3deg); box-shadow: 0 12px 26px rgba(60, 38, 28, 0.28); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
+  <img id="photo" src="frame.jpg" alt="" />
+  <div id="veil"></div>
+  <div id="floor"></div>
+  <div id="border"></div>
+  <div id="banner"><div class="card"><div class="lace" id="lace"></div><div class="rule"></div>
+    <div class="kick">mak su, mak ngah, pak long...</div>
+    <div class="ti">Hadiah comel<br>untuk <b>anak buah</b> 🎁</div></div></div>
+  <div id="quote">&ldquo;Sayang mak su!&rdquo; 🥰</div>
+  <div id="tags">
+    <div class="tag"><span class="hole"></span>🐱 Kucing tidur <b>gebu</b></div>
+    <div class="tag"><span class="hole"></span>🐾 Banyak <b>haiwan</b></div>
+  </div>
+</div>
+<script>
+  const FLOWER = (s, c, mid) => {
+    let p = "";
+    for (let i = 0; i < 5; i++) {
+      const a = (i * 72 - 90) * Math.PI / 180, x = 12 + Math.cos(a) * 5.6, y = 12 + Math.sin(a) * 5.6;
+      p += `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="4.6" fill="${c}"/>`;
+    }
+    return `<svg width="${s}" height="${s}" viewBox="0 0 24 24">${p}<circle cx="12" cy="12" r="3" fill="${mid || "#F6E2A6"}"/></svg>`;
+  };
+  const LEAF = (s, c, rot) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="transform:rotate(${rot}deg)"><path d="M3 21C3 11 10 4 21 3c-1 11-8 18-18 18z" fill="${c}"/></svg>`;
+  const root = document.getElementById("root");
+  // corner sprigs (top corners small, bottom corners a little larger; all off her face and the cat's face)
+  const items = [[34, 34, FLOWER(56, "#C2707E")], [92, 30, FLOWER(38, "#E3A3AC")], [40, 92, LEAF(40, "#6F8C6B", 40)],
+                 [990, 34, FLOWER(52, "#E3A3AC")], [948, 70, FLOWER(34, "#C2707E")], [1000, 96, LEAF(36, "#6F8C6B", -60)],
+                 [30, 1440, FLOWER(60, "#C2707E")], [96, 1460, FLOWER(40, "#FBF4E6", "#C2707E")], [50, 1400, LEAF(44, "#6F8C6B", 10)],
+                 [990, 1440, FLOWER(58, "#E3A3AC")], [940, 1466, FLOWER(38, "#C2707E")], [1000, 1396, LEAF(42, "#A9BFA3", -30)]];
+  for (const [x, y, svg] of items) {
+    const d = document.createElement("div"); d.className = "spr"; d.style.left = x + "px"; d.style.top = y + "px";
+    d.innerHTML = svg; root.appendChild(d);
+  }
+  Promise.all([document.fonts.load('700 76px "Playfair"'), document.fonts.load('italic 700 76px "Playfair"'),
+               document.fonts.load('700 44px "Dancing"'), document.fonts.load('800 38px "Nunito"')]).then(() => {
+    // scalloped lace edge sized to the banner card
+    const card = document.querySelector("#banner .card"), w = card.offsetWidth + 26, h = card.offsetHeight + 26, r = 13, step = 26;
+    let d = "";
+    for (let x = r; x <= w - r + 1; x += step) d += `<circle cx="${x}" cy="${r}" r="${r}"/><circle cx="${x}" cy="${h - r}" r="${r}"/>`;
+    for (let y = r + step; y <= h - r - step + 1; y += step) d += `<circle cx="${r}" cy="${y}" r="${r}"/><circle cx="${w - r}" cy="${y}" r="${r}"/>`;
+    document.getElementById("lace").innerHTML =
+      `<svg width="${w}" height="${h}"><g fill="#FFF9EE">${d}<rect x="${r}" y="${r}" width="${w - 2 * r}" height="${h - 2 * r}"/></g></svg>`;
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 1 }, 0);
+    window.__timelines["cover"] = tl;
+  });
+</script>
+</body>
+</html>
