@@ -62,7 +62,7 @@
   .ln .eb { flex: none; width: 56px; height: 52px; display: grid; place-items: center; font-size: 27px; position: relative; }
   .ln .eb svg { position: absolute; inset: 0; }
   .ln .eb span { position: relative; top: -2px; }
-  .ln .tx { font-weight: 800; font-size: 36px; line-height: 1; color: var(--ink); }
+  .ln .tx { font-weight: 800; font-size: 40px; line-height: 1; color: var(--ink); }
   .ln .tx b { color: #C2186B; }
 
   /* captions: ink-plum pill with a dotted lace edge; keywords lilac; spoken word candy pink under a heart */
@@ -106,8 +106,8 @@
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="20.353" data-width="1080" data-height="1920">
-  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="20.353" muted playsinline></video>
+<div id="root" data-composition-id="main" data-start="0" data-duration="20.433" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="20.433" muted playsinline></video>
   <div id="fx"></div>
 </div>
 <script>
@@ -295,7 +295,7 @@
     const pill = el("div", "pill", b);
     el("div", "eb", pill, HEART(56, 52, "#FF7CC0", "#24132F") + `<span>${L.emoji || "💜"}</span>`);
     const tx = el("div", "tx", pill, L.html);
-    let fs = 36;
+    let fs = 40;
     while (pill.offsetWidth > MAXW && fs > 24) { fs -= 1; tx.style.fontSize = fs + "px"; }
     const w = pill.offsetWidth, h = pill.offsetHeight;
     // 1st choice: the top band; if her head blocks it, the slim gap just above the caption (below the centre box)
@@ -382,7 +382,9 @@
     const bt = el("div", "ecb", fx);
     const rows = [el("div", "l2", bt, N.lines), el("div", "cta", bt, N.cta)];
     const bw = bt.offsetWidth, bh = bt.offsetHeight;
-    const pb = place(bw, bh, { t0: N.t0 + 0.3, t1: N.t1, heads: N.heads, px: S.l + bw / 2 + 10, py: S.b - bh / 2, wy: 1, wx: 0.3 });
+    // (the bottom group may use the lowest 60px of the centre box at the very end: her robe / the bolsters' ends)
+    const pb = place(bw, bh, { t0: N.t0 + 0.3, t1: N.t1, heads: N.heads, px: S.l + bw / 2 + 10, py: S.b - bh / 2, wy: 1, wx: 0.3,
+                               ko: [KO[0], KO[1], KO[2], KO[3] - 60] });
     bt.style.left = pb.x + "px"; bt.style.top = pb.y + "px";
     N.placed = { card: { x: pc0.x, y: pc0.y, w: cw + 44, h: chh + 44, clear: pc0.clear },
                  bottom: { x: pb.x, y: pb.y, w: bw, h: bh, clear: pb.clear } };

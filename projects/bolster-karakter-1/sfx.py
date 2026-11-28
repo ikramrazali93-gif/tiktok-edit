@@ -143,7 +143,7 @@ def candy():     # glossy candy "plink" pair (minor third) for the sticker heart
     return x
 def spooky(d=40.0, bpm=118):
     # cute-spooky bed (no licensed audio): 3/4 music-box waltz at 118 bpm in A minor, Am-F-C-E (one bar each),
-    # pizzicato-like bass on beat 1, music-box plucks on beats 2-3, a little original melody every other phrase.
+    # pizzicato-like bass on beat 1, music-box plucks on beats 2-3, a little original tune every other phrase.
     # The user can swap it for a trending sound.
     beat=60/bpm; bar=3*beat; n=int(d*SR); x=np.zeros(n); tt_all=np.arange(n)/SR
     chords=[[220.00,261.63,329.63],[174.61,220.00,261.63],[261.63,329.63,392.00],[164.81,207.65,246.94]]

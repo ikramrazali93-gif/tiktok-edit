@@ -57,9 +57,9 @@ BLOCKS = [
     # "Gebu macam ni, lembut, sedap sangat peluk."
     dict(name="gebu", a="same", v=[(14.05, 17.16, 1, 1.0)]),
     # "Memang best sangat peluk."  (price line before it cut)
-    dict(name="best", a="same", v=[(21.36, 23.30, 1, 1.0)]),
+    dict(name="best", a="same", v=[(21.30, 23.30, 1, 1.0)]),
     # "Buatlah anak korang happy!"  ("okey?" before it cut)
-    dict(name="happy", a="same", v=[(23.96, 25.48, 1, 1.0)]),
+    dict(name="happy", a="same", v=[(23.94, 25.48, 1, 1.0)]),
     # end card over her holding both bolsters, gentle slow-mo (silent)
     dict(name="end", a=None, v=[(25.48, 26.40, 0.6, 1.0)]),
 ]
@@ -86,8 +86,8 @@ OVERRIDE = {
     12.40: _w(("yang", 12.44, 12.56), ("ni", 12.56, 12.74), ("80cm.", 12.74, 13.94)),
     14.05: _w(("Gebu", 14.10, 14.70), ("macam", 14.70, 15.00), ("ni,", 15.00, 15.20), ("lembut,", 15.20, 15.68),
               ("sedap", 15.94, 16.14), ("sangat", 16.14, 16.38), ("peluk.", 16.38, 17.12)),
-    21.36: _w(("Memang", 21.38, 21.76), ("best", 21.76, 21.98), ("sangat", 21.98, 22.24), ("peluk.", 22.24, 23.26)),
-    23.96: _w(("Buatlah", 23.98, 24.28), ("anak", 24.28, 24.36), ("korang", 24.36, 24.56), ("happy!", 24.56, 25.12)),
+    21.30: _w(("Memang", 21.36, 21.76), ("best", 21.76, 21.98), ("sangat", 21.98, 22.24), ("peluk.", 22.24, 23.26)),
+    23.94: _w(("Buatlah", 23.96, 24.28), ("anak", 24.28, 24.36), ("korang", 24.36, 24.56), ("happy!", 24.56, 25.12)),
 }
 DROP = []
 BREAK_BEFORE = {5.50, 8.80, 10.02, 15.94}   # forced caption chunk starts
