@@ -127,58 +127,69 @@ def twinkle():   # tiny two-note star twinkle for glitter stars
     return x
 save('shimmer',shimmer()); save('twinkle',twinkle())
 
-# ---------------------------------------------------------------- "Candy pop gula-gula" sounds (bolster-karakter-2)
-def candy():     # glossy candy "plink" pair for the hook card / end card
-    x=np.zeros(int(0.7*SR)); a=ding(1760,0.5)*0.7; b=ding(2349,0.55)*0.6
-    x[:len(a)]+=a; o=int(0.06*SR); x[o:o+len(b)]+=b[:len(x)-o]
+# ---------------------------------------------------------------- "Konsert lightstick" sounds (bolster-karakter-3)
+def cheer(d=1.3):
+    # small crowd cheer swell (no recording): many band-passed noise "voices" with a fast rise and slow fall
+    tt=t(d); x=np.zeros(len(tt))
+    for k in range(9):
+        n=rng.standard_normal(len(tt)); a=0.05+0.03*k
+        v=hp(lp(n,a),a*0.35)*(1+0.5*np.sin(2*np.pi*rng.uniform(5,9)*tt+k))
+        x+=v
+    env=np.minimum(1,tt/0.18)*np.exp(-np.maximum(0,tt-0.35)*2.6)
+    return x*env
+def glow():
+    # lightstick "glow-on": a bright synth chord stab with a quick filter sweep and shimmer tail
+    tt=t(0.7); x=np.zeros(len(tt))
+    for f in (659.25,830.61,987.77,1318.51):
+        ph=2*np.pi*f*tt; x+=np.sign(np.sin(ph))*0.25+np.sin(ph)*0.6
+    x=lp(x,0.05+0.45*np.exp(-tt*6))*np.exp(-tt*4.5)*np.minimum(1,tt*500)
+    s=ding(2637,0.6)*0.3; x[:len(s)]+=s[:len(x)]
     return x
-def gummy():     # squishy gummy "boing": a quick pitch-up then wobble-down, for the jelly-bean tags
-    tt=t(0.36); f=300+520*np.sin(np.pi*np.minimum(1,tt/0.08))*np.exp(-tt*6)+90*np.sin(2*np.pi*14*tt)*np.exp(-tt*8)
-    return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-tt*8)*np.minimum(1,tt*400)
-def squish():    # lollipop card squish-in: soft rubbery "bwomp" + a tiny sparkle on top
-    tt=t(0.4); f=210+260*np.exp(-tt*14)
-    body=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-tt*9)*np.minimum(1,tt*500)
-    x=body*0.9; s=ding(2637,0.3)*0.25; o=int(0.05*SR); x[o:o+len(s)]+=s[:len(x)-o]
+def clap():
+    # handclap: three tight noise bursts and a short room tail
+    x=np.zeros(int(0.35*SR))
+    for o in (0.0,0.011,0.023):
+        n=int(0.02*SR); c=hp(lp(rng.standard_normal(n),0.6),0.15)*np.exp(-np.arange(n)/250); i=int(o*SR); x[i:i+n]+=c
+    n=len(x)-int(0.03*SR); tail=hp(lp(rng.standard_normal(n),0.4),0.12)*np.exp(-np.arange(n)/2600)*0.35
+    x[int(0.03*SR):]+=tail
     return x
-def sprinkle():  # sugar sprinkles: a short bright shaker rattle (many tiny clicks), for the edge accents
-    d=0.5; x=np.zeros(int(d*SR))
-    for k in range(26):
-        o=int(rng.uniform(0,0.38)*SR); n=int(0.006*SR)
-        c=hp(rng.standard_normal(n),0.5)*np.exp(-np.arange(n)/45)*(1-o/len(x))
-        x[o:o+n]+=c[:len(x)-o]
+def wave_():
+    # lightstick wave whoosh for the tag swing-in: short airy sweep with a tiny ping
+    x=whoosh(0.32)*0.8; s=ding(1976,0.35)*0.35; o=int(0.12*SR); x[o:o+len(s)]+=s[:len(x)-o]
     return x
-def candypop(d=40.0, bpm=112):
-    # candy-shop bed (no licensed audio): bouncy 4/4 at 112 bpm in C major, C-Am-F-G (one bar each), marimba-like
-    # plucks on the off-beats, a soft round bass on 1 and 3, a light shaker on every 8th, a little original
-    # glockenspiel tune every other phrase. The user can swap it for a trending sound.
+def concert(d=40.0, bpm=118):
+    # upbeat K-pop-style concert bed (original, no licensed audio): 4/4 at 118 bpm in A minor, Am-F-C-G (one bar
+    # each): four-on-the-floor soft kick, claps on 2 and 4, off-beat open hat, warm synth pad chords, a bright
+    # 16th arpeggio pluck from the 2nd phrase. The user can swap it for a trending sound.
     beat=60/bpm; bar=4*beat; n=int(d*SR); x=np.zeros(n); tt_all=np.arange(n)/SR
-    chords=[[261.63,329.63,392.00],[220.00,261.63,329.63],[174.61,220.00,261.63],[196.00,246.94,293.66]]
-    roots=[130.81,110.00,87.31,98.00]
-    mel=[[1046.50,1174.66,1318.51,1567.98],[1318.51,1174.66,1046.50,880.00],[880.00,1046.50,1174.66,1046.50],[987.77,1174.66,1567.98,1318.51]]
-    def mar(f,dd=0.32):
-        tt=t(dd); return (np.sin(2*np.pi*f*tt)+0.35*np.sin(2*np.pi*f*4*tt)*np.exp(-tt*30))*np.exp(-tt*11)*np.minimum(1,tt*600)
+    chords=[[220.00,261.63,329.63],[174.61,220.00,261.63],[261.63,329.63,392.00],[196.00,246.94,293.66]]
+    roots=[110.00,87.31,130.81,98.00]
+    def put(o,s):
+        if o>=n: return
+        l=min(len(s),n-o); x[o:o+l]+=s[:l]
+    kt=t(0.28); kick=np.sin(2*np.pi*np.cumsum(55+90*np.exp(-kt*35))/SR)*np.exp(-kt*12)*0.5
+    cl=clap()*0.10
+    ht=int(0.06*SR); hat=hp(rng.standard_normal(ht),0.55)*np.exp(-np.arange(ht)/700)*0.035
     nb=int(np.ceil(d/bar))
     for b in range(nb):
-        c=chords[b%4]; o=int(b*bar*SR)
+        o=int(b*bar*SR); c=chords[b%4]
         if o>=n: break
-        for k in (0,2):                                    # soft round bass on beats 1 and 3
-            bo=o+int(k*beat*SR); bl=min(int(0.4*SR), n-bo)
-            if bl<=0: continue
-            bt=np.arange(bl)/SR
-            x[bo:bo+bl]+=np.sin(2*np.pi*roots[b%4]*bt)*np.exp(-bt*6)*np.minimum(1,bt*300)*0.22
-        for k in range(4):                                 # marimba chord plucks on the off-beats
-            ao=o+int((k+0.5)*beat*SR)
-            for f in c:
-                s=mar(f*2)*0.045; al=min(len(s), n-ao)
-                if al>0: x[ao:ao+al]+=s[:al]
-        for k in range(8):                                 # light shaker on every 8th
-            so=o+int(k*beat/2*SR); sl=min(int(0.05*SR), n-so)
-            if sl>0: x[so:so+sl]+=hp(rng.standard_normal(sl),0.6)*np.exp(-np.arange(sl)/300)*(0.025 if k%2 else 0.015)
-        if (b//4)%2==1:                                    # glockenspiel tune every other phrase
-            for k,f in enumerate(mel[b%4]):
-                ao=o+int(k*beat*SR); s=ding(f,0.6)*0.09; al=min(len(s), n-ao)
-                if al>0: x[ao:ao+al]+=s[:al]
+        pl=min(int(bar*SR),n-o); pt=np.arange(pl)/SR                       # pad chord
+        pad=sum(np.sin(2*np.pi*f*pt)+0.3*np.sin(2*np.pi*f*2.003*pt) for f in c)
+        pad*=np.minimum(1,pt/0.25)*np.minimum(1,(pl/SR-pt)/0.2)*0.035
+        x[o:o+pl]+=pad
+        for k in range(4):
+            put(o+int(k*beat*SR), kick)
+            if k in (1,3): put(o+int(k*beat*SR), cl)
+            put(o+int((k+0.5)*beat*SR), hat)
+            bl=int(0.45*SR); bt=np.arange(bl)/SR                             # bass on each beat
+            put(o+int(k*beat*SR), np.sin(2*np.pi*roots[b%4]*bt)*np.exp(-bt*7)*np.minimum(1,bt*300)*0.12)
+        if b>=4:                                                             # 16th arpeggio pluck
+            arp=[c[0]*2,c[1]*2,c[2]*2,c[1]*2]
+            for k in range(16):
+                at=t(0.14); f=arp[k%4]
+                put(o+int(k*beat/4*SR), np.sin(2*np.pi*f*at)*np.exp(-at*28)*np.minimum(1,at*800)*0.035)
     fade=np.minimum(1,tt_all/1.0)*np.minimum(1,(d-tt_all)/2.0)
     return x*fade
-save('twinkle',twinkle()); save('candy',candy()); save('gummy',gummy()); save('squish',squish())
-save('sprinkle',sprinkle()); save('music',candypop())
+save('cheer',cheer()); save('glow',glow()); save('clap',clap()); save('wave',wave_())
+save('music',concert())
