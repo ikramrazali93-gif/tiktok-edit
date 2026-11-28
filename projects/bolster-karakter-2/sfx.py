@@ -127,48 +127,58 @@ def twinkle():   # tiny two-note star twinkle for glitter stars
     return x
 save('shimmer',shimmer()); save('twinkle',twinkle())
 
-# ---------------------------------------------------------------- "Gothic-cute ungu pink" sounds (bolster-karakter-1)
-def swing():     # playful slide-whistle swoop (up then a little down) for the swinging lace tags
-    tt=t(0.42); f=700+900*np.sin(np.pi*np.minimum(1,tt/0.30))**1.2-200*(tt/0.42)
-    return np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*tt/0.42)**1.5*0.9
-def flap():      # tiny bat-wing flutter: four quick soft papery flicks
-    x=np.zeros(int(0.42*SR))
-    for i,o in enumerate((0.0,0.07,0.15,0.24)):
-        n=int(0.05*SR); c=hp(lp(rng.standard_normal(n),0.45),0.12)*np.sin(np.pi*np.arange(n)/n)**2*(1-0.15*i)
-        k=int(o*SR); x[k:k+n]+=c[:len(x)-k]
-    return x
-def candy():     # glossy candy "plink" pair (minor third) for the sticker hearts / stars
-    x=np.zeros(int(0.7*SR)); a=ding(1760,0.5)*0.7; b=ding(2093,0.55)*0.6
+# ---------------------------------------------------------------- "Candy pop gula-gula" sounds (bolster-karakter-2)
+def candy():     # glossy candy "plink" pair for the hook card / end card
+    x=np.zeros(int(0.7*SR)); a=ding(1760,0.5)*0.7; b=ding(2349,0.55)*0.6
     x[:len(a)]+=a; o=int(0.06*SR); x[o:o+len(b)]+=b[:len(x)-o]
     return x
-def spooky(d=40.0, bpm=118):
-    # cute-spooky bed (no licensed audio): 3/4 music-box waltz at 118 bpm in A minor, Am-F-C-E (one bar each),
-    # pizzicato-like bass on beat 1, music-box plucks on beats 2-3, a little original tune every other phrase.
-    # The user can swap it for a trending sound.
-    beat=60/bpm; bar=3*beat; n=int(d*SR); x=np.zeros(n); tt_all=np.arange(n)/SR
-    chords=[[220.00,261.63,329.63],[174.61,220.00,261.63],[261.63,329.63,392.00],[164.81,207.65,246.94]]
-    roots=[110.00,87.31,130.81,82.41]
-    mel=[[880.00,987.77,1046.50],[1046.50,987.77,880.00],[783.99,880.00,1046.50],[987.77,830.61,659.25]]
+def gummy():     # squishy gummy "boing": a quick pitch-up then wobble-down, for the jelly-bean tags
+    tt=t(0.36); f=300+520*np.sin(np.pi*np.minimum(1,tt/0.08))*np.exp(-tt*6)+90*np.sin(2*np.pi*14*tt)*np.exp(-tt*8)
+    return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-tt*8)*np.minimum(1,tt*400)
+def squish():    # lollipop card squish-in: soft rubbery "bwomp" + a tiny sparkle on top
+    tt=t(0.4); f=210+260*np.exp(-tt*14)
+    body=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-tt*9)*np.minimum(1,tt*500)
+    x=body*0.9; s=ding(2637,0.3)*0.25; o=int(0.05*SR); x[o:o+len(s)]+=s[:len(x)-o]
+    return x
+def sprinkle():  # sugar sprinkles: a short bright shaker rattle (many tiny clicks), for the edge accents
+    d=0.5; x=np.zeros(int(d*SR))
+    for k in range(26):
+        o=int(rng.uniform(0,0.38)*SR); n=int(0.006*SR)
+        c=hp(rng.standard_normal(n),0.5)*np.exp(-np.arange(n)/45)*(1-o/len(x))
+        x[o:o+n]+=c[:len(x)-o]
+    return x
+def candypop(d=40.0, bpm=112):
+    # candy-shop bed (no licensed audio): bouncy 4/4 at 112 bpm in C major, C-Am-F-G (one bar each), marimba-like
+    # plucks on the off-beats, a soft round bass on 1 and 3, a light shaker on every 8th, a little original
+    # glockenspiel tune every other phrase. The user can swap it for a trending sound.
+    beat=60/bpm; bar=4*beat; n=int(d*SR); x=np.zeros(n); tt_all=np.arange(n)/SR
+    chords=[[261.63,329.63,392.00],[220.00,261.63,329.63],[174.61,220.00,261.63],[196.00,246.94,293.66]]
+    roots=[130.81,110.00,87.31,98.00]
+    mel=[[1046.50,1174.66,1318.51,1567.98],[1318.51,1174.66,1046.50,880.00],[880.00,1046.50,1174.66,1046.50],[987.77,1174.66,1567.98,1318.51]]
+    def mar(f,dd=0.32):
+        tt=t(dd); return (np.sin(2*np.pi*f*tt)+0.35*np.sin(2*np.pi*f*4*tt)*np.exp(-tt*30))*np.exp(-tt*11)*np.minimum(1,tt*600)
     nb=int(np.ceil(d/bar))
     for b in range(nb):
-        c=chords[b%4]; o=int(b*bar*SR); L=min(int(bar*SR), n-o)
-        if L<=0: break
-        tt=np.arange(L)/SR
-        env=np.minimum(1,tt/0.3)*np.minimum(1,(bar-tt)/0.25)
-        x[o:o+L]+=sum(np.sin(2*np.pi*f*tt)+0.3*np.sin(2*np.pi*f*1.005*tt) for f in c)*env*0.025
-        bl=min(int(0.45*SR), n-o); bt=np.arange(bl)/SR
-        x[o:o+bl]+=np.sin(2*np.pi*roots[b%4]*bt)*np.exp(-bt*7)*np.minimum(1,bt*300)*0.22
-        for k in (1,2):                                   # music-box chord plucks on beats 2 and 3
-            ao=o+int(k*beat*SR)
+        c=chords[b%4]; o=int(b*bar*SR)
+        if o>=n: break
+        for k in (0,2):                                    # soft round bass on beats 1 and 3
+            bo=o+int(k*beat*SR); bl=min(int(0.4*SR), n-bo)
+            if bl<=0: continue
+            bt=np.arange(bl)/SR
+            x[bo:bo+bl]+=np.sin(2*np.pi*roots[b%4]*bt)*np.exp(-bt*6)*np.minimum(1,bt*300)*0.22
+        for k in range(4):                                 # marimba chord plucks on the off-beats
+            ao=o+int((k+0.5)*beat*SR)
             for f in c:
-                s=ding(f*2,0.45)*np.exp(-np.arange(int(0.45*SR))/SR*6)*0.05
-                al=min(len(s), n-ao)
+                s=mar(f*2)*0.045; al=min(len(s), n-ao)
                 if al>0: x[ao:ao+al]+=s[:al]
-        if (b//4)%2==1:
+        for k in range(8):                                 # light shaker on every 8th
+            so=o+int(k*beat/2*SR); sl=min(int(0.05*SR), n-so)
+            if sl>0: x[so:so+sl]+=hp(rng.standard_normal(sl),0.6)*np.exp(-np.arange(sl)/300)*(0.025 if k%2 else 0.015)
+        if (b//4)%2==1:                                    # glockenspiel tune every other phrase
             for k,f in enumerate(mel[b%4]):
-                ao=o+int(k*beat*SR); s=ding(f,0.8)*0.11
-                al=min(len(s), n-ao)
+                ao=o+int(k*beat*SR); s=ding(f,0.6)*0.09; al=min(len(s), n-ao)
                 if al>0: x[ao:ao+al]+=s[:al]
-    fade=np.minimum(1,tt_all/1.2)*np.minimum(1,(d-tt_all)/2.0)
+    fade=np.minimum(1,tt_all/1.0)*np.minimum(1,(d-tt_all)/2.0)
     return x*fade
-save('swing',swing()); save('flap',flap()); save('candy',candy()); save('music',spooky())
+save('twinkle',twinkle()); save('candy',candy()); save('gummy',gummy()); save('squish',squish())
+save('sprinkle',sprinkle()); save('music',candypop())
