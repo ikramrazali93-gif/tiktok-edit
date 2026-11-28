@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Kucing bambam, take 5 (IMG_3075), "Retro TV / VHS" look: CRT "screen" tags (cream bezel, rounded teal screen
+     with scanlines, cream text with a slight red/cyan RGB split, orange channel-number badge) that switch on like an
+     old TV and collapse to a line when they go, small VT323 on-screen-display signs, a REC dot + running timecode in
+     the top-right corner (hidden while her head is there), a cream caption bar where the spoken word turns orange,
+     a tape-counter progress line, edge-only "channel switch" glitches (noise bars in the left margin + a channel
+     number in a free corner) and a compact cassette-label end card.
+     User rules: nothing in the centre KEEP_OUT box (x 160-920, y 480-1340), few compact labels, never on her face.
+     The cut video (base.mp4), timings and her head boxes come from edit.py via data.js; this file draws, animates
+     and places every graphic where it keeps clear of her face and of the centre. -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "VT323"; src: url("vt323-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Fredoka"; src: url("fredoka-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Fredoka"; src: url("fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  :root { --cream: #F6EBD4; --ink: #1C2B2D; --teal: #1E6F73; --teal-d: #0E3B40; --orange: #F28C28; --orange-l: #FFB347;
+          --red: #E63946; --cyan: #3FD0D4; --pink: #FF4D6D; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Fredoka", "Noto Color Emoji", sans-serif; font-weight: 700; color: var(--ink); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+
+  /* CRT screen tag: [orange channel badge] + rounded teal screen with scanlines, inside a cream bezel */
+  .scr { position: absolute; left: 0; top: 0; opacity: 0; }
+  .scr .bez { position: relative; display: flex; align-items: center; gap: 10px; padding: 6px 8px 6px 6px;
+              background: var(--cream); border: 5px solid var(--ink); border-radius: 26px;
+              box-shadow: 0 8px 0 rgba(0, 0, 0, 0.35); }
+  .scr .badge { flex: none; width: 54px; height: 54px; border-radius: 50%; background: var(--orange); border: 4px solid var(--ink);
+                display: flex; align-items: center; justify-content: center; font-family: "VT323", monospace;
+                font-size: 36px; line-height: 1; color: var(--ink); }
+  .scr .screen { position: relative; overflow: hidden; border-radius: 22px / 34px; border: 4px solid var(--ink);
+                 background: radial-gradient(ellipse at 50% 40%, #2C8C8F 0%, var(--teal) 55%, var(--teal-d) 100%);
+                 padding: 5px 22px 8px; }
+  .scr .screen::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+                        background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.22) 0 2px, transparent 2px 5px); }
+  .scr .glare { position: absolute; left: -40%; top: 0; width: 30%; height: 100%; pointer-events: none;
+                background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28), transparent); }
+  .scr .tx { position: relative; font-size: 48px; line-height: 1.12; white-space: nowrap; color: var(--cream);
+             text-shadow: -2px 0 rgba(255, 77, 109, 0.75), 2px 0 rgba(63, 208, 212, 0.75); }
+  .scr .tx .w { display: inline-block; white-space: nowrap; }
+  .scr .tx .key { color: var(--orange-l); }
+
+  /* on-screen-display sign: dark tape pill, VT323 text, orange glyph */
+  .osd { position: absolute; left: 0; top: 0; opacity: 0; display: flex; align-items: center; gap: 12px;
+         padding: 6px 22px 8px 16px; background: rgba(14, 59, 64, 0.88); border: 3px solid var(--cream);
+         border-radius: 12px; white-space: nowrap; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.35); }
+  .osd .g { font-family: "VT323", monospace; font-size: 44px; line-height: 1; color: var(--orange); }
+  .osd .tx { font-family: "VT323", monospace; font-size: 50px; line-height: 1; color: var(--cream); letter-spacing: 1px;
+             text-shadow: -2px 0 rgba(255, 77, 109, 0.6), 2px 0 rgba(63, 208, 212, 0.6); }
+  .osd .tx b { color: var(--orange-l); font-weight: 400; }
+  .osd .tx .c { display: inline-block; }
+
+  /* captions: cream bar with faint scanlines; the spoken word turns orange with an RGB split */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 14px; align-items: baseline;
+         padding: 10px 28px 14px; font-size: 50px; line-height: 1.12; white-space: nowrap; overflow: hidden;
+         background: var(--cream); border: 4px solid var(--ink); border-radius: 16px; box-shadow: 0 7px 0 rgba(0, 0, 0, 0.32); }
+  .cap::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+                background: repeating-linear-gradient(180deg, rgba(28, 43, 45, 0.06) 0 2px, transparent 2px 5px); }
+  .cap .word { position: relative; display: inline-block; z-index: 1; }
+  .cap .word.key { color: var(--teal); }
+
+  /* tape-counter progress + REC chrome */
+  #prog { position: absolute; height: 10px; border-radius: 5px; background: rgba(246, 235, 212, 0.75); border: 2px solid var(--ink); }
+  #prog .ln { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 4px; transform-origin: 0 50%; background: var(--orange); }
+  #prog .rd { position: absolute; top: -12px; width: 0; height: 0; border-top: 15px solid transparent; border-bottom: 15px solid transparent;
+              border-left: 22px solid var(--red); filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.4)); }
+  #rec { position: absolute; display: flex; align-items: center; gap: 10px; font-family: "VT323", monospace; font-size: 40px;
+         line-height: 1; color: var(--cream); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.6), -2px 0 rgba(255, 77, 109, 0.5), 2px 0 rgba(63, 208, 212, 0.5); }
+  #rec .dot { width: 22px; height: 22px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px rgba(230, 57, 70, 0.9); }
+
+  /* channel switch: noise bars in the left margin + a big channel number */
+  .bar { position: absolute; height: 10px; opacity: 0; }
+  .chn { position: absolute; left: 0; top: 0; opacity: 0; font-family: "VT323", monospace; font-size: 84px; line-height: 1;
+         color: #9BFF8A; text-shadow: 0 0 10px rgba(155, 255, 138, 0.8), 0 3px 0 rgba(0, 0, 0, 0.6); white-space: nowrap; }
+
+  /* end card: cassette label + orange CTA pill */
+  .cas { position: absolute; left: 0; top: 0; opacity: 0; }
+  .cas .lab { position: relative; border: 6px solid var(--ink); border-radius: 22px; background: var(--cream); overflow: hidden;
+              box-shadow: 0 10px 0 rgba(0, 0, 0, 0.35); padding: 0 0 16px; }
+  .cas .stripes { height: 26px; background: linear-gradient(180deg, var(--orange) 0 33%, var(--red) 33% 66%, var(--teal) 66% 100%); }
+  .cas .top { padding: 14px 34px 6px; text-align: center; white-space: nowrap; }
+  .cas .t { font-size: 70px; line-height: 1.05; color: var(--ink); }
+  .cas .s { margin-top: 4px; font-family: "VT323", monospace; font-size: 40px; color: var(--teal); }
+  .cas .row { display: flex; gap: 12px; justify-content: center; padding: 8px 20px 0; }
+  .cas .chip { padding: 4px 18px 6px; border: 3px solid var(--ink); border-radius: 999px; font-size: 30px; font-weight: 700;
+               white-space: nowrap; background: #fff; }
+  .cas .chip:nth-child(1) { background: var(--orange-l); } .cas .chip:nth-child(2) { background: #CDEFF0; } .cas .chip:nth-child(3) { background: #FFD1D8; }
+  .cas .reels { position: absolute; right: 14px; top: 1px; display: flex; gap: 6px; }
+  .cas .reel { width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--ink); background-color: var(--cream); background-image:
+               repeating-conic-gradient(var(--ink) 0 20deg, transparent 20deg 60deg); }
+  .cta { position: absolute; left: 0; top: 0; opacity: 0; display: flex; align-items: center; gap: 10px; padding: 10px 34px 14px;
+         background: var(--orange); border: 5px solid var(--ink); border-radius: 999px; white-space: nowrap;
+         box-shadow: 0 7px 0 rgba(0, 0, 0, 0.35); }
+  .cta .tx { font-size: 42px; color: var(--ink); }
+  .cta .tx b { color: #FFF3D6; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.45); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="18.500" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="18.500" muted playsinline></video>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 40;
+  const KO = E.keep_out;                                  // centre keep-out box [x0, y0, x1, y1]
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+  // deterministic jitter so every render is identical
+  let seed = 23;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  // Every graphic gets the union of her head boxes over its time window (px, from edit.py). place() scans the
+  // safe area for the spot closest to the preferred position whose box keeps MARGIN px clear of her head, stays
+  // out of the centre keep-out box, steers off the cat's printed face, and never collides with a caption or label
+  // on screen at the time.
+  const MARGIN = 44;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const faces = (o.faces || []).map(p => [p[0] - 70, p[1] - 70, p[0] + 70, p[1] + 70]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    if (!o.isCaption && E.rec) avoid.push([E.rec.rect[0] - 10, E.rec.rect[1] - 10, E.rec.rect[2] + 10, E.rec.rect[3] + 10]);
+    const x0 = S.l, x1 = Math.max(S.l, S.r - w), y0 = S.t + 24, y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 4) {
+      for (let x = x0; x <= x1; x += 6) {
+        const r = [x, y, x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        if (!o.isCaption) { const k = o.koTrim ? [KO[0], KO[1], KO[2], KO[3] - o.koTrim] : KO;
+                            const a = ovl(r, k); if (a > 0) c += 1e7 + a * 10; }
+        for (const fb of faces) { const a = ovl(r, fb); if (a > 0) c += 2e5 + a * 3; }
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+
+  // ------------------------------------------------------------ captions
+  function caption(C) {
+    const cap = el("div", "cap");
+    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
+    let fs = 50;
+    while (cap.offsetWidth > MAXW && fs > 36) { fs -= 2; cap.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+    cap.style.left = p.x + "px";
+    placed.push({ t0: C.t0 - 0.05, t1: C.t1 + 0.05, r: [p.x - 4, p.y - 4, p.x + cw + 4, p.y + ch + 10] });
+    C.placed = { x: p.x, y: p.y, w: cw, h: ch, clear: p.clear };
+    // snaps on like a teletext line: a quick vertical squash in
+    tl.fromTo(cap, { opacity: 0, y: p.y, scaleY: 0.1 }, { opacity: 1, y: p.y, scaleY: 1, duration: 0.12, ease: "power3.out" }, C.t0);
+    C.words.forEach((w, i) => {
+      const s = spans[i];
+      const base = w.key ? "#1E6F73" : "#1C2B2D";
+      tl.set(s, { color: "#E8711A", textShadow: "-2px 0 rgba(255,77,109,0.7), 2px 0 rgba(63,208,212,0.7)" }, w.s);
+      tl.fromTo(s, { y: -4 }, { y: 0, duration: 0.12, ease: "power2.out" }, w.s);
+      const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
+      tl.set(s, { color: base, textShadow: "none" }, off);
+    });
+    tl.to(cap, { opacity: 0, scaleY: 0.1, duration: 0.1 }, C.t1 - 0.1);
+  }
+
+  // ------------------------------------------------------------ label text: <b>..</b> runs become coloured key words
+  function words(html, parent, cls) {
+    const ws = html.split(/\s+/).filter(Boolean), groups = [];
+    let cur = null;
+    for (const w of ws) {
+      if (cur) { cur += " " + w; if (w.includes("</b>")) { groups.push(cur); cur = null; } }
+      else if (w.includes("<b>") && !w.includes("</b>")) cur = w;
+      else groups.push(w);
+    }
+    if (cur) groups.push(cur);
+    return groups.map((g, i) => {
+      const lit = g.includes("<b>");
+      const txt = g.replace(/<\/?b>/g, "");
+      const sp = el("span", "w" + (lit && cls ? " " + cls : ""), parent, txt);
+      if (i < groups.length - 1) parent.appendChild(document.createTextNode(" "));
+      return sp;
+    });
+  }
+
+  // ------------------------------------------------------------ CRT screen tag
+  // Sizes are tried in order; among the spots that keep clear of her face, the centre and the captions, the one
+  // closest to the top band wins (bigger text breaks ties).
+  function screenTag(L) {
+    const root = el("div", "scr");
+    const bez = el("div", "bez", root);
+    el("div", "badge", bez, L.ch || "01");
+    const scr = el("div", "screen", bez);
+    const tx = el("div", "tx", scr);
+    const ws = words(L.html, tx, "key");
+    const glare = el("div", "glare", scr);
+    const configs = [{ fs: 52, wrap: 0 }, { fs: 48, wrap: 0 }, { fs: 46, wrap: 0 }, { fs: 46, wrap: 320 }, { fs: 42, wrap: 0 },
+                     { fs: 42, wrap: 290 }, { fs: 38, wrap: 0 }, { fs: 38, wrap: 250 }, { fs: 34, wrap: 0 }];
+    let pick = null;
+    for (const cf of configs) {
+      tx.style.fontSize = cf.fs + "px";
+      tx.style.whiteSpace = cf.wrap ? "normal" : "nowrap";
+      tx.style.maxWidth = cf.wrap ? cf.wrap + "px" : "none";
+      tx.style.width = cf.wrap ? "max-content" : "";
+      const w = bez.offsetWidth, h = bez.offsetHeight;
+      if (w > MAXW) continue;
+      // tags may use the bottom 60px of the centre box, just above the captions, when her head fills the top band
+      const p = place(w + 12, h + 14, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: CX, py: L.py, wy: 1, wx: 0.5, koTrim: 60 });
+      const score = p.c + (52 - cf.fs) * 10 + (cf.wrap ? 30 : 0);
+      if (!pick || (p.clear && !pick.p.clear) || (p.clear === pick.p.clear && score < pick.score)) pick = { cf, w, h, p, score };
+    }
+    tx.style.fontSize = pick.cf.fs + "px";
+    tx.style.whiteSpace = pick.cf.wrap ? "normal" : "nowrap";
+    tx.style.maxWidth = pick.cf.wrap ? pick.cf.wrap + "px" : "none";
+    tx.style.width = pick.cf.wrap ? "max-content" : "";
+    const { w, h, p } = pick;
+    const x = p.x + 4, y = p.y + 2;
+    placed.push({ t0: L.t0, t1: L.t1, r: [p.x, p.y, p.x + w + 12, p.y + h + 14] });
+    L.placed = { x, y, w, h, clear: p.clear, fs: pick.cf.fs, wrap: pick.cf.wrap };
+    root.style.left = x + "px"; root.style.top = y + "px";
+    // old TV switching on: a bright line opens to the full screen, a short flicker, then the words type in
+    tl.set(root, { opacity: 0 }, 0);
+    tl.fromTo(root, { opacity: 1, scaleY: 0.03, scaleX: 1.08, filter: "brightness(2.2)", transformOrigin: "50% 50%" },
+                    { scaleY: 1, scaleX: 1, filter: "brightness(1)", duration: 0.2, ease: "power3.out" }, L.t0);
+    tl.to(root, { opacity: 0.55, duration: 0.03 }, L.t0 + 0.22);
+    tl.to(root, { opacity: 1, duration: 0.03 }, L.t0 + 0.27);
+    tl.fromTo(ws, { opacity: 0, x: -6 }, { opacity: 1, x: 0, duration: 0.08, stagger: 0.07, ease: "steps(2)" }, L.t0 + 0.12);
+    tl.fromTo(glare, { left: "-40%" }, { left: "130%", duration: 0.7, ease: "power1.inOut" }, L.t0 + 0.35);
+    // switch off: collapse to a line, then to a dot
+    tl.to(root, { scaleY: 0.03, filter: "brightness(2)", duration: 0.1, ease: "power2.in" }, L.t1 - 0.18);
+    tl.to(root, { scaleX: 0, opacity: 0, duration: 0.08, ease: "power2.in" }, L.t1 - 0.08);
+  }
+
+  // ------------------------------------------------------------ OSD sign (VT323, types in letter by letter)
+  function osd(L) {
+    const box = el("div", "osd");
+    el("span", "g", box, L.ch || "▶");
+    const tx = el("div", "tx", box);
+    // wrap each character so it can type in
+    const tmp = document.createElement("div"); tmp.innerHTML = L.html;
+    const chars = [];
+    (function walk(node, parent) {
+      node.childNodes.forEach(n => {
+        if (n.nodeType === 3) {
+          for (const ch of Array.from(n.textContent)) { const c = el("span", "c", parent, ch === " " ? "&nbsp;" : ch); chars.push(c); }
+        } else { const b = el(n.tagName.toLowerCase(), "", parent); walk(n, b); }
+      });
+    })(tmp, tx);
+    const configs = [{ fs: 50 }, { fs: 46 }, { fs: 42 }, { fs: 38 }];
+    let pick = null;
+    for (const cf of configs) {
+      tx.style.fontSize = cf.fs + "px";
+      const w = box.offsetWidth, h = box.offsetHeight;
+      if (w > MAXW) continue;
+      // small signs may use the bottom 50px of the centre box, just above the captions (as in the kusyen series)
+      const p = place(w + 12, h + 14, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: CX, py: L.py, wy: 1, wx: 0.4, koTrim: 50 });
+      const score = p.c + (50 - cf.fs) * 12;
+      if (!pick || (p.clear && !pick.p.clear) || (p.clear === pick.p.clear && score < pick.score)) pick = { cf, w, h, p, score };
+    }
+    tx.style.fontSize = pick.cf.fs + "px";
+    const { w, h, p } = pick;
+    const x = p.x + 6, y = p.y + 4;
+    placed.push({ t0: L.t0, t1: L.t1, r: [x - 6, y - 4, x + w + 6, y + h + 10] });
+    L.placed = { x, y, w, h, clear: p.clear, fs: pick.cf.fs };
+    box.style.left = x + "px"; box.style.top = y + "px";
+    tl.set(box, { opacity: 0 }, 0);
+    tl.fromTo(box, { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.12, ease: "steps(3)", transformOrigin: "0% 50%" }, L.t0);
+    tl.fromTo(chars, { opacity: 0 }, { opacity: 1, duration: 0.01, stagger: Math.min(0.035, 0.6 / chars.length) }, L.t0 + 0.08);
+    // blink out like an OSD timing out
+    tl.to(box, { opacity: 0, duration: 0.01 }, L.t1 - 0.16);
+    tl.to(box, { opacity: 1, duration: 0.01 }, L.t1 - 0.1);
+    tl.to(box, { opacity: 0, duration: 0.01 }, L.t1 - 0.04);
+  }
+
+  // ------------------------------------------------------------ channel switch: left-margin noise bars + channel number
+  const BARS = ["#FF4D6D", "#3FD0D4", "#F6EBD4", "#F28C28", "#9BFF8A"];
+  function turn(T) {
+    for (let i = 0; i < 7; i++) {
+      const b = el("div", "bar");
+      const y = S.t + 40 + rnd() * 520, wd = 40 + rnd() * 100;
+      b.style.left = "0px"; b.style.top = y + "px"; b.style.width = wd + "px"; b.style.height = (6 + rnd() * 10) + "px";
+      b.style.background = BARS[i % BARS.length];
+      const at = T.t - 0.06 + rnd() * 0.18;
+      tl.fromTo(b, { opacity: 0, x: -wd }, { opacity: 0.9, x: 0, duration: 0.06, ease: "none" }, at);
+      tl.to(b, { x: 20 + rnd() * 40, opacity: 0, duration: 0.12, ease: "none" }, at + 0.08);
+    }
+    // the channel number sits in a free top corner (never on her face, never in the centre)
+    const c = el("div", "chn", fx, "CH " + T.ch);
+    const w = c.offsetWidth, h = c.offsetHeight;
+    const p = place(w + 10, h + 10, { t0: T.t - 0.05, t1: T.t + 0.7, heads: T.heads, px: S.l + w / 2, py: S.t + 120, wy: 1, wx: 0.3 });
+    c.style.left = p.x + "px"; c.style.top = p.y + "px";
+    tl.set(c, { opacity: 0 }, 0);
+    tl.to(c, { opacity: 1, duration: 0.01 }, T.t - 0.04);
+    tl.to(c, { opacity: 0.3, duration: 0.01 }, T.t + 0.06);
+    tl.to(c, { opacity: 1, duration: 0.01 }, T.t + 0.1);
+    tl.to(c, { opacity: 0, duration: 0.15 }, T.t + 0.55);
+  }
+
+  // ------------------------------------------------------------ progress + REC chrome
+  function chrome() {
+    const v = el("div", "", fx);
+    v.id = "prog";
+    v.style.left = S.l + "px"; v.style.top = (S.t + 6) + "px"; v.style.width = (S.r - S.l - 30) + "px";
+    const ln = el("div", "ln", v);
+    const rd = el("div", "rd", v);
+    tl.fromTo(ln, { scaleX: 0 }, { scaleX: 1, duration: E.total, ease: "none" }, 0);
+    tl.fromTo(rd, { x: -11 }, { x: S.r - S.l - 30 - 11, duration: E.total, ease: "none" }, 0);
+    for (const [a, b] of (E.prog_hidden || [])) {        // her hood reaches the top edge: the line steps aside
+      tl.to(v, { opacity: 0, duration: 0.1 }, Math.max(0, a - 0.1));
+      tl.to(v, { opacity: 1, duration: 0.1 }, b);
+    }
+    // REC dot + running timecode (SP 0:00:00), hidden while her head is near the corner
+    const R = E.rec;
+    const rec = el("div", "", fx);
+    rec.id = "rec";
+    const dot = el("div", "dot", rec);
+    el("span", "", rec, "REC");
+    const tc = el("span", "", rec, "0:00:00");
+    rec.style.left = (R.rect[0] + 4) + "px"; rec.style.top = (R.rect[1] + 4) + "px";
+    const clock = { v: 0 };
+    const fmt = s => { s = Math.floor(s); return "0:" + String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+    tl.to(clock, { v: E.total, duration: E.total, ease: "none", onUpdate: () => { tc.textContent = fmt(clock.v); } }, 0);
+    tl.to(dot, { opacity: 0.15, duration: 0.01, repeat: Math.floor(E.total / 0.5), yoyo: true, repeatDelay: 0.49 }, 0);
+    tl.set(rec, { opacity: 1 }, 0);
+    for (const [a, b] of R.hidden) {
+      tl.to(rec, { opacity: 0, duration: 0.08 }, Math.max(0, a - 0.08));
+      if (b < E.end.t0) tl.to(rec, { opacity: 1, duration: 0.08 }, b);
+    }
+    tl.to(rec, { opacity: 0, duration: 0.1 }, E.end.t0);
+  }
+
+  // ------------------------------------------------------------ end card: cassette label + orange CTA pill
+  function endcard(N) {
+    const b = el("div", "cas");
+    const lab = el("div", "lab", b);
+    el("div", "stripes", lab);
+    const top = el("div", "top", lab);
+    const t = el("div", "t", top, N.title);
+    const s = el("div", "s", top, N.sub);
+    const row = el("div", "row", lab);
+    const chips = N.chips.map(c => el("div", "chip", row, c));
+    const reels = el("div", "reels", lab);
+    const r1 = el("div", "reel", reels), r2 = el("div", "reel", reels);
+    let fs = 70;
+    while (lab.offsetWidth > MAXW - 20 && fs > 46) { fs -= 4; t.style.fontSize = fs + "px"; }
+    // the end card may sit over the lower part of the centre box (brief: compact, low or top, at the very end)
+    const endOpts = () => ({ t0: N.t0, t1: N.t1, heads: N.heads, faces: N.faces, px: CX, py: S.t + 160, wy: 1, wx: 0.5, koTrim: 330 });
+    let p = place(lab.offsetWidth + 24, lab.offsetHeight + 28, endOpts());
+    while (!p.clear && fs > 54) {
+      fs -= 4; t.style.fontSize = fs + "px"; s.style.fontSize = Math.max(28, Math.round(fs * 0.55)) + "px";
+      chips.forEach(c => (c.style.fontSize = Math.max(24, Math.round(fs * 0.42)) + "px"));
+      p = place(lab.offsetWidth + 24, lab.offsetHeight + 28, endOpts());
+    }
+    const bw = lab.offsetWidth, bh = lab.offsetHeight;
+    const bx = p.x + 12, by = p.y + 12;
+    b.style.left = bx + "px"; b.style.top = by + "px";
+    placed.push({ t0: N.t0, t1: N.t1, r: [p.x, p.y, p.x + bw + 24, p.y + bh + 28] });
+    const c = el("div", "cta");
+    const ctx = el("div", "tx", c);
+    ctx.innerHTML = N.cta.replace("beg kuning", "<b>beg kuning</b>");
+    const cw = c.offsetWidth, ch = c.offsetHeight;
+    const pc = place(cw, ch + 8, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: S.b - ch / 2 - 10, wy: 1, wx: 0.3 });
+    c.style.left = pc.x + "px"; c.style.top = pc.y + "px";
+    N.placed = { cas: { x: bx, y: by, w: bw, h: bh, clear: p.clear }, cta: { x: pc.x, y: pc.y, w: cw, h: ch, clear: pc.clear } };
+    tl.set(b, { opacity: 0 }, 0);
+    tl.fromTo(b, { opacity: 1, scaleY: 0.03, scaleX: 1.1, filter: "brightness(2)", transformOrigin: "50% 50%" },
+                 { scaleY: 1, scaleX: 1, filter: "brightness(1)", duration: 0.25, ease: "power3.out" }, N.t0 + 0.02);
+    tl.fromTo(chips, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.1, stagger: 0.08, ease: "steps(2)" }, N.t0 + 0.3);
+    tl.to([r1, r2], { rotation: 360 * 3, duration: N.t1 - N.t0, ease: "none" }, N.t0);
+    tl.set(c, { opacity: 0 }, 0);
+    tl.fromTo(c, { opacity: 0, scaleX: 0.2 }, { opacity: 1, scaleX: 1, duration: 0.14, ease: "steps(3)", transformOrigin: "50% 50%" }, N.t0 + 0.55);
+    tl.to(c, { scale: 1.05, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut", transformOrigin: "50% 50%" }, N.t0 + 0.9);
+  }
+
+  function build() {
+    chrome();
+    E.captions.forEach(caption);                 // captions first: labels then steer around them
+    E.labels.forEach(L => (L.style === "osd" ? osd(L) : screenTag(L)));
+    endcard(E.end);
+    E.turns.forEach(turn);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed), end: E.end.placed };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('400 46px "VT323"'), document.fonts.load('700 50px "Fredoka"'),
+               document.fonts.load('600 32px "Fredoka"')]).then(build);
+})();
+</script>
+</body>
+</html>
