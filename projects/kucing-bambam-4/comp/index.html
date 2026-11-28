@@ -91,8 +91,8 @@
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="28.000" data-width="1080" data-height="1920">
-  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="28.000" muted playsinline></video>
+<div id="root" data-composition-id="main" data-start="0" data-duration="26.940" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="26.940" muted playsinline></video>
   <div id="fx"></div>
 </div>
 <script>
@@ -188,7 +188,7 @@
     const cw = cap.offsetWidth, ch = cap.offsetHeight;
     const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
     cap.style.left = p.x + "px";
-    placed.push({ t0: C.t0 - 0.05, t1: C.t1 + 0.05, r: [p.x - 6, p.y - 6, p.x + cw + 6, p.y + ch + 12] });
+    placed.push({ t0: C.t0 - 0.05, t1: C.t1 + 0.05, r: [p.x - 4, p.y - 4, p.x + cw + 4, p.y + ch + 10] });
     C.placed = { x: p.x, y: p.y, w: cw, h: ch, clear: p.clear };
     tl.fromTo(cap, { opacity: 0, y: p.y + 16, scaleX: 1.08, scaleY: 0.86 },
                    { opacity: 1, y: p.y, scaleX: 1, scaleY: 1, duration: 0.3, ease: "back.out(2.2)" }, C.t0);
@@ -234,7 +234,7 @@
     const emo = el("span", "emo", cell, L.emoji || "🍙");
     const tx = el("div", "tx", box);
     const ws = words(L.html, tx, "key");
-    const configs = [{ fs: 48, wrap: 0 }, { fs: 46, wrap: 330 }, { fs: 44, wrap: 0 }, { fs: 42, wrap: 300 }, { fs: 40, wrap: 0 },
+    const configs = [{ fs: 50, wrap: 0 }, { fs: 48, wrap: 0 }, { fs: 46, wrap: 330 }, { fs: 44, wrap: 0 }, { fs: 42, wrap: 300 }, { fs: 40, wrap: 0 },
                      { fs: 40, wrap: 260 }, { fs: 38, wrap: 240 }, { fs: 36, wrap: 0 }, { fs: 36, wrap: 220 }, { fs: 34, wrap: 200 },
                      { fs: 32, wrap: 0 }, { fs: 32, wrap: 180 }];
     let pick = null;
@@ -247,8 +247,8 @@
       const w = box.offsetWidth, h = box.offsetHeight;
       if (w > MAXW) continue;
       // tags may use the bottom 60px of the centre box, just above the captions, when her head fills the top band
-      const p = place(w + 36, h + 40, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: CX, py: L.py, wy: 1, wx: 0.5, koTrim: 60 });
-      const score = p.c + (48 - cf.fs) * 10 + (cf.wrap ? 30 : 0);
+      const p = place(w + 16, h + 18, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: CX, py: L.py, wy: 1, wx: 0.5, koTrim: 60 });
+      const score = p.c + (50 - cf.fs) * 10 + (cf.wrap ? 30 : 0);
       const cand = { cf, w, h, p, score };
       if (!pick || (p.clear && !pick.p.clear) || (p.clear === pick.p.clear && score < pick.score)) pick = cand;
     }
@@ -258,13 +258,13 @@
     tx.style.maxWidth = pick.cf.wrap ? pick.cf.wrap + "px" : "none";
     tx.style.width = pick.cf.wrap ? "max-content" : "";
     const { w, h, p } = pick;
-    const x = p.x + 8, y = p.y + 22;          // room for the doodle on the top-right corner and the shadow
-    placed.push({ t0: L.t0, t1: L.t1, r: [p.x, p.y, p.x + w + 36, p.y + h + 40] });
+    const x = p.x + 6, y = p.y + 4;           // room for the tilt and the hard shadow under the box
+    placed.push({ t0: L.t0, t1: L.t1, r: [p.x, p.y, p.x + w + 16, p.y + h + 18] });
     L.placed = { x, y, w, h, clear: p.clear, fs: pick.cf.fs, wrap: pick.cf.wrap };
     root.style.left = x + "px"; root.style.top = y + "px";
     // doodle pops on the top-right corner (inside the placed box, so never on her face or in the centre)
     const dd = el("div", "doodle", root);
-    dd.style.left = (w - 30) + "px"; dd.style.top = "-26px";
+    dd.style.left = (w - 34) + "px"; dd.style.top = (h / 2 - 50) + "px";
     DOODLES[idx % 3](dd, 58);
     const rot = j(2.2);
     // squishy bento landing: drops in squashed, overshoots, settles; the emoji bounces, the words pop in
@@ -354,16 +354,18 @@
     const chips = N.chips.map((c, i) => el("div", "chip " + tones[i % 3], row, c));
     let fs = 78;
     while (lid.offsetWidth > MAXW - 20 && fs > 50) { fs -= 4; t.style.fontSize = fs + "px"; }
-    let p = place(lid.offsetWidth + 40, lid.offsetHeight + 50, { t0: N.t0, t1: N.t1, heads: N.heads, faces: N.faces, px: CX, py: S.t + 160, wy: 1, wx: 0.5 });
-    while (!p.clear && fs > 50) {
-      fs -= 6; t.style.fontSize = fs + "px"; s.style.fontSize = Math.round(fs * 0.42) + "px";
-      chips.forEach(c => (c.style.fontSize = Math.round(fs * 0.38) + "px"));
-      p = place(lid.offsetWidth + 40, lid.offsetHeight + 50, { t0: N.t0, t1: N.t1, heads: N.heads, faces: N.faces, px: CX, py: S.t + 160, wy: 1, wx: 0.5 });
+    // the end card may sit over the lower part of the centre box (brief: compact, low or top, at the very end)
+    const endOpts = () => ({ t0: N.t0, t1: N.t1, heads: N.heads, faces: N.faces, px: CX, py: S.t + 160, wy: 1, wx: 0.5, koTrim: 330 });
+    let p = place(lid.offsetWidth + 24, lid.offsetHeight + 28, endOpts());
+    while (!p.clear && fs > 62) {
+      fs -= 4; t.style.fontSize = fs + "px"; s.style.fontSize = Math.max(26, Math.round(fs * 0.42)) + "px";
+      chips.forEach(c => (c.style.fontSize = Math.max(26, Math.round(fs * 0.38)) + "px"));
+      p = place(lid.offsetWidth + 24, lid.offsetHeight + 28, endOpts());
     }
     const bw = lid.offsetWidth, bh = lid.offsetHeight;
-    const bx = p.x + 20, by = p.y + 20;
+    const bx = p.x + 12, by = p.y + 12;
     b.style.left = bx + "px"; b.style.top = by + "px";
-    placed.push({ t0: N.t0, t1: N.t1, r: [p.x, p.y, p.x + bw + 40, p.y + bh + 50] });
+    placed.push({ t0: N.t0, t1: N.t1, r: [p.x, p.y, p.x + bw + 24, p.y + bh + 28] });
     // doodles sitting on the lid corners
     const d1 = el("div", "doodle", b); d1.style.left = "-26px"; d1.style.top = "-30px"; onigiri(d1, 64);
     const d2 = el("div", "doodle", b); d2.style.left = (bw - 34) + "px"; d2.style.top = "-28px"; sakura(d2, 60);

@@ -41,7 +41,7 @@ SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
 # hugs it in a character hoodie (never named) the whole time; 37-43 close-ups of the cat's face. Her face is covered
 # by the niqab, so J-cuts never show a lip mismatch. Cut: the "Ah," after the hook (3.18-3.54), "Korang belilah buat
 # hadiah untuk anak korang, comel macam ni. Kan?" (6.78-11.66, the gift line: this take's angle is the bedroom and
-# its many uses), a hesitation + "apa tu" inside the surprise line (13.74-14.76, 15.48-16.46), "sandar-sandar"
+# its many uses), a hesitation + "apa tu" inside the surprise line (13.74-14.76, 15.48-16.32), "sandar-sandar"
 # (24.28-25.68, unclear), the price line (35.10-39.48 "Harga tengok promo. Saya tak sangka harga dia ... murah macam
 # ni."), the closing "okey?" and pauses.
 # v: list of (src_in, src_out, speed, zoom); a: 'same' (follow v at 1x), None (silence) or list of (src_in, src_out)
@@ -51,7 +51,7 @@ BLOCKS = [
     # "Lepas tu anak pula minat meow-meow kucing macam ni."
     dict(name="minat", a="same", v=[(3.54, 6.78, 1, 1.0)]),
     # "Gebu macam ni, mami-mami | mesti buat | surprise lah. | Dekat birthday anak ke kan."
-    dict(name="surprise", a="same", v=[(11.66, 13.74, 1, 1.0), (14.76, 15.48, 1, 1.06), (16.46, 17.42, 1, 1.0),
+    dict(name="surprise", a="same", v=[(11.66, 13.74, 1, 1.0), (14.76, 15.48, 1, 1.06), (16.32, 17.42, 1, 1.0),
                                        (17.52, 19.05, 1, 1.06)]),
     # "Comel lembut macam ni, buat bantal tidur, | bantal peluk, alas belakang."
     dict(name="guna", a="same", v=[(19.32, 22.04, 1, 1.0), (22.04, 24.28, 1, 1.05)]),
@@ -82,7 +82,7 @@ OVERRIDE = {
              ("ni.", 5.96, 6.66)),
     11.66: _w(("Gebu", 11.70, 11.98), ("macam", 11.98, 12.26), ("ni,", 12.26, 12.70), ("mami-mami", 12.96, 13.72)),
     14.76: _w(("mesti", 14.80, 15.18), ("buat", 15.18, 15.46)),
-    16.46: _w(("surprise", 16.49, 16.86), ("lah.", 16.86, 17.38)),
+    16.32: _w(("surprise", 16.33, 16.86), ("lah.", 16.86, 17.38)),
     17.52: _w(("Dekat", 17.62, 18.00), ("birthday", 18.00, 18.36), ("anak", 18.36, 18.76), ("ke", 18.76, 18.92),
               ("kan.", 18.92, 19.02)),
     19.32: _w(("Comel", 19.38, 19.84), ("lembut", 19.84, 20.06), ("macam", 20.06, 20.30), ("ni,", 20.30, 20.44),
@@ -298,7 +298,7 @@ def graphics():
     lab(tl(4.50) - 0.06, tl(6.66), "Minat <b>kucing</b>", style="sign", emoji="🐱", tone="mint", sound="pop", vol=0.24)
     turn("surprise")
     # "... mami-mami mesti buat surprise lah. Dekat birthday anak ke kan."
-    lab(tl(16.49) - 0.06, tl(19.02), "<b>Surprise</b> birthday", emoji="🎂", tone="sakura")
+    lab(tl(16.33) - 0.06, tl(19.02), "<b>Surprise</b> birthday", emoji="🎂", tone="sakura")
     turn("guna")
     # "Comel lembut macam ni, buat bantal tidur, bantal peluk, alas belakang."
     lab(tl(20.96) - 0.08, tl(24.26), "Bantal <b>tidur</b> + <b>peluk</b>", emoji="😴", tone="mint")
