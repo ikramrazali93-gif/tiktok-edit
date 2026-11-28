@@ -4,7 +4,7 @@ Hook: her own rhythmic list "Gebu macam ni, tinggi macam ni, lebar macam ni, flu
 "me-time" buddy for lazy nights (movie / drama night, leaning back on the bed with the phone, hugging to sleep).
 The graphics layer is a HyperFrames (HTML + GSAP) composition: CRT "screen" tags (cream bezel, rounded teal screen
 with scanlines, cream text with a slight red/cyan RGB split, orange channel-number badge) that switch on like an
-old TV, small VT323 on-screen-display signs, a REC dot + running timecode in the top-left corner (hidden whenever
+old TV, small VT323 on-screen-display signs, a REC dot + running timecode in the top-right corner (hidden whenever
 her head is there), cream caption bar where the spoken word turns orange, a tape-counter progress line, quick
 edge-only "channel switch" glitches for section changes, and a compact cassette-label end card.
 User rules: never cover her face; keep the CENTRE of the frame (x 160-920, y 480-1340) free of text and animation;
@@ -50,7 +50,7 @@ BLOCKS = [
     # her opening line, minus the price half: "Tak sangka bantal segebu macam ni, besar macam ni,"
     dict(name="sangka", a="same", v=[(0.02, 3.96, 1, 1.0)]),
     # "Saiz dia 70 ataupun 75cm"
-    dict(name="saiz", a="same", v=[(10.98, 13.42, 1, 1.04)]),
+    dict(name="saiz", a="same", v=[(10.92, 13.42, 1, 1.04)]),
     # "(Ah,) gebu sangat-sangat korang" (the cat pushed up to the lens)
     dict(name="gebu", a="same", v=[(20.33, 21.98, 1, 1.0)]),
     # CTA: "Cepat-cepat tengok dekat bawah, | check out satu."
@@ -75,7 +75,7 @@ OVERRIDE = {
     0.02: _w(("Tak", 0.03, 0.52), ("sangka", 0.52, 1.06), ("bantal", 1.06, 1.66), ("segebu", 1.66, 2.24),
              ("macam", 2.24, 2.66), ("ni,", 2.66, 3.02), ("besar", 3.15, 3.34), ("macam", 3.34, 3.70),
              ("ni.", 3.70, 3.94)),
-    10.98: _w(("Saiz", 11.02, 11.26), ("dia", 11.26, 11.54), ("70", 11.54, 12.16), ("ataupun", 12.16, 12.78),
+    10.92: _w(("Saiz", 11.00, 11.26), ("dia", 11.26, 11.54), ("70", 11.54, 12.16), ("ataupun", 12.16, 12.78),
               ("75cm.", 12.78, 13.40)),
     20.33: _w(("Gebu", 20.44, 20.74), ("sangat-sangat", 20.74, 21.26), ("korang.", 21.26, 21.96)),
     22.52: _w(("Cepat-cepat", 22.55, 23.32), ("tengok", 23.32, 23.74), ("dekat", 23.74, 23.92), ("bawah,", 23.92, 24.46)),
