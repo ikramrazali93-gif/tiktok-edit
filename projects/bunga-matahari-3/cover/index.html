@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1536" />
+<!-- Cover 1080x1536 for the sunflower cushions, take 1, "Ladang bunga matahari" look: a cream sun card with a
+     turning sun-ray halo and a sunflower badge in the sky above her head ("sofa nampak kosong?" / "Tanam bunga
+     matahari!"), warm sun-ray bursts in the two top corners, a thin honey frame, petals and leaves at the side edges
+     only, and two petal-edged tags low on her dress. frame.jpg is the master frame at 4.8s (she holds the big 47cm
+     cushion on the left and the small 37cm one on the right); the photo is shown at 1:1 from the top, so the cover
+     shows source y 0-1536. Her face (about x 486-767, y 451-864), the big cushion (x 0-575, y 560-1250) and the
+     small one (x 485-995, y 820-1385) are left clear; key text sits inside the 3:4 crop (y 48-1488).
+     Render: npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap   (see ../EDIT_PLAN.md) -->
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Baloo 2"; src: url("baloo-2-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Nunito"; src: url("nunito-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Nunito"; src: url("nunito-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  :root { --sun: #FFC928; --sun2: #FFD84D; --sun3: #FFE98A; --honey: #F2A007; --honey2: #E08600; --ink: #4A2A12;
+          --leaf3: #3E7A22; --cream: #FFF6DC; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: #FFF6DC; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Nunito", "Noto Color Emoji", sans-serif; color: var(--ink); }
+  svg { display: block; overflow: visible; }
+  #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  /* warm sunlight over the sky (above her head only) */
+  #veil { position: absolute; left: 0; right: 0; top: 0; height: 520px;
+          background: linear-gradient(rgba(255, 224, 120, 0.42), rgba(255, 216, 77, 0.16) 60%, rgba(255, 216, 77, 0)); }
+  .burst { position: absolute; }
+  /* thin honey frame at the very edges */
+  #frame { position: absolute; inset: 14px; border-radius: 30px; border: 6px solid var(--honey);
+           box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.8), inset 0 0 0 3px rgba(255, 255, 255, 0.8); }
+  /* sun card title */
+  #title { position: absolute; left: 0; right: 0; top: 70px; display: flex; justify-content: center; }
+  #title .wrap { position: relative; transform: rotate(-2deg); }
+  #title .corner { position: absolute; left: -40px; top: -40px; width: 80px; height: 80px; }
+  #title .card { position: relative; display: flex; align-items: center; gap: 24px; padding: 20px 46px 22px 20px; border-radius: 40px;
+                 white-space: nowrap; border: 7px solid transparent;
+                 background: linear-gradient(170deg, #FFFBEA, var(--cream) 60%, #FFEFC2) padding-box,
+                             linear-gradient(110deg, var(--sun2), var(--honey) 55%, var(--sun)) border-box;
+                 box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.85), 0 18px 36px rgba(90, 52, 22, 0.42); }
+  #title .eb { flex: none; position: relative; width: 150px; height: 150px; display: grid; place-items: center; font-size: 46px; }
+  #title .eb .rays { position: absolute; left: -28px; top: -28px; width: 206px; height: 206px; }
+  #title .eb .fl { position: absolute; inset: 0; }
+  #title .eb span { position: relative; top: -2px; }
+  #title .kick { font-weight: 900; font-size: 32px; line-height: 1.0; color: var(--leaf3); letter-spacing: 4px; text-transform: uppercase;
+                 margin-bottom: 4px; }
+  #title .ti { font-family: "Baloo 2", sans-serif; font-weight: 800; font-size: 88px; line-height: 0.96; color: var(--ink); padding-top: 6px; }
+  #title .ti b { color: var(--honey2); font-weight: 800; text-shadow: 0 4px 0 rgba(255, 216, 77, 0.6); }
+  /* petal-edged tags on her dress */
+  #tags { position: absolute; left: 0; right: 0; top: 1392px; display: flex; justify-content: center; gap: 34px; }
+  .tag { position: relative; }
+  .tag .pill { position: relative; display: flex; align-items: center; gap: 12px; padding: 6px 30px 6px 6px; white-space: nowrap;
+               border-radius: 999px; font-weight: 900; font-size: 36px; line-height: 1; color: var(--ink);
+               box-shadow: 0 10px 22px rgba(90, 52, 22, 0.4); }
+  .tag.c .pill { background: linear-gradient(170deg, #FFFBEA, var(--cream)); border: 3px solid var(--honey); transform: rotate(-2.5deg); }
+  .tag.y .pill { background: linear-gradient(170deg, var(--sun3), var(--sun2)); border: 3px solid var(--honey2); transform: rotate(2deg); }
+  .tag.c b { color: var(--honey2); }
+  .tag.y b { color: var(--leaf3); }
+  .tag .eb { flex: none; position: relative; width: 58px; height: 58px; display: grid; place-items: center; font-size: 28px; }
+  .tag .eb svg { position: absolute; inset: 0; }
+  .tag .eb span { position: relative; top: -1px; }
+  .tag .tx { padding-bottom: 3px; }
+  .tag .pt { position: absolute; left: -20px; top: -20px; }
+  .deco { position: absolute; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
+  <img id="photo" src="frame.jpg" alt="" />
+  <div id="veil"></div>
+  <div class="burst" id="bl"></div>
+  <div class="burst" id="br"></div>
+  <div id="title"><div class="wrap"><div class="corner" id="corner"></div><div class="card">
+    <div class="eb" id="tbadge"><span>☀️</span></div>
+    <div class="txt"><div class="kick">sofa nampak kosong?</div><div class="ti">Tanam<br><b>bunga matahari!</b></div></div></div></div></div>
+  <div id="tags">
+    <div class="tag c"><div class="pill"><div class="eb"><span>📏</span></div><div class="tx">2 saiz · <b>37 &amp; 47cm</b></div></div></div>
+    <div class="tag y"><div class="pill"><div class="eb"><span>☁️</span></div><div class="tx">Fluffy &amp; <b>velvet</b></div></div></div>
+  </div>
+  <div id="frame"></div>
+</div>
+<script>
+  const root = document.getElementById("root");
+  let gid = 0;
+  const FLOWER = (s, n = 14) => {
+    const id = "fc" + (gid++), R = 24;
+    let p = "";
+    for (let k = 0; k < n; k++) p += `<ellipse cx="0" cy="${-(R + 14)}" rx="8.5" ry="16" fill="#F2A007" transform="rotate(${(k * 360) / n + 180 / n})"/>`;
+    for (let k = 0; k < n; k++) p += `<ellipse cx="0" cy="${-(R + 15)}" rx="8.5" ry="17" fill="#FFC928" stroke="#E39A00" stroke-width="0.8" transform="rotate(${(k * 360) / n})"/>`;
+    let g = "";
+    for (let k = -3; k <= 3; k++) g += `<line x1="${k * R / 3.4 - R}" y1="${-R}" x2="${k * R / 3.4 + R}" y2="${R}"/><line x1="${k * R / 3.4 + R}" y1="${-R}" x2="${k * R / 3.4 - R}" y2="${R}"/>`;
+    return `<svg width="${s}" height="${s}" viewBox="-50 -50 100 100"><defs><clipPath id="${id}"><circle r="${R}"/></clipPath>` +
+           `<radialGradient id="${id}g" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#8A5526"/><stop offset="1" stop-color="#4A2A12"/></radialGradient></defs>` +
+           p + `<circle r="${R + 1.5}" fill="#3B2210"/><circle r="${R}" fill="url(#${id}g)"/>` +
+           `<g clip-path="url(#${id})" stroke="#C99A55" stroke-width="1.6" opacity="0.75">${g}</g></svg>`;
+  };
+  const SEED = s => {
+    const id = "sd" + (gid++);
+    let g = "";
+    for (let k = -3; k <= 3; k++) g += `<line x1="${k * 7 - 20}" y1="-20" x2="${k * 7 + 20}" y2="20"/><line x1="${k * 7 + 20}" y1="-20" x2="${k * 7 - 20}" y2="20"/>`;
+    return `<svg width="${s}" height="${s}" viewBox="-20 -20 40 40"><defs><clipPath id="${id}"><circle r="17"/></clipPath>` +
+           `<radialGradient id="${id}g" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#8A5526"/><stop offset="1" stop-color="#4A2A12"/></radialGradient></defs>` +
+           `<circle r="19.5" fill="#FFC928" stroke="#E39A00" stroke-width="1"/><circle r="17" fill="url(#${id}g)"/>` +
+           `<g clip-path="url(#${id})" stroke="#C99A55" stroke-width="1.2" opacity="0.6">${g}</g></svg>`;
+  };
+  const RAYS = (s, n, a, b, from = 0, to = 360) => {
+    let p = "";
+    const step = (to - from) / n;
+    for (let k = 0; k < n; k++) {
+      const a0 = (from + k * step) * Math.PI / 180, a1 = (from + (k + 0.5) * step) * Math.PI / 180;
+      p += `<path d="M0 0 L${50 * Math.cos(a0)} ${50 * Math.sin(a0)} L${50 * Math.cos(a1)} ${50 * Math.sin(a1)} Z" fill="${k % 2 ? b : a}"/>`;
+    }
+    return `<svg width="${s}" height="${s}" viewBox="-50 -50 100 100">${p}</svg>`;
+  };
+  const PETAL = (s, f, r) => `<svg width="${s * 0.55}" height="${s}" viewBox="-11 -20 22 40" style="transform:rotate(${r}deg)"><path d="M0 -19 C9 -10 10 8 0 19 C-10 8 -9 -10 0 -19 Z" fill="${f}" stroke="#E39A00" stroke-width="1"/><path d="M0 -14 L0 14" stroke="#E39A00" stroke-width="0.9" opacity="0.6"/></svg>`;
+  const LEAF = (s, r) => `<svg width="${s}" height="${s * 0.6}" viewBox="-20 -12 40 24" style="transform:rotate(${r}deg)"><path d="M-19 0 C-10 -12 10 -12 19 0 C10 12 -10 12 -19 0 Z" fill="#7CB342" stroke="#3E7A22" stroke-width="1.2"/><path d="M-17 0 L17 0" stroke="#3E7A22" stroke-width="1.1"/></svg>`;
+  function petalRing(w, h, ca, cb) {
+    const r = h / 2, L = Math.max(0, w - h), per = 2 * L + 2 * Math.PI * r, n = Math.max(10, Math.round(per / 32));
+    let p = "";
+    for (let k = 0; k < n; k++) {
+      let d = (k / n) * per, x, y, nx, ny;
+      if (d < L) { x = r + d; y = 0; nx = 0; ny = -1; }
+      else if ((d -= L) < Math.PI * r) { const a = -Math.PI / 2 + d / r; x = r + L + r * Math.cos(a); y = r + r * Math.sin(a); nx = Math.cos(a); ny = Math.sin(a); }
+      else if ((d -= Math.PI * r) < L) { x = r + L - d; y = h; nx = 0; ny = 1; }
+      else { d -= L; const a = Math.PI / 2 + d / r; x = r + r * Math.cos(a); y = r + r * Math.sin(a); nx = Math.cos(a); ny = Math.sin(a); }
+      p += `<ellipse cx="0" cy="-9" rx="8.5" ry="13.5" fill="${k % 2 ? cb : ca}" stroke="#E39A00" stroke-width="0.8" transform="translate(${(x + nx * 3 + 20).toFixed(1)} ${(y + ny * 3 + 20).toFixed(1)}) rotate(${(Math.atan2(ny, nx) * 180 / Math.PI + 90).toFixed(1)})"/>`;
+    }
+    return `<svg class="pt" width="${w + 40}" height="${h + 40}" viewBox="0 0 ${w + 40} ${h + 40}">${p}</svg>`;
+  }
+  const tb = document.getElementById("tbadge");
+  tb.insertAdjacentHTML("afterbegin", `<div class="rays">${RAYS(206, 20, "rgba(255,201,40,0.6)", "rgba(255,233,138,0.4)")}</div><div class="fl">${FLOWER(150)}</div>`);
+  document.getElementById("corner").innerHTML = RAYS(80, 12, "#FFC928", "#FFE98A");
+  // sun-ray bursts in the two top corners (over the sky, clipped by the frame edges)
+  const bl = document.getElementById("bl"), br = document.getElementById("br");
+  bl.innerHTML = RAYS(440, 22, "rgba(255,201,40,0.7)", "rgba(255,244,200,0.45)", 0, 90); bl.style.left = "-220px"; bl.style.top = "-220px";
+  br.innerHTML = RAYS(440, 22, "rgba(255,201,40,0.7)", "rgba(255,244,200,0.45)", 90, 180); br.style.left = (1080 - 220) + "px"; br.style.top = "-220px";
+  const tagPetals = () => document.querySelectorAll(".tag").forEach((t, i) => {
+    const pill = t.querySelector(".pill");
+    t.querySelector(".eb").insertAdjacentHTML("afterbegin", SEED(58));
+    pill.insertAdjacentHTML("afterbegin", petalRing(pill.offsetWidth, pill.offsetHeight, i ? "#FFC928" : "#FFD84D", i ? "#F2A007" : "#FFC928"));
+  });
+  const put = (x, y, html) => { const d = document.createElement("div"); d.className = "deco"; d.style.left = x + "px"; d.style.top = y + "px";
+                                d.innerHTML = html; root.insertBefore(d, document.getElementById("title")); return d; };
+  // petals and leaves at the side edges only (sky corners, the right margin, the bottom corners)
+  [[40, 420, 40, "#FFC928", 30], [985, 440, 36, "#FFD84D", -25], [1012, 560, 28, "#FFC928", 40], [30, 1430, 34, "#FFD84D", -35],
+   [1015, 1180, 30, "#FFC928", 20], [1002, 1405, 36, "#FFD84D", 50]]
+    .forEach(([x, y, s, f, r]) => put(x, y, PETAL(s, f, r)));
+  [[70, 1480, 34, 20], [985, 1300, 30, -30], [960, 360, 30, 160], [56, 360, 30, -20]].forEach(([x, y, s, r]) => put(x, y, LEAF(s, r)));
+  put(984, 640, FLOWER(56, 12));
+  Promise.all([document.fonts.load('800 88px "Baloo 2"'), document.fonts.load('900 32px "Nunito"')]).then(() => {
+    tagPetals();
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 1 }, 0);
+    window.__timelines["cover"] = tl;
+  });
+</script>
+</body>
+</html>

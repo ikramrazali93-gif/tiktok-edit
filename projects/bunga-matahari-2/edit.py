@@ -56,11 +56,11 @@ BLOCKS = [
     dict(name="hook", a="same", v=[(5.05, 7.45, 1, 1.0), (7.45, 10.32, 1, 1.06)]),
     # "Bagi dekat kawan ofis ke, | bagi dekat adik-adik, kakak korang, adik korang ke. Mesti dia orang happy,"
     dict(name="kawan", a="same", v=[(10.32, 12.55, 1, 1.0), (12.55, 17.12, 1, 1.06)]),
-    # "Letak dalam kereta pun cantik kan? Comel je."
-    dict(name="kereta", a="same", v=[(17.15, 20.05, 1, 1.0)]),
+    # "Letak dalam kereta pun cantik kan? Comel je."  (follows "happy," with no gap: the "Le" starts at 17.14)
+    dict(name="kereta", a="same", v=[(17.12, 20.05, 1, 1.0)]),
     # "Besar macam ni size 47cm, | yang kecil sikit ni size 37cm."  (pause cut)
     dict(name="size", a="same", v=[(20.05, 22.18, 1, 1.0), (22.48, 24.80, 1, 1.06)]),
-    # "Lawa, lawa weh, comel macam ni."  (close-ups of the flowers)
+    # "Lawa, lawa weh, comel gini."  (close-ups of the flowers)
     dict(name="lawa", a="same", v=[(24.85, 28.10, 1, 1.0)]),
     # "Jahitan pun tip-top, | material pun best."
     dict(name="jahitan", a="same", v=[(28.10, 30.20, 1, 1.0), (30.20, 31.45, 1, 1.06)]),
@@ -88,15 +88,18 @@ OVERRIDE = {
              ("macam", 8.36, 8.56), ("ni.", 8.56, 8.92), ("Mesti", 9.12, 9.42), ("mak", 9.42, 9.58),
              ("korang", 9.58, 9.80), ("happy.", 9.80, 10.26)),
     # "letak dalam rata" (Whisper) heard as "letak dalam kereta"
-    17.15: _w(("Letak", 17.20, 17.38), ("dalam", 17.38, 17.56), ("kereta", 17.56, 17.90), ("pun", 17.90, 18.08),
+    17.12: _w(("Letak", 17.14, 17.38), ("dalam", 17.38, 17.56), ("kereta", 17.56, 17.90), ("pun", 17.90, 18.08),
               ("cantik", 18.08, 18.80), ("kan?", 18.80, 19.12), ("Comel", 19.32, 19.74), ("je.", 19.74, 20.00)),
+    # full pass "comel macam ni"; the source re-run with context and the preview both hear "comel gini"
+    24.85: _w(("Lawa,", 24.92, 25.90), ("lawa", 26.00, 26.42), ("weh,", 26.42, 26.86), ("comel", 26.92, 27.34),
+              ("gini.", 27.34, 27.90)),
     # "Macam hitam pun tip top" (Whisper) heard as "Jahitan pun tip-top"
     28.10: _w(("Jahitan", 28.12, 28.90), ("pun", 28.90, 29.18), ("tip-top,", 29.18, 30.14)),
     30.20: _w(("material", 30.28, 30.58), ("pun", 30.58, 30.92), ("best.", 30.92, 31.40)),
     34.36: _w(("Tengok", 34.38, 34.66), ("dekat", 34.66, 35.02), ("bawah", 35.02, 35.38), ("sekarang.", 35.38, 35.56)),
 }
 DROP = []
-BREAK_BEFORE = {6.08, 14.52, 15.92, 23.30, 26.88, 1.84, 2.88}   # forced caption chunk starts (source times)
+BREAK_BEFORE = {6.08, 14.52, 15.92, 23.30, 26.92, 1.84, 2.88}   # forced caption chunk starts (source times)
 KEYWORDS = {"HADIAH", "MAK", "HAPPY", "OFIS", "KERETA", "CANTIK", "47CM", "37CM", "LAWA", "TIP-TOP", "BEST",
             "TERSENYUM", "BAWAH", "BUNGA"}
 

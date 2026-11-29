@@ -1,0 +1,8 @@
+{
+  "name": "bunga-matahari-1-comp",
+  "private": true,
+  "description": "HyperFrames graphics layer for the sunflower cushion TikTok edit (take 1) (rendered by ../edit.py)",
+  "devDependencies": {
+    "hyperframes": "0.8.181"
+  }
+}
