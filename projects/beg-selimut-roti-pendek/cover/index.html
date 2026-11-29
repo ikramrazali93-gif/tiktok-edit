@@ -3,104 +3,89 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1536" />
-<!-- Cover 1080x1536 for kucing bambam, take 5, "Retro TV / VHS" look: the whole cover is an old teal TV set.
-     Top: a cream cassette label with VHS stripes, "Teman me-time" (orange "me-time" with a slight RGB split) and the
-     VT323 line "atas katil • tengok drama • scroll phone". Below: the CRT screen (rounded corners, scanlines, vignette)
-     shows the source frame at 5.3s (her pointing at the cat, both full). On the screen only small OSD text sits in
-     empty corners: "▶ PLAY" top-left (sky/pillar), REC dot + timecode top-right (sky), and two VT323 chips at the
-     lower left on her coat sleeve. Her face is at cover x 230-640, y 345-560 and the cat at x 420-940, y 470-1490,
-     so nothing touches either. Key text is inside the 3:4 crop (y 48-1488).
+<!-- Cover 1080x1536 for the beg selimut roti short teaser, "Kedai roti bakar" look: the photo sits inside a big toast
+     slice (golden crust frame with the rounded loaf top) on a warm toasted background with crumb dots. A cream
+     bakery board with a jam/cream awning hangs over the sky at the top: Caveat kicker "roti yang tak boleh makan",
+     "Siang beg," / "malam selimut" (jam pink), and three chips "2 in 1", "kuning", "pink". A butter pat sits on the
+     board corner and jam drips run down the crust on both sides. Source frame: master at 1.8s (both bags held up,
+     her face fully visible). Her face is at cover x 430-670, y 400-670 and the bags at y 640-1480, so the board
+     ends above her head and nothing touches her face. Key text is inside the 3:4 crop (y 48-1488).
      Render: npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap   (see ../EDIT_PLAN.md) -->
 <script src="gsap.min.js"></script>
 <style>
-  @font-face { font-family: "VT323"; src: url("vt323-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
   @font-face { font-family: "Fredoka"; src: url("fredoka-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
   @font-face { font-family: "Fredoka"; src: url("fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
-  :root { --cream: #F6EBD4; --ink: #1C2B2D; --teal: #1E6F73; --teal-d: #0E3B40; --orange: #F28C28; --orange-l: #FFB347;
-          --red: #E63946; --cyan: #3FD0D4; --pink: #FF4D6D; }
+  @font-face { font-family: "Caveat"; src: url("caveat-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  :root { --crust: #B8642A; --crust-d: #7A3B14; --crumb: #FFF3D9; --toast: #F2C27B; --butter: #FFE07A; --butter-d: #E8B83A;
+          --jam: #E8476A; --jam-d: #B52A4C; --ink: #4A2612; --cream: #FFF8EA; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--teal-d); }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--crust); }
   #root { width: 100%; height: 100%; position: relative; overflow: hidden; color: var(--ink);
           font-family: "Fredoka", "Noto Color Emoji", sans-serif; font-weight: 700;
-          background: linear-gradient(180deg, #23807F 0%, var(--teal) 45%, #175A5E 100%); }
-  /* plastic grain on the TV body */
+          background: radial-gradient(ellipse at 50% 40%, #E9A964 0%, #C97B3C 60%, #A85A24 100%); }
   #root::before { content: ""; position: absolute; inset: 0;
-                  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1.4px, transparent 2px); background-size: 12px 12px; }
+                  background-image: radial-gradient(rgba(255, 243, 217, 0.18) 2px, transparent 3px); background-size: 26px 22px; }
 
-  /* cassette label */
-  #label { position: absolute; left: 34px; top: 30px; width: 1012px; height: 262px; background: var(--cream);
-           border: 6px solid var(--ink); border-radius: 26px; overflow: hidden; box-shadow: 0 8px 0 rgba(0, 0, 0, 0.28); }
-  #label .stripes { position: absolute; left: 0; right: 0; top: 0; height: 30px; border-bottom: 5px solid var(--ink);
-                    background: linear-gradient(180deg, var(--red) 0 25%, var(--orange) 25% 50%, var(--orange-l) 50% 75%, var(--teal) 75% 100%); }
-  #label .reels { position: absolute; right: 22px; top: 2px; display: flex; gap: 8px; }
-  #label .reel { width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--ink); background-color: var(--cream);
-                 background-image: repeating-conic-gradient(var(--ink) 0 18deg, transparent 18deg 60deg); }
-  #label .body { position: absolute; left: 0; right: 0; top: 35px; bottom: 0; padding: 4px 36px 0;
-                 display: flex; flex-direction: column; justify-content: center; }
-  #label .l1 { width: max-content; font-size: 112px; line-height: 1.04; white-space: nowrap; color: var(--ink); }
-  #label .l1 .k { color: var(--orange); text-shadow: -3px 0 0 rgba(63, 208, 212, 0.9), 3px 0 0 rgba(255, 77, 109, 0.8); }
-  #label .l2 { margin-top: 6px; width: max-content; font-family: "VT323", monospace; font-weight: 400; font-size: 50px; line-height: 1;
-               color: var(--teal); letter-spacing: 1px; white-space: nowrap; }
-  #label .l2 b { color: var(--orange); font-weight: 400; }
-  #label .tape { position: absolute; right: 30px; bottom: 22px; font-family: "VT323", monospace; font-size: 40px; line-height: 1;
-                 color: var(--cream); background: var(--ink); padding: 3px 12px 5px; border-radius: 8px; transform: rotate(-4deg); }
+  /* the toast slice that frames the photo */
+  #slice { position: absolute; left: 22px; top: 70px; width: 1036px; height: 1450px;
+           border-radius: 210px 210px 40px 40px / 150px 150px 40px 40px;
+           background: linear-gradient(180deg, #C9762F 0%, var(--crust) 40%, #9C4E1C 100%);
+           border: 7px solid var(--crust-d); box-shadow: 0 12px 0 rgba(74, 38, 18, 0.45); }
+  #photo { position: absolute; left: 40px; top: 90px; width: 1000px; height: 1410px; overflow: hidden;
+           border-radius: 190px 190px 26px 26px / 134px 134px 26px 26px; border: 5px solid #F7DDAA; }
+  #photo img { position: absolute; left: -5px; top: 21px; width: 1000px; height: 1778px; }
+  #photo .warm { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(255, 210, 140, 0.10), rgba(255, 190, 120, 0.06)); }
+  #photo .vig { position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 70px rgba(74, 38, 18, 0.35); }
 
-  /* CRT screen */
-  #bezel { position: absolute; left: 22px; top: 312px; width: 1036px; height: 1204px; border-radius: 74px;
-           background: linear-gradient(180deg, #FBF3E2 0%, var(--cream) 50%, #E4D6B8 100%); border: 6px solid var(--ink);
-           box-shadow: 0 10px 0 rgba(0, 0, 0, 0.3); }
-  #screen { position: absolute; left: 40px; top: 330px; width: 1000px; height: 1168px; border-radius: 62px / 70px; overflow: hidden;
-            border: 6px solid var(--ink); background: #222; }
-  #screen img { position: absolute; left: -8px; top: -332px; width: 1016px; height: 1806px; }
-  #screen .scan { position: absolute; inset: 0;
-                  background: repeating-linear-gradient(180deg, rgba(0, 0, 0, 0.10) 0 2px, transparent 2px 5px); }
-  #screen .vig { position: absolute; inset: 0; border-radius: inherit;
-                 box-shadow: inset 0 0 90px rgba(0, 0, 0, 0.45), inset 0 0 22px rgba(0, 0, 0, 0.35); }
-  #screen .glare { position: absolute; left: -10%; top: -30%; width: 70%; height: 60%; border-radius: 50%;
-                   background: radial-gradient(ellipse, rgba(255, 255, 255, 0.13), transparent 65%); }
-  .osd { position: absolute; font-family: "VT323", monospace; font-weight: 400; line-height: 1; color: var(--cream); white-space: nowrap;
-         text-shadow: -2px 0 0 rgba(63, 208, 212, 0.8), 2px 0 0 rgba(255, 77, 109, 0.7), 0 2px 6px rgba(0, 0, 0, 0.6); }
-  #play { left: 46px; top: 40px; font-size: 54px; }
-  #play .g { color: #7CFF6B; }
-  #rec { right: 52px; top: 42px; font-size: 48px; display: flex; align-items: center; gap: 12px; }
-  #rec .dot { width: 26px; height: 26px; border-radius: 50%; background: var(--red); box-shadow: 0 0 10px rgba(230, 57, 70, 0.9); }
-  .chip { position: absolute; display: flex; align-items: center; gap: 10px; padding: 6px 18px 9px 12px; border-radius: 14px;
-          background: rgba(14, 59, 64, 0.88); border: 3px solid var(--cream); font-family: "VT323", monospace; font-weight: 400;
-          font-size: 46px; line-height: 1; color: var(--cream); white-space: nowrap; font-variant-ligatures: none; box-shadow: 0 5px 0 rgba(0, 0, 0, 0.3); }
-  .chip .n { font-size: 36px; color: var(--ink); background: var(--orange); border-radius: 8px; padding: 2px 7px 4px; }
-  .chip b { color: var(--orange-l); font-weight: 400; }
-  #knobs { position: absolute; right: 64px; top: 1478px; display: flex; gap: 12px; }
-  #knobs i { width: 22px; height: 22px; border-radius: 50%; background: var(--ink); border: 3px solid var(--orange); }
+  /* jam drips down the crust */
+  .drip { position: absolute; width: 30px; border-radius: 0 0 15px 15px;
+          background: linear-gradient(180deg, var(--jam-d), var(--jam)); box-shadow: inset -5px 0 0 rgba(255, 255, 255, 0.2); }
+  .drip::after { content: ""; position: absolute; left: 3px; bottom: -12px; width: 24px; height: 24px; border-radius: 50%; background: var(--jam); }
+
+  /* bakery board */
+  #board { position: absolute; left: 150px; top: 48px; width: 780px; border: 7px solid var(--crust-d); border-radius: 30px;
+           background: radial-gradient(ellipse at 50% 30%, #FFFBF0 0%, var(--crumb) 60%, #F7DDAA 100%); overflow: hidden;
+           box-shadow: 0 10px 0 rgba(74, 38, 18, 0.45); text-align: center; padding-bottom: 18px; }
+  #board .awn { height: 36px; background: repeating-linear-gradient(90deg, var(--jam) 0 52px, var(--cream) 52px 104px);
+                border-bottom: 5px solid var(--crust-d); }
+  #board .kick, #board .l1 { width: max-content; margin-left: auto; margin-right: auto; }
+  #board .kick { margin-top: 6px; font-family: "Caveat", cursive; font-size: 42px; line-height: 1; color: var(--crust); white-space: nowrap; }
+  #board .l1 { font-size: 86px; line-height: 0.98; white-space: nowrap; color: var(--ink); }
+  #board .l1 .k { color: var(--jam); text-shadow: 0 4px 0 rgba(181, 42, 76, 0.2); }
+  #board .row { display: flex; justify-content: center; gap: 14px; margin-top: 10px; }
+  #board .chip { padding: 4px 22px 7px; border: 4px solid var(--crust-d); border-radius: 999px; font-size: 36px; line-height: 1.05; white-space: nowrap; }
+  #board .chip.a { background: var(--toast); } #board .chip.b { background: var(--butter); } #board .chip.c { background: #FFC6D3; }
+  #pat { position: absolute; left: 112px; top: 196px; width: 96px; height: 82px; border-radius: 18px; transform: rotate(-12deg);
+         background: linear-gradient(160deg, #FFF0A8 0%, var(--butter) 55%, var(--butter-d) 100%); border: 5px solid var(--crust-d);
+         box-shadow: 0 6px 0 rgba(74, 38, 18, 0.4); display: flex; align-items: center; justify-content: center; font-size: 50px; }
+  #pat::after { content: ""; position: absolute; left: 12px; top: 9px; width: 26px; height: 11px; border-radius: 6px; background: rgba(255, 255, 255, 0.8); }
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
-  <div id="label">
-    <div class="stripes"></div>
-    <div class="reels"><div class="reel"></div><div class="reel"></div></div>
-    <div class="body">
-      <div class="l1">Teman <span class="k">me-time</span></div>
-      <div class="l2">atas katil • <b>tengok drama</b> • scroll phone</div>
-    </div>
-  </div>
-  <div id="bezel"></div>
-  <div id="screen">
+  <div id="slice"></div>
+  <div id="photo">
     <img src="frame.jpg" alt="" />
-    <div class="scan"></div>
-    <div class="glare"></div>
+    <div class="warm"></div>
     <div class="vig"></div>
-    <div class="osd" id="play"><span class="g">▶</span> PLAY</div>
-    <div class="osd" id="rec"><span class="dot"></span>REC 00:05</div>
-    <div class="chip" style="left:28px;top:838px"><span class="n">01</span><b>± 70–75 cm</b></div>
-    <div class="chip" style="left:28px;top:926px"><span class="n">02</span>gebu • fluffy</div>
   </div>
-  <div id="knobs"><i></i><i></i><i></i></div>
+  <div class="drip" style="left:30px;top:420px;height:120px"></div>
+  <div class="drip" style="left:30px;top:760px;height:70px"></div>
+  <div class="drip" style="left:1020px;top:380px;height:150px"></div>
+  <div class="drip" style="left:1020px;top:900px;height:90px"></div>
+  <div id="board">
+    <div class="awn"></div>
+    <div class="kick">roti yang tak boleh makan 😄</div>
+    <div class="l1">Siang beg,<br /><span class="k">malam selimut</span></div>
+    <div class="row"><div class="chip a">2 in 1</div><div class="chip b">kuning</div><div class="chip c">pink</div></div>
+  </div>
+  <div id="pat">🍞</div>
 </div>
 <script>
-  Promise.all([document.fonts.load('700 112px "Fredoka"'), document.fonts.load('400 50px "VT323"')]).then(() => {
-    // shrink-to-fit inside the cassette label
-    const box = document.getElementById("label"), maxW = box.clientWidth - 72;
-    for (const sel of [".l1", ".l2"]) {
+  Promise.all([document.fonts.load('700 86px "Fredoka"'), document.fonts.load('700 46px "Caveat"')]).then(() => {
+    // shrink-to-fit inside the board
+    const box = document.getElementById("board"), maxW = box.clientWidth - 50;
+    for (const sel of [".l1", ".kick"]) {
       const n = box.querySelector(sel);
       let fs = parseFloat(getComputedStyle(n).fontSize);
       while (n.scrollWidth > maxW && fs > 30) { fs -= 2; n.style.fontSize = fs + "px"; }

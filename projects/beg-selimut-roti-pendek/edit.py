@@ -243,8 +243,9 @@ def head_hidden(rect):
 
 
 def graphics():
-    """Few, compact labels (user rule): one bread-slice hook tag and two small bread tags, all in the top band beside
-    her head (lower band above the captions as the fallback). Nothing is drawn in the centre KEEP_OUT box; the
+    """Few, compact labels (user rule): the hook as a standing toast slice in the top-left corner beside her head, and
+    two flat bread tags in the lower band above the caption line (her head fills the top band). Nothing is drawn in
+    the centre KEEP_OUT box (tags may use its bottom 50px, the end card its bottom 320px); the
     section change is an edge-only accent (jam drips + a butter pat sliding along the left margin)."""
     labels, turns, sfx = [], [], []
 

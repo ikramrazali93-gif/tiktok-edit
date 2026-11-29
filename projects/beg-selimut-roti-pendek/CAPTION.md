@@ -1,53 +1,70 @@
-# Caption & hashtag TikTok: Kucing Bambam (video 5/5, Retro TV / VHS)
+# Caption & hashtag TikTok: Beg Selimut Roti (teaser pendek 8.7s, gaya "Kedai roti bakar")
 
 ## Caption utama (copy-paste)
 
 ```
-Lepas penat seharian, me-time paling best: atas katil, drama dah pasang, peluk benda gebu 📺🐱
+Roti paling gebu yang tak boleh dimakan 🍞😄
 
-🛋️ Sandar belakang masa scroll phone, empuk je
-🍿 Movie night atau maraton drama, ada "geng" nak dipeluk masa babak sedih
-😴 Tertidur depan skrin? Dia dah sedia jadi bantal peluk
-📏 Panjang lebih kurang 70–75 cm, puas nak didakap
+☀️ Siang: sangkut kat bahu, jadi beg comel
+🌙 Malam: buka, terus jadi selimut
+😴 Peneman tidur tengah hari, lepak depan TV atau naik kereta jauh
+💛🩷 Ada kuning, ada pink. Satu untuk adik, satu untuk kakak?
 
-Drama apa korang tengah layan sekarang? Komen bawah 👇
+Korang team kuning ke team pink? Komen bawah 👇
 👉 Tekan beg kuning 🛒
 
-#bantalpeluk #bantalkucing #metime #movienight #dramamelayu #temantidur #plushie #kucingcomel #barangcomel #biliktidur #santaidirumah #tiktokshopmalaysia
+#begselimut #selimut2in1 #begroti #selimutcomel #begcomel #barangcomel #temantidur #tidurpetang #hadiahbudak #racuntiktok #tiktokshopmalaysia #fyp
 ```
 
 ## Caption pendek (alternatif)
 
 ```
-Teman me-time atas katil 📺 Gebu, fluffy, ± 70–75 cm. Drama apa korang tengah layan? 👉 Tekan beg kuning 🛒
+Siang beg, malam selimut 🍞 Team kuning ke team pink? 👉 Tekan beg kuning 🛒
 
-#bantalpeluk #bantalkucing #metime #tiktokshopmalaysia #fyp
+#begselimut #selimut2in1 #begroti #tiktokshopmalaysia #fyp
 ```
 
 ## Sudut caption
 
-- **Sudut video ni:** "teman me-time atas katil": tengok drama / movie night, sandar main phone, tertidur sambil
-  peluk. Ini lain dari video 1/5 (`../kucing-bambam-1`: ganti bantal peluk lama anak), 2/5 (`../kucing-bambam-2`:
-  hadiah birthday anak buah), 3/5 (`../kucing-bambam-3`: dewasa peminat kucing), 4/5 (`../kucing-bambam-4`:
-  ceriakan bilik anak, satu bantal banyak guna) dan video lama (`../bantal-kucing-bambam`).
-- Dari video diambil dua perkara sahaja, tanpa salin ayat: ia **gebu / fluffy** dan saiznya **± 70–75 cm** (dia
-  sendiri sebut "70 ataupun 75cm").
-- Idea tambahan (bukan ulang skrip, dan benar untuk mana-mana bantal peluk besar): sandar masa scroll phone, peluk
-  masa babak sedih, tertidur depan skrin, soalan drama apa tengah layan.
-- Tiada harga (separuh video ni cakap harga, semua dipotong), tiada dakwaan kesihatan (tiada "hilang stress /
-  elok untuk tidur"), tiada nama karakter (hoodie yang dia pakai tak disebut), dan tiada spesifikasi yang direka
-  (tiada bahan, isi atau berat).
+- **Sudut video ni:** "roti yang tak boleh makan": beg comel bentuk roti bakar, siang jadi beg, malam jadi selimut,
+  dan peneman tidur (tidur petang, lepak depan TV, perjalanan jauh). Ada soalan "team kuning ke team pink" untuk
+  komen.
+- **Beza dengan video lama** (`../beg-selimut`):
+  - Video lama guna hook "Dah ada ke belum…?" + "sangat-sangat bermanfaat".
+  - Video lama ada saiz 160x100 / 170x90, jenis biasa vs V2 dan hand warmer.
+  - Video lama guna sudut travel / asrama / viral.
+  - Video ni tak ulang semua tu dan tiada saiz langsung.
+- Dari video diambil satu idea sahaja, tanpa salin ayat: "peneman tidur" (dia tanya "Ada ke belum ni peneman tidur
+  ni, selimut kita ni?").
+- Idea tambahan (bukan ulang skrip):
+  - roti tak boleh makan;
+  - satu untuk adik, satu untuk kakak;
+  - team kuning / pink.
+- Tiada harga. Tiada dakwaan kesihatan (tiada "tidur lena / elok untuk tidur"). Tiada nama karakter atau jenama
+  (perkataan kecil "sweet" yang tercetak pada beg tak disebut). Tiada spesifikasi yang direka (tiada saiz, bahan
+  atau isi).
+
+## Kenapa hashtag ni (12)
+
+| Kumpulan | Hashtag | Tujuan |
+|---|---|---|
+| Produk (carian) | `#begselimut` `#selimut2in1` `#begroti` `#selimutcomel` `#begcomel` | orang cari beg / selimut 2 in 1 / beg bentuk roti |
+| Niche | `#barangcomel` `#temantidur` `#tidurpetang` `#hadiahbudak` | peminat barang comel, ibu bapa cari hadiah |
+| Jualan | `#racuntiktok` `#tiktokshopmalaysia` | pembeli TikTok Shop |
+| Reach | `#fyp` | umum |
 
 ## Cover
 
-`cover.jpg` (**1080×1536**) guna frame 5.3s (dia tunjuk kucing dengan ibu jari, kucing penuh dari telinga sampai
-kaki, muka dia jelas di atas). Gaya Retro TV / VHS: seluruh cover jadi TV lama warna teal.
+`cover.jpg` (**1080×1536**) guna frame 1.8s: dia angkat kedua-dua beg (kuning + pink), muka beg jelas, muka dia jelas
+di tengah. Gaya "Kedai roti bakar":
 
-- **Atas: label kaset** krim dengan jalur VHS (merah/oren/kuning/teal) dan dua reel kecil:
-  "Teman **me-time**" (me-time oren dengan RGB split sikit) + baris VT323 "atas katil • tengok drama • scroll phone".
-- **Bawah: skrin CRT** (bucu bulat, scanline, vignette) dengan gambar.
+- **Bingkai roti:** gambar duduk dalam sekeping roti bakar besar (kerak perang dengan bucu atas bulat macam roti), atas
+  latar perang bakar dengan titik serbuk roti.
+- **Papan kedai roti** krim dengan kanopi jalur jem/krim di atas langit:
+  - "roti yang tak boleh makan 😄" (Caveat);
+  - **"Siang beg,"** / **"malam selimut"** (pink jem);
+  - tiga chip: "2 in 1", "kuning", "pink".
+- **Hiasan:** ketulan mentega 🍞 di bucu papan dan titisan jem kecil di kerak kiri/kanan.
 
-Atas gambar cuma ada teks OSD kecil di ruang kosong: "▶ PLAY" kiri atas (langit), titik REC + "00:05" kanan atas
-(langit), dan dua chip VT323 kecil "01 ± 70–75 cm" / "02 gebu • fluffy" di kiri bawah atas lengan baju dia. Muka
-dia dan kucing tak ditutup langsung. Semua teks utama dalam kawasan 3:4 (y 48–1488). Masa post, pilih **Edit cover
-→ Upload/From gallery** dan pilih `cover.jpg`.
+Papan berakhir atas hijab dia (y ~392 vs kepala ~410). Muka dia dan beg tak ditutup langsung. Semua teks utama dalam
+kawasan 3:4 (y 48–1488). Masa post, pilih **Edit cover → Upload/From gallery** dan pilih `cover.jpg`.

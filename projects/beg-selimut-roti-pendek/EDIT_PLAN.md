@@ -1,116 +1,116 @@
-# Kucing Bambam, video 5/5 (Retro TV / VHS): edit plan, preview v1 (HyperFrames)
+# Beg Selimut Roti, teaser pendek ("Kedai roti bakar"): edit plan, preview v1 (HyperFrames)
 
-Source: IMG_3075, iPhone, 1080×1920 portrait, HEVC HDR (HLG), 29.97fps, **26.8s**
-Preview v1: **18.6s** (dipotong ~8.2s), 720×1280, 30fps, SDR, −11.3 LUFS
+Source: IMG_3085, iPhone, 1080×1920 portrait, HEVC HDR (HLG), **8.9s**
+Preview v1: **8.7s**, 720×1280, 30fps, SDR, bahagian bercakap −11.1 LUFS (keseluruhan −13.4 LUFS, sebab 5s akhir
+muzik sahaja)
 Cover: `cover.jpg` (1080×1536) · Caption & hashtag: `CAPTION.md`
 Safe zone TikTok: kanan 165px, bawah 435px, atas 165px (1080×1920).
 
-Video 5 daripada 5 untuk produk yang sama: bantal peluk kucing putih berdiri panjang (tompok oren & coklat), "kucing
-bambam" (sama dengan `../kucing-bambam-1` hingga `-4` dan `../bantal-kucing-bambam`).
+Produk sama dengan `../beg-selimut`: beg selimut 2 in 1 bentuk roti bakar (kuning + pink), yang dibuka jadi selimut.
+Video ni teaser pendek dengan hook, rupa dan sudut caption yang lain dari video lama.
 
-Video ni satu shot pegang tangan di bawah anjung:
-- **0–17s:** dia pegang kucing di depan badan (pakai hoodie karakter; nama karakter tak disebut di mana-mana).
-- **17–21s:** dia tolak kucing dekat ke lensa.
-- **21–26.8s:** kucing dipeluk semula, dia tunjuk ke bawah.
+Video ni satu shot di luar rumah (jalan tanah, pokok):
+- **0–6.4s:** dia angkat kedua-dua beg pada tali.
+- **6.4–8.9s:** dia turunkan dan hayun beg.
 
-Muka dia ditutup niqab, jadi J-cut tak nampak mulut tak sepadan. Lebih kurang separuh video ni cakap pasal harga;
-semua dipotong.
+Muka dia ditutup niqab, jadi J-cut tak nampak mulut tak sepadan. Dia cakap satu soalan sahaja. Bahagian lain
+diceritakan dengan 2 label pendek + muzik.
 
-Pipeline sama dengan siri HyperFrames (template `../kucing-bambam-4`). Potongan, suara v2, SFX dan muzik latar
-perlahan dibuat dengan ffmpeg. Lapisan grafik ialah komposisi **HyperFrames** (HTML + CSS + GSAP) dengan rupa baru.
+Pipeline sama dengan siri HyperFrames (template `../kucing-bambam-5`). Potongan, suara v2, SFX dan muzik latar
+dijana dengan ffmpeg. Lapisan grafik ialah komposisi **HyperFrames** (HTML + CSS + GSAP) dengan rupa baru.
 
 ## Peraturan user
 
 - **Muka tak ditutup:**
   - Kotak kepala + hijab + niqab ditanda setiap 1s (`HEADS` dalam `edit.py`, `HEAD_PAD` 0.8s).
   - Semua grafik dijarakkan 44px daripada setiap kotak kepala dalam tempohnya.
-  - Muka kucing masa dia tolak ke lensa (`FACES`, 18–21s asal) juga dielak.
-  - REC + timecode dan garis progress **disorokkan** (fade) bila kepala dia lalu di kawasan tu
-    (`rec_hidden()` dalam `edit.py`).
+  - Muka comel yang tercetak pada beg (`FACES`) dielak oleh label.
 - **Tengah bersih:**
-  - Dalam kotak `KEEP_OUT` (x 160–920, y 480–1340 pada 1080×1920) tiada label, ikon atau animasi.
-  - Pengecualian: tag skrin boleh guna 60px dan sign OSD 50px paling bawah kotak tu, betul-betul atas caption.
-  - End card (2.5s terakhir) dibenarkan guna 330px paling bawah kotak tu. Ia duduk atas badan kucing, jauh dari
-    muka dia.
-- **Label sikit:** 5 label untuk 18.6s (2 tag skrin CRT + 3 sign OSD kecil), semua pendek, + 2 badge "CH" kecil
-  masa tukar bahagian.
-- **Peralihan:** tiada wipe skrin penuh. "Tukar channel" cuma di jidar kiri: 7 bar noise berwarna + "CH 02" /
-  "CH 03" hijau VT323, sekejap (~0.3s).
-- **Tiada harga:** ayat harga dipotong habis (lihat "Dibuang"). Video senyap dari bahagian tu dipakai di bawah end
-  card tanpa suara.
+  - Dalam kotak `KEEP_OUT` (x 160–920, y 480–1340) tiada label, ikon atau animasi.
+  - Pengecualian: tag roti boleh guna 50px paling bawah kotak tu, betul-betul atas caption.
+  - End card (2.3s terakhir) boleh guna 320px paling bawah kotak tu, atas badan / beg, jauh dari muka.
+- **Label sikit:**
+  - 3 label untuk 8.7s: 1 hook + 2 tag roti.
+  - Masa tukar bahagian, cuma titisan jem + ketul mentega di jidar kiri.
+- **Peralihan:** tiada wipe skrin penuh.
+- **Tiada harga / dakwaan kesihatan / nama karakter:** tiada dalam video ni langsung. Perkataan kecil "sweet" yang
+  memang tercetak pada beg ialah sebahagian produk, bukan teks kita.
 
-## Gaya: "Retro TV / VHS"
+## Gaya: "Kedai roti bakar"
 
 | Warna / font | Nilai | Guna |
 |---|---|---|
-| Krim | `#F6EBD4` | bezel tag, bar caption, label kaset, teks atas skrin |
-| Dakwat | `#1C2B2D` | garis, teks caption |
-| Teal | `#1E6F73` / `#0E3B40` | skrin CRT, sign OSD, kata kunci caption |
-| Oren | `#F28C28` / `#FFB347` | badge channel, perkataan aktif, kata kunci, progress, butang CTA |
-| Merah | `#E63946` | titik REC, jalur VHS |
-| Cyan / pink | `#3FD0D4` / `#FF4D6D` | RGB split pada teks label sahaja |
+| Kerak | `#B8642A` / `#7A3B14` | bingkai tag, garis caption, progress |
+| Isi roti | `#FFF3D9` / krim `#FFF8EA` | muka tag, bar caption, papan menu |
+| Roti bakar | `#F2C27B` | chip "2 in 1", isian progress |
+| Mentega | `#FFE07A` / `#E8B83A` | ketul mentega (emoji), garis bawah perkataan aktif |
+| Jem strawberi | `#E8476A` / `#B52A4C` | perkataan aktif, kata kunci, titisan jem, pil CTA, kanopi |
+| Dakwat | `#4A2612` | teks |
 
-Font: **VT323** (OSD, timecode, CH) + **Fredoka** 600/700 (tag, caption, end card), semua OFL (`comp/*-OFL.txt`).
+Font: **Fredoka** 600/700 (tag, caption, end card) + **Caveat** 700 (kicker tulisan tangan), semua OFL
+(`comp/*-OFL.txt`).
 
-- **Tag skrin CRT (2):**
-  - Bezel krim + badge bulat oren dengan nombor channel ("01", "02") + skrin teal bucu bulat dengan scanline.
-  - Teks krim dengan RGB split merah/cyan sikit; kata kunci oren.
-  - Masuk macam TV dihidupkan: garis nipis (scaleY 0.03) terus terbuka + kelip sekejap, kilauan lalu atas skrin;
-    keluar "collapse" balik jadi garis. Easing laju (power3.out / steps), tiada lantunan.
-- **Sign OSD (3):** kotak teal lut sinar bergaris krim, teks VT323 ditaip huruf demi huruf, simbol oren (▶ ★ 👇),
-  keluar dengan berkelip.
-- **REC chrome:** titik merah berkelip + "REC" + timecode berjalan (VT323) di bucu kanan atas dalam safe zone
-  (x 685–915, y 195–243), hilang bila kepala dia lalu di situ, dan hilang masa end card.
-- **Caption:** bar krim. Perkataan yang disebut jadi oren dengan RGB split; kata kunci teal.
-- **Progress:** garis "tape counter" krim dengan isian oren dan ▶ merah di hujung.
+- **Hook (tag roti tegak):**
+  - Sekeping roti bakar berdiri di bucu kiri atas (sebelah kepala dia, 212×233px).
+  - Kerak perang dengan bucu atas bulat macam roti, isi krim dengan lubang-lubang kecil.
+  - Ketul mentega 🍞 atas kerak, kicker Caveat "fresh dari oven".
+  - Teks "Dah ada **peneman tidur**?" (kata kunci pink jem).
+- **Tag roti (2):** bentuk sama tapi mendatar, dengan ketul mentega memegang emoji (👜 / 🛏️):
+  - "Siang jadi **beg**"
+  - "Malam jadi **selimut**"
+- **Animasi:**
+  - Masuk macam roti melompat keluar toaster: naik dari bawah dengan squash + `back.out` (spring).
+  - Perkataan mendarat satu-satu, mentega jatuh dengan `bounce` dan bergoyang perlahan.
+  - Keluar dengan jatuh balik ke dalam toaster.
+- **Tukar bahagian:** 4 titisan jem menitis dari atas jidar kiri + satu ketul mentega meluncur turun (jidar kiri
+  sahaja).
+- **Caption:**
+  - Bar krim bergaris kerak.
+  - Perkataan yang disebut jadi pink jem dengan garis bawah mentega yang "dioles" di bawahnya.
+  - Kata kunci (peneman, tidur, selimut) warna kerak.
+- **Progress:** garis kerak dengan 🍞 bergerak di atasnya.
 - **End card:**
-  - Label kaset: jalur VHS + dua reel, "Kucing Bambam" + "teman me-time atas katil 📺" (VT323).
-  - Tiga chip: ± 70–75 cm / gebu / fluffy.
-  - Pil oren `Tekan beg kuning 🛒`.
-- **SFX:**
-  - Bunyi baru `crt` (dentum rendah + desing naik + static, macam TV dihidupkan) untuk tag skrin, `chan` (klik dail
-    + static pita pendek) untuk tukar channel, `osd` (satu bip segi empat) untuk sign.
-  - Muzik latar dijana sendiri (`music.wav`, lo-fi retro 92 bpm, 24s, kord saw dilembutkan + wow pita + hiss,
-    bukan lagu berlesen), perlahan bawah suara (0.30, duck 0.05).
+  - Papan menu kedai roti dengan kanopi jalur jem/krim.
+  - "Beg Selimut **Roti**" + Caveat "siang beg • malam selimut".
+  - Chip "2 in 1" / "kuning" / "pink" + pil jem `Tekan beg kuning 🛒` dalam papan yang sama.
+  - Papan berayun turun macam papan tanda kedai.
+- **SFX (dijana sendiri, `sfx.py`):**
+  - `toast` (klik tuil + "boing" spring + ding kecil) untuk setiap tag;
+  - `jam` (blop) + `butter` (sapuan pisau mentega) masa tukar bahagian;
+  - `bell` (loceng pintu kedai) untuk end card.
+- **Muzik latar:** `music.wav` dijana sendiri, bukan lagu berlesen.
+  - Ukulele petik (Karplus-Strong) kord C–Am–F–G, bass lembut, shaker, 112 bpm, 10s.
+  - Perlahan bawah suara (0.36, duck 0.08).
+  - Boleh ditukar dengan sound trending dalam TikTok.
 
 ## Susunan
 
-| TL | Masa asal | Ayat | Grafik |
+| TL | Masa asal (audio / video) | Ayat | Grafik |
 |---|---|---|---|
-| 0.0 | 13.66–16.02, 16.30–19.02 | ⭐ **HOOK** (senarai berirama dia sendiri, dialih ke depan): "Gebu macam ni, tinggi macam ni, lebar macam ni, fluffy macam ni." (punch-in 1.06 bahagian kedua, masa dia bawa kucing ke lensa) | tag skrin `01 Gebu • tinggi • fluffy` |
-| 5.1 | 0.02–3.96 | "Tak sangka bantal segebu macam ni, besar macam ni." | sign `▶ Tak sangka segebu ni` |
-| 9.0 | 10.92–13.42 | tukar channel `CH 02` + "Saiz dia 70 ataupun 75cm." (punch-in 1.04) | tag skrin `02 ± 70–75 cm` |
-| 11.5 | 20.33–21.98 | tukar channel `CH 03` + "Gebu sangat-sangat korang." | sign `★ Gebu sangat-sangat` |
-| 13.2 | 22.52–24.47, 25.36–26.30 | CTA: "Cepat-cepat tengok dekat bawah. Check out satu." (punch-in 1.05 bahagian kedua) | sign `👇 Tengok beg kuning` |
-| 16.1 | 4.10–6.60 (senyap) | dia pegang kucing, tunjuk | end card kaset |
+| 0.0 | audio 2.40–6.00 / video 0.10–3.70 | ⭐ **HOOK** (J-cut atas shot pembuka, dua beg diangkat): "Ada ke belum ni peneman tidur ni, selimut kita ni?" | tag roti tegak `Dah ada peneman tidur?` |
+| 3.6 | video 3.70–6.50 (punch-in 1.05) | (muzik) | titisan jem + `Siang jadi beg` → `Malam jadi selimut` |
+| 6.4 | video 6.50–8.80 | (muzik) dia turunkan dan hayun beg | end card papan menu |
 
 Dibuang:
 
 | Masa asal | Apa | Sebab |
 |---|---|---|
-| 3.96–9.64 | **Ayat harga:** "tapi harga dia semurah ini. Korang tengok dekat bawah sekarang dapat harga berapa?" | Video senyap 4.10–6.60 dipakai di bawah end card. |
-| 9.64–10.92 | "Ya Allah tahu ada saiz dia apa?" | Tak jelas, dan ulang ayat saiz |
-| 13.42–13.66 | Jeda | — |
-| 16.02–16.30 | Jeda dalam hook | — |
-| 19.02–20.33 | "Tuh," + jeda | — |
-| 21.98–22.52 | "Okey," | — |
-| 24.47–25.36 | "okey?" / "Ah," + jeda | — |
-| 26.30–26.82 | Ekor senyap | — |
+| 0.0–2.40 (audio) | "Haa, Ya Allah." | Seruan sahaja, tiada maklumat. Video 0.10–2.40 tetap dipakai di bawah hook (J-cut). |
+| 6.0–8.9 (audio) | Blip tak jelas "Ya" (6.9s) / "boleh" (7.6s) + bunyi angin | Tak jelas, dimatikan bawah end card |
+| 8.80–8.87 | Ekor | — |
 
 ## Belum pasti
 
-- **"Saiz dia" (11.0s):** Whisper dengar "side dia" / "sider" / "Saya dia", dan semakan preview dengar "Sebab dia".
-  Transkrip penuh ada "tahu ada side dia apa, side dia 70…", jadi "saiz" (sebutan "sais") paling munasabah. Potongan
-  asal bermula 10.98 dan semakan preview dengar "Kali dia"; ia dianjak ke 10.92 (envelope: senyap −48 dB pada
-  10.90, perkataan bermula ~11.00) supaya bunyi "S" tak terpotong.
-- **"lebar" (16.3s):** Whisper dengar "lebak". Caption tulis "lebar".
-- **"bantal" (1.0s):** Whisper dengar "bantai". Caption tulis "bantal".
-- **"korang" (21.3s):** Whisper dengar "kurang" (sebutan cepat). Caption tulis "korang".
-- **"Check out satu" (25.4s):** potongan sendiri dengar "Check out Zata"; semakan lain dengar "cek up satu" /
-  "cakap satu". Envelope tunjuk perkataan bermula selepas jeda pada 25.35, jadi tiada yang terpotong. Caption tulis
-  "Check out satu".
-- **"dekat bawah" (23.7s):** semakan preview dengar "link di bawah"; potongan sumber dengar "tengok di bawah" /
-  "tengok dekat bawah". Caption tulis "tengok dekat bawah".
+- **"Ada ke belum" (2.56s):**
+  - Whisper penuh dengar "Adakah belum ni"; potongan lain dengar "ada kebelakangan" / "Adakah beliau".
+  - Semakan preview v1 dengar "Ada kebelom ni".
+  - Caption tulis "Ada ke belum ni". Ia sama dengan hook video lama ("Dah ada ke belum…").
+  - Potongan asal bermula 2.50 dan semakan preview dengar "Habis kebelom". Ia dianjak ke 2.40 (lepas "Allah" habis
+    ~2.16, dalam jeda), dan semakan preview sekarang dengar "Ada".
+- **"peneman tidur" (3.6s):** satu potongan dengar "pernah mantidur" / "naman". Whisper penuh dan semakan preview dengar
+  "peneman tidur". Caption tulis "peneman tidur".
+- Semakan preview bahagian muzik (3.6–8.7s) dengar "Terima kasih kerana menonton". Itu halusinasi biasa Whisper
+  atas muzik; tiada suara dalam bahagian tu.
 
 ## Render (HyperFrames)
 
@@ -119,7 +119,7 @@ cd comp && npm install && cd ..                      # hyperframes@0.8.181 (dipi
 export HYPERFRAMES_BROWSER_PATH=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
 export HYPERFRAMES_TELEMETRY=0 DO_NOT_TRACK=1
 
-python3 sfx.py sfx/                                                  # semua SFX + music.wav (+ crt, chan, osd)
+python3 sfx.py sfx/                                                  # toast, butter, bell, jam, click + music.wav
 python3 edit.py proxy.mp4 transcript.json sfx/ out/                  # preview: out/preview.mp4 (720x1280)
 python3 edit.py master1080.mp4 transcript.json sfx/ final/ --final   # final:   final/final.mp4 (1080x1920)
 python3 edit.py proxy.mp4 transcript.json sfx/ out/ --graphics-only  # ubah grafik sahaja, guna semula out/base.mp4
@@ -130,18 +130,26 @@ cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o sna
 
 Master/proxy dibina dengan rantai tone-map HLG → SDR:
 `zscale=t=linear:npl=203,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p,fps=30`
-(master crf 12, proxy 720×1280). Cover guna frame master pada 5.3s (`cover/frame.jpg`).
+(master crf 12, proxy 720×1280). Cover guna frame master pada 1.8s (`cover/frame.jpg`).
 
-**Suara:** sumber −23.6 LUFS, dinaikkan +12.1 dB ke sasaran −11.5 LUFS; preview diukur −11.3 LUFS.
+**Suara:** sumber −24.4 LUFS, dinaikkan +12.9 dB ke sasaran −11.5 LUFS. Preview: bahagian bercakap −11.1 LUFS.
 
-**Masa render:** di container ni (4 CPU, tiada GPU), HyperFrames capture 18.6s (~557 frame) ambil 1m 8.5s;
-keseluruhan pipeline preview 98s. Ubah grafik sahaja (`--graphics-only`) ~73s.
+**Masa render:** di container ni (4 CPU, tiada GPU), HyperFrames capture 8.7s (261 frame) ambil ~26s. Keseluruhan
+pipeline preview ~39s.
 
 **Nota teknikal:**
-- Semua tween GSAP `y` pada elemen yang diletak dengan `style.top` mesti guna offset relatif.
-- Label diletak dengan `place()`, yang mengimbas safe zone untuk tempat paling dekat dengan kedudukan pilihan, dan
-  mengelak kotak kepala + `KEEP_OUT` (dengan `koTrim` 60/50px untuk tag/sign, 330px untuk end card), muka kucing,
-  label lain dan kotak REC.
-- Tag skrin cuba 52px dulu (turun sampai 34px atau balut lebar 250–320px hanya kalau tiada tempat bersih); sign OSD
-  50 → 38px. Dalam preview ni semua label duduk dalam jalur bawah, betul-betul atas caption.
-- Kunci `OVERRIDE` dalam `edit.py` mesti sama dengan masa mula potongan dalam `BLOCKS` (contoh `10.92`).
+- Setiap tunjuk/sorok guna `fromTo` dengan kedua-dua hujung (keluar guna `immediateRender: false`), bukan
+  `set` + `fromTo`.
+  - Renderer capture frame dalam beberapa bahagian serentak dan boleh seek ke belakang.
+  - Dengan corak lama, hook (mula pada 0.0s) hilang dalam render pertama, dan ketul mentega peralihan nampak dari
+    awal.
+  - Diuji dengan seek ikut susunan rawak: keadaan sama.
+- Label diletak dengan `place()`, yang mengimbas safe zone untuk tempat paling dekat dengan kedudukan pilihan. Ia
+  mengelak:
+  - kotak kepala;
+  - `KEEP_OUT` (`koTrim` 50px untuk tag, 320px untuk end card);
+  - muka pada beg;
+  - caption dan label lain.
+- Hook cuba bentuk "roti tegak" dulu (52 → 40px, lebar balut 230 → 170px). Kepala dia penuh di jalur atas tengah,
+  jadi hanya bucu kiri atas (x 60–312) yang bersih.
+- Kunci `OVERRIDE` dalam `edit.py` mesti sama dengan masa mula potongan audio dalam `BLOCKS` (`2.40`).
