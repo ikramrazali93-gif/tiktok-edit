@@ -44,9 +44,9 @@ SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
 # v: list of (src_in, src_out, speed, zoom); a: 'same' (follow v at 1x), None (silence) or list of (src_in, src_out)
 BLOCKS = [
     # HOOK (her question, J-cut onto the opening shot of both bags held up)
-    dict(name="hook", a=[(2.50, 6.00)], v=[(0.10, 3.60, 1, 1.0)]),
+    dict(name="hook", a=[(2.40, 6.00)], v=[(0.10, 3.70, 1, 1.0)]),
     # silent (music): she keeps holding them up - "siang jadi beg" / "malam jadi selimut" (gentle punch-in)
-    dict(name="dua", a=None, v=[(3.60, 6.50, 1, 1.05)]),
+    dict(name="dua", a=None, v=[(3.70, 6.50, 1, 1.05)]),
     # menu-board end card over her lowering and swinging the bags (blips muted)
     dict(name="end", a=None, v=[(6.50, 8.80, 1, 1.0)]),
 ]
@@ -60,7 +60,7 @@ def _w(*ws):
 
 # hand-checked words (per-range re-transcription + the loudness envelope)
 OVERRIDE = {
-    2.50: _w(("Ada", 2.56, 2.70), ("ke", 2.70, 2.82), ("belum", 2.82, 3.20), ("ni", 3.20, 3.58),
+    2.40: _w(("Ada", 2.56, 2.70), ("ke", 2.70, 2.82), ("belum", 2.82, 3.20), ("ni", 3.20, 3.58),
              ("peneman", 3.60, 4.02), ("tidur", 4.02, 4.54), ("ni,", 4.54, 4.80), ("selimut", 4.80, 5.14),
              ("kita", 5.14, 5.44), ("ni?", 5.44, 5.94)),
 }
