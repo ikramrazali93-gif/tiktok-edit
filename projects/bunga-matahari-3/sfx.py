@@ -127,74 +127,74 @@ def twinkle():   # tiny two-note star twinkle for glitter stars
     return x
 save('shimmer',shimmer()); save('twinkle',twinkle())
 
-# ---------------------------------------------------------------- "Ladang bunga matahari" sounds (bunga-matahari-1)
-def clap():
-    # soft handclap (used once, quietly, inside the music bed)
-    x=np.zeros(int(0.3*SR))
-    for o in (0.0,0.012):
-        n=int(0.02*SR); c=hp(lp(rng.standard_normal(n),0.6),0.15)*np.exp(-np.arange(n)/250); i=int(o*SR); x[i:i+n]+=c
+# ---------------------------------------------------------------- "Taman lebah" sounds (bunga-matahari-3)
+def buzz(d=1.0):
+    # a little bee flying past: a buzzy sawtooth (~230 Hz) with fast wing vibrato, a doppler-ish pitch bend and a
+    # swell in/out, softened with a low-pass; for the bee crossing the top band at each section change
+    tt=t(d); f=230+28*np.sin(2*np.pi*0.9*tt/d)-30*(tt/d)+9*np.sin(2*np.pi*38*tt)
+    ph=np.cumsum(f)/SR; saw=2*(ph%1)-1
+    am=0.75+0.25*np.sin(2*np.pi*52*tt)
+    env=np.sin(np.pi*tt/d)**1.5
+    return lp(saw*am*env,0.18)
+def hexpop():
+    # honeycomb "pop" for the hex tags: a bright wooden blip + a tiny pitch-up wobble
+    tt=t(0.2); f=620+380*np.exp(-tt*30)+60*np.sin(2*np.pi*24*tt)*np.exp(-tt*12)
+    body=np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-tt*22)*np.minimum(1,tt*900)
+    tick=hp(rng.standard_normal(len(tt)),0.4)*np.exp(-tt*160)*0.35
+    return body+tick
+def drip():
+    # honey drip for the honeycomb cards: a slow, sticky pitch-up "bloop" then a soft plink
+    tt=t(0.3); f=260+520*(tt/0.3)**1.6
+    b=np.sin(2*np.pi*np.cumsum(f)/SR)*np.sin(np.pi*np.minimum(1,tt/0.3))**1.2
+    x=np.zeros(int(0.75*SR)); x[:len(b)]+=b*0.8
+    s=ding(1760,0.45)*0.35; o=int(0.24*SR); x[o:o+len(s)]+=s[:len(x)-o]
     return x
-def bloom():
-    # sunflower "bloom": a soft rising two-step pluck + airy petal flutter, for the petal cards opening
-    x=np.zeros(int(0.9*SR))
-    for i,f in enumerate([784,1047,1319]):
-        s=ding(f,0.55)*(0.55+0.15*i); o=int(i*0.06*SR); x[o:o+len(s)]+=s[:len(x)-o]
-    n=int(0.35*SR); fl=hp(lp(rng.standard_normal(n),0.3),0.1)*np.sin(np.pi*np.arange(n)/n)**2*0.25
-    x[:n]+=fl
-    return x
-def sunny():
-    # warm "sun-up" chord swell (C major add9) for the hook card and the end card
+def honey():
+    # warm honey chime (F major add9 swell + a high plink) for the hook card and the end card
     tt=t(1.1); x=np.zeros(len(tt))
-    for f in (261.63,329.63,392.00,587.33):
-        x+=np.sin(2*np.pi*f*tt)+0.25*np.sin(2*np.pi*f*2*tt)
-    x*=np.minimum(1,tt/0.12)*np.exp(-np.maximum(0,tt-0.25)*3.2)
-    s=ding(2093,0.7)*0.25; o=int(0.1*SR); x[o:o+len(s)]+=s[:len(x)-o]
+    for f in (349.23,440.00,523.25,783.99):
+        x+=np.sin(2*np.pi*f*tt)+0.2*np.sin(2*np.pi*f*2*tt)
+    x*=np.minimum(1,tt/0.08)*np.exp(-np.maximum(0,tt-0.2)*3.4)
+    s=ding(2093,0.7)*0.3; o=int(0.08*SR); x[o:o+len(s)]+=s[:len(x)-o]
     return x
-def breeze():
-    # field breeze for the edge-only section accent: slow airy noise swell, very soft
-    d=0.8; tt=t(d); n=rng.standard_normal(len(tt))
-    return hp(lp(n,0.03+0.05*np.sin(np.pi*tt/d)),0.008)*np.sin(np.pi*tt/d)**2
-def petal():
-    # tiny leaf/petal tick for the tags swinging in
-    tt=t(0.18); f=1400*np.exp(-tt*14)+600
-    return np.sin(2*np.pi*np.cumsum(f)/SR)*np.exp(-tt*26)*np.minimum(1,tt*900)*0.8
-def field(d=40.0, bpm=104):
-    # sunny, easy-going bed (original, no licensed audio): 4/4 at 104 bpm in C major, C-G-Am-F (one bar each):
-    # a ukulele-like strum on every beat (bright plucked chord, down-up feel), soft bass on beats 1 and 3, a light
-    # shaker on 8ths, a whistle-like lead from the 2nd phrase. The user can swap it for a trending sound.
+def garden(d=40.0, bpm=112):
+    # bouncy bee-garden bed (original, no licensed audio): 4/4 at 112 bpm in F major, F-C-Dm-Bb (one bar each):
+    # marimba-like chord stabs on the off-beats, a bouncy plucked bass (root on 1, fifth on the "and" of 2), a soft
+    # kick on 1 and 3, a finger-snap on 2 and 4, and a marimba lead from the 2nd phrase. The user can swap it for a
+    # trending sound.
     beat=60/bpm; bar=4*beat; n=int(d*SR); x=np.zeros(n); tt_all=np.arange(n)/SR
-    chords=[[261.63,329.63,392.00,523.25],[196.00,246.94,293.66,392.00],[220.00,261.63,329.63,440.00],[174.61,220.00,261.63,349.23]]
-    roots=[130.81,98.00,110.00,87.31]
-    lead=[659.25,587.33,523.25,587.33, 659.25,659.25,659.25,0, 587.33,587.33,587.33,0, 659.25,783.99,783.99,0]
+    chords=[[349.23,440.00,523.25],[261.63,329.63,392.00],[293.66,349.23,440.00],[233.08,293.66,349.23]]
+    roots=[87.31,65.41,73.42,58.27]; fifths=[130.81,98.00,110.00,87.31]
+    lead=[880.00,0,1046.50,880.00, 783.99,0,659.25,0, 698.46,0,880.00,698.46, 587.33,0,698.46,0]
     def put(o,s):
         if o>=n: return
         l=min(len(s),n-o); x[o:o+l]+=s[:l]
-    def strum(c,up=False):
-        y=np.zeros(int(0.5*SR))
-        for k,f in enumerate(c[::-1] if up else c):
-            at=t(0.45); s=(np.sin(2*np.pi*f*at)+0.35*np.sin(2*np.pi*2*f*at)+0.15*np.sin(2*np.pi*3*f*at))*np.exp(-at*9)*np.minimum(1,at*1200)
-            o=int(k*0.012*SR); y[o:o+len(s)]+=s[:len(y)-o]
-        return y*(0.020 if up else 0.028)
-    sh=int(0.05*SR); shaker=hp(rng.standard_normal(sh),0.5)*np.sin(np.pi*np.arange(sh)/sh)**2*0.014
+    def mar(f,d_=0.35,a=1.0):
+        at=t(d_); return (np.sin(2*np.pi*f*at)+0.3*np.sin(2*np.pi*4*f*at)*np.exp(-at*40))*np.exp(-at*11)*np.minimum(1,at*1500)*a
+    def stab(c):
+        y=np.zeros(int(0.4*SR))
+        for f in c: s=mar(f,0.35); y[:len(s)]+=s
+        return y*0.016
+    def pluck(f):
+        at=t(0.35); return (np.sin(2*np.pi*f*at)+0.4*np.sin(2*np.pi*2*f*at))*np.exp(-at*10)*np.minimum(1,at*400)*0.11
+    kl=int(0.25*SR); kt=np.arange(kl)/SR
+    kick=np.sin(2*np.pi*np.cumsum(110*np.exp(-kt*25)+45)/SR)*np.exp(-kt*16)*0.09
+    sl=int(0.06*SR); snap=hp(rng.standard_normal(sl),0.45)*np.exp(-np.arange(sl)/300)*0.03
     nb=int(np.ceil(d/bar))
     for b in range(nb):
         o=int(b*bar*SR); c=chords[b%4]
         if o>=n: break
         for k in range(4):
-            put(o+int(k*beat*SR), strum(c, up=(k%2==1)))
-            put(o+int((k+0.5)*beat*SR), strum(c, up=True)*0.6)
-            put(o+int(k*beat*SR), shaker); put(o+int((k+0.5)*beat*SR), shaker*0.7)
-            if k in (0,2):
-                bl=int(0.5*SR); bt=np.arange(bl)/SR
-                put(o+int(k*beat*SR), np.sin(2*np.pi*roots[b%4]*bt)*np.exp(-bt*5)*np.minimum(1,bt*300)*0.10)
+            put(o+int((k+0.5)*beat*SR), stab(c))
+            if k in (0,2): put(o+int(k*beat*SR), kick)
+            else: put(o+int(k*beat*SR), snap)
+        put(o, pluck(roots[b%4])); put(o+int(1.5*beat*SR), pluck(fifths[b%4])*0.8)
+        put(o+int(2*beat*SR), pluck(roots[b%4])*0.9); put(o+int(3.5*beat*SR), pluck(fifths[b%4])*0.7)
         if b>=4:
             for k in range(4):
                 f=lead[(b%4)*4+k]
-                if f==0: continue
-                lt=t(beat*0.9); vib=1+0.006*np.sin(2*np.pi*5.5*lt)
-                s=np.sin(2*np.pi*np.cumsum(f*vib)/SR)*np.minimum(1,lt/0.04)*np.minimum(1,(beat*0.9-lt)/0.08)*0.022
-                put(o+int(k*beat*SR), s)
+                if f: put(o+int(k*beat*SR), mar(f,0.5,0.03)); put(o+int((k+0.5)*beat*SR), mar(f*1.5,0.3,0.010))
     fade=np.minimum(1,tt_all/1.0)*np.minimum(1,(d-tt_all)/2.0)
     return x*fade
-save('clap',clap()); save('bloom',bloom()); save('sunny',sunny()); save('breeze',breeze()); save('petal',petal())
-save('music',field())
+save('buzz',buzz()); save('hexpop',hexpop()); save('drip',drip()); save('honey',honey())
+save('music',garden())
