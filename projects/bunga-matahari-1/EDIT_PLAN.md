@@ -2,6 +2,7 @@
 
 Source: IMG_3086, iPhone, 1080×1920 portrait, HEVC HDR (HLG), **38.6s**
 Preview v1: **28.6s** (dipotong ~10s), 720×1280, 30fps, SDR, −11.5 LUFS suara (campuran akhir −11.3 LUFS)
+Final: **28.6s**, 1080×1920, 30fps, H.264 SDR (HLG → bt709), −11.3 LUFS, sudah render (HyperFrames)
 Cover: `cover.jpg` (1080×1536) · Caption & hashtag: `CAPTION.md`
 Safe zone TikTok: kanan 165px, bawah 435px, atas 165px (1080×1920).
 
