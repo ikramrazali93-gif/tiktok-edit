@@ -12,8 +12,8 @@ naik keluar frame / tersorok di belakang bunga besar); 31.5–32.5 dia peluk dua
 ditutup niqab, jadi potongan dalam ayat tak nampak mulut tak sepadan.
 
 **Sudut video ni:** **"Idea hadiah"**: untuk mak, kawan ofis, adik-beradik (ayat dia sendiri) + **cantik dalam
-kereta** + **2 saiz 47cm & 37cm**. Video 1 (`bunga-matahari-1`) = hiasan sofa / ruang tamu dengan hook "sofa
-kosong"; video ni elak sudut sofa langsung.
+kereta** + **2 saiz 47cm & 37cm**. Video 1 (`bunga-matahari-1`) = "ceriakan sofa / ruang tamu, peluk sambil
+tengok TV" dengan hook "Sofa korang nampak kosong?"; video ni elak sudut sofa / ruang tamu dan hook tu langsung.
 
 **Hook:** "Bayangkan kalau korang bagi hadiah dekat mak korang, bantal bunga yang comel macam ni. Mesti mak korang
 happy." Ayat pembuka asal "Tak sangka bantal yang cantik macam ni boleh buat orang tersenyum" dialih ke hujung
@@ -91,9 +91,9 @@ halftone pada tag, lencana sunburst, easing licin "groovy" (di luar tengah frame
 |---|---|---|---|
 | 0.0 | 5.05–7.45, 7.45–10.32 (zoom 1.06× dari 7.45) | ⭐ **HOOK**: "Bayangkan kalau korang bagi hadiah dekat mak korang, bantal bunga yang comel macam ni. Mesti mak korang happy." | kad `🌻 Hadiah untuk mak` (kicker *idea hadiah comel*) |
 | 5.3 | 10.32–12.55, 12.55–17.12 (zoom 1.06×) | "Bagi dekat kawan ofis ke, bagi dekat adik-adik, kakak korang, adik korang ke. Mesti dia orang happy," | tag `🎁 Kawan ofis · adik-beradik` |
-| 12.1 | 17.15–20.05 | "Letak dalam kereta pun cantik kan? Comel je." | tag `🚗 Cantik dalam kereta` |
+| 12.1 | 17.12–20.05 | "Letak dalam kereta pun cantik kan? Comel je." | tag `🚗 Cantik dalam kereta` |
 | 15.0 | 20.05–22.18, 22.48–24.80 (zoom 1.06×) | turn + "Besar macam ni size 47cm, yang kecil sikit ni size 37cm." | kad `📏 2 saiz · 47 & 37cm` (kicker *besar & kecil*) |
-| 19.4 | 24.85–28.10 | turn + "Lawa, lawa weh, comel macam ni." (close-up bunga) | – |
+| 19.5 | 24.85–28.10 | turn + "Lawa, lawa weh, comel gini." (close-up bunga) | – |
 | 22.7 | 28.10–30.20, 30.20–31.45 (zoom 1.06×) | "Jahitan pun tip-top, material pun best." | tag `🧵 Jahitan tip-top` (jalur bawah) |
 | 26.0 | 0.00–4.95 | turn + penutup: "Tak sangka bantal yang cantik macam ni boleh buat orang tersenyum." | tag `😊 Hadiah yang buat senyum` |
 | 31.0 | 34.36–35.60 (zoom 1.06×) | CTA: "Tengok dekat bawah sekarang." | tag `🛒 Tengok beg kuning 👇` |
@@ -111,8 +111,18 @@ ku ni" (31.52–34.36; gambar 31.6–32.6 diguna semula tanpa suara bawah end ca
 - **"kereta"**: transkripsi penuh dengar "letak dalam rata"; per bahagian dengar "kereta". Caption tulis "kereta".
 - **"Jahitan"**: transkripsi penuh dengar "Macam hitam pun tip top"; per bahagian dengar "Jahitan". Caption tulis
   "Jahitan pun tip-top".
-- **"Lawa, lawa weh"**: transkripsi penuh yakin; satu transkripsi semula per bahagian (24.8–28.4) berhalusinasi
-  ayat lain. Caption ikut transkripsi penuh.
+- **"Lawa, lawa weh, comel gini"**: transkripsi penuh dengar "comel macam ni"; transkripsi semula dengan konteks
+  (sumber) dan preview dengar "comel gini" / "comel kini". Caption tulis "comel gini". (Satu transkripsi semula
+  tanpa konteks berhalusinasi ayat lain.)
+- **"kereta"** dalam preview: Whisper dengar "rita" (sebutan laju "k'reta"); "Letak" kadang didengar "ke? Tak"
+  tapi suku kata "Le" ada.
+- **"best"** dalam "material pun best": transkripsi penuh "best"; preview kadang "bagus" / "bad". Potongan di 31.45
+  jatuh pada senyap (−46 dB), jadi tak terpotong.
+
+Semakan preview (Whisper semula per bahagian): semua perkataan ada dan tak terpotong, termasuk permulaan hook
+("Bayangkan" mula 0.00), sambungan "happy, | Letak", "Jahitan pun tip-top", penutup "… boleh buat orang
+tersenyum" dan CTA "Tengok dekat bawah sekarang". Whisper dengar end card senyap sebagai "Terima kasih kerana
+menonton" / "Sampai jumpa…" (halusinasi biasa atas muzik). Loudness preview: −11.5 LUFS.
 
 ## Render (HyperFrames)
 
@@ -136,3 +146,6 @@ Master/proxy dibina dengan rantai tone-map HLG:
 
 Kata-kata caption datang daripada transkripsi + `FIX` / `OVERRIDE` dalam `edit.py` (disemak dengan transkripsi
 semula per bahagian + envelope bunyi 50ms). `BREAK_BEFORE` tetapkan di mana caption pecah baris.
+
+**Masa render:** di container ni (tiada GPU), HyperFrames capture 33.9s (1018 frame) ambil 1m 27s; keseluruhan
+pipeline preview (klip + audio + HyperFrames + mux) 2m 26s.
