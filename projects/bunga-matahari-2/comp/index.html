@@ -3,140 +3,130 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1920" />
-<!-- Bolster karakter ungu & pink, take 3 (IMG_3084), "Konsert lightstick" look: a K-pop concert.
-     Fan-banner cards (dark stage glass, neon lilac-to-pink rim, a glowing lightstick orb holding the emoji, a Bungee
-     headline that glows pink) that bounce up and pulse to the beat, lightstick tags (a glowing orb + a stage-light
-     gradient handle) that swing in like a waved lightstick, captions on a dark stage pill where the spoken word lights
-     up pink under a glowing orb, edge-only accents (a stage-light flash sweeping along the top edge + sparkle
-     confetti in the left margin), a gradient progress bar with a mini lightstick riding it, and a compact fan-banner
-     end card.
-     Type: Bungee + Poppins (OFL, licences in this folder).
+<!-- Bantal bunga matahari, take 2 (IMG_3087), "Poster vintaj 70an" look: a 1970s retro poster.
+     Poster cards (cream paper with a halftone dot texture, a brown outline and a stepped mustard / orange / rust
+     shadow, a turning sunburst badge holding the emoji and a groovy Shrikhand headline) that glide down and sway,
+     stripe-capped tags (cream or mustard pill, a little sun badge, three 70s stripes at the tail) that roll in with
+     a smooth groovy ease, captions on a cream pill where a mustard marker slides under the spoken word, edge-only
+     accents (a rainbow arc that blooms out of the left edge + a three-stripe ribbon along the top edge), three thin
+     70s stripes down the left edge, a striped progress bar with a little rolling sun, and a compact poster end card.
+     Type: Shrikhand + Rubik (OFL, licences in this folder).
      Series rule: nothing in the centre KEEP_OUT box (x 160-920, y 480-1340), few compact labels, never on her face.
      The cut video (base.mp4), timings and her head boxes come from edit.py via data.js; this file draws, animates
      and places every graphic where it keeps clear of her face and of the centre. -->
 <script src="gsap.min.js"></script>
 <script src="data.js"></script>
 <style>
-  @font-face { font-family: "Bungee"; src: url("bungee-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
-  @font-face { font-family: "Poppins"; src: url("poppins-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
-  @font-face { font-family: "Poppins"; src: url("poppins-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
-  @font-face { font-family: "Poppins"; src: url("poppins-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
-  :root { --ink: #140A1F; --stage: #2A1240; --stage2: #3A1A5A; --lilac: #B69CFF; --lilac2: #8F6BFF; --lilac3: #D9CCFF;
-          --pink: #FF5FB0; --pink2: #FF9FD2; --hot: #FF2E93; --white: #FFFFFF; }
+  @font-face { font-family: "Shrikhand"; src: url("shrikhand-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Rubik"; src: url("rubik-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Rubik"; src: url("rubik-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Rubik"; src: url("rubik-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  :root { --cream: #F6E6C4; --cream2: #FCF2DD; --mustard: #E9A421; --mustard2: #F4BE45; --orange: #DC6324;
+          --rust: #B1401C; --olive: #6F7428; --olive2: #8C9234; --brown: #4A2914; --brown2: #6E4023; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
   #root { width: 100%; height: 100%; position: relative; overflow: hidden;
-          font-family: "Poppins", "Noto Color Emoji", sans-serif; color: var(--white); }
+          font-family: "Rubik", "Noto Color Emoji", sans-serif; color: var(--brown); }
   #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   #fx { position: absolute; inset: 0; pointer-events: none; }
   svg { display: block; overflow: visible; }
+  .tone { background-image: radial-gradient(rgba(177, 64, 28, 0.16) 1.5px, transparent 2.1px),
+                            linear-gradient(180deg, var(--cream2), var(--cream));
+          background-size: 10px 10px, 100% 100%; }
+  .tone.my { background-image: radial-gradient(rgba(110, 64, 35, 0.20) 1.5px, transparent 2.1px),
+                               linear-gradient(180deg, var(--mustard2), var(--mustard));
+             background-size: 10px 10px, 100% 100%; }
 
-  /* fan-banner card: dark stage glass, neon lilac-to-pink rim, glowing orb badge, Bungee headline */
+  /* poster card: cream halftone paper, brown outline, stepped 70s shadow, sunburst badge, Shrikhand headline */
   .hd { position: absolute; left: 0; top: 0; opacity: 0; }
-  .hd .sq { position: relative; transform-origin: 50% 100%; }
-  .hd .card { position: relative; display: flex; align-items: center; gap: 16px; padding: 14px 32px 16px 14px;
-              border-radius: 24px; border: 4px solid transparent;
-              background: linear-gradient(160deg, rgba(58, 26, 90, 0.94), rgba(20, 10, 31, 0.94)) padding-box,
-                          linear-gradient(100deg, var(--lilac), var(--pink) 60%, var(--pink2)) border-box;
-              box-shadow: 0 0 22px rgba(255, 95, 176, 0.55), 0 12px 28px rgba(10, 4, 18, 0.55); }
-  .hd .halo { position: absolute; inset: -6px; border-radius: 28px; opacity: 0;
-              box-shadow: 0 0 0 3px rgba(255, 159, 210, 0.9), 0 0 34px 6px rgba(255, 95, 176, 0.75); }
-  .hd .beam { position: absolute; inset: 0; border-radius: 20px; overflow: hidden; }
-  .hd .beam i { position: absolute; top: -40%; left: -30%; width: 34%; height: 180%; transform: rotate(18deg);
-                background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.16), rgba(255,255,255,0)); }
-  .hd .eb { flex: none; width: 80px; height: 80px; display: grid; place-items: center; font-size: 36px; position: relative; }
+  .hd .sq { position: relative; transform-origin: 50% 0%; }
+  .hd .card { position: relative; display: flex; align-items: center; gap: 16px; padding: 12px 30px 14px 12px;
+              border-radius: 30px; border: 4px solid var(--brown);
+              box-shadow: 5px 5px 0 var(--mustard), 10px 10px 0 var(--orange), 15px 15px 0 var(--rust); }
+  .hd .eb { flex: none; width: 84px; height: 84px; display: grid; place-items: center; font-size: 34px; position: relative; }
   .hd .eb svg { position: absolute; inset: 0; }
   .hd .eb span { position: relative; top: -1px; }
-  .hd .txt { position: relative; display: flex; flex-direction: column; gap: 4px; }
-  .hd .kick { font-weight: 700; font-size: 24px; line-height: 1.0; color: var(--pink2); letter-spacing: 3px;
+  .hd .txt { position: relative; display: flex; flex-direction: column; gap: 2px; }
+  .hd .kick { font-weight: 800; font-size: 22px; line-height: 1.0; color: var(--olive); letter-spacing: 4px;
               text-transform: uppercase; white-space: nowrap; }
-  .hd .head { font-family: "Bungee", sans-serif; font-weight: 400; font-size: 50px; line-height: 1.04; white-space: nowrap;
-              color: var(--white); text-shadow: 0 0 14px rgba(255, 95, 176, 0.85), 0 3px 0 rgba(20, 10, 31, 0.8); }
-  .hd .head b { color: var(--pink2); font-weight: 400; }
-  .hd .head .w { display: inline-block; }
+  .hd .head { font-family: "Shrikhand", serif; font-weight: 400; font-size: 52px; line-height: 1.12; white-space: nowrap;
+              color: var(--brown); text-shadow: 3px 3px 0 var(--mustard2); padding-bottom: 2px; }
+  .hd .head b { color: var(--orange); font-weight: 400; text-shadow: 3px 3px 0 var(--brown); }
+  .hd .head .w { display: inline-block; margin-right: 0.2em; }   /* (a Shrikhand nbsp reads too wide) */
+  .hd .head .w:last-child { margin-right: 0; }
   .hd.nokick .kick { display: none; }
 
-  /* lightstick tag: glowing orb (emoji inside) + a stage-light gradient handle with the text */
+  /* stripe-capped tag: halftone pill (cream / mustard), little sun badge, three 70s stripes at the tail */
   .ln { position: absolute; left: 0; top: 0; opacity: 0; }
-  .ln .stick { position: relative; display: flex; align-items: center; gap: 12px; padding: 6px 28px 6px 6px;
-               border-radius: 999px; white-space: nowrap; border: 3px solid transparent; transform-origin: 8% 100%; }
-  .ln .stick.li { background: linear-gradient(110deg, rgba(58, 26, 90, 0.95), rgba(20, 10, 31, 0.95) 70%) padding-box,
-                              linear-gradient(90deg, var(--lilac3), var(--lilac2)) border-box;
-                  box-shadow: 0 0 18px rgba(182, 156, 255, 0.65), 0 10px 22px rgba(10, 4, 18, 0.5); }
-  .ln .stick.pk { background: linear-gradient(110deg, rgba(74, 20, 62, 0.95), rgba(20, 10, 31, 0.95) 70%) padding-box,
-                              linear-gradient(90deg, var(--pink2), var(--hot)) border-box;
-                  box-shadow: 0 0 18px rgba(255, 95, 176, 0.65), 0 10px 22px rgba(10, 4, 18, 0.5); }
-  .ln .sweep { position: absolute; inset: 0; border-radius: 999px; overflow: hidden; }
-  .ln .sweep i { position: absolute; top: -50%; left: -40%; width: 28%; height: 200%; transform: rotate(20deg);
-                 background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.22), rgba(255,255,255,0)); }
-  .ln .eb { flex: none; width: 56px; height: 56px; display: grid; place-items: center; font-size: 27px; position: relative; }
+  .ln .pill { position: relative; display: flex; align-items: center; gap: 12px; padding: 5px 18px 5px 5px;
+              border-radius: 999px; white-space: nowrap; border: 3px solid var(--brown); transform-origin: 0% 50%; }
+  .ln .pill.cr { box-shadow: 6px 6px 0 var(--orange); }
+  .ln .pill.my { box-shadow: 6px 6px 0 var(--brown2); }
+  .ln .eb { flex: none; width: 58px; height: 58px; display: grid; place-items: center; font-size: 27px; position: relative; }
   .ln .eb svg { position: absolute; inset: 0; }
   .ln .eb span { position: relative; top: -1px; }
-  .ln .tx { position: relative; font-weight: 800; font-size: 38px; line-height: 1; color: var(--white); padding-bottom: 2px; }
-  .ln .stick.li .tx b { color: var(--lilac3); text-shadow: 0 0 12px rgba(182, 156, 255, 0.9); }
-  .ln .stick.pk .tx b { color: var(--pink2); text-shadow: 0 0 12px rgba(255, 95, 176, 0.9); }
+  .ln .tx { position: relative; font-weight: 800; font-size: 37px; line-height: 1; color: var(--brown); padding-bottom: 2px; }
+  .ln .pill.cr .tx b { color: var(--orange); }
+  .ln .pill.my .tx b { color: var(--rust); }
+  .ln .st { display: flex; gap: 4px; height: 40px; margin-left: 4px; }
+  .ln .st i { width: 7px; border-radius: 4px; }
 
-  /* captions: dark stage pill with a thin lilac rim; keywords lilac; the spoken word lights up pink under an orb */
+  /* captions: cream pill + brown outline + rust offset; keywords orange; a mustard marker under the spoken word */
   .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 13px; align-items: baseline;
-         padding: 9px 28px 12px; border-radius: 999px; white-space: nowrap;
-         background: rgba(20, 10, 31, 0.80); border: 3px solid rgba(182, 156, 255, 0.85);
-         font-weight: 800; font-size: 44px; line-height: 1.12; color: var(--white);
-         box-shadow: 0 0 16px rgba(182, 156, 255, 0.45), 0 10px 22px rgba(10, 4, 18, 0.45); }
-  .cap .word { position: relative; display: inline-block; }
-  .cap .word.key { color: var(--lilac3); }
-  .cap .orb { position: absolute; left: 0; top: -22px; width: 18px; height: 18px; border-radius: 50%; opacity: 0;
-              background: radial-gradient(circle at 40% 35%, #fff 0 22%, var(--pink2) 45%, var(--pink) 75%);
-              box-shadow: 0 0 10px 3px rgba(255, 95, 176, 0.85); }
+         padding: 9px 28px 12px; border-radius: 999px; white-space: nowrap; border: 3px solid var(--brown);
+         background: rgba(252, 242, 221, 0.95); box-shadow: 6px 6px 0 var(--rust);
+         font-weight: 800; font-size: 44px; line-height: 1.12; color: var(--brown); }
+  .cap .word { position: relative; display: inline-block; z-index: 1; }
+  .cap .word.key { color: var(--orange); }
+  .cap .mk { position: absolute; left: 0; top: 0; height: 10px; border-radius: 14px; opacity: 0; z-index: 0;
+             background: var(--mustard2); box-shadow: inset 0 -4px 0 var(--mustard); }
 
-  /* chrome: gradient progress bar + a mini lightstick riding it */
-  #prog { position: absolute; height: 9px; border-radius: 6px; overflow: hidden;
-          background: rgba(20, 10, 31, 0.55); box-shadow: 0 0 0 2px rgba(182, 156, 255, 0.6); }
+  /* chrome: striped progress bar + a little rolling sun; three thin stripes down the left edge */
+  #prog { position: absolute; height: 14px; border-radius: 8px; overflow: hidden;
+          background: rgba(252, 242, 221, 0.6); border: 2px solid var(--brown); }
   #prog .fill { position: absolute; inset: 0; transform-origin: 0 50%;
-                background: linear-gradient(90deg, var(--lilac2), var(--lilac) 40%, var(--pink) 80%, var(--pink2));
-                box-shadow: 0 0 10px rgba(255, 95, 176, 0.8); }
-  #pstick { position: absolute; width: 30px; height: 56px; }
+                background: linear-gradient(180deg, var(--mustard2) 0 34%, var(--orange) 34% 67%, var(--rust) 67%); }
+  #psun { position: absolute; width: 38px; height: 38px; }
+  .edge { position: absolute; border-radius: 6px; transform-origin: 50% 0%; opacity: 0.92; }
 
-  /* edge accents: a stage-light flash along the top edge, sparkle confetti in the left margin */
-  .flash { position: absolute; height: 70px; width: 360px; opacity: 0; border-radius: 50%;
-           background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.85), rgba(255, 159, 210, 0.55) 30%,
-                                       rgba(182, 156, 255, 0.25) 55%, rgba(182, 156, 255, 0) 72%); }
-  .spk { position: absolute; left: 0; top: 0; opacity: 0; }
-  .conf { position: absolute; left: 0; top: 0; width: 10px; height: 18px; border-radius: 3px; opacity: 0; }
+  /* edge accents: a rainbow arc out of the left edge + a stripe ribbon along the top edge */
+  .arc { position: absolute; left: 0; top: 0; opacity: 0; }
+  .rib { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; gap: 3px; }
+  .rib i { display: block; width: 340px; height: 7px; border-radius: 4px; }
+  .dz { position: absolute; left: 0; top: 0; opacity: 0; }
 
-  /* end card: compact fan banner + lightstick rows at the bottom */
+  /* end card: compact poster + stripe-capped rows at the bottom */
   .ec { position: absolute; left: 0; top: 0; opacity: 0; }
-  .ec .sq { position: relative; transform-origin: 50% 100%; }
-  .ec .card { position: relative; display: flex; align-items: center; gap: 16px; padding: 16px 34px 18px 16px;
-              border-radius: 26px; white-space: nowrap; border: 4px solid transparent;
-              background: linear-gradient(160deg, rgba(58, 26, 90, 0.95), rgba(20, 10, 31, 0.95)) padding-box,
-                          linear-gradient(100deg, var(--lilac), var(--pink) 60%, var(--pink2)) border-box;
-              box-shadow: 0 0 26px rgba(255, 95, 176, 0.6), 0 14px 28px rgba(10, 4, 18, 0.55); }
-  .ec .sc { font-weight: 700; font-size: 24px; line-height: 1.1; color: var(--pink2); letter-spacing: 2px; text-transform: uppercase; }
-  .ec .ti { font-family: "Bungee", sans-serif; font-weight: 400; font-size: 56px; line-height: 1.04; color: var(--white);
-            text-shadow: 0 0 16px rgba(255, 95, 176, 0.9), 0 3px 0 rgba(20, 10, 31, 0.8); }
-  .ec .ti b { color: var(--pink2); font-weight: 400; }
-  .ecb { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
-  .ecb .l2 { border-radius: 999px; padding: 8px 26px 10px; font-weight: 700; font-size: 28px; white-space: nowrap; color: var(--white);
-             background: rgba(20, 10, 31, 0.88); border: 3px solid var(--lilac);
-             box-shadow: 0 0 14px rgba(182, 156, 255, 0.6); }
-  .ecb .cta { position: relative; overflow: hidden; border-radius: 999px; padding: 11px 32px 13px; font-weight: 800; font-size: 36px;
-              white-space: nowrap; color: #fff; background: linear-gradient(100deg, var(--lilac2), var(--pink) 55%, var(--hot));
-              box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.85), 0 0 26px rgba(255, 95, 176, 0.9);
-              text-shadow: 0 2px 0 rgba(20, 10, 31, 0.5); }
-  .ecb .cta i { position: absolute; top: -50%; left: -40%; width: 26%; height: 200%; transform: rotate(20deg);
-                background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,0.45), rgba(255,255,255,0)); }
+  .ec .sq { position: relative; transform-origin: 50% 0%; }
+  .ec .card { position: relative; display: flex; align-items: center; gap: 16px; padding: 14px 32px 16px 14px;
+              border-radius: 32px; white-space: nowrap; border: 4px solid var(--brown);
+              box-shadow: 5px 5px 0 var(--mustard), 10px 10px 0 var(--orange), 15px 15px 0 var(--rust); }
+  .ec .sc { font-weight: 800; font-size: 22px; line-height: 1.1; color: var(--olive); letter-spacing: 3px; text-transform: uppercase; }
+  .ec .ti { font-family: "Shrikhand", serif; font-weight: 400; font-size: 58px; line-height: 1.12; color: var(--brown);
+            text-shadow: 3px 3px 0 var(--mustard2); }
+  .ec .ti b { color: var(--orange); font-weight: 400; text-shadow: 3px 3px 0 var(--brown); }
+  .ecb { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .ecb .l2 { border-radius: 999px; padding: 8px 26px 10px; font-weight: 800; font-size: 29px; white-space: nowrap; color: var(--brown);
+             border: 3px solid var(--brown); box-shadow: 5px 5px 0 var(--olive); }
+  .ecb .cta { position: relative; overflow: hidden; border-radius: 999px; padding: 10px 32px 13px; font-weight: 900; font-size: 36px;
+              white-space: nowrap; color: var(--cream2); border: 3px solid var(--brown);
+              background: linear-gradient(180deg, var(--orange), var(--rust)); box-shadow: 6px 6px 0 var(--brown);
+              text-shadow: 2px 2px 0 var(--brown); }
+  .ecb .cta i { position: absolute; top: -50%; left: -40%; width: 22%; height: 200%; transform: rotate(20deg);
+                background: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,240,200,0.45), rgba(255,255,255,0)); }
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="31.040" data-width="1080" data-height="1920">
-  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="31.040" muted playsinline></video>
+<div id="root" data-composition-id="main" data-start="0" data-duration="33.877" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="33.877" muted playsinline></video>
   <div id="fx"></div>
 </div>
 <script>
 (function () {
   const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 40;
   const KO = E.keep_out;                                  // centre keep-out box [x0, y0, x1, y1]
-  const BEAT = 60 / 118;                                  // the concert bed runs at 118 bpm
+  const BEAT = 60 / 96;                                   // the 70s soul bed runs at 96 bpm
+  const GROOVE = "sine.inOut";                            // smooth groovy sway
   const fx = document.getElementById("fx");
   const tl = gsap.timeline({ paused: true });
   const el = (tag, cls, parent, html) => {
@@ -146,28 +136,39 @@
     (parent || fx).appendChild(n);
     return n;
   };
-  // small SVG pieces: a glowing lightstick orb, a 4-point sparkle, a mini lightstick
-  let gid = 0;
-  const ORB = (s, a, b) => {
-    const id = "og" + (gid++);
-    return `<svg width="${s}" height="${s}" viewBox="0 0 40 40"><defs><radialGradient id="${id}" cx="40%" cy="35%" r="65%">` +
-           `<stop offset="0" stop-color="#fff"/><stop offset="0.35" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs>` +
-           `<circle cx="20" cy="20" r="19" fill="${b}" opacity="0.35"/>` +
-           `<circle cx="20" cy="20" r="16.5" fill="url(#${id})" stroke="#fff" stroke-width="1.6" stroke-opacity="0.9"/>` +
-           `<ellipse cx="13.5" cy="12" rx="5" ry="2.6" fill="#fff" opacity="0.7" transform="rotate(-35 13.5 12)"/></svg>`;
+  const C = { cream: "#F6E6C4", cream2: "#FCF2DD", mustard: "#E9A421", mustard2: "#F4BE45", orange: "#DC6324",
+              rust: "#B1401C", olive: "#6F7428", brown: "#4A2914" };
+  // SVG pieces: a sunburst badge (alternating mustard / orange rays around a disc), a 70s daisy, a rainbow arc
+  const SUN = (s, disc, r1, r2) => {
+    let rays = "";
+    for (let i = 0; i < 16; i++)
+      rays += `<path d="M -7 -27 L 0 -49 L 7 -27 Z" fill="${i % 2 ? r2 : r1}" stroke="${C.brown}" stroke-width="2.4" stroke-linejoin="round" transform="rotate(${i * 22.5})"/>`;
+    return `<svg width="${s}" height="${s}" viewBox="-50 -50 100 100">${rays}` +
+           `<circle r="29" fill="${disc}" stroke="${C.brown}" stroke-width="3.2"/>` +
+           `<circle r="23" fill="none" stroke="${C.cream2}" stroke-width="2" stroke-dasharray="4 5" opacity="0.8"/></svg>`;
   };
-  const STAR = (s, f) => `<svg width="${s}" height="${s}" viewBox="-12 -12 24 24"><path d="M0 -11 C1.5 -2 2 -1.5 11 0 C2 1.5 1.5 2 0 11 C-1.5 2 -2 1.5 -11 0 C-2 -1.5 -1.5 -2 0 -11 Z" fill="${f}"/></svg>`;
-  const STICK = `<svg width="30" height="56" viewBox="0 0 30 56"><rect x="11.5" y="26" width="7" height="29" rx="3" fill="#2A1240" stroke="#D9CCFF" stroke-width="1.6"/>` +
-                `<rect x="10" y="24" width="10" height="5" rx="2" fill="#D9CCFF"/>` +
-                `<circle cx="15" cy="13" r="12.5" fill="#FF5FB0" opacity="0.35"/><circle cx="15" cy="13" r="10" fill="#FF9FD2" stroke="#fff" stroke-width="1.6"/>` +
-                `<path d="M15 6.5 L16.6 11.2 L21.5 11.3 L17.6 14.2 L19 18.9 L15 16.1 L11 18.9 L12.4 14.2 L8.5 11.3 L13.4 11.2 Z" fill="#fff"/></svg>`;
-  const CONF_COL = ["#FF5FB0", "#B69CFF", "#FFFFFF", "#FF9FD2", "#D9CCFF"];
+  const DAISY = (s, petal, mid) => {
+    let p = "";
+    for (let i = 0; i < 8; i++)
+      p += `<ellipse cx="0" cy="-11" rx="5.2" ry="9" fill="${petal}" stroke="${C.brown}" stroke-width="1.8" transform="rotate(${i * 45})"/>`;
+    return `<svg width="${s}" height="${s}" viewBox="-22 -22 44 44">${p}<circle r="6" fill="${mid}" stroke="${C.brown}" stroke-width="1.8"/></svg>`;
+  };
+  const ARC_COL = [C.cream2, C.mustard2, C.orange, C.rust, C.olive];
+  const ARC = (R) => {
+    // right half of concentric rings, centred on the left frame edge (x = 0): never wider than R + 12 px
+    let g = "";
+    ARC_COL.forEach((c, i) => {
+      const r = R - i * 22;
+      g += `<path class="ring" d="M 0 ${-r} A ${r} ${r} 0 0 1 0 ${r}" fill="none" stroke="${c}" stroke-width="19" stroke-linecap="round"/>`;
+    });
+    return `<svg width="${R + 14}" height="${2 * R + 24}" viewBox="0 ${-R - 12} ${R + 14} ${2 * R + 24}">` +
+           `<path class="ring" d="M 0 ${-R - 10} A ${R + 10} ${R + 10} 0 0 1 0 ${R + 10}" fill="none" stroke="${C.brown}" stroke-width="3" opacity="0.7"/>${g}</svg>`;
+  };
 
   // ------------------------------------------------------------ face- and centre-aware placement
   // Every graphic gets the union of her head boxes over its time window (px, from edit.py). place() scans the
   // safe area for the spot closest to the preferred position whose box keeps MARGIN px clear of her head, stays
-  // out of the centre keep-out box (labels), softly avoids the characters' faces and never collides with a
-  // caption on screen at the time.
+  // out of the centre keep-out box (labels) and never collides with a caption on screen at the time.
   const MARGIN = 44, FACE_R = 90;
   const placed = [];
   const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
@@ -192,44 +193,41 @@
     best.clear = best.c < 1e6;
     return best;
   }
-  // a beat-synced glow pulse (opacity yoyo on a halo layer) between t0 and t1
-  function pulse(node, t0, t1, peak) {
-    const n = Math.floor((t1 - t0) / BEAT);
-    for (let k = 0; k < n; k++) {
-      const t = t0 + k * BEAT;
-      tl.fromTo(node, { opacity: peak }, { opacity: 0, duration: BEAT * 0.85, ease: "power2.out" }, t);
-    }
-  }
+  const reps = (dur, unit, minus) => Math.max(1, Math.floor(dur / unit) - (minus || 0));
 
   // ------------------------------------------------------------ captions
-  function caption(C) {
+  function caption(Cp) {
     const cap = el("div", "cap");
-    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
-    const orb = el("div", "orb", cap);
+    const mk = el("div", "mk", cap);
+    const spans = Cp.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
     let fs = 44;
     while (cap.offsetWidth > MAXW && fs > 32) { fs -= 2; cap.style.fontSize = fs + "px"; }
     const cw = cap.offsetWidth, ch = cap.offsetHeight;
-    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8,
-                              isCaption: true });
+    const p = place(cw + 6, ch + 6, { t0: Cp.t0, t1: Cp.t1, heads: Cp.heads, px: CX, py: Cp.y, wy: 1.4, wx: 0.8,
+                                      isCaption: true });
     cap.style.left = p.x + "px";
-    placed.push({ t0: C.t0 - 0.05, t1: C.t1, r: [p.x - 8, p.y - 24, p.x + cw + 8, p.y + ch + 8] });
-    C.placed = { x: p.x, y: p.y, w: cw, h: ch, clear: p.clear };
-    tl.fromTo(cap, { opacity: 0, y: p.y + 18 }, { opacity: 1, y: p.y, duration: 0.32, ease: "back.out(2.4)" }, C.t0);
-    const sx = s => s.offsetLeft + s.offsetWidth / 2 - 9;
-    tl.set(orb, { x: sx(spans[0]), opacity: 1, scale: 0.6 }, C.t0);
-    C.words.forEach((w, i) => {
-      const s = spans[i];
-      tl.to(orb, { x: sx(s), duration: 0.16, ease: "sine.inOut" }, w.s);
-      tl.fromTo(orb, { scale: 0.5, y: 6 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(3)" }, w.s);
-      tl.to(s, { color: "#FF5FB0", textShadow: "0 0 14px rgba(255,95,176,0.95)", duration: 0.08 }, w.s);
-      tl.fromTo(s, { y: 4 }, { y: 0, duration: 0.26, ease: "bounce.out" }, w.s);
-      const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
-      tl.to(s, { color: w.key ? "#D9CCFF" : "#FFFFFF", textShadow: "0 0 0px rgba(255,95,176,0)", duration: 0.12 }, off);
+    placed.push({ t0: Cp.t0 - 0.05, t1: Cp.t1, r: [p.x - 8, p.y - 10, p.x + cw + 14, p.y + ch + 14] });
+    Cp.placed = { x: p.x, y: p.y, w: cw + 6, h: ch + 6, clear: p.clear };
+    tl.fromTo(cap, { opacity: 0, y: p.y + 16, rotation: -1.5 }, { opacity: 1, y: p.y, rotation: 0, duration: 0.36, ease: "back.out(1.7)" }, Cp.t0);
+    // the marker: a mustard bar that glides under the spoken word (behind the text)
+    const geo = s => ({ x: s.offsetLeft - 8, w: s.offsetWidth + 16 });
+    const g0 = geo(spans[0]);
+    mk.style.top = (spans[0].offsetTop + spans[0].offsetHeight * 0.18) + "px";
+    mk.style.height = (spans[0].offsetHeight * 0.78) + "px";
+    tl.set(mk, { x: g0.x, width: g0.w, opacity: 1, scaleY: 0.4 }, Cp.t0);
+    Cp.words.forEach((w, i) => {
+      const s = spans[i], g = geo(s);
+      tl.to(mk, { x: g.x, width: g.w, duration: 0.18, ease: "power2.inOut" }, w.s);
+      tl.fromTo(mk, { scaleY: 0.55 }, { scaleY: 1, duration: 0.3, ease: "back.out(2)" }, w.s);
+      tl.fromTo(s, { y: 5, rotation: -3 }, { y: 0, rotation: 0, duration: 0.3, ease: "sine.out" }, w.s);
+      tl.to(s, { color: "#4A2914", duration: 0.06 }, w.s);
+      const off = i + 1 < Cp.words.length ? Cp.words[i + 1].s : Cp.t1;
+      tl.to(s, { color: w.key ? "#DC6324" : "#4A2914", duration: 0.1 }, off);
     });
-    tl.to(cap, { opacity: 0, y: p.y + 8, duration: 0.16 }, C.t1 - 0.16);
+    tl.to(cap, { opacity: 0, y: p.y + 8, duration: 0.16 }, Cp.t1 - 0.16);
   }
 
-  // ------------------------------------------------------------ fan-banner card
+  // ------------------------------------------------------------ poster card
   function words(html, parent) {
     const ws = html.split(/\s+/).filter(Boolean), groups = [];
     let cur = null;
@@ -239,30 +237,28 @@
       else groups.push(w);
     }
     if (cur) groups.push(cur);
-    return groups.map((g, i) => el("span", "w", parent, g + (i < groups.length - 1 ? "&nbsp;" : "")));
+    return groups.map(g => el("span", "w", parent, g));
   }
 
-  // a few sparkles twinkling at a card's outer corners (inside its footprint, never in the centre)
-  function sparkles(box, w, h, t0) {
-    const spots = [[w + 4, -14, 26, "#FFFFFF"], [w + 18, h * 0.55, 16, "#FF9FD2"], [-26, -10, 20, "#D9CCFF"],
-                   [-22, h * 0.7, 14, "#FFFFFF"]];
-    spots.forEach(([x, y, s, f], i) => {
-      const n = el("div", "spk", box, STAR(s, f));
+  // three little 70s daisies spinning in at a card's outer corners (inside its footprint, never in the centre)
+  function daisies(box, w, h, t0, t1) {
+    const spots = [[w + 2, -18, 34, C.cream2, C.orange], [-24, h * 0.62, 26, C.mustard2, C.rust],
+                   [w + 16, h * 0.62, 22, C.cream2, C.mustard]];
+    spots.forEach(([x, y, s, f, m], i) => {
+      const n = el("div", "dz", box, DAISY(s, f, m));
       n.style.left = x + "px"; n.style.top = y + "px";
-      tl.fromTo(n, { opacity: 0, scale: 0.1, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(3)" }, t0 + 0.2 + i * 0.06);
-      tl.to(n, { scale: 0.55, opacity: 0.6, duration: BEAT / 2, yoyo: true, repeat: 3, ease: "sine.inOut" }, t0 + 0.6 + i * 0.06);
-      tl.to(n, { opacity: 0, scale: 0.1, duration: 0.25 }, t0 + 0.6 + 4 * BEAT / 2 + i * 0.06);
+      tl.fromTo(n, { opacity: 0, scale: 0.1, rotation: -120 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.7, ease: "back.out(1.8)" }, t0 + 0.25 + i * 0.09);
+      tl.to(n, { rotation: 40, duration: BEAT * 2, yoyo: true, repeat: reps(t1 - t0 - 1.2, BEAT * 2), ease: GROOVE }, t0 + 0.95 + i * 0.09);
+      tl.to(n, { opacity: 0, scale: 0.2, duration: 0.2 }, t1 - 0.26);
     });
   }
 
   function headline(L) {
     const box = el("div", "hd");
     const sq = el("div", "sq", box);
-    const halo = el("div", "halo", sq);
-    const c = el("div", "card", sq);
-    const beam = el("div", "beam", c);
-    const bi = el("i", "", beam);
-    const eb = el("div", "eb", c, ORB(80, "#FF9FD2", "#FF5FB0") + `<span>${L.emoji || "💜"}</span>`);
+    const c = el("div", "card tone", sq);
+    const eb = el("div", "eb", c, SUN(84, C.mustard2, C.mustard, C.orange) + `<span>${L.emoji || "🌻"}</span>`);
+    const rays = eb.querySelector("svg");
     const txt = el("div", "txt", c);
     const kick = el("div", "kick", txt, L.kick || "");
     const head = el("div", "head", txt);
@@ -270,23 +266,23 @@
     const ws = words(parts[0], head);
     if (parts.length > 1) { el("br", "", head); ws.push(...words(parts[1], head)); }
     const configs = [
-      { kick: true, fs: 50, badge: true }, { kick: true, fs: 44, badge: true }, { kick: false, fs: 44, badge: true },
+      { kick: true, fs: 52, badge: true }, { kick: true, fs: 46, badge: true }, { kick: false, fs: 46, badge: true },
       { kick: true, fs: 40, badge: false }, { kick: false, fs: 36, badge: false }, { kick: false, fs: 30, badge: false },
     ];
     let pick = null;
     const apply = cf => {
       box.classList.toggle("nokick", !cf.kick || !L.kick);
       eb.style.display = cf.badge ? "" : "none";
-      c.style.paddingLeft = cf.badge ? "14px" : "32px";
+      c.style.paddingLeft = cf.badge ? "12px" : "30px";
     };
     for (const cf of configs) {
       apply(cf);
       let fs = cf.fs;
       head.style.fontSize = fs + "px";
-      while (c.offsetWidth > MAXW - 60 && fs > 26) { fs -= 2; head.style.fontSize = fs + "px"; }
+      while (c.offsetWidth > MAXW - 70 && fs > 26) { fs -= 2; head.style.fontSize = fs + "px"; }
       const w = c.offsetWidth, h = c.offsetHeight;
-      // footprint: card + halo/glow (8px) + sparkles at the sides (30px)
-      const p = place(w + 60, h + 34, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: CX, py: L.py,
+      // footprint: card + stepped shadow (15px) + daisies at the sides (30px)
+      const p = place(w + 64, h + 40, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: CX, py: L.py,
                                        wy: 1, wx: 0.5, top: 8 });
       const cand = { cf, fs, w, h, p };
       if (p.clear) { pick = cand; break; }
@@ -295,131 +291,145 @@
     apply(pick.cf);
     head.style.fontSize = pick.fs + "px";
     const { w, h, p } = pick;
-    const x = p.x + 30, y = p.y + 14;
-    placed.push({ t0: L.t0, t1: L.t1, r: [x - 30, y - 14, x + w + 30, y + h + 20] });
-    L.placed = { x: x - 30, y: y - 14, w: w + 60, h: h + 34, clear: p.clear, fs: pick.fs, kick: pick.cf.kick };
+    const x = p.x + 28, y = p.y + 16;
+    placed.push({ t0: L.t0, t1: L.t1, r: [x - 28, y - 16, x + w + 36, y + h + 24] });
+    L.placed = { x: x - 28, y: y - 16, w: w + 64, h: h + 40, clear: p.clear, fs: pick.fs, kick: pick.cf.kick };
     box.style.left = x + "px";
     box.style.top = y + "px";
-    sparkles(box, w, h, L.t0);
+    daisies(box, w, h, L.t0, L.t1);
     tl.set(box, { opacity: 1 }, L.t0);
-    // upbeat bounce: rises from below and bounces to rest, the orb pops, the words hop in on the beat
-    tl.fromTo(sq, { opacity: 0, y: 46, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "bounce.out" }, L.t0);
-    tl.fromTo(eb, { scale: 0.2, rotation: -30 }, { scale: 1, rotation: 0, duration: 0.55, ease: "back.out(3)" }, L.t0 + 0.12);
-    tl.fromTo(kick, { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.3, ease: "sine.out" }, L.t0 + 0.2);
-    tl.fromTo(ws, { opacity: 0, y: -22 }, { opacity: 1, y: 0, duration: 0.45, stagger: BEAT / 4, ease: "bounce.out" }, L.t0 + 0.22);
-    tl.fromTo(bi, { x: 0 }, { x: w * 1.9, duration: 0.9, ease: "power2.inOut" }, L.t0 + 0.5);
-    const dur = L.t1 - L.t0;
-    pulse(halo, L.t0 + 0.75, L.t1 - 0.3, 0.9);
-    tl.to(eb, { scale: 1.08, duration: BEAT / 2, yoyo: true, repeat: Math.max(1, Math.floor(dur / (BEAT / 2)) - 3), ease: "sine.inOut" }, L.t0 + 0.75);
-    tl.to(sq, { y: 30, opacity: 0, scale: 0.9, duration: 0.22, ease: "power2.in" }, L.t1 - 0.22);
+    // groovy glide: drops in from above with a soft overshoot, the sun spins up, the words wave in one by one
+    tl.fromTo(sq, { opacity: 0, y: -40, rotation: -5 }, { opacity: 1, y: 0, rotation: 0, duration: 0.85, ease: "back.out(1.5)" }, L.t0);
+    tl.fromTo(eb, { scale: 0.3 }, { scale: 1, duration: 0.7, ease: "back.out(1.8)" }, L.t0 + 0.1);
+    tl.fromTo(rays, { rotation: -140 }, { rotation: (L.t1 - L.t0) * 28, duration: L.t1 - L.t0, ease: "power1.out" }, L.t0);
+    tl.fromTo(kick, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.45, ease: "sine.out" }, L.t0 + 0.22);
+    tl.fromTo(ws, { opacity: 0, y: 26, rotation: 6 }, { opacity: 1, y: 0, rotation: 0, duration: 0.6, stagger: BEAT / 3, ease: "back.out(1.6)" }, L.t0 + 0.25);
+    // a gentle sway on the groove while it is up
+    tl.to(sq, { rotation: 1.4, duration: BEAT * 2, yoyo: true, repeat: reps(L.t1 - L.t0 - 1.2, BEAT * 2), ease: GROOVE }, L.t0 + 0.9);
+    tl.to(sq, { y: -26, opacity: 0, duration: 0.26, ease: "power2.in" }, L.t1 - 0.26);
   }
 
-  // ------------------------------------------------------------ lightstick tag (swings in like a waved lightstick)
+  // ------------------------------------------------------------ stripe-capped tag (rolls in smoothly)
   let tagN = 0;
   function line(L) {
     const b = el("div", "ln");
-    const pk = tagN++ % 2 === 0;
-    const st = el("div", "stick " + (pk ? "pk" : "li"), b);
-    const sw = el("div", "sweep", st);
-    const si = el("i", "", sw);
-    const eb = el("div", "eb", st, (pk ? ORB(56, "#FF9FD2", "#FF5FB0") : ORB(56, "#D9CCFF", "#8F6BFF")) + `<span>${L.emoji || "✨"}</span>`);
+    const my = tagN++ % 2 === 1;
+    const st = el("div", "pill tone " + (my ? "my" : "cr"), b);
+    const eb = el("div", "eb", st, (my ? SUN(58, C.cream2, C.orange, C.rust) : SUN(58, C.mustard2, C.mustard, C.orange)) +
+                                   `<span>${L.emoji || "🌻"}</span>`);
+    const rays = eb.querySelector("svg");
     const tx = el("div", "tx", st, L.html);
-    let fs = 38;
+    const stripes = el("div", "st", st, `<i style="background:${C.mustard}"></i><i style="background:${C.orange}"></i><i style="background:${C.rust}"></i>`);
+    let fs = 37;
     while (st.offsetWidth > MAXW && fs > 24) { fs -= 1; tx.style.fontSize = fs + "px"; }
     const w = st.offsetWidth, h = st.offsetHeight;
     // 1st choice: the top band; if her head blocks it, the slim gap just above the caption (below the centre box)
-    let p = place(w + 16, h + 16, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: S.l + w / 2 + 10, py: L.py,
+    let p = place(w + 18, h + 18, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: S.l + w / 2 + 10, py: L.py,
                                     wy: 1, wx: 0.3 });
     if (!p.clear) {
-      // (it may graze the bottom 24px of the centre box: that strip is her robe / the bolsters' lower ends)
-      const q = place(w + 16, h + 12, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: S.l + w / 2 + 10,
-                                       py: KO[3] + (h + 12) / 2 - 10, wy: 1, wx: 0.3,
+      // (it may graze the bottom 24px of the centre box: that strip is the cushions' lower edge / her robe)
+      const q = place(w + 18, h + 14, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: S.l + w / 2 + 10,
+                                       py: KO[3] + (h + 14) / 2 - 10, wy: 1, wx: 0.3,
                                        ko: [KO[0], KO[1], KO[2], KO[3] - 24] });
       if (q.clear || q.c < p.c) p = q;
     }
-    const x = p.x + 8, y = p.y + 6;
-    placed.push({ t0: L.t0, t1: L.t1, r: [x - 8, y - 6, x + w + 8, y + h + 10] });
-    L.placed = { x: x - 8, y: y - 6, w: w + 16, h: h + 16, clear: p.clear, fs };
+    const x = p.x + 6, y = p.y + 4;
+    placed.push({ t0: L.t0, t1: L.t1, r: [x - 6, y - 4, x + w + 12, y + h + 14] });
+    L.placed = { x: x - 6, y: y - 4, w: w + 18, h: h + 18, clear: p.clear, fs };
     b.style.left = x + "px";
     b.style.top = y + "px";
     tl.set(b, { opacity: 1 }, L.t0);
-    tl.fromTo(st, { opacity: 0, rotation: -16, y: 18 }, { opacity: 1, rotation: 0, y: 0, duration: 0.75, ease: "elastic.out(1.1, 0.45)" }, L.t0);
-    tl.fromTo(eb, { scale: 0.3 }, { scale: 1, duration: 0.45, ease: "back.out(3)" }, L.t0 + 0.08);
-    tl.fromTo(si, { x: 0 }, { x: w * 1.8, duration: 0.8, ease: "power2.inOut" }, L.t0 + 0.4);
+    // smooth roll-in from the left edge of its own box (no bounce), the sun spins, the stripes slide in after
+    tl.fromTo(st, { opacity: 0, x: -36, rotation: -4 }, { opacity: 1, x: 0, rotation: 0, duration: 0.7, ease: "power3.out" }, L.t0);
+    tl.fromTo(eb, { rotation: -180, scale: 0.4 }, { rotation: 0, scale: 1, duration: 0.8, ease: "back.out(1.4)" }, L.t0 + 0.04);
+    tl.fromTo(rays, { rotation: 0 }, { rotation: (L.t1 - L.t0) * 35, duration: L.t1 - L.t0, ease: "none" }, L.t0);
+    tl.fromTo(stripes.children, { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.45, stagger: 0.07, ease: "back.out(1.6)" }, L.t0 + 0.3);
     const dur = L.t1 - L.t0;
-    // a gentle lightstick wave on the beat while it is up
-    tl.to(st, { rotation: 2.2, duration: BEAT, yoyo: true, repeat: Math.max(1, Math.floor(dur / BEAT) - 2), ease: "sine.inOut" }, L.t0 + 0.75);
-    tl.to(eb, { scale: 1.1, duration: BEAT / 2, yoyo: true, repeat: Math.max(1, Math.floor(dur / (BEAT / 2)) - 3), ease: "sine.inOut" }, L.t0 + 0.6);
-    tl.to(st, { rotation: -12, y: 14, opacity: 0, duration: 0.18, ease: "power2.in" }, L.t1 - 0.18);
+    // a groovy bob while it is up
+    tl.to(st, { y: -4, rotation: -0.8, duration: BEAT, yoyo: true, repeat: reps(dur - 0.9, BEAT), ease: GROOVE }, L.t0 + 0.75);
+    tl.to(st, { x: -24, opacity: 0, duration: 0.2, ease: "power2.in" }, L.t1 - 0.2);
     tl.set(b, { opacity: 0 }, L.t1);
   }
 
-  // ------------------------------------------------------------ edge accents (top edge + left margin only)
+  // ------------------------------------------------------------ edge accents (left edge + top edge only)
   function turn(T) {
-    // a stage-light flash sweeping along the top edge (just under the progress bar, above every label)
-    const f = el("div", "flash");
-    f.style.top = (S.t + 2) + "px";
-    tl.fromTo(f, { x: S.l - 180, opacity: 0 }, { x: (S.l + S.r) / 2 - 180, opacity: 1, duration: 0.28, ease: "power2.out" }, T.t - 0.1);
-    tl.to(f, { x: S.r - 180, opacity: 0, duration: 0.4, ease: "power2.in" }, T.t + 0.18);
-    // sparkle confetti falling down the left margin (x 60-150: outside the centre box, away from the right UI column)
-    for (let i = 0; i < 10; i++) {
-      const star = i % 3 === 0;
-      const c = star ? el("div", "spk", fx, STAR(18 + (i % 2) * 6, CONF_COL[i % 5])) : el("div", "conf");
-      if (!star) c.style.background = CONF_COL[i % 5];
-      const x = S.l + 6 + (i * 29) % 80, y0 = S.t + 220 + (i * 97) % 560;
-      c.style.left = x + "px"; c.style.top = y0 + "px";
-      const t0 = T.t - 0.06 + i * 0.035;
-      tl.fromTo(c, { opacity: 0, y: -50, rotation: i * 37 }, { opacity: 1, y: 0, rotation: i * 37 + 120, duration: 0.32, ease: "power1.out" }, t0);
-      tl.to(c, { y: 130, x: (i % 2 ? 10 : -6), rotation: i * 37 + 300, opacity: 0, duration: 0.6, ease: "power1.in" }, t0 + 0.32);
-    }
+    // a rainbow arc that blooms out of the left frame edge (x <= 150: outside the centre box, off the right UI)
+    const R = 128;
+    const a = el("div", "arc", fx, ARC(R));
+    a.style.left = "0px"; a.style.top = (940 - R - 12) + "px";
+    const rings = a.querySelectorAll(".ring");
+    const len = Math.PI * (R + 12);
+    rings.forEach(r => { r.style.strokeDasharray = `${len} ${len}`; r.style.strokeDashoffset = len; });
+    tl.set(a, { opacity: 1 }, T.t - 0.2);
+    rings.forEach((r, i) => {
+      tl.to(r, { strokeDashoffset: 0, duration: 0.5, ease: "power2.inOut" }, T.t - 0.2 + i * 0.06);
+      tl.to(r, { strokeDashoffset: -len, duration: 0.45, ease: "power2.in" }, T.t + 0.75 + i * 0.05);
+    });
+    tl.set(a, { opacity: 0 }, T.t + 1.5);
+    // a three-stripe ribbon gliding along the top edge, just under the progress bar
+    const rb = el("div", "rib", fx, `<i style="background:${C.mustard2}"></i><i style="background:${C.orange}"></i><i style="background:${C.rust}"></i>`);
+    rb.style.top = (S.t + 24) + "px";
+    // (opacity is switched on only for the glide: the CSS keeps it hidden before and after)
+    tl.set(rb, { opacity: 1 }, T.t - 0.25);
+    tl.fromTo(rb, { x: S.l - 380 }, { x: S.r + 40, duration: 1.0, ease: "power2.inOut" }, T.t - 0.25);
+    tl.set(rb, { opacity: 0 }, T.t + 0.76);
   }
 
-  // ------------------------------------------------------------ chrome: gradient progress + a mini lightstick on it
+  // ------------------------------------------------------------ chrome: striped progress + rolling sun, edge stripes
   function chrome() {
     const v = el("div", "", fx);
     v.id = "prog";
-    v.style.left = S.l + "px"; v.style.top = (S.t + 4) + "px"; v.style.width = (S.r - S.l) + "px";
+    v.style.left = S.l + "px"; v.style.top = (S.t + 2) + "px"; v.style.width = (S.r - S.l) + "px";
     const f = el("div", "fill", v);
     tl.fromTo(f, { scaleX: 0 }, { scaleX: 1, duration: E.total, ease: "none" }, 0);
-    const m = el("div", "", fx, STICK);
-    m.id = "pstick";
-    m.style.top = (S.t + 1) + "px";
-    tl.fromTo(m, { x: S.l - 15 }, { x: S.r - 15, duration: E.total, ease: "none" }, 0);
-    tl.to(m, { rotation: 14, duration: BEAT, yoyo: true, repeat: Math.floor(E.total / BEAT), ease: "sine.inOut", transformOrigin: "50% 95%" }, 0);
+    const m = el("div", "", fx, SUN(38, C.mustard2, C.mustard, C.orange));
+    m.id = "psun";
+    m.style.top = (S.t - 10) + "px";
+    tl.fromTo(m, { x: S.l - 19 }, { x: S.r - 19, duration: E.total, ease: "none" }, 0);
+    tl.fromTo(m, { rotation: 0 }, { rotation: E.total * 90, duration: E.total, ease: "none" }, 0);
+    // three thin 70s stripes down the left edge (x 8-38, outside the centre box and the label scan area)
+    [C.mustard2, C.orange, C.rust].forEach((c, i) => {
+      const s = el("div", "edge", fx);
+      s.style.left = (8 + i * 11) + "px"; s.style.top = (560 + i * 26) + "px";
+      s.style.width = "8px"; s.style.height = (700 - i * 52) + "px"; s.style.background = c;
+      tl.fromTo(s, { scaleY: 0 }, { scaleY: 1, duration: 0.9, ease: "power2.out" }, 0.1 + i * 0.1);
+    });
   }
 
   // ------------------------------------------------------------ end card
   function endcard(N) {
     const box = el("div", "ec", fx);
     const sq = el("div", "sq", box);
-    const card = el("div", "card", sq);
-    el("div", "", card, `<div style="position:relative;width:80px;height:80px;display:grid;place-items:center;font-size:36px">${ORB(80, "#D9CCFF", "#8F6BFF").replace("<svg", '<svg style="position:absolute;inset:0"')}<span style="position:relative;top:-1px">💜</span></div>`);
+    const card = el("div", "card tone", sq);
+    const eb = el("div", "", card, `<div style="position:relative;width:90px;height:90px;display:grid;place-items:center;font-size:38px">${SUN(90, C.mustard2, C.mustard, C.orange).replace("<svg", '<svg style="position:absolute;inset:0"')}<span style="position:relative;top:-1px">🌻</span></div>`);
+    const rays = eb.querySelector("svg");
     const tx = el("div", "", card);
     el("div", "sc", tx, N.script);
     const ti = el("div", "ti", tx, N.title);
-    let fs = 56;
-    while (card.offsetWidth > MAXW - 60 && fs > 34) { fs -= 2; ti.style.fontSize = fs + "px"; }
+    let fs = 58;
+    while (card.offsetWidth > MAXW - 70 && fs > 34) { fs -= 2; ti.style.fontSize = fs + "px"; }
     const cw = card.offsetWidth, chh = card.offsetHeight;
-    const pc0 = place(cw + 60, chh + 40, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: S.t + 120, wy: 1, wx: 0.5 });
-    box.style.left = (pc0.x + 30) + "px"; box.style.top = (pc0.y + 16) + "px";
-    placed.push({ t0: N.t0, t1: N.t1, r: [pc0.x, pc0.y, pc0.x + cw + 60, pc0.y + chh + 40] });
+    const pc0 = place(cw + 64, chh + 44, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: S.t + 120, wy: 1, wx: 0.5 });
+    box.style.left = (pc0.x + 28) + "px"; box.style.top = (pc0.y + 16) + "px";
+    placed.push({ t0: N.t0, t1: N.t1, r: [pc0.x, pc0.y, pc0.x + cw + 64, pc0.y + chh + 44] });
     const bt = el("div", "ecb", fx);
-    const rows = [el("div", "l2", bt, N.lines), el("div", "cta", bt, N.cta)];
+    const rows = [el("div", "l2 tone", bt, N.lines), el("div", "cta", bt, N.cta)];
     const ci = el("i", "", rows[1]);
-    const bw = bt.offsetWidth, bh = bt.offsetHeight;
-    // (the bottom group may use the lowest 60px of the centre box at the very end: her robe / the bolsters' ends)
+    const bw = bt.offsetWidth + 8, bh = bt.offsetHeight + 8;
+    // (the bottom group may use the lowest 60px of the centre box at the very end: the cushions' lower edge)
     const pb = place(bw, bh, { t0: N.t0 + 0.3, t1: N.t1, heads: N.heads, px: S.l + bw / 2 + 10, py: S.b - bh / 2, wy: 1, wx: 0.3,
                                ko: [KO[0], KO[1], KO[2], KO[3] - 60] });
     bt.style.left = pb.x + "px"; bt.style.top = pb.y + "px";
-    N.placed = { card: { x: pc0.x, y: pc0.y, w: cw + 60, h: chh + 40, clear: pc0.clear },
+    N.placed = { card: { x: pc0.x, y: pc0.y, w: cw + 64, h: chh + 44, clear: pc0.clear },
                  bottom: { x: pb.x, y: pb.y, w: bw, h: bh, clear: pb.clear } };
-    sparkles(box, cw, chh, N.t0 + 0.1);
+    daisies(box, cw, chh, N.t0 + 0.1, N.t1 + 1);
     tl.set(box, { opacity: 1 }, N.t0 + 0.05);
-    tl.fromTo(sq, { opacity: 0, y: 46, scale: 0.86 }, { opacity: 1, y: 0, scale: 1, duration: 0.75, ease: "bounce.out" }, N.t0 + 0.05);
+    tl.fromTo(sq, { opacity: 0, y: -40, rotation: -5 }, { opacity: 1, y: 0, rotation: 0, duration: 0.85, ease: "back.out(1.5)" }, N.t0 + 0.05);
+    tl.fromTo(rays, { rotation: -140 }, { rotation: 120, duration: N.t1 - N.t0, ease: "power1.out" }, N.t0);
     tl.set(bt, { opacity: 1 }, N.t0 + 0.3);
-    tl.fromTo(rows, { opacity: 0, rotation: -10, y: 16, transformOrigin: "0 100%" }, { opacity: 1, rotation: 0, y: 0, duration: 0.75, stagger: 0.14, ease: "elastic.out(1.1, 0.45)" }, N.t0 + 0.3);
-    tl.fromTo(ci, { x: 0 }, { x: rows[1].offsetWidth * 1.8, duration: 0.8, ease: "power2.inOut" }, N.t0 + 0.9);
-    tl.to(rows[1], { scale: 1.06, duration: BEAT / 2, yoyo: true, repeat: 3, ease: "sine.inOut", transformOrigin: "0 50%" }, N.t0 + 1.0);
+    tl.fromTo(rows, { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.7, stagger: 0.14, ease: "power3.out" }, N.t0 + 0.3);
+    tl.fromTo(ci, { x: 0 }, { x: rows[1].offsetWidth * 1.9, duration: 0.9, ease: "power2.inOut" }, N.t0 + 0.9);
+    tl.to(rows[1], { scale: 1.05, duration: BEAT, yoyo: true, repeat: 1, ease: GROOVE, transformOrigin: "0 50%" }, N.t0 + 1.0);
   }
 
   function build() {
@@ -433,8 +443,8 @@
     tl.to({}, { duration: 0 }, E.total);
     window.__timelines["main"] = tl;
   }
-  Promise.all([document.fonts.load('400 60px "Bungee"'), document.fonts.load('700 40px "Poppins"'),
-               document.fonts.load('800 40px "Poppins"')]).then(build);
+  Promise.all([document.fonts.load('400 60px "Shrikhand"'), document.fonts.load('800 40px "Rubik"'),
+               document.fonts.load('900 40px "Rubik"')]).then(build);
 })();
 </script>
 </body>

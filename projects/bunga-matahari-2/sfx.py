@@ -127,69 +127,107 @@ def twinkle():   # tiny two-note star twinkle for glitter stars
     return x
 save('shimmer',shimmer()); save('twinkle',twinkle())
 
-# ---------------------------------------------------------------- "Konsert lightstick" sounds (bolster-karakter-3)
-def cheer(d=1.3):
-    # small crowd cheer swell (no recording): many band-passed noise "voices" with a fast rise and slow fall
-    tt=t(d); x=np.zeros(len(tt))
-    for k in range(9):
-        n=rng.standard_normal(len(tt)); a=0.05+0.03*k
-        v=hp(lp(n,a),a*0.35)*(1+0.5*np.sin(2*np.pi*rng.uniform(5,9)*tt+k))
-        x+=v
-    env=np.minimum(1,tt/0.18)*np.exp(-np.maximum(0,tt-0.35)*2.6)
-    return x*env
-def glow():
-    # lightstick "glow-on": a bright synth chord stab with a quick filter sweep and shimmer tail
-    tt=t(0.7); x=np.zeros(len(tt))
-    for f in (659.25,830.61,987.77,1318.51):
-        ph=2*np.pi*f*tt; x+=np.sign(np.sin(ph))*0.25+np.sin(ph)*0.6
-    x=lp(x,0.05+0.45*np.exp(-tt*6))*np.exp(-tt*4.5)*np.minimum(1,tt*500)
-    s=ding(2637,0.6)*0.3; x[:len(s)]+=s[:len(x)]
+# ---------------------------------------------------------------- "Poster vintaj 70an" sounds (bunga-matahari-2)
+def svf(x, fc, q=4.0):
+    # state-variable band-pass with a time-varying centre frequency (fc in Hz, array or scalar)
+    fc = np.broadcast_to(fc, x.shape); y = np.zeros_like(x); lo = bp = 0.0; damp = 1.0 / q
+    for i in range(len(x)):
+        f = 2 * np.sin(np.pi * min(fc[i], SR / 6) / SR)
+        hi = x[i] - lo - damp * bp; bp += f * hi; lo += f * bp; y[i] = bp
+    return y
+def saw(f, tt):
+    ph = (f * tt) % 1.0
+    return 2 * ph - 1
+def wah():
+    # wah-wah guitar chord swell (for the poster cards): a muted saw chord through a band-pass that opens and closes
+    d = 0.75; tt = t(d)
+    x = sum(saw(f, tt) for f in (146.83, 185.00, 220.00, 261.63, 329.63)) / 5
+    fc = 450 + 1700 * np.sin(np.pi * np.minimum(1, tt / 0.55)) ** 1.5
+    env = np.minimum(1, tt / 0.02) * np.exp(-np.maximum(0, tt - 0.35) * 7)
+    return np.tanh(svf(x, fc, 5.0) * 3) * env
+def clav():
+    # funky clavinet double pluck (for the tags): bright pulse notes with a fast decay
+    x = np.zeros(int(0.42 * SR))
+    for o, f in ((0.0, 587.33), (0.12, 880.0)):
+        tt = t(0.28); p = np.sign(np.sin(2 * np.pi * f * tt) + 0.4) * 0.5 + np.sin(2 * np.pi * 2 * f * tt) * 0.3
+        s = lp(p, 0.05 + 0.5 * np.exp(-tt * 30)) * np.exp(-tt * 14) * np.minimum(1, tt * 900)
+        i = int(o * SR); x[i:i + len(s)] += s[:len(x) - i] * (1.0 if o == 0 else 0.8)
     return x
-def clap():
-    # handclap: three tight noise bursts and a short room tail
-    x=np.zeros(int(0.35*SR))
-    for o in (0.0,0.011,0.023):
-        n=int(0.02*SR); c=hp(lp(rng.standard_normal(n),0.6),0.15)*np.exp(-np.arange(n)/250); i=int(o*SR); x[i:i+n]+=c
-    n=len(x)-int(0.03*SR); tail=hp(lp(rng.standard_normal(n),0.4),0.12)*np.exp(-np.arange(n)/2600)*0.35
-    x[int(0.03*SR):]+=tail
+def swirl():
+    # phaser-style air swirl (for the rainbow-arc edge accents)
+    d = 0.8; tt = t(d); n = rng.standard_normal(len(tt))
+    fc = 500 + 2600 * (0.5 - 0.5 * np.cos(2 * np.pi * tt / d * 1.5))
+    env = np.sin(np.pi * tt / d) ** 2
+    return svf(n, fc, 3.0) * env
+def tom():
+    # three-note roto-tom fill, high to low
+    x = np.zeros(int(0.5 * SR))
+    for k, (o, f) in enumerate(((0.0, 260), (0.08, 200), (0.16, 150))):
+        tt = t(0.3); s = np.sin(2 * np.pi * np.cumsum(f * (1 + 0.5 * np.exp(-tt * 30))) / SR) * np.exp(-tt * 13)
+        s += hp(rng.standard_normal(len(tt)), 0.3) * np.exp(-tt * 70) * 0.25
+        i = int(o * SR); x[i:i + len(s)] += s[:len(x) - i]
     return x
-def wave_():
-    # lightstick wave whoosh for the tag swing-in: short airy sweep with a tiny ping
-    x=whoosh(0.32)*0.8; s=ding(1976,0.35)*0.35; o=int(0.12*SR); x[o:o+len(s)]+=s[:len(x)-o]
+def vibe():
+    # vibraphone two-note "ting" with a slow tremolo (soft lines + end card)
+    x = np.zeros(int(1.0 * SR))
+    for o, f in ((0.0, 880.0), (0.1, 1318.5)):
+        tt = t(0.85); s = (np.sin(2 * np.pi * f * tt) + 0.25 * np.sin(2 * np.pi * 4 * f * tt) * np.exp(-tt * 9)) * np.exp(-tt * 3.5)
+        s *= (1 + 0.35 * np.sin(2 * np.pi * 5.5 * tt)) * np.minimum(1, tt * 600)
+        i = int(o * SR); x[i:i + len(s)] += s[:len(x) - i]
     return x
-def concert(d=40.0, bpm=118):
-    # upbeat K-pop-style concert bed (original, no licensed audio): 4/4 at 118 bpm in A minor, Am-F-C-G (one bar
-    # each): four-on-the-floor soft kick, claps on 2 and 4, off-beat open hat, warm synth pad chords, a bright
-    # 16th arpeggio pluck from the 2nd phrase. The user can swap it for a trending sound.
-    beat=60/bpm; bar=4*beat; n=int(d*SR); x=np.zeros(n); tt_all=np.arange(n)/SR
-    chords=[[220.00,261.63,329.63],[174.61,220.00,261.63],[261.63,329.63,392.00],[196.00,246.94,293.66]]
-    roots=[110.00,87.31,130.81,98.00]
-    def put(o,s):
-        if o>=n: return
-        l=min(len(s),n-o); x[o:o+l]+=s[:l]
-    kt=t(0.28); kick=np.sin(2*np.pi*np.cumsum(55+90*np.exp(-kt*35))/SR)*np.exp(-kt*12)*0.5
-    cl=clap()*0.10
-    ht=int(0.06*SR); hat=hp(rng.standard_normal(ht),0.55)*np.exp(-np.arange(ht)/700)*0.035
-    nb=int(np.ceil(d/bar))
+def groovy(d=40.0, bpm=96):
+    # warm 70s soul/funk bed (original, no licensed audio): 96 bpm in D dorian, Dm9 | G9 vamp for 4 bars then
+    # Fmaj7 | Em7 | Dm9 | G9; soft kick, snare on 2 and 4 with a ghost note, swung 8th hats, an electric-piano chord
+    # stab pattern, a syncopated round bass, a muted wah "chk" on the off-beats from the 2nd phrase, tape warmth and
+    # a little vinyl crackle. The user can swap it for a trending sound.
+    beat = 60 / bpm; bar = 4 * beat; n = int(d * SR); x = np.zeros(n); tt_all = np.arange(n) / SR
+    prog = [([146.83, 174.61, 220.00, 261.63, 329.63], 73.42), ([196.00, 246.94, 293.66, 349.23, 440.00], 98.00)] * 2 + \
+           [([174.61, 220.00, 261.63, 329.63], 87.31), ([164.81, 196.00, 246.94, 293.66], 82.41),
+            ([146.83, 174.61, 220.00, 261.63, 329.63], 73.42), ([196.00, 246.94, 293.66, 349.23, 440.00], 98.00)]
+    def put(o, s, g=1.0):
+        if o >= n or o < 0: return
+        l = min(len(s), n - o); x[o:o + l] += s[:l] * g
+    kt = t(0.3); kick = np.sin(2 * np.pi * np.cumsum(48 + 80 * np.exp(-kt * 30)) / SR) * np.exp(-kt * 10) * 0.55
+    st = t(0.22); snare = (hp(rng.standard_normal(len(st)), 0.25) * np.exp(-st * 22) * 0.5 +
+                           np.sin(2 * np.pi * 190 * st) * np.exp(-st * 30) * 0.35) * 0.32
+    ht = int(0.05 * SR); hat = hp(rng.standard_normal(ht), 0.6) * np.exp(-np.arange(ht) / 500) * 0.05
+    ot = int(0.22 * SR); ohat = hp(rng.standard_normal(ot), 0.55) * np.exp(-np.arange(ot) / 3500) * 0.035
+    def ep(fs, dur):
+        tt = t(dur); s = np.zeros(len(tt))
+        for f in fs:
+            s += np.sin(2 * np.pi * f * tt + 1.1 * np.exp(-tt * 7) * np.sin(2 * np.pi * f * tt))
+        return s * np.exp(-tt * 1.6) * np.minimum(1, tt * 300) * np.minimum(1, (dur - tt) / 0.05) * 0.022
+    def bass(f, dur):
+        tt = t(dur); s = np.sin(2 * np.pi * f * tt) + 0.18 * np.sin(2 * np.pi * 2 * f * tt)
+        return np.tanh(s * 1.4) * np.exp(-tt * 2.5) * np.minimum(1, tt * 400) * np.minimum(1, (dur - tt) / 0.02) * 0.16
+    chk_cache = {}
+    def chk(fs):
+        key = tuple(fs)
+        if key not in chk_cache:
+            tt = t(0.09); s = sum(saw(f * 2, tt) for f in fs) / len(fs)
+            chk_cache[key] = svf(s, 700 + 1500 * np.exp(-tt * 25), 4.0) * np.exp(-tt * 40) * 0.05
+        return chk_cache[key]
+    sw = 0.08 * beat                                                    # 8th-note swing
+    nb = int(np.ceil(d / bar))
     for b in range(nb):
-        o=int(b*bar*SR); c=chords[b%4]
-        if o>=n: break
-        pl=min(int(bar*SR),n-o); pt=np.arange(pl)/SR                       # pad chord
-        pad=sum(np.sin(2*np.pi*f*pt)+0.3*np.sin(2*np.pi*f*2.003*pt) for f in c)
-        pad*=np.minimum(1,pt/0.25)*np.minimum(1,(pl/SR-pt)/0.2)*0.035
-        x[o:o+pl]+=pad
-        for k in range(4):
-            put(o+int(k*beat*SR), kick)
-            if k in (1,3): put(o+int(k*beat*SR), cl)
-            put(o+int((k+0.5)*beat*SR), hat)
-            bl=int(0.45*SR); bt=np.arange(bl)/SR                             # bass on each beat
-            put(o+int(k*beat*SR), np.sin(2*np.pi*roots[b%4]*bt)*np.exp(-bt*7)*np.minimum(1,bt*300)*0.12)
-        if b>=4:                                                             # 16th arpeggio pluck
-            arp=[c[0]*2,c[1]*2,c[2]*2,c[1]*2]
-            for k in range(16):
-                at=t(0.14); f=arp[k%4]
-                put(o+int(k*beat/4*SR), np.sin(2*np.pi*f*at)*np.exp(-at*28)*np.minimum(1,at*800)*0.035)
-    fade=np.minimum(1,tt_all/1.0)*np.minimum(1,(d-tt_all)/2.0)
-    return x*fade
-save('cheer',cheer()); save('glow',glow()); save('clap',clap()); save('wave',wave_())
-save('music',concert())
+        o = b * bar; fs, root = prog[b % len(prog)]
+        for k in range(4):                                              # drums
+            put(int((o + k * beat) * SR), hat)
+            put(int((o + (k + 0.5) * beat + sw) * SR), hat, 0.7)
+        put(int(o * SR), kick); put(int((o + 1.75 * beat) * SR), kick, 0.6); put(int((o + 2.5 * beat) * SR), kick, 0.9)
+        put(int((o + beat) * SR), snare); put(int((o + 3 * beat) * SR), snare); put(int((o + 3.75 * beat) * SR), snare, 0.25)
+        put(int((o + 3.5 * beat + sw) * SR), ohat)
+        for at, dur in ((0, 1.2), (1.75, 0.5), (2.5, 1.3)):              # electric-piano stabs
+            put(int((o + at * beat) * SR), ep(fs, dur * beat))
+        for at, mul, dur in ((0, 1, 1.0), (1.5, 2, 0.4), (2.0, 1, 0.45), (2.75, 1.5, 0.5), (3.5, 1, 0.45)):   # bass
+            put(int((o + at * beat) * SR), bass(root * mul, dur * beat))
+        if b >= 4:
+            for k in range(4):
+                put(int((o + (k + 0.5) * beat + sw) * SR), chk(fs))
+    x = np.tanh(x * 1.6) / 1.6                                          # tape warmth
+    cr = np.zeros(n); idx = rng.integers(0, n, int(d * 9)); cr[idx] = rng.uniform(-1, 1, len(idx)) * 0.05
+    x += cr + np.diff(rng.standard_normal(n + 1)) * 0.0015              # vinyl crackle + hiss
+    fade = np.minimum(1, tt_all / 1.0) * np.minimum(1, (d - tt_all) / 2.0)
+    return x * fade
+save('wah', wah()); save('clav', clav()); save('swirl', swirl()); save('tom', tom()); save('vibe', vibe())
+save('music', groovy())

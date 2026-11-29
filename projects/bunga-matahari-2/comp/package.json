@@ -1,7 +1,7 @@
 {
-  "name": "bolster-karakter-1-comp",
+  "name": "bunga-matahari-2-comp",
   "private": true,
-  "description": "HyperFrames graphics layer for the purple & pink character bolster TikTok edit (take 1) (rendered by ../edit.py)",
+  "description": "HyperFrames graphics layer for the sunflower cushion TikTok edit (take 2, Poster vintaj 70an) (rendered by ../edit.py)",
   "devDependencies": {
     "hyperframes": "0.8.181"
   }
