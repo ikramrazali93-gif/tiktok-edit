@@ -1,59 +1,55 @@
-# Caption & hashtag TikTok: Bolster karakter ungu & pink, video 3 (Konsert lightstick)
+# Caption & hashtag TikTok: Bantal bunga matahari, video 1 (Ladang bunga matahari)
 
-Caption tak ikut skrip sebiji-sebiji: ambil 2 isi dari video (**bukan untuk anak-anak je, mama pun nak peluk**;
-**pilih saiz ikut umur**: 60cm untuk bawah 5 tahun, 80cm untuk anak yang dah besar sikit) dan tambah idea yang
-berguna: cara guna harian (teman tidur, peluk masa tengok TV / baca buku), set adik-beradik sedondon (abang/kakak
-80cm, adik 60cm, warna lain-lain), dan jadi hiasan katil bila dah kemas. Sudut ni lain dari video 1 (hadiah
-birthday anak, pilih ungu/pink) dan video 2 (hadiah senyum untuk anak / anak buah / anak murid): **tiada sudut
-hadiah** di sini. Tiada harga, tiada nama karakter atau jenama, tiada spec yang dia tak sebut (dia sebut 80cm &
-60cm, ikut umur, comel, lembut; warna ungu & pink nampak dalam video).
+Caption tak ikut skrip sebiji-sebiji: ambil 2 isi dari video (**2 saiz, 37cm & 47cm**; **peluk dekat sofa sambil
+tengok TV**) dan tambah idea yang berguna: cara susun dua saiz atas sofa, warna sofa yang buat kuning dia
+"menyala", dan guna kecil di riba / besar untuk sandar. Sudut video ni: **ceriakan sofa / ruang tamu + teman peluk
+masa tengok TV**. Video 2 & 3 produk ni kena guna sudut lain. Pembukaan lain dari video bunga lama (daisy: "Sofa
+nampak kosong?", emoji: "Bunga pelangi", korea: "Sudut bilik nampak kosong?", senyum: "Bunga yang tak pernah
+layu"). Tiada harga, tiada nama jenama, tiada spec yang dia tak sebut (dia sebut 2 saiz 37cm & 47cm, depan belakang
+design sama, tengah bulu-bulu fluffy, tepi velvet, cantik, lembut, peluk dekat sofa sambil tengok TV).
 
 ## Caption utama (copy-paste)
 
 ```
-Ingat untuk budak-budak je? Mama pun curi-curi peluk tau 🤭💜
+Bunga matahari yang tak payah siram, tapi tiap hari buat sofa nampak ceria ☀️🌻
 
-📏 Pilih saiz ikut umur anak:
-• Bawah 5 tahun → 60cm, ngam dengan badan kecik
-• Dah sekolah, darjah 1–2 ke atas → 80cm, panjang boleh peluk satu badan
-👫 Adik-beradik? Abang/kakak ambil 80cm, adik ambil 60cm. Sorang ungu, sorang pink, tak payah berebut 😆
-🛏️ Malam jadi teman tidur, siang jadi kawan peluk masa tengok TV atau baca buku
-✨ Pagi lepas kemas katil, letak tegak kat kepala katil, terus jadi hiasan bilik
-☁️ Lembut bila dipeluk, muka karakter comel-comel
+📺 Malam movie, tarik sebiji, peluk sambil tengok TV. Tengah dia bulu fluffy, tepi velvet, memang sedap dipeluk
+📏 Ada 2 saiz: 47cm untuk sandar / peluk, 37cm untuk letak atas riba
+🛋️ Tip susun: yang besar letak di bucu sofa, yang kecil senget sikit di depan dia, terus nampak macam sejambak bunga
+🎨 Sofa kelabu, krim atau hijau? Kuning dia lagi "menyala" 💛
+🔄 Depan belakang design sama, terbalik pun tetap cantik
 
-Korang team ungu ke team pink? Untuk anak ke… untuk diri sendiri? 👀 Komen 👇
+Sofa korang warna apa? Agak-agak sesuai tak dengan bunga matahari ni? 👀 Komen 👇
 👉 Tekan beg kuning 🛒
 
-#bantalpeluk #bolster #bantalgolek #bantalcomel #barangcomel #plushie #softtoy #barangbudak #hiasankatil #mommymalaysia #ibumuda #tiktokshopmalaysia
+#bantalbunga #bungamatahari #sunflower #kusyensofa #bantalsofa #bantalcomel #barangcomel #hiasanrumah #dekorasirumah #ruangtamu #rumahcantik #tiktokshopmalaysia
 ```
 
 ## Caption pendek (alternatif)
 
 ```
-Bukan anak je, mama pun nak peluk 🤭 Bolster comel ungu & pink: 60cm untuk bawah 5 tahun, 80cm untuk yang dah besar sikit. Team ungu ke pink? 👉 Tekan beg kuning 🛒
+Sofa jadi ceria, malam tengok TV ada kawan peluk ☀️🌻 2 saiz: 37cm & 47cm. Sofa korang warna apa? 👉 Tekan beg kuning 🛒
 
-#bantalpeluk #bolster #barangcomel #mommymalaysia #tiktokshopmalaysia
+#bantalbunga #bungamatahari #kusyensofa #hiasanrumah #tiktokshopmalaysia
 ```
 
 ## Kenapa hashtag ni
 
 | Kumpulan | Hashtag | Tujuan |
 |---|---|---|
-| Produk (carian) | `#bantalpeluk` `#bolster` `#bantalgolek` `#plushie` `#softtoy` | orang cari bantal peluk / bolster / patung lembut |
-| Sudut video | `#barangbudak` `#hiasankatil` `#mommymalaysia` `#ibumuda` | mak-mak yang pilih saiz untuk anak + nak satu untuk diri sendiri, hias bilik |
-| Gaya | `#bantalcomel` `#barangcomel` | peminat barang comel / karakter |
+| Produk (carian) | `#bantalbunga` `#bungamatahari` `#sunflower` `#kusyensofa` `#bantalsofa` | orang cari bantal bunga / kusyen bunga matahari / kusyen sofa |
+| Sudut video | `#hiasanrumah` `#dekorasirumah` `#ruangtamu` `#rumahcantik` | hias sofa dan ruang tamu |
+| Gaya | `#bantalcomel` `#barangcomel` | peminat barang comel |
 | Jualan | `#tiktokshopmalaysia` | pembeli TikTok Shop |
 
-Tiada hashtag nama karakter: kedua-dua karakter tu mirip karakter berlesen, jadi jangan tambah nama mereka (atau
-jenama) dalam caption, hashtag atau komen pin. Tiada hashtag hadiah (sudut video 1 & 2).
+Tiada hashtag harga atau jenama.
 
 ## Cover
 
-`cover.jpg` (**1080×1536**), dibina dengan HyperFrames (`cover/index.html`) daripada frame master 38.7s (dia peluk
-dua-dua bolster sambil angkat ibu jari). Kad fan-banner gelap dengan rim neon lilac-ke-pink dan lencana orb lightstick
-🤗 di langit bawah lampu pentas: "*BUKAN ANAK-ANAK JE* / MAMA PUN **NAK PELUK!**", bingkai neon nipis di tepi, dua
-lightstick bercahaya dan confetti/bintang kecil di tepi frame sahaja, dan dua tag lightstick di bawah atas badan
-bolster: "📏 2 saiz · **60 & 80cm**" (pink) dan "💜 Ungu & **pink**" (lilac). Gambar dibesarkan 1.04× dan cover
-cuma tunjuk y 0–1477 frame asal, jadi nama bersulam pada kain (mula y 1560) tak masuk. Muka dia, tangan dia dan muka
-kedua-dua karakter tak ditutup; teks utama dalam kawasan 3:4 (y 48–1488). Masa post, pilih **Edit cover →
-Upload/From gallery** dan pilih `cover.jpg`.
+`cover.jpg` (**1080×1536**), dibina dengan HyperFrames (`cover/index.html`) daripada frame master 4.8s (dia pegang
+bantal besar 47cm di kiri dan yang kecil 37cm di kanan). Kad matahari krim dengan rim madu, lencana bunga matahari
+(tengah coklat bercorak petak macam bantal tu) dan halo sinar matahari di langit atas kepala dia:
+"*SOFA NAMPAK KOSONG?* / Tanam **bunga matahari!**", sinar matahari di dua bucu atas, bingkai madu nipis, kelopak dan
+daun kecil di tepi frame sahaja, dan dua tag berkelopak di bawah atas baju dia: "📏 2 saiz · **37 & 47cm**" dan
+"☁️ Fluffy & **velvet**". Muka dia dan dua-dua bantal tak ditutup; teks utama dalam kawasan 3:4 (y 48–1488). Masa
+post, pilih **Edit cover → Upload/From gallery** dan pilih `cover.jpg`.
