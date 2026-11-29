@@ -1,20 +1,21 @@
 #!/usr/bin/env python3
-"""Edit for the purple & pink character bolster pillows, take 2 of 3 (IMG_3083), "Candy pop gula-gula" look.
-Hook: her own opening line ("Tak sangka bantal ni boleh buat orang senyum tau."), shot while she walks up to the
-camera. Caption angle: "hadiah senyum untuk budak-budak yang kita sayang" - not only your own child: anak buah,
-anak murid (take 1 was "hadiah birthday anak", two colours to pick from).
+"""Edit for the purple & pink character bolster pillows, take 3 of 3 (IMG_3084), "Konsert lightstick" look.
+Hook: her line "Bukan anak-anak aje, best peluk ni. Mama pun rasa nak peluk juga bantal macam ni." moved to the
+front as a J-cut over the opening close-up of the two character heads. Caption angle: "bukan untuk anak je - mama
+pun nak peluk" + a size guide by age (60cm for under-5s, 80cm for bigger kids). Take 1 was "hadiah birthday anak,
+pilih ungu/pink", take 2 "hadiah senyum untuk anak / anak buah / anak murid": this one avoids the gift angle.
 The two bolsters resemble well-known licensed characters: their names are never written or said anywhere
 (labels, captions, cover, CAPTION.md, hashtags); they are "bolster karakter ungu & pink".
-The graphics layer is a HyperFrames (HTML + GSAP) composition: lollipop cards (bubblegum-to-lilac candy body, thick
-white sugar rim, a swirl lollipop badge) that squish in, jelly-bean tags that pop in like a gummy, sugar sprinkles
-beside the labels only, captions on a white pill with a candy-cane striped rim where the spoken word turns bubblegum
-pink under a tiny round candy, edge-only accents (candy-cane sticks sliding down the left margin + sprinkles
-raining there), a candy-cane progress bar with a lollipop riding it, and a compact sweet-shop end card.
+The graphics layer is a HyperFrames (HTML + GSAP) composition in a K-pop concert look: fan-banner cards (dark stage
+glass with a neon lilac-to-pink rim and a glowing lightstick badge) that bounce up, lightstick tags that swing in
+like a waved lightstick, captions on a dark stage pill where the spoken word lights up pink with a glowing orb
+under it, edge-only accents (a stage-light flash along the top edge + confetti in the left margin), a gradient
+progress bar with a little lightstick riding it, and a compact fan-banner end card.
 Series rules: keep the CENTRE of the frame (x 160-920, y 480-1340) free of text and animation; few, compact labels
 only in the top band / the lower band above the captions / the sides; never on her face; no full-screen wipes.
 
 Pipeline (all times in BLOCKS are source times of the original clip, same timeline as the proxy):
-  1. base.mp4      - cut/zoomed video + cleaned voice (v2 chain, -11.5 LUFS) + bouncy candy-shop music bed + SFX
+  1. base.mp4      - cut/zoomed video + cleaned voice (v2 chain, -11.5 LUFS) + upbeat concert-style bed + SFX
   2. comp/data.js  - captions, labels, edge accents, end card + her head boxes for each of them (this script)
   3. hf.mp4        - comp/index.html rendered by HyperFrames with base.mp4 as its muted video layer; the
                      composition places every graphic itself, scanning the safe area for the spot nearest its
@@ -40,37 +41,38 @@ VOICE_LUFS = -11.5
 SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
 
 # ---------------------------------------------------------------- EDL
-# One 40.4s handheld shot on a road with trees behind: she walks up to the camera (0-2s), then holds the pink and the
-# lilac character bolsters in front of her, her head between/above them; close-ups at 24-29s. Her face is covered by
-# the niqab, so cuts inside a line never show a lip mismatch.
-# Cut: "ampun/hampir" (unclear, 12.75-13.45), the pause in "pula, | anak murid", the drawn-out "kan" (22.1-23.0),
-# the "ha" + pause in "sangat-sangat | lembut", the pause after "80cm", the hummed "tantantan" (30.1-32.4), the
-# price line "Harga pula tengah promo, tak mahal pun, jimat-jimat je harga ni" (34.1-39.2), the tail.
-# (the end card reuses the cut "kan" moment 22.1-23.0 as silent slow-mo)
+# One 46.0s handheld shot under a porch: it opens on a close-up of the two character heads (0-4s), pulls back, then
+# she holds the pink and the lilac bolster in front of her with her head between/above them; from 36s she raises an
+# arm (thumbs up / pointing). Her face is covered by the niqab, so cuts inside a line never show a lip mismatch.
+# Cut: her opening "Stop scroll, tengok ni, muka ni yang kiut-kiut, comel-comel ni" (this series already has two
+# "Stop scroll" hooks: kucing-bambam-3, kucing-tidur-3), the pause in "Dia ada macam size tau. | Yang ni...", the
+# pause/hum in "masih kecil lagi, | 5 tahun", the pause in "darjah satu, | darjah dua", "Eh," before "lembut",
+# the generic "Okey korang, belikan untuk anak korang, mesti anak best, happy, excited lah" (35.7-41.5), the price
+# line "Harga tengah promo, jimat-jimat-jimat" (41.9-43.8), the tail.
 # v: list of (src_in, src_out, speed, zoom); a: 'same' (follow v at 1x), None (silence) or list of (src_in, src_out)
 BLOCKS = [
-    # HOOK (her own opening, walking up to the camera): "Tak sangka bantal ni boleh buat orang senyum tau."
-    dict(name="hook", a="same", v=[(0.42, 1.50, 1, 1.45), (1.50, 2.80, 1, 1.15), (2.80, 5.12, 1, 1.0)]),
-    # "Anak korang mesti tersenyum gembira lah | kalau dapat bantal yang comel macam ni."
-    dict(name="anak", a="same", v=[(5.18, 8.36, 1, 1.0), (8.36, 10.22, 1, 1.06)]),
-    # "Tambah-tambah dia pun pulak minat macam ni."  ("ampun" after it cut)
-    dict(name="minat", a="same", v=[(10.55, 12.75, 1, 1.0)]),
-    # "Belilah buat apa tu hadiah ke, | anak buah ke, anak sendiri ke."
-    dict(name="gift", a="same", v=[(13.46, 16.30, 1, 1.0), (16.30, 18.02, 1, 1.06)]),
-    # "Tak ada anak lagi, beli dah untuk anak buah pula, | anak murid ke."  (pause + "kan" cut)
-    dict(name="murid", a="same", v=[(18.08, 20.82, 1, 1.0), (21.16, 22.10, 1, 1.06)]),
-    # "Comel sangat-sangat, | lembut macam ni."  (pause cut)
-    dict(name="comel", a="same", v=[(23.02, 24.36, 1, 1.0), (24.54, 25.20, 1, 1.06)]),
-    # "Ni yang size 80cm, | yang sebelah ni size 60cm."  (pause cut)
-    dict(name="size", a="same", v=[(25.20, 27.10, 1, 1.0), (27.58, 30.10, 1, 1.0)]),
-    # "Fluffy, gebu-gebas!"  (humming before it cut; price line after it cut)
-    dict(name="fluffy", a="same", v=[(32.45, 34.08, 1, 1.0)]),
-    # end card over her holding both bolsters, gentle slow-mo (silent): the unused "kan" moment (22.1-23.0), where her
-    # head sits lower than at the very end of the clip, so the sweet-shop sign fits in the sky above her
-    dict(name="end", a=None, v=[(22.10, 23.00, 0.5, 1.0)]),
+    # HOOK (J-cut, from 31.2s): "Bukan anak-anak aje, best peluk ni. | Mama pun rasa nak peluk juga bantal macam ni."
+    # over the opening close-up of the two character heads pulling back
+    dict(name="hook", a=[(31.19, 32.90), (33.02, 35.64)], v=[(0.25, 2.30, 1, 1.0), (2.30, 4.58, 1, 1.0)]),
+    # "Ada-ada ke belum anak korang punya ni, | bantal peluk gini-gini, | comel-comel macam ni."
+    dict(name="ada", a="same", v=[(5.22, 7.40, 1, 1.0), (7.40, 9.58, 1, 1.06)]),
+    # "Kalau minat pink, ambil yang ni. | Kalau minat purple, ambil yang ni."
+    dict(name="warna", a="same", v=[(9.60, 11.32, 1, 1.0), (11.32, 13.16, 1, 1.06)]),
+    # "Dia ada macam size tau. | Yang ni size 80cm, yang ni size 60cm."  (pause cut)
+    dict(name="size", a="same", v=[(13.18, 14.42, 1, 1.0), (14.68, 17.98, 1, 1.0)]),
+    # "Ikut umur anak korang. Kalau anak korang masih kecil lagi, | 5 tahun ke bawah boleh ambil yang kecil ni 60cm."
+    dict(name="umur", a="same", v=[(18.28, 21.60, 1, 1.0), (22.12, 24.84, 1, 1.06)]),
+    # "Kalau anak korang darjah satu, | darjah dua, ambil yang ni 80cm."  (pause cut)
+    dict(name="darjah", a="same", v=[(25.04, 26.96, 1, 1.0), (27.42, 29.72, 1, 1.0)]),
+    # "Lembut macam ni."  ("Eh," before it cut)
+    dict(name="lembut", a="same", v=[(29.94, 30.88, 1, 1.06)]),
+    # CTA: "Tengok dekat bawah sekarang."  (price line before it cut)
+    dict(name="cta", a="same", v=[(44.29, 45.34, 1, 1.0)]),
+    # end card over her holding both bolsters with her arm raised, gentle slow-mo (silent)
+    dict(name="end", a=None, v=[(38.60, 39.80, 0.6, 1.0)]),
 ]
 
-FIX = {"ini": "ni", "tahu": "tau", "bantai": "bantal"}
+FIX = {"ini": "ni", "tahu": "tau", "bantai": "bantal", "bawakah": "bawah"}
 
 
 def _w(*ws):
@@ -79,47 +81,63 @@ def _w(*ws):
 
 # hand-checked words (per-chunk re-transcription + the loudness envelope)
 OVERRIDE = {
-    # "...macam ni. Ha, ni yang size 80cm" - the "ha" (heard as "Anak") is left out of the caption
-    25.20: _w(("Ni", 25.34, 25.50), ("yang", 25.50, 25.72), ("size", 25.72, 25.88), ("80cm,", 25.88, 27.08)),
-    32.45: _w(("Fluffy,", 32.60, 32.96), ("gebu-gebas!", 33.16, 33.90)),
+    31.19: _w(("Bukan", 31.22, 31.40), ("anak-anak", 31.40, 31.92), ("aje,", 31.92, 32.12), ("best", 32.14, 32.34),
+              ("peluk", 32.34, 32.56), ("ni.", 32.56, 32.88)),
+    33.02: _w(("Mama", 33.12, 33.44), ("pun", 33.44, 33.64), ("rasa", 33.64, 33.82), ("nak", 33.82, 33.98),
+              ("peluk", 33.98, 34.34), ("juga", 34.34, 34.54), ("bantal", 34.54, 34.84), ("macam", 34.84, 35.08),
+              ("ni.", 35.08, 35.60)),
+    # "dah je satu / dah je dua" (Whisper) heard as "darjah satu / darjah dua" (school years 1-2)
+    25.04: _w(("Kalau", 25.08, 25.26), ("anak", 25.26, 25.44), ("korang", 25.44, 25.94), ("darjah", 25.96, 26.26),
+              ("satu,", 26.26, 26.80)),
+    27.42: _w(("darjah", 27.48, 27.72), ("dua,", 27.72, 27.92), ("ambil", 28.04, 28.18), ("yang", 28.18, 28.38),
+              ("ni", 28.38, 28.84), ("80cm.", 28.95, 29.66)),
+    29.94: _w(("Lembut", 29.96, 30.36), ("macam", 30.36, 30.70), ("ni.", 30.70, 30.86)),
+    44.29: _w(("Tengok", 44.33, 44.66), ("dekat", 44.66, 44.86), ("bawah", 44.86, 45.02), ("sekarang.", 45.02, 45.28)),
 }
 DROP = []
-BREAK_BEFORE = {8.36, 16.38, 21.28, 24.74, 27.60}   # forced caption chunk starts
-KEYWORDS = {"SANGKA", "SENYUM", "TERSENYUM", "GEMBIRA", "COMEL", "MINAT", "HADIAH", "BUAH", "MURID", "LEMBUT",
-            "80CM", "60CM", "FLUFFY", "GEBU-GEBAS!"}
+BREAK_BEFORE = {7.14, 8.52, 11.40, 16.20, 19.60, 20.48, 23.48, 28.04, 32.14}   # forced caption chunk starts
+KEYWORDS = {"MAMA", "PELUK", "BEST", "PINK", "PURPLE", "SIZE", "80CM", "60CM", "UMUR", "KECIL", "DARJAH", "LEMBUT",
+            "COMEL-COMEL", "BAWAH"}
 
 # ---------------------------------------------------------------- her head (face avoidance)
 # Head + hijab + niqab box from gridded proxy frames every 1s (fractions of the source frame, x0, y0, x1, y1).
+# 0s: her head is hidden behind the close-up character heads (a small box at the left edge, to be safe).
 # edit.py turns these into px boxes (zoom applied) for each graphic's time window; the composition keeps every
 # graphic HEAD_MARGIN px clear of all of them (check.py sheet).
 HEADS = [
-    (0, (0.41, 0.31, 0.52, 0.40)), (1, (0.48, 0.30, 0.64, 0.44)), (2, (0.40, 0.28, 0.62, 0.46)),
-    (3, (0.47, 0.26, 0.70, 0.47)), (4, (0.42, 0.30, 0.66, 0.50)), (5, (0.39, 0.30, 0.63, 0.52)),
-    (6, (0.43, 0.29, 0.70, 0.51)), (7, (0.44, 0.27, 0.71, 0.49)), (8, (0.28, 0.28, 0.54, 0.49)),
-    (9, (0.21, 0.26, 0.53, 0.48)), (10, (0.25, 0.18, 0.62, 0.43)), (11, (0.19, 0.19, 0.54, 0.42)),
-    (12, (0.18, 0.22, 0.47, 0.43)), (13, (0.23, 0.22, 0.53, 0.44)), (14, (0.33, 0.21, 0.62, 0.43)),
-    (15, (0.30, 0.19, 0.63, 0.43)), (16, (0.33, 0.20, 0.63, 0.42)), (17, (0.31, 0.21, 0.59, 0.43)),
-    (18, (0.33, 0.21, 0.66, 0.43)), (19, (0.27, 0.21, 0.60, 0.43)), (20, (0.33, 0.22, 0.61, 0.43)),
-    (21, (0.26, 0.24, 0.54, 0.45)), (22, (0.27, 0.25, 0.55, 0.45)), (23, (0.37, 0.24, 0.67, 0.45)),
-    (24, (0.18, 0.16, 0.52, 0.41)), (25, (0.00, 0.02, 0.32, 0.32)), (26, (0.00, 0.00, 0.25, 0.24)),
-    (27, (0.05, 0.00, 0.48, 0.27)), (28, (0.56, 0.00, 0.98, 0.32)), (29, (0.58, 0.00, 1.00, 0.32)),
-    (30, (0.56, 0.14, 0.91, 0.37)), (31, (0.40, 0.14, 0.71, 0.37)), (32, (0.41, 0.17, 0.73, 0.39)),
-    (33, (0.32, 0.15, 0.69, 0.39)), (34, (0.35, 0.14, 0.67, 0.38)), (35, (0.35, 0.18, 0.72, 0.40)),
-    (36, (0.30, 0.18, 0.72, 0.40)), (37, (0.35, 0.14, 0.76, 0.40)), (38, (0.30, 0.13, 0.72, 0.38)),
-    (39, (0.27, 0.18, 0.67, 0.39)), (40, (0.12, 0.14, 0.47, 0.36)),
+    (0, (0.00, 0.28, 0.14, 0.46)), (1, (0.22, 0.33, 0.40, 0.52)), (2, (0.36, 0.30, 0.55, 0.50)),
+    (3, (0.40, 0.30, 0.60, 0.50)), (4, (0.42, 0.30, 0.62, 0.50)), (5, (0.35, 0.30, 0.55, 0.50)),
+    (6, (0.22, 0.33, 0.42, 0.55)), (7, (0.33, 0.30, 0.55, 0.50)), (8, (0.40, 0.30, 0.64, 0.50)),
+    (9, (0.27, 0.28, 0.52, 0.49)), (10, (0.43, 0.24, 0.70, 0.45)), (11, (0.48, 0.24, 0.74, 0.45)),
+    (12, (0.28, 0.20, 0.50, 0.40)), (13, (0.27, 0.23, 0.50, 0.42)), (14, (0.36, 0.28, 0.60, 0.48)),
+    (15, (0.33, 0.26, 0.60, 0.46)), (16, (0.28, 0.24, 0.53, 0.44)), (17, (0.28, 0.24, 0.55, 0.45)),
+    (18, (0.32, 0.26, 0.58, 0.46)), (19, (0.22, 0.26, 0.48, 0.46)), (20, (0.32, 0.27, 0.58, 0.47)),
+    (21, (0.29, 0.28, 0.55, 0.48)), (22, (0.36, 0.27, 0.60, 0.47)), (23, (0.36, 0.26, 0.62, 0.46)),
+    (24, (0.36, 0.26, 0.60, 0.46)), (25, (0.28, 0.24, 0.53, 0.45)), (26, (0.20, 0.22, 0.47, 0.44)),
+    (27, (0.25, 0.24, 0.52, 0.45)), (28, (0.36, 0.26, 0.60, 0.46)), (29, (0.42, 0.27, 0.67, 0.47)),
+    (30, (0.41, 0.26, 0.66, 0.46)), (31, (0.40, 0.26, 0.65, 0.46)), (32, (0.27, 0.21, 0.53, 0.43)),
+    (33, (0.22, 0.20, 0.49, 0.42)), (34, (0.22, 0.21, 0.48, 0.42)), (35, (0.20, 0.24, 0.44, 0.45)),
+    (36, (0.31, 0.24, 0.56, 0.44)), (37, (0.30, 0.24, 0.56, 0.45)), (38, (0.28, 0.24, 0.55, 0.46)),
+    (39, (0.35, 0.25, 0.62, 0.47)), (40, (0.34, 0.25, 0.62, 0.46)), (41, (0.36, 0.26, 0.64, 0.47)),
+    (42, (0.33, 0.25, 0.60, 0.46)), (43, (0.30, 0.20, 0.56, 0.41)), (44, (0.31, 0.17, 0.59, 0.38)),
+    (45, (0.47, 0.17, 0.74, 0.38)),
 ]
 # the two characters' faces (centre points, fractions): labels try to stay off them (a soft cost, below her head)
-_F = {0: [(0.45, 0.42), (0.52, 0.42)], 2: [(0.40, 0.48), (0.62, 0.48)], 6: [(0.38, 0.53), (0.70, 0.52)],
-      10: [(0.22, 0.55), (0.65, 0.47)], 14: [(0.30, 0.52), (0.65, 0.45)], 23: [(0.30, 0.55), (0.62, 0.55)],
-      25: [(0.50, 0.52), (0.62, 0.60)], 28: [(0.42, 0.42), (0.95, 0.45)], 30: [(0.40, 0.42), (0.70, 0.40)],
-      35: [(0.30, 0.55), (0.65, 0.52)]}
-FACES = [(s, _F[max(k for k in _F if k <= s)]) for s in range(41)]
+_F = {0: [(0.05, 0.50), (0.55, 0.40)], 2: [(0.33, 0.45), (0.78, 0.42)], 4: [(0.40, 0.47), (0.70, 0.42)],
+      6: [(0.05, 0.50), (0.60, 0.47)], 8: [(0.28, 0.47), (0.70, 0.47)], 10: [(0.37, 0.22), (0.70, 0.50)],
+      12: [(0.12, 0.38), (0.58, 0.28)], 14: [(0.25, 0.44), (0.75, 0.43)], 16: [(0.13, 0.40), (0.66, 0.37)],
+      18: [(0.20, 0.44), (0.67, 0.40)], 22: [(0.20, 0.38), (0.68, 0.45)], 24: [(0.20, 0.42), (0.68, 0.38)],
+      26: [(0.02, 0.45), (0.60, 0.35)], 28: [(0.18, 0.45), (0.70, 0.42)], 30: [(0.20, 0.48), (0.70, 0.52)],
+      32: [(0.18, 0.50), (0.62, 0.45)], 34: [(0.25, 0.50), (0.62, 0.42)], 36: [(0.22, 0.45), (0.65, 0.42)],
+      38: [(0.35, 0.45), (0.70, 0.40)], 40: [(0.42, 0.45), (0.68, 0.40)], 42: [(0.33, 0.48), (0.68, 0.48)],
+      44: [(0.43, 0.45), (0.70, 0.45)]}
+FACES = [(s, _F[max(k for k in _F if k <= s)]) for s in range(47)]
 HEAD_PAD = 0.8          # samples are 1s apart: look a little further either side
-# preferred centres (px): cards and tags in the top band (sky/trees above her head), captions low
+# preferred centres (px): banners and tags in the top band (porch roof / sky above her head), captions low
 TOP_Y, LOW_Y, CAP_Y = 270, 1360, 1448
 # centre keep-out (user rule: "kurangkan text dan animation bahagian tengah video")
 KEEP_OUT = (160, 480, 920, 1340)
-MUSIC_VOL, MUSIC_DUCK = 0.30, 0.06   # candy-shop bed alone / under her voice
+MUSIC_VOL, MUSIC_DUCK = 0.26, 0.055   # concert bed alone / under her voice
 
 
 # ---------------------------------------------------------------- timeline
@@ -262,52 +280,57 @@ def caption_chunks(words):
 
 # ---------------------------------------------------------------- graphics (data for comp/index.html)
 def graphics():
-    """Few, compact labels (user rule): 2 lollipop cards ("head") and 5 jelly-bean tags ("line"), preferring the top
-    band (sky/trees above her head; they drop to the slim gap just above the captions when her head fills the top
-    band). Nothing is drawn in the centre KEEP_OUT box; section changes are an edge-only accent (candy-cane sticks
-    sliding down the left margin + sprinkles raining there), no wipes."""
+    """Few, compact labels (user rule): 2 fan-banner cards ("head") and 5 lightstick tags ("line"), preferring the
+    top band (porch roof / sky above her head; they drop to the slim gap just above the captions when her head fills
+    the top band). Nothing is drawn in the centre KEEP_OUT box; section changes are an edge-only accent (a stage-light
+    flash along the top edge + confetti in the left margin), no wipes."""
     labels, turns, sfx = [], [], []
 
     def lab(t0, t1, text, kick="", style="head", emoji="", sound=None, vol=0.30, block=None):
-        """style 'head': lollipop card (small kicker + Sniglet headline), prefers the top band.
-        style 'line': jelly-bean tag with a candy badge, prefers the top band too."""
+        """style 'head': fan-banner card (small kicker + Bungee headline), prefers the top band.
+        style 'line': lightstick tag with a glowing orb, prefers the top band too."""
         if block:
             t0, t1 = BT[block]["t0"] + t0, BT[block]["t0"] + t1
         labels.append(dict(t0=t0, t1=t1, html=text, kick=kick, emoji=emoji, style=style,
                            py=TOP_Y if style == "head" else TOP_Y + 10,
                            heads=heads_for(t0, t1), faces=faces_for(t0, t1)))
-        sfx.append((sound or ("squish" if style == "head" else "gummy"), t0 - 0.03, vol))
+        sfx.append((sound or ("glow" if style == "head" else "wave"), t0 - 0.03, vol))
 
-    def turn(block, sound="sprinkle", vol=0.26):
+    def turn(block, vol=0.22):
         t = BT[block]["t0"]
         turns.append(dict(t=t))
-        sfx.append((sound, t - 0.1, vol))
-        sfx.append(("twinkle", t + 0.05, 0.14))
+        sfx.append(("cheer", t - 0.15, vol))
+        sfx.append(("clap", t + 0.02, 0.20))
 
-    # hook: "Tak sangka bantal ni boleh buat orang senyum tau."
-    lab(0.10, BT["hook"]["dur"] - 0.05, "Tak <b>sangka!</b>", "bantal pun buat senyum", emoji="😆", block="hook",
-        sound="candy", vol=0.30)
-    # "Anak korang mesti tersenyum gembira lah kalau dapat bantal yang comel macam ni."
-    lab(tl(6.98) - 0.05, tl(10.20), "Senyum <b>sampai telinga</b>", emoji="😁", style="line", vol=0.28)
-    # "Tambah-tambah dia pun pulak minat macam ni."
-    lab(0.05, BT["minat"]["dur"] - 0.04, "Minat <b>karakter comel?</b>", emoji="💜", style="line", block="minat", vol=0.26)
-    turn("gift")
-    # "Belilah buat apa tu hadiah ke, anak buah ke, anak sendiri ke."
-    lab(0.06, BT["gift"]["dur"] - 0.04, "Buat <b>hadiah!</b>", "anak sendiri · anak buah", emoji="🎁", block="gift",
-        vol=0.30)
-    # "Tak ada anak lagi, beli dah untuk anak buah pula, anak murid ke."
-    lab(tl(19.26) - 0.05, BT["murid"]["t0"] + BT["murid"]["dur"] - 0.04, "Anak buah · <b>anak murid</b>",
-        emoji="📚", style="line", vol=0.26)
+    # hook: "Bukan anak-anak saja, best peluk ni. Mama pun rasa nak peluk juga bantal macam ni."
+    lab(0.10, BT["hook"]["dur"] - 0.05, "Mama pun|<b>nak peluk!</b>", "bukan anak-anak je", emoji="🤗", block="hook",
+        sound="glow", vol=0.30)
+    sfx.append(("cheer", BT["hook"]["t0"] + 0.05, 0.16))
+    # "Kalau minat pink, ambil yang ni. Kalau minat purple, ambil yang ni."
+    lab(0.05, BT["warna"]["dur"] - 0.04, "Pink · <b>Purple</b>", emoji="🎀", style="line", block="warna", vol=0.26)
     turn("size")
-    # "Ni yang size 80cm, yang sebelah ni size 60cm."
-    lab(0.05, BT["size"]["dur"] - 0.04, "2 saiz · <b>80cm · 60cm</b>", emoji="📏", style="line", block="size", vol=0.28)
-    # "Fluffy, gebu-gebas!"
-    lab(0.04, BT["fluffy"]["dur"] - 0.03, "Fluffy, <b>gebu!</b>", emoji="☁️", style="line", block="fluffy", vol=0.26)
+    # "Dia ada macam size tau. Yang ni size 80cm, yang ni size 60cm."
+    lab(0.06, BT["size"]["dur"] - 0.04, "2 saiz · <b>80 &amp; 60cm</b>", "pilih ikut umur", emoji="📏", block="size",
+        vol=0.30)
+    # "... masih kecil lagi, 5 tahun ke bawah boleh ambil yang kecil ni 60cm."
+    lab(tl(19.60) - 0.05, BT["umur"]["t0"] + BT["umur"]["dur"] - 0.04, "Bawah 5 tahun: <b>60cm</b>", emoji="🧸",
+        style="line", vol=0.26)
+    turn("darjah")
+    # "Kalau anak korang darjah satu, darjah dua, ambil yang ni 80cm."
+    lab(0.06, BT["darjah"]["dur"] - 0.04, "Anak lebih besar: <b>80cm</b>", emoji="🎒", style="line", block="darjah",
+        vol=0.26)
+    # "Lembut macam ni."
+    lab(0.04, BT["lembut"]["dur"] - 0.03, "Lembut <b>dipeluk</b>", emoji="☁️", style="line", block="lembut",
+        sound="twinkle", vol=0.12)
+    # "Tengok dekat bawah sekarang."
+    lab(0.04, BT["cta"]["dur"] - 0.03, "Tengok <b>beg kuning</b> 👇", emoji="🛒", style="line", block="cta",
+        sound="twinkle", vol=0.12)
     e0 = BT["end"]["t0"]
-    end = dict(t0=e0, t1=TOTAL, title="Bolster <b>Comel</b>", script="ungu &amp; pink · teman peluk",
-               lines="2 saiz · 80cm · 60cm", cta="Tekan beg kuning 🛒",
+    end = dict(t0=e0, t1=TOTAL, title="Bolster <b>Peluk</b>", script="anak &amp; mama · ungu &amp; pink",
+               lines="2 saiz · 60cm · 80cm", cta="Tekan beg kuning 🛒",
                heads=heads_for(e0, TOTAL), faces=faces_for(e0, TOTAL))
-    sfx.append(("candy", e0 - 0.02, 0.26))
+    sfx.append(("glow", e0 - 0.02, 0.24))
+    sfx.append(("cheer", e0 + 0.05, 0.18))
     return labels, turns, end, sfx
 
 

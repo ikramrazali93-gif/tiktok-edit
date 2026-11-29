@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Beg selimut roti, short teaser (IMG_3085), "Kedai roti bakar" look: bread-slice tags (golden-brown crust rim with
+     the rounded loaf top, soft crumb face, a butter-pat badge holding the emoji) that pop up like toast from a toaster
+     and drop back down, a small Caveat kicker "fresh dari oven", a cream caption strip with a crust border where the
+     spoken word turns strawberry-jam pink over a melting butter underline, jam drips + a butter pat sliding along the
+     left edge for the section change, a crust progress line with a toast riding it, and a compact bakery menu-board
+     end card with a strawberry-jam CTA pill.
+     User rules: nothing in the centre KEEP_OUT box (x 160-920, y 480-1340), few compact labels, never on her face.
+     The cut video (base.mp4), timings and her head boxes come from edit.py via data.js; this file draws, animates
+     and places every graphic where it keeps clear of her face and of the centre. -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "Fredoka"; src: url("fredoka-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Fredoka"; src: url("fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Caveat"; src: url("caveat-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  :root { --crust: #B8642A; --crust-d: #7A3B14; --crumb: #FFF3D9; --toast: #F2C27B; --butter: #FFE07A; --butter-d: #E8B83A;
+          --jam: #E8476A; --jam-d: #B52A4C; --ink: #4A2612; --cream: #FFF8EA; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Fredoka", "Noto Color Emoji", sans-serif; font-weight: 700; color: var(--ink); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+
+  /* bread-slice tag: crust rim + rounded loaf top, crumb face, butter-pat emoji badge */
+  .bread { position: absolute; left: 0; top: 0; opacity: 0; transform-origin: 50% 100%; }
+  .bread .slice { position: relative; display: flex; align-items: center; gap: 14px; padding: 16px 30px 16px 16px;
+                  background: radial-gradient(ellipse at 50% 35%, #FFF8E6 0%, var(--crumb) 55%, #F7DDAA 100%);
+                  border: 9px solid var(--crust); border-radius: 64px 64px 22px 22px / 46px 46px 22px 22px;
+                  box-shadow: 0 0 0 4px var(--crust-d), 0 9px 0 4px rgba(74, 38, 18, 0.45); }
+  .bread .slice::before { content: ""; position: absolute; inset: 6px; border-radius: inherit; pointer-events: none;
+                          background-image: radial-gradient(rgba(184, 100, 42, 0.16) 2px, transparent 3px);
+                          background-size: 22px 18px; }            /* crumb holes */
+  .bread .pat { position: relative; flex: none; width: 66px; height: 58px; border-radius: 14px;
+                background: linear-gradient(160deg, #FFF0A8 0%, var(--butter) 55%, var(--butter-d) 100%);
+                border: 4px solid var(--crust-d); display: flex; align-items: center; justify-content: center;
+                font-size: 36px; line-height: 1; transform: rotate(-6deg); box-shadow: 0 4px 0 rgba(74, 38, 18, 0.35); }
+  .bread .pat::after { content: ""; position: absolute; left: 8px; top: 6px; width: 18px; height: 8px; border-radius: 6px;
+                       background: rgba(255, 255, 255, 0.8); }     /* butter shine */
+  .bread .body { position: relative; display: flex; flex-direction: column; }
+  .bread .kick { font-family: "Caveat", cursive; font-size: 34px; line-height: 0.9; color: var(--crust); white-space: nowrap; }
+  .bread .tx { font-size: 50px; line-height: 1.08; white-space: nowrap; color: var(--ink); }
+  .bread .tx .w { display: inline-block; white-space: nowrap; }
+  .bread .tx .key { color: var(--jam); text-shadow: 0 3px 0 rgba(181, 42, 76, 0.18); }
+  /* tall variant for the hook: a whole toast slice standing in the top corner, butter pat on its crust */
+  .bread.tall .slice { flex-direction: column; align-items: center; text-align: center; gap: 0; padding: 30px 12px 18px;
+                       border-radius: 96px 96px 26px 26px / 74px 74px 26px 26px; }
+  .bread.tall .pat { position: absolute; right: 6px; top: -34px; width: 62px; height: 54px; font-size: 32px; transform: rotate(-12deg); }
+  .bread.tall .body { align-items: center; }
+  .bread.tall .tx { text-align: center; }
+
+  /* captions: cream strip with a crust border; the spoken word turns jam pink over a butter underline */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 14px; align-items: baseline;
+         padding: 10px 30px 16px; font-size: 52px; line-height: 1.12; white-space: nowrap;
+         background: var(--cream); border: 6px solid var(--crust); border-radius: 22px; box-shadow: 0 7px 0 rgba(74, 38, 18, 0.4); }
+  .cap .word { position: relative; display: inline-block; z-index: 1; }
+  .cap .word.key { color: var(--crust); }
+  .cap .ul { position: absolute; left: 0; height: 12px; border-radius: 6px; background: var(--butter); border: 2px solid var(--butter-d);
+             opacity: 0; z-index: 0; }
+
+  /* crust progress line + toast rider */
+  #prog { position: absolute; height: 12px; border-radius: 6px; background: rgba(255, 243, 217, 0.8); border: 3px solid var(--crust-d); }
+  #prog .ln { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 4px; transform-origin: 0 50%;
+              background: linear-gradient(90deg, var(--toast), var(--crust)); }
+  #prog .rd { position: absolute; top: -20px; font-size: 40px; line-height: 1; filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.35)); }
+
+  /* section change: jam drips + a butter pat sliding down the left margin */
+  .drip { position: absolute; left: 0; top: 0; width: 34px; border-radius: 0 0 17px 17px; opacity: 0;
+          background: linear-gradient(180deg, var(--jam-d), var(--jam)); box-shadow: inset -6px 0 0 rgba(255, 255, 255, 0.18); }
+  .drip::after { content: ""; position: absolute; left: 4px; bottom: -14px; width: 26px; height: 26px; border-radius: 50%;
+                 background: var(--jam); }
+  .slide-pat { position: absolute; left: 0; top: 0; width: 70px; height: 56px; border-radius: 14px; opacity: 0; visibility: hidden;
+               background: linear-gradient(160deg, #FFF0A8, var(--butter) 55%, var(--butter-d)); border: 4px solid var(--crust-d); }
+
+  /* end card: bakery menu board + jam CTA pill */
+  .menu { position: absolute; left: 0; top: 0; opacity: 0; }
+  .menu { transform-origin: 50% 0%; }
+  .menu .board { position: relative; border: 8px solid var(--crust-d); border-radius: 26px; background: var(--crumb); overflow: hidden;
+                 box-shadow: 0 10px 0 rgba(74, 38, 18, 0.45); padding: 0 0 18px; }
+  .menu .awn { height: 34px; background: repeating-linear-gradient(90deg, var(--jam) 0 46px, #FFF8EA 46px 92px);
+               border-bottom: 5px solid var(--crust-d); }
+  .menu .top { padding: 12px 34px 4px; text-align: center; white-space: nowrap; }
+  .menu .t { font-size: 66px; line-height: 1.05; color: var(--ink); }
+  .menu .t b { color: var(--jam); }
+  .menu .s { margin-top: 2px; font-family: "Caveat", cursive; font-size: 44px; color: var(--crust); }
+  .menu .row { display: flex; gap: 12px; justify-content: center; padding: 8px 20px 0; }
+  .menu .chip { padding: 4px 18px 6px; border: 3px solid var(--crust-d); border-radius: 999px; font-size: 30px; white-space: nowrap; }
+  .menu .chip:nth-child(1) { background: var(--toast); } .menu .chip:nth-child(2) { background: var(--butter); }
+  .menu .chip:nth-child(3) { background: #FFC6D3; }
+  .menu .ctarow { display: flex; justify-content: center; padding: 14px 20px 0; }
+  .cta { position: relative; display: flex; align-items: center; gap: 10px; padding: 8px 34px 12px;
+         background: var(--jam); border: 5px solid var(--crust-d); border-radius: 999px; white-space: nowrap;
+         box-shadow: 0 7px 0 rgba(74, 38, 18, 0.45); }
+  .cta .tx { font-size: 42px; color: #FFF8EA; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); }
+  .cta .tx b { color: var(--butter); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="8.700" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="8.700" muted playsinline></video>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 40;
+  const KO = E.keep_out;                                  // centre keep-out box [x0, y0, x1, y1]
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+  let seed = 31;                                          // deterministic jitter so every render is identical
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  // Every graphic gets the union of her head boxes over its time window (px, from edit.py). place() scans the
+  // safe area for the spot closest to the preferred position whose box keeps MARGIN px clear of her head, stays
+  // out of the centre keep-out box, steers off the bags' printed faces, and never collides with a caption or label
+  // on screen at the time.
+  const MARGIN = 44;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const faces = (o.faces || []).map(p => [p[0] - 70, p[1] - 70, p[0] + 70, p[1] + 70]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = S.l, x1 = Math.max(S.l, S.r - w), y0 = S.t + 24, y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 4) {
+      for (let x = x0; x <= x1; x += 6) {
+        const r = [x, y, x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        if (!o.isCaption) { const k = o.koTrim ? [KO[0], KO[1], KO[2], KO[3] - o.koTrim] : KO;
+                            const a = ovl(r, k); if (a > 0) c += 1e7 + a * 10; }
+        for (const fb of faces) { const a = ovl(r, fb); if (a > 0) c += 2e5 + a * 3; }
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+
+  // ------------------------------------------------------------ captions
+  function caption(C) {
+    const cap = el("div", "cap");
+    const ul = el("div", "ul", cap);
+    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
+    let fs = 52;
+    while (cap.offsetWidth > MAXW && fs > 38) { fs -= 2; cap.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+    cap.style.left = p.x + "px";
+    placed.push({ t0: C.t0 - 0.05, t1: C.t1, r: [p.x - 4, p.y - 4, p.x + cw + 4, p.y + ch + 10] });
+    C.placed = { x: p.x, y: p.y, w: cw, h: ch, clear: p.clear };
+    // pops up like a slice from the toaster
+    tl.fromTo(cap, { opacity: 0, y: p.y + 26 }, { opacity: 1, y: p.y, duration: 0.18, ease: "back.out(2.4)" }, C.t0);
+    ul.style.top = (ch - 30) + "px";
+    C.words.forEach((w, i) => {
+      const s = spans[i];
+      const base = w.key ? "#B8642A" : "#4A2612";
+      tl.set(s, { color: "#E8476A" }, w.s);
+      tl.fromTo(s, { scale: 1.12 }, { scale: 1, duration: 0.18, ease: "back.out(3)" }, w.s);
+      tl.set(ul, { opacity: 1, left: s.offsetLeft - 4, width: s.offsetWidth + 8 }, w.s);
+      tl.fromTo(ul, { scaleX: 0.3, transformOrigin: "0% 50%" }, { scaleX: 1, duration: 0.14, ease: "power2.out" }, w.s);
+      const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
+      tl.set(s, { color: base }, off);
+    });
+    tl.fromTo(cap, { opacity: 1, y: p.y }, { opacity: 0, y: p.y + 18, duration: 0.12, ease: "power2.in", immediateRender: false }, C.t1 - 0.12);
+  }
+
+  // ------------------------------------------------------------ label text: <b>..</b> runs become coloured key words
+  function words(html, parent, cls) {
+    const ws = html.split(/\s+/).filter(Boolean);
+    let inB = false;
+    return ws.map((w, i) => {
+      const open = w.includes("<b>"), close = w.includes("</b>");
+      const lit = inB || open;
+      if (open) inB = true;
+      if (close) inB = false;
+      const sp = el("span", "w" + (lit && cls ? " " + cls : ""), parent, w.replace(/<\/?b>/g, ""));
+      if (i < ws.length - 1) parent.appendChild(document.createTextNode(" "));
+      return sp;
+    });
+  }
+
+  // ------------------------------------------------------------ bread-slice tag
+  // Sizes are tried in order; among the spots that keep clear of her face, the centre and the captions, the one
+  // closest to the top band wins (bigger text breaks ties).
+  function breadTag(L) {
+    const root = el("div", "bread");
+    const slice = el("div", "slice", root);
+    const pat = el("div", "pat", slice, L.emoji || "🍞");
+    const body = el("div", "body", slice);
+    const kick = L.kicker ? el("div", "kick", body, L.kicker) : null;
+    const tx = el("div", "tx", body);
+    const ws = words(L.html, tx, "key");
+    const big = L.big ? 4 : 0;
+    // tall = the hook as a standing toast slice in a top corner (her head fills the top middle); wide = a flat tag
+    const configs = [];
+    if (L.big) for (const fs of [52, 50, 48, 46, 44, 42, 40, 38]) for (const wrap of [230, 210, 195, 180, 170]) configs.push({ tall: true, fs, wrap });
+    configs.push({ fs: 52 + big, wrap: 0 }, { fs: 48 + big, wrap: 0 }, { fs: 48 + big, wrap: 340 }, { fs: 44, wrap: 0 },
+                 { fs: 44, wrap: 300 }, { fs: 40, wrap: 0 }, { fs: 40, wrap: 270 }, { fs: 36, wrap: 0 }, { fs: 36, wrap: 240 });
+    const apply = cf => {
+      root.classList.toggle("tall", !!cf.tall);
+      tx.style.fontSize = cf.fs + "px";
+      tx.style.whiteSpace = cf.wrap ? "normal" : "nowrap";
+      tx.style.maxWidth = cf.wrap ? cf.wrap + "px" : "none";
+      tx.style.width = cf.wrap && !cf.tall ? "max-content" : "";
+      if (kick) kick.style.fontSize = Math.round(cf.fs * (cf.tall ? 0.62 : 0.66)) + "px";
+    };
+    let pick = null;
+    for (const cf of configs) {
+      apply(cf);
+      const w = slice.offsetWidth, h = slice.offsetHeight;
+      if (w > MAXW) continue;
+      const pad = cf.tall ? 30 : 0;                          // room for the butter pat sitting on top of the crust
+      // tags may use the bottom 50px of the centre box, just above the captions, when her head fills the top band
+      const p = place(w + 16, h + 22 + pad, { t0: L.t0, t1: L.t1, heads: L.heads, faces: L.faces, px: CX, py: L.py,
+                                                     wy: 1, wx: cf.tall ? 0.05 : 0.45, koTrim: 50 });
+      const score = p.c + (56 - cf.fs) * 10 + (cf.wrap && !cf.tall ? 30 : 0);
+      if (!pick || (p.clear && !pick.p.clear) || (p.clear === pick.p.clear && score < pick.score)) pick = { cf, w, h, p, score, pad };
+    }
+    apply(pick.cf);
+    const { w, h, p, pad } = pick;
+    const x = p.x + 6, y = p.y + 6 + pad;
+    placed.push({ t0: L.t0, t1: L.t1, r: [p.x, p.y, p.x + w + 16, p.y + h + 22 + pad] });
+    L.placed = { x, y, w, h, clear: p.clear, fs: pick.cf.fs, wrap: pick.cf.wrap, tall: !!pick.cf.tall };
+    root.style.left = x + "px"; root.style.top = y + "px";
+    // pops up out of an invisible toaster: springs up from below with a squash, words land one by one,
+    // the butter pat drops on with a little wobble; every show/hide is an explicit fromTo so seeking in any order
+    // (the renderer captures frames in parallel chunks) always lands on the same state
+    const pr = pick.cf.tall ? -12 : -6;
+    tl.fromTo(root, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05, ease: "none" }, L.t0);
+    tl.fromTo(root, { y: 60, scaleY: 0.6, scaleX: 1.08 }, { y: 0, scaleY: 1, scaleX: 1, duration: 0.42, ease: "back.out(2.6)" }, L.t0);
+    tl.fromTo(ws, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.2, stagger: 0.06, ease: "back.out(2)" }, L.t0 + 0.12);
+    tl.fromTo(pat, { y: -40, rotation: -30, opacity: 0 }, { y: 0, rotation: pr, opacity: 1, duration: 0.3, ease: "bounce.out" }, L.t0 + 0.18);
+    const reps = Math.max(0, Math.floor((L.t1 - L.t0 - 0.9) / 0.5));
+    if (reps) tl.fromTo(pat, { rotation: pr }, { rotation: pr + 10, duration: 0.5, yoyo: true, repeat: reps, ease: "sine.inOut", immediateRender: false }, L.t0 + 0.5);
+    // drops back down into the toaster
+    tl.fromTo(root, { y: 0, scaleY: 1, autoAlpha: 1 }, { y: 40, scaleY: 0.7, autoAlpha: 0, duration: 0.2, ease: "power2.in", immediateRender: false }, L.t1 - 0.2);
+  }
+
+  // ------------------------------------------------------------ section change: jam drips + butter pat on the left edge
+  function turn(T) {
+    for (let i = 0; i < 4; i++) {
+      const d = el("div", "drip");
+      const x = 14 + i * 40 + rnd() * 10, len = 90 + rnd() * 140;
+      d.style.left = x + "px"; d.style.top = (S.t - 10) + "px"; d.style.height = len + "px";
+      const at = T.t - 0.04 + i * 0.05;
+      tl.fromTo(d, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.03, ease: "none" }, at);
+      tl.fromTo(d, { scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.35, ease: "power2.out" }, at);
+      tl.fromTo(d, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.25, immediateRender: false }, at + 0.65);
+    }
+    const p = el("div", "slide-pat");
+    p.style.left = "20px";
+    tl.fromTo(p, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05, ease: "none" }, T.t + 0.1);
+    tl.fromTo(p, { top: S.t + 260, rotation: -12 }, { top: S.t + 470, rotation: 8, duration: 0.6, ease: "power1.in" }, T.t + 0.1);
+    tl.fromTo(p, { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.2, immediateRender: false }, T.t + 0.6);
+  }
+
+  // ------------------------------------------------------------ crust progress line
+  function chrome() {
+    const v = el("div", "", fx);
+    v.id = "prog";
+    v.style.left = S.l + "px"; v.style.top = (S.t + 6) + "px"; v.style.width = (S.r - S.l - 30) + "px";
+    const ln = el("div", "ln", v);
+    const rd = el("div", "rd", v, "🍞");
+    tl.fromTo(ln, { scaleX: 0 }, { scaleX: 1, duration: E.total, ease: "none" }, 0);
+    tl.fromTo(rd, { x: -20 }, { x: S.r - S.l - 30 - 20, duration: E.total, ease: "none" }, 0);
+    for (const [a, b] of (E.prog_hidden || [])) {        // her head reaches the top edge: the line steps aside
+      tl.fromTo(v, { opacity: 1 }, { opacity: 0, duration: 0.1, immediateRender: false }, Math.max(0, a - 0.1));
+      tl.fromTo(v, { opacity: 0 }, { opacity: 1, duration: 0.1, immediateRender: false }, b);
+    }
+  }
+
+  // ------------------------------------------------------------ end card: bakery menu board + jam CTA pill
+  function endcard(N) {
+    const b = el("div", "menu");
+    const board = el("div", "board", b);
+    el("div", "awn", board);
+    const top = el("div", "top", board);
+    const t = el("div", "t", top, N.title.replace("Roti", "<b>Roti</b>"));
+    const s = el("div", "s", top, N.sub);
+    const row = el("div", "row", board);
+    const chips = N.chips.map(c => el("div", "chip", row, c));
+    const crow = el("div", "ctarow", board);
+    const c = el("div", "cta", crow);
+    const ctx = el("div", "tx", c, N.cta.replace("beg kuning", "<b>beg kuning</b>"));
+    let fs = 62;
+    const size = f => { t.style.fontSize = f + "px"; s.style.fontSize = Math.max(30, Math.round(f * 0.66)) + "px";
+                        chips.forEach(ch => (ch.style.fontSize = Math.max(24, Math.round(f * 0.46)) + "px"));
+                        ctx.style.fontSize = Math.max(32, Math.round(f * 0.66)) + "px"; };
+    size(fs);
+    while (board.offsetWidth > MAXW - 20 && fs > 44) size(fs -= 4);
+    // the end card may sit over the lower part of the centre box (brief: compact, low or top, at the very end)
+    const endOpts = () => ({ t0: N.t0, t1: N.t1, heads: N.heads, faces: N.faces, px: CX, py: S.b, wy: 1, wx: 0.5, koTrim: 320 });
+    let p = place(board.offsetWidth + 24, board.offsetHeight + 28, endOpts());
+    while (!p.clear && fs > 46) { size(fs -= 4); p = place(board.offsetWidth + 24, board.offsetHeight + 28, endOpts()); }
+    const bw = board.offsetWidth, bh = board.offsetHeight;
+    const bx = p.x + 12, by = p.y + 12;
+    b.style.left = bx + "px"; b.style.top = by + "px";
+    placed.push({ t0: N.t0, t1: N.t1, r: [p.x, p.y, p.x + bw + 24, p.y + bh + 28] });
+    N.placed = { menu: { x: bx, y: by, w: bw, h: bh, clear: p.clear, fs } };
+    // the board swings down like a shop sign on its hooks, chips pop, the jam CTA springs up and pulses
+    tl.fromTo(b, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.05, ease: "none" }, N.t0 + 0.02);
+    tl.fromTo(b, { y: -70, rotation: -4 }, { y: 0, rotation: 0, duration: 0.5, ease: "back.out(2.2)" }, N.t0 + 0.02);
+    tl.fromTo(b, { rotation: 0 }, { rotation: 1.5, duration: 0.6, yoyo: true, repeat: 2, ease: "sine.inOut", immediateRender: false }, N.t0 + 0.55);
+    tl.fromTo(chips, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.18, stagger: 0.08, ease: "back.out(2)" }, N.t0 + 0.3);
+    tl.fromTo(c, { opacity: 0, y: 30, scaleY: 0.6, transformOrigin: "50% 100%" }, { opacity: 1, y: 0, scaleY: 1, duration: 0.35, ease: "back.out(2.6)" }, N.t0 + 0.5);
+    tl.fromTo(c, { scale: 1 }, { scale: 1.06, duration: 0.35, yoyo: true, repeat: 2, ease: "sine.inOut", transformOrigin: "50% 50%", immediateRender: false }, N.t0 + 0.9);
+  }
+
+  function build() {
+    chrome();
+    E.captions.forEach(caption);                 // captions first: labels then steer around them
+    E.labels.forEach(breadTag);
+    endcard(E.end);
+    E.turns.forEach(turn);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed), end: E.end.placed };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('700 50px "Fredoka"'), document.fonts.load('600 32px "Fredoka"'),
+               document.fonts.load('700 34px "Caveat"')]).then(build);
+})();
+</script>
+</body>
+</html>
