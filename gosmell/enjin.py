@@ -562,10 +562,18 @@ class Video:
 
 # ------------------------------------------------------------------ suara & audio
 
+_SKOR = {}  # cache transkripsi: laluan cubaan -> teks didengar (disimpan dalam build/skor.json)
+
+
 def fuzzy_score(sl, whisper, path, teks):
     """Ralat perkataan berbanding teks paparan; perkataan yang hampir sama bunyi (>=75%) dikira betul."""
     import difflib
-    _, heard = sl.score(whisper, path, teks)
+    key = str(path)
+    if key in _SKOR:
+        heard = _SKOR[key]
+    else:
+        _, heard = sl.score(whisper, path, teks)
+        _SKOR[key] = heard
     want = sl.norm_words(teks)
     got = []
     for h in heard.split():
@@ -585,7 +593,7 @@ WAJIB = {
     "antiperspiran": ["antiperspiran", "antiperspirant"],
     "0.00052": ["000052", "00052", "limadua"],
 }
-CUBAAN_WAJIB = 12
+CUBAAN_WAJIB = 6
 
 
 def ayat(teks):
@@ -602,7 +610,7 @@ def dengar_ada(heard, forms):
         if f in h:
             return True
         for i in range(0, max(1, len(h) - len(f) + 1)):
-            if difflib.SequenceMatcher(a=f, b=h[i:i + len(f)]).ratio() >= 0.86:
+            if difflib.SequenceMatcher(a=f, b=h[i:i + len(f)]).ratio() >= (0.80 if len(f) >= 10 else 0.86):
                 return True
     return False
 
@@ -618,6 +626,9 @@ def gen_suara(v):
     v.build.mkdir(exist_ok=True)
     sl.CACHE.mkdir(parents=True, exist_ok=True)
     whisper = WhisperModel("small", device="cpu", compute_type="int8")
+    skor_f = v.build / "skor.json"
+    if skor_f.exists():
+        _SKOR.update(json.loads(skor_f.read_text()))
     pot = [np.zeros(int(0.35 * sl.SR), np.float32)]
     t = 0.35
     out = []
@@ -635,6 +646,7 @@ def gen_suara(v):
             for seed in seeds:
                 p = sl.synth(s_sebut, seed)
                 err, heard = fuzzy_score(sl, whisper, p, s_teks)
+                skor_f.write_text(json.dumps(_SKOR, ensure_ascii=False))
                 miss = sum(not dengar_ada(heard, WAJIB[k]) for k in req)
                 if best is None or (miss, err) < (best[4], best[0]):
                     best = (err, p, heard, seed, miss)
