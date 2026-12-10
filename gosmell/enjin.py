@@ -575,6 +575,31 @@ def fuzzy_score(sl, whisper, path, teks):
     return 1 - sum(b.size for b in sm.get_matching_blocks()) / max(1, len(want), len(got)), heard
 
 
+# Perkataan penting: cubaan hanya diterima jika perkataan ini benar-benar kedengaran (disemak dengan Whisper).
+# kunci = awalan dalam teks paparan (huruf kecil); nilai = bentuk yang diterima selepas dinormalkan (tanpa ruang).
+WAJIB = {
+    "gosmell": ["gosmell", "gosmel"],
+    "kanser": ["kanser", "cancer"],
+    "propylene": ["propyleneglycol", "propilenaglikol", "propileneglikol", "propilinglaikol", "propyleneglikol"],
+    "deodoran": ["deodoran", "deodorant", "diodoran"],
+    "antiperspiran": ["antiperspiran", "antiperspirant"],
+}
+CUBAAN_WAJIB = 12
+
+
+def dengar_ada(heard, forms):
+    import difflib
+    import re
+    h = re.sub(r"[^a-z]", "", heard.lower())
+    for f in forms:
+        if f in h:
+            return True
+        for i in range(0, max(1, len(h) - len(f) + 1)):
+            if difflib.SequenceMatcher(a=f, b=h[i:i + len(f)]).ratio() >= 0.86:
+                return True
+    return False
+
+
 def gen_suara(v):
     """Suara latar lelaki BM Malaysia (Malaysian-TTS 'husein') bagi setiap babak."""
     sys.path.insert(0, str(ROOT.parent / "bersedia"))
@@ -592,17 +617,24 @@ def gen_suara(v):
     for b in v.babak:
         teks, sebut = b["suara"], b.get("sebutan", b["suara"])
         kata_masa, bahagian, off = [], [], 0.0
-        for s_teks, s_sebut in zip(sl.ayat(teks), sl.ayat(sebut)):
-            seeds = [b["benih"][s_sebut]] if s_sebut in b.get("benih", {}) else range(1, sl.CUBAAN + 1)
+        ayat_t, ayat_s = sl.ayat(teks), sl.ayat(sebut)
+        if len(ayat_t) != len(ayat_s):
+            raise ValueError(f"{v.dir.name}/{b['id']}: bilangan ayat 'suara' ({len(ayat_t)}) != 'sebutan' ({len(ayat_s)})")
+        for s_teks, s_sebut in zip(ayat_t, ayat_s):
+            req = [k for k in WAJIB if k in s_teks.lower()]
+            n_try = CUBAAN_WAJIB if req else sl.CUBAAN
+            seeds = [b["benih"][s_sebut]] if s_sebut in b.get("benih", {}) else range(1, n_try + 1)
             best = None
             for seed in seeds:
                 p = sl.synth(s_sebut, seed)
                 err, heard = fuzzy_score(sl, whisper, p, s_teks)
-                if best is None or err < best[0]:
-                    best = (err, p, heard, seed)
-                if err <= 0.12:  # cukup baik (biasanya cuma beza ejaan transkripsi) - jimat masa CPU
+                miss = sum(not dengar_ada(heard, WAJIB[k]) for k in req)
+                if best is None or (miss, err) < (best[4], best[0]):
+                    best = (err, p, heard, seed, miss)
+                if miss == 0 and err <= (0.18 if req else 0.12):  # cukup baik - jimat masa CPU
                     break
-            print(f"  ralat {best[0]:.2f} benih {best[3]:2d}  {s_sebut}  [{best[2]}]", flush=True)
+            nota = f" WAJIB-TERLEPAS:{best[4]}" if best[4] else ""
+            print(f"  ralat {best[0]:.2f} benih {best[3]:2d}{nota}  {s_sebut}  [{best[2]}]", flush=True)
             wav = sl.CACHE / (best[1].stem + "_p.wav")
             sl.polish(best[1], wav)
             a = sl.suara.baca_wav(wav)
