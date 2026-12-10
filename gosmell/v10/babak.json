@@ -16,7 +16,26 @@
     "TERLALU RISAU",
     "*BAU BADAN?*"
    ],
-   "suara": "Kadang-kadang, kita terlalu risau tentang bau badan, bukan?"
+   "suara": "Kadang-kadang, kita terlalu risau tentang bau badan, bukan?",
+   "elemen": [
+    {
+     "j": "muka",
+     "mood": "fikir",
+     "peluh": true,
+     "x": 420,
+     "y": 860,
+     "s": 1.3,
+     "bila": 0.1
+    },
+    {
+     "j": "awan",
+     "teks": "BAU?",
+     "x": 770,
+     "y": 580,
+     "s": 0.9,
+     "bila": "risau"
+    }
+   ]
   },
   {
    "id": "fizikal",
@@ -25,7 +44,29 @@
     "FIZIKAL *OK*,",
     "PERASAAN *TERJEJAS*"
    ],
-   "suara": "Sebenarnya, bau badan tidak menjejaskan kesihatan fizikal kita. Namun, ia boleh menjejaskan perasaan."
+   "suara": "Sebenarnya, bau badan tidak menjejaskan kesihatan fizikal kita. Namun, ia boleh menjejaskan perasaan.",
+   "elemen": [
+    {
+     "j": "hati",
+     "x": 290,
+     "y": 800,
+     "bila": "fizikal-0.4",
+     "label": "FIZIKAL",
+     "label_dy": 180,
+     "tanda": "betul",
+     "tanda_dx": 130
+    },
+    {
+     "j": "hati",
+     "x": 790,
+     "y": 800,
+     "warna": "merah_jambu",
+     "pecah": true,
+     "bila": "perasaan",
+     "label": "PERASAAN",
+     "label_dy": 180
+    }
+   ]
   },
   {
    "id": "sosial",
@@ -34,7 +75,45 @@
     "RASA KURANG *SELESA*",
     "BILA ORANG PANDANG"
    ],
-   "suara": "Bagi kita yang selalu bersosial, berkawan dan berjumpa orang, ia boleh membuatkan kita rasa kurang selesa, terutamanya apabila orang memandang kita."
+   "suara": "Bagi kita yang selalu bersosial, berkawan dan berjumpa orang, ia boleh membuatkan kita rasa kurang selesa, terutamanya apabila orang memandang kita.",
+   "elemen": [
+    {
+     "j": "figura",
+     "x": 540,
+     "y": 860,
+     "s": 0.8,
+     "mood": "pedih",
+     "bila": 0.1
+    },
+    {
+     "j": "mata",
+     "x": 190,
+     "y": 600,
+     "s": 0.8,
+     "bila": "memandang-0.6"
+    },
+    {
+     "j": "mata",
+     "x": 890,
+     "y": 600,
+     "s": 0.8,
+     "bila": "memandang-0.4"
+    },
+    {
+     "j": "mata",
+     "x": 170,
+     "y": 960,
+     "s": 0.8,
+     "bila": "memandang-0.2"
+    },
+    {
+     "j": "mata",
+     "x": 910,
+     "y": 960,
+     "s": 0.8,
+     "bila": "memandang"
+    }
+   ]
   },
   {
    "id": "kajian",
@@ -43,7 +122,59 @@
     "MURUNG, CEMAS,",
     "*SUNYI, TERASING*"
    ],
-   "suara": "Satu kajian terhadap pelajar universiti di China mendapati mereka yang mempunyai masalah bau ketiak lebih kerap berasa murung, cemas, sunyi dan terasing."
+   "suara": "Satu kajian terhadap pelajar universiti di China mendapati mereka yang mempunyai masalah bau ketiak lebih kerap berasa murung, cemas, sunyi dan terasing.",
+   "elemen": [
+    {
+     "j": "topi_grad",
+     "x": 300,
+     "y": 540,
+     "s": 0.85,
+     "bila": "universiti"
+    },
+    {
+     "j": "bendera",
+     "negara": "cn",
+     "x": 780,
+     "y": 540,
+     "bila": "china"
+    },
+    {
+     "j": "pil",
+     "teks": "MURUNG",
+     "warna": "ungu",
+     "x": 310,
+     "y": 820,
+     "saiz": 52,
+     "bila": "murung"
+    },
+    {
+     "j": "pil",
+     "teks": "CEMAS",
+     "warna": "kuning",
+     "x": 770,
+     "y": 820,
+     "saiz": 52,
+     "bila": "cemas"
+    },
+    {
+     "j": "pil",
+     "teks": "SUNYI",
+     "warna": "putih",
+     "x": 310,
+     "y": 990,
+     "saiz": 52,
+     "bila": "sunyi"
+    },
+    {
+     "j": "pil",
+     "teks": "TERASING",
+     "warna": "merah",
+     "x": 770,
+     "y": 990,
+     "saiz": 52,
+     "bila": "terasing"
+    }
+   ]
   },
   {
    "id": "nota",
@@ -52,7 +183,40 @@
     "KAITAN, *BUKAN PUNCA*",
     "SELESA DIRI PENTING"
    ],
-   "suara": "Kajian ini menunjukkan kaitan, bukan sebab dan akibat. Namun, ia mengingatkan kita bahawa rasa selesa dengan diri sendiri juga sangat penting."
+   "suara": "Kajian ini menunjukkan kaitan, bukan sebab dan akibat. Namun, ia mengingatkan kita bahawa rasa selesa dengan diri sendiri juga sangat penting.",
+   "elemen": [
+    {
+     "j": "rantai",
+     "x": 300,
+     "y": 640,
+     "bila": 0.1,
+     "label": "KAITAN",
+     "label_dy": 110,
+     "tanda": "betul",
+     "tanda_dx": 150,
+     "tanda_dy": 70
+    },
+    {
+     "j": "pil",
+     "teks": "SEBAB-AKIBAT",
+     "warna": "putih",
+     "x": 780,
+     "y": 640,
+     "saiz": 40,
+     "bila": "sebab",
+     "tanda": "salah",
+     "tanda_dx": 150,
+     "tanda_dy": 60
+    },
+    {
+     "j": "muka",
+     "mood": "senyum",
+     "x": 540,
+     "y": 1020,
+     "s": 1.0,
+     "bila": "selesa"
+    }
+   ]
   },
   {
    "id": "cta",
@@ -61,7 +225,17 @@
     "BOLEH DIKAWAL,",
     "*LANGKAH MUDAH*"
    ],
-   "suara": "Alhamdulillah, bau ketiak boleh dikawal dengan langkah yang mudah. Silakan klik link di bawah untuk GoSmell."
+   "suara": "Alhamdulillah, bau ketiak boleh dikawal dengan langkah yang mudah. Silakan klik link di bawah untuk GoSmell.",
+   "elemen": [
+    {
+     "j": "cta",
+     "bila": 0.15
+    },
+    {
+     "j": "butang",
+     "bila": "silakan-0.2"
+    }
+   ]
   }
  ]
 }

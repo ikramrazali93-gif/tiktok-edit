@@ -16,7 +16,44 @@
     "MAKAN BAWANG,",
     "*KETIAK BERBAU?*"
    ],
-   "suara": "Benarkah makan bawang boleh menyebabkan ketiak berbau? Sebenarnya, makanan memang boleh mempengaruhi bau badan."
+   "suara": "Benarkah makan bawang boleh menyebabkan ketiak berbau? Sebenarnya, makanan memang boleh mempengaruhi bau badan.",
+   "elemen": [
+    {
+     "j": "bawang",
+     "x": 300,
+     "y": 820,
+     "s": 1.1,
+     "bila": "bawang"
+    },
+    {
+     "j": "bawang",
+     "putih": true,
+     "x": 560,
+     "y": 870,
+     "s": 0.8,
+     "bila": "bawang+0.3"
+    },
+    {
+     "j": "bau",
+     "x": 430,
+     "y": 560,
+     "bila": "berbau"
+    },
+    {
+     "j": "teka",
+     "x": 860,
+     "y": 600,
+     "s": 0.8,
+     "bila": 0.2
+    },
+    {
+     "j": "pinggan",
+     "x": 760,
+     "y": 1090,
+     "s": 0.9,
+     "bila": "makanan"
+    }
+   ]
   },
   {
    "id": "kajian",
@@ -26,7 +63,48 @@
     "BERHENTI DAGING MERAH"
    ],
    "suara": "Satu kajian di Republik Czech melibatkan 17 orang lelaki yang makan daging merah, kemudian berhenti selama dua minggu.",
-   "sebutan": "Satu kajian di Republik Cek melibatkan tujuh belas orang lelaki yang makan daging merah, kemudian berhenti selama dua minggu."
+   "sebutan": "Satu kajian di Republik Cek melibatkan tujuh belas orang lelaki yang makan daging merah, kemudian berhenti selama dua minggu.",
+   "elemen": [
+    {
+     "j": "bendera",
+     "negara": "cz",
+     "x": 250,
+     "y": 520,
+     "bila": "czech"
+    },
+    {
+     "j": "kira",
+     "x": 830,
+     "y": 560,
+     "s": 0.7,
+     "ke": 17,
+     "bawah": "LELAKI",
+     "bila": "17-0.6"
+    },
+    {
+     "j": "daging",
+     "x": 400,
+     "y": 880,
+     "s": 1.1,
+     "bila": "daging"
+    },
+    {
+     "j": "tanda",
+     "jenis": "salah",
+     "x": 560,
+     "y": 760,
+     "bila": "berhenti"
+    },
+    {
+     "j": "kalendar",
+     "x": 820,
+     "y": 940,
+     "s": 0.8,
+     "atas": "MINGGU",
+     "teks": "2",
+     "bila": "dua"
+    }
+   ]
   },
   {
    "id": "dapatan",
@@ -35,7 +113,36 @@
     "TANPA DAGING:",
     "*LEBIH MENYENANGKAN*"
    ],
-   "suara": "Bau mereka ketika tidak makan daging dinilai lebih menarik, lebih menyenangkan dan kurang kuat."
+   "suara": "Bau mereka ketika tidak makan daging dinilai lebih menarik, lebih menyenangkan dan kurang kuat.",
+   "elemen": [
+    {
+     "j": "pil",
+     "teks": "LEBIH MENARIK",
+     "warna": "limau",
+     "x": 540,
+     "y": 620,
+     "saiz": 56,
+     "bila": "menarik"
+    },
+    {
+     "j": "pil",
+     "teks": "LEBIH MENYENANGKAN",
+     "warna": "limau",
+     "x": 540,
+     "y": 800,
+     "saiz": 56,
+     "bila": "menyenangkan"
+    },
+    {
+     "j": "pil",
+     "teks": "KURANG KUAT",
+     "warna": "kuning",
+     "x": 540,
+     "y": 980,
+     "saiz": 56,
+     "bila": "kurang"
+    }
+   ]
   },
   {
    "id": "bawang",
@@ -44,7 +151,33 @@
     "BAWANG PUTIH:",
     "*MUNGKIN POSITIF*"
    ],
-   "suara": "Menariknya, kajian lain mendapati bawang putih mungkin memberi kesan positif kepada bau badan."
+   "suara": "Menariknya, kajian lain mendapati bawang putih mungkin memberi kesan positif kepada bau badan.",
+   "elemen": [
+    {
+     "j": "bawang",
+     "putih": true,
+     "x": 540,
+     "y": 840,
+     "s": 1.5,
+     "bila": 0.1
+    },
+    {
+     "j": "segar",
+     "x": 540,
+     "y": 820,
+     "s": 1.7,
+     "bila": "positif-0.3"
+    },
+    {
+     "j": "pil",
+     "teks": "MUNGKIN",
+     "warna": "kuning",
+     "x": 830,
+     "y": 560,
+     "saiz": 44,
+     "bila": "mungkin"
+    }
+   ]
   },
   {
    "id": "nota",
@@ -53,7 +186,49 @@
     "KAJIAN KECIL,",
     "*JANGAN TERUS UBAH DIET*"
    ],
-   "suara": "Walau bagaimanapun, kajian ini kecil, jadi janganlah terus mengubah diet anda. Ia sekadar menunjukkan bahawa bau badan dipengaruhi oleh banyak perkara."
+   "suara": "Walau bagaimanapun, kajian ini kecil, jadi janganlah terus mengubah diet anda. Ia sekadar menunjukkan bahawa bau badan dipengaruhi oleh banyak perkara.",
+   "elemen": [
+    {
+     "j": "pil",
+     "teks": "KAJIAN KECIL",
+     "warna": "kuning",
+     "x": 540,
+     "y": 500,
+     "saiz": 46,
+     "bila": "kecil"
+    },
+    {
+     "j": "pinggan",
+     "x": 540,
+     "y": 760,
+     "s": 1.2,
+     "bila": "diet-0.3"
+    },
+    {
+     "j": "pil",
+     "teks": "MAKANAN",
+     "warna": "putih",
+     "x": 250,
+     "y": 1030,
+     "bila": "banyak"
+    },
+    {
+     "j": "pil",
+     "teks": "GENETIK",
+     "warna": "putih",
+     "x": 540,
+     "y": 1100,
+     "bila": "banyak+0.2"
+    },
+    {
+     "j": "pil",
+     "teks": "BAKTERIA",
+     "warna": "putih",
+     "x": 830,
+     "y": 1030,
+     "bila": "banyak+0.4"
+    }
+   ]
   },
   {
    "id": "cta",
@@ -62,7 +237,17 @@
     "BANTU *KAWAL",
     "BAKTERIA*"
    ],
-   "suara": "Sebagai salah satu alternatif, anda boleh menggunakan GoSmell untuk membantu mengawal bakteria di ketiak."
+   "suara": "Sebagai salah satu alternatif, anda boleh menggunakan GoSmell untuk membantu mengawal bakteria di ketiak.",
+   "elemen": [
+    {
+     "j": "cta",
+     "bila": 0.15
+    },
+    {
+     "j": "butang",
+     "bila": "akhir-2.0"
+    }
+   ]
   }
  ]
 }

@@ -15,7 +15,49 @@
     "KANAK-KANAK *VS*",
     "REMAJA"
    ],
-   "suara": "Pernahkah anda perasan, mengapa kanak-kanak kurang berbau, tetapi apabila meningkat remaja, baunya semakin kuat?"
+   "suara": "Pernahkah anda perasan, mengapa kanak-kanak kurang berbau, tetapi apabila meningkat remaja, baunya semakin kuat?",
+   "elemen": [
+    {
+     "j": "figura",
+     "x": 290,
+     "y": 880,
+     "s": 0.6,
+     "warna": "kuning",
+     "bila": 0.1,
+     "label": "KANAK-KANAK",
+     "label_dy": 400
+    },
+    {
+     "j": "segar",
+     "x": 290,
+     "y": 760,
+     "bila": "kurang"
+    },
+    {
+     "j": "vs",
+     "x": 540,
+     "y": 820,
+     "s": 0.8,
+     "bila": "tetapi"
+    },
+    {
+     "j": "figura",
+     "x": 790,
+     "y": 850,
+     "s": 0.85,
+     "warna": "biru",
+     "mood": "pedih",
+     "bila": "remaja",
+     "label": "REMAJA",
+     "label_dy": 380
+    },
+    {
+     "j": "bau",
+     "x": 920,
+     "y": 560,
+     "bila": "kuat"
+    }
+   ]
   },
   {
    "id": "umur",
@@ -24,7 +66,29 @@
     "SEAWAL UMUR",
     "*8-9 TAHUN*"
    ],
-   "suara": "Bau badan biasanya bermula seawal umur lapan atau sembilan tahun, iaitu ketika akil baligh bermula."
+   "suara": "Bau badan biasanya bermula seawal umur lapan atau sembilan tahun, iaitu ketika akil baligh bermula.",
+   "elemen": [
+    {
+     "j": "kalendar",
+     "x": 320,
+     "y": 800,
+     "s": 1.1,
+     "atas": "UMUR",
+     "teks": "8-9",
+     "bila": "lapan"
+    },
+    {
+     "j": "figura",
+     "x": 780,
+     "y": 860,
+     "s": 0.7,
+     "warna": "oren",
+     "mood": "biasa",
+     "bila": "baligh-0.5",
+     "label": "AKIL BALIGH",
+     "label_dy": 400
+    }
+   ]
   },
   {
    "id": "proses",
@@ -33,7 +97,58 @@
     "PELUH + MINYAK",
     "*+ BAKTERIA = BAU*"
    ],
-   "suara": "Pada waktu ini, kelenjar di ketiak mula merembeskan peluh bersama minyak. Bakteria di kulit kemudian memakan minyak tersebut, lalu menghasilkan bau daripada proses itu."
+   "suara": "Pada waktu ini, kelenjar di ketiak mula merembeskan peluh bersama minyak. Bakteria di kulit kemudian memakan minyak tersebut, lalu menghasilkan bau daripada proses itu.",
+   "elemen": [
+    {
+     "j": "kelenjar",
+     "x": 170,
+     "y": 790,
+     "s": 0.9,
+     "bila": "kelenjar",
+     "label": "KELENJAR",
+     "label_dy": 130
+    },
+    {
+     "j": "titis",
+     "x": 400,
+     "y": 700,
+     "bila": "peluh",
+     "label": "PELUH",
+     "label_dy": 100
+    },
+    {
+     "j": "minyak",
+     "x": 400,
+     "y": 920,
+     "bila": "minyak",
+     "label": "MINYAK",
+     "label_dy": 100
+    },
+    {
+     "j": "bakteria",
+     "x": 650,
+     "y": 810,
+     "s": 1.1,
+     "mood": "jahat",
+     "bila": "bakteria"
+    },
+    {
+     "j": "panah",
+     "x": 760,
+     "y": 810,
+     "ke": [
+      850,
+      810
+     ],
+     "bila": "menghasilkan-0.3"
+    },
+    {
+     "j": "bau",
+     "x": 930,
+     "y": 900,
+     "bila": "bau"
+    }
+   ]
   },
   {
    "id": "langkah",
@@ -42,7 +157,31 @@
     "JAGA *KEBERSIHAN*",
     "& *KAWAL BAKTERIA*"
    ],
-   "suara": "Jadi, langkah yang boleh kita ambil ialah menjaga kebersihan dan mengawal bakteria."
+   "suara": "Jadi, langkah yang boleh kita ambil ialah menjaga kebersihan dan mengawal bakteria.",
+   "elemen": [
+    {
+     "j": "sabun",
+     "x": 310,
+     "y": 820,
+     "bila": "kebersihan",
+     "label": "KEBERSIHAN",
+     "label_dy": 160
+    },
+    {
+     "j": "bakteria",
+     "x": 740,
+     "y": 820,
+     "mood": "jahat",
+     "bila": "mengawal-0.3"
+    },
+    {
+     "j": "perisai",
+     "x": 870,
+     "y": 920,
+     "s": 0.6,
+     "bila": "bakteria"
+    }
+   ]
   },
   {
    "id": "cta",
@@ -51,7 +190,17 @@
     "BAHAN *RINGKAS*",
     "& SEMULA JADI"
    ],
-   "suara": "GoSmell menggunakan bahan yang ringkas dan semula jadi. Silakan klik link di bawah."
+   "suara": "GoSmell menggunakan bahan yang ringkas dan semula jadi. Silakan klik link di bawah.",
+   "elemen": [
+    {
+     "j": "cta",
+     "bila": 0.15
+    },
+    {
+     "j": "butang",
+     "bila": "silakan-0.2"
+    }
+   ]
   }
  ]
 }

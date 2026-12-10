@@ -325,6 +325,7 @@ class Babak:
         self.c, self.t, self.start, self.dur = c, t, start, dur
         self.lt = t - start
         self.kata = kata
+        self.t0 = 0.0
 
     def w(self, prefix, nth=0, default=None):
         prefix = prefix.lower()
@@ -332,6 +333,24 @@ class Babak:
         if hits:
             return hits[min(nth, len(hits) - 1)]
         return default if default is not None else self.dur * 0.5
+
+    def when(self, v):
+        """'bila' boleh jadi saat (nombor) atau awalan perkataan (str, pilihan '+0.3' / '-0.2' di hujung)."""
+        if isinstance(v, (int, float)):
+            return float(v)
+        off = 0.0
+        for sep in ("+", "-"):
+            if sep in v[1:]:
+                i = v.rindex(sep)
+                try:
+                    off = float(v[i:])
+                    v = v[:i]
+                except ValueError:
+                    pass
+                break
+        if v == "akhir":
+            return self.dur + off
+        return self.w(v) + off
 
     def k(self, t0, dur=0.4):
         return prog(self.lt, t0, t0 + dur)
@@ -508,7 +527,11 @@ class Video:
         if S.lt > 0.05:
             pill(c, b["pil"], W / 2, 300, 36, WHITE)
         c.save()
-        getattr(self.mod, b["id"])(c, S)
+        if self.mod is not None and hasattr(self.mod, b["id"]):
+            getattr(self.mod, b["id"])(c, S)
+        else:
+            import ikon
+            ikon.render_elemen(c, S, b.get("elemen", []))
         c.restore()
         self.headline(c, b, S.lt)
         self.checklist(c, t)

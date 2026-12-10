@@ -15,7 +15,32 @@
     "BERPELUH TAPI",
     "*TAK BERBAU?*"
    ],
-   "suara": "Pernahkah anda tertanya-tanya, mengapa ada orang yang berpeluh tetapi badannya tidak berbau?"
+   "suara": "Pernahkah anda tertanya-tanya, mengapa ada orang yang berpeluh tetapi badannya tidak berbau?",
+   "elemen": [
+    {
+     "j": "muka",
+     "mood": "biasa",
+     "peluh": true,
+     "x": 420,
+     "y": 820,
+     "s": 1.4,
+     "bila": 0.1
+    },
+    {
+     "j": "segar",
+     "x": 420,
+     "y": 820,
+     "s": 1.7,
+     "bila": "tidak"
+    },
+    {
+     "j": "teka",
+     "x": 840,
+     "y": 600,
+     "s": 0.8,
+     "bila": "mengapa"
+    }
+   ]
   },
   {
    "id": "gen",
@@ -25,7 +50,58 @@
     "TAHI TELINGA KERING / BASAH"
    ],
    "suara": "Jawapannya terletak pada genetik. Gen ABCC11 menentukan jenis tahi telinga seseorang, sama ada kering atau basah. Jenis kering lebih biasa dalam kalangan orang Asia Timur.",
-   "sebutan": "Jawapannya terletak pada genetik. Gen A B C C sebelas menentukan jenis tahi telinga seseorang, sama ada kering atau basah. Jenis kering lebih biasa dalam kalangan orang Asia Timur."
+   "sebutan": "Jawapannya terletak pada genetik. Gen A B C C sebelas menentukan jenis tahi telinga seseorang, sama ada kering atau basah. Jenis kering lebih biasa dalam kalangan orang Asia Timur.",
+   "elemen": [
+    {
+     "j": "dna",
+     "x": 250,
+     "y": 800,
+     "bila": 0.1
+    },
+    {
+     "j": "pil",
+     "teks": "ABCC11",
+     "warna": "kuning",
+     "x": 250,
+     "y": 1130,
+     "saiz": 46,
+     "bila": "abcc11"
+    },
+    {
+     "j": "telinga",
+     "x": 720,
+     "y": 720,
+     "s": 1.1,
+     "bila": "telinga"
+    },
+    {
+     "j": "pil",
+     "teks": "KERING",
+     "warna": "putih",
+     "x": 620,
+     "y": 960,
+     "saiz": 40,
+     "bila": "kering"
+    },
+    {
+     "j": "pil",
+     "teks": "BASAH",
+     "warna": "air",
+     "x": 840,
+     "y": 960,
+     "saiz": 40,
+     "bila": "basah"
+    },
+    {
+     "j": "pil",
+     "teks": "ASIA TIMUR: KERING",
+     "warna": "kuning",
+     "x": 730,
+     "y": 1100,
+     "saiz": 38,
+     "bila": "asia"
+    }
+   ]
   },
   {
    "id": "kaitan",
@@ -34,7 +110,39 @@
     "GEN SAMA, BERKAIT",
     "*BAU KETIAK*"
    ],
-   "suara": "Kajian lain pula mendapati gen yang sama berkait dengan bau ketiak. Mereka yang mempunyai versi tertentu gen ini lebih cenderung untuk berbau."
+   "suara": "Kajian lain pula mendapati gen yang sama berkait dengan bau ketiak. Mereka yang mempunyai versi tertentu gen ini lebih cenderung untuk berbau.",
+   "elemen": [
+    {
+     "j": "dna",
+     "x": 220,
+     "y": 820,
+     "s": 0.9,
+     "bila": 0.1
+    },
+    {
+     "j": "panah",
+     "x": 360,
+     "y": 820,
+     "ke": [
+      560,
+      820
+     ],
+     "bila": "berkait"
+    },
+    {
+     "j": "badan",
+     "x": 760,
+     "y": 860,
+     "s": 0.8,
+     "bila": "ketiak-0.3"
+    },
+    {
+     "j": "bau",
+     "x": 900,
+     "y": 620,
+     "bila": "berbau-0.3"
+    }
+   ]
   },
   {
    "id": "simpul",
@@ -43,7 +151,39 @@
     "SOAL *GENETIK*",
     "BUKAN BERSIH / KOTOR"
    ],
-   "suara": "Jadi, ini soal genetik, bukannya soal bersih atau kotor. Kita tidak boleh mengubah genetik kita, tetapi kita boleh mengawal bakteria."
+   "suara": "Jadi, ini soal genetik, bukannya soal bersih atau kotor. Kita tidak boleh mengubah genetik kita, tetapi kita boleh mengawal bakteria.",
+   "elemen": [
+    {
+     "j": "dna",
+     "x": 250,
+     "y": 820,
+     "s": 0.9,
+     "bila": "genetik"
+    },
+    {
+     "j": "sabun",
+     "x": 760,
+     "y": 680,
+     "bila": "bersih",
+     "tanda": "salah",
+     "tanda_dx": 160
+    },
+    {
+     "j": "bakteria",
+     "x": 700,
+     "y": 1040,
+     "s": 0.8,
+     "mood": "jahat",
+     "bila": "mengawal-0.4"
+    },
+    {
+     "j": "perisai",
+     "x": 890,
+     "y": 1040,
+     "s": 0.6,
+     "bila": "bakteria"
+    }
+   ]
   },
   {
    "id": "cta",
@@ -52,7 +192,17 @@
     "BANTU *KAWAL",
     "BAKTERIA*"
    ],
-   "suara": "InsyaAllah, anda boleh menggunakan GoSmell untuk membantu mengawal bakteria. Pautannya ada di bawah."
+   "suara": "InsyaAllah, anda boleh menggunakan GoSmell untuk membantu mengawal bakteria. Pautannya ada di bawah.",
+   "elemen": [
+    {
+     "j": "cta",
+     "bila": 0.15
+    },
+    {
+     "j": "butang",
+     "bila": "pautannya-0.2"
+    }
+   ]
   }
  ]
 }

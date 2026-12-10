@@ -16,7 +16,22 @@
     "*KANSER?*"
    ],
    "suara": "Benarkah deodoran boleh menyebabkan kanser? Mesej seperti ini sering tular di media sosial.",
-   "sebutan": "Benarkah dio-doran boleh menyebabkan kanser? Mesej seperti ini sering tular di media sosial."
+   "sebutan": "Benarkah dio-doran boleh menyebabkan kanser? Mesej seperti ini sering tular di media sosial.",
+   "elemen": [
+    {
+     "j": "telefon",
+     "x": 520,
+     "y": 830,
+     "bila": 0.1
+    },
+    {
+     "j": "amaran",
+     "x": 860,
+     "y": 560,
+     "s": 0.7,
+     "bila": "tular"
+    }
+   ]
   },
   {
    "id": "fakta",
@@ -26,7 +41,32 @@
     "KAITAN KANSER PAYUDARA"
    ],
    "suara": "Institut Kanser Kebangsaan Amerika Syarikat (NCI) menyatakan bahawa tiada bukti saintifik yang mengaitkan deodoran atau antiperspiran dengan kanser payudara.",
-   "sebutan": "Institut Kanser Kebangsaan Amerika Syarikat, N C I, menyatakan bahawa tiada bukti saintifik yang mengaitkan dio-doran atau antiperspiran dengan kanser payudara."
+   "sebutan": "Institut Kanser Kebangsaan Amerika Syarikat, N C I, menyatakan bahawa tiada bukti saintifik yang mengaitkan dio-doran atau antiperspiran dengan kanser payudara.",
+   "elemen": [
+    {
+     "j": "bendera",
+     "negara": "us",
+     "x": 250,
+     "y": 520,
+     "s": 0.9,
+     "bila": "amerika"
+    },
+    {
+     "j": "dokumen",
+     "x": 540,
+     "y": 860,
+     "tajuk": "NCI",
+     "bila": "nci-0.3"
+    },
+    {
+     "j": "cop",
+     "teks": "TIADA BUKTI",
+     "warna": "hijau",
+     "x": 560,
+     "y": 980,
+     "bila": "tiada"
+    }
+   ]
   },
   {
    "id": "paraben",
@@ -35,7 +75,33 @@
     "PERNAH DIJUMPAI,",
     "*BUKAN BUKTI PUNCA*"
    ],
-   "suara": "Paraben memang pernah dijumpai dalam tisu tumor, namun tiada bukti bahawa ia merupakan punca kanser."
+   "suara": "Paraben memang pernah dijumpai dalam tisu tumor, namun tiada bukti bahawa ia merupakan punca kanser.",
+   "elemen": [
+    {
+     "j": "molekul",
+     "x": 380,
+     "y": 780,
+     "s": 1.1,
+     "bila": "paraben",
+     "label": "PARABEN",
+     "label_dy": 160
+    },
+    {
+     "j": "kanta",
+     "x": 470,
+     "y": 830,
+     "s": 1.3,
+     "bila": "dijumpai"
+    },
+    {
+     "j": "cop",
+     "teks": "BUKAN PUNCA",
+     "warna": "merah",
+     "x": 760,
+     "y": 1040,
+     "bila": "tiada"
+    }
+   ]
   },
   {
    "id": "nota",
@@ -44,7 +110,29 @@
     "TAK PERLU *BIMBANG*",
     "PILIH YANG *RINGKAS*"
    ],
-   "suara": "Oleh itu, tidak perlulah kita terlalu bimbang. Walau bagaimanapun, memilih produk dengan bahan yang lebih ringkas juga bukanlah satu kesalahan."
+   "suara": "Oleh itu, tidak perlulah kita terlalu bimbang. Walau bagaimanapun, memilih produk dengan bahan yang lebih ringkas juga bukanlah satu kesalahan.",
+   "elemen": [
+    {
+     "j": "muka",
+     "mood": "senyum",
+     "x": 540,
+     "y": 660,
+     "s": 1.1,
+     "bila": 0.1,
+     "label": "TAK PERLU BIMBANG",
+     "label_dy": 160
+    },
+    {
+     "j": "pil",
+     "teks": "BAHAN LEBIH RINGKAS",
+     "warna": "limau",
+     "x": 540,
+     "y": 1080,
+     "saiz": 48,
+     "bila": "memilih",
+     "tanda": "betul"
+    }
+   ]
   },
   {
    "id": "cta",
@@ -53,7 +141,29 @@
     "BAHAN *KURANG",
     "DARIPADA 5*"
    ],
-   "suara": "Untuk mengelakkan kekeliruan, anda boleh memilih GoSmell. Bahannya tidak sampai sepuluh, malah kurang daripada lima. Silakan klik link di bawah."
+   "suara": "Untuk mengelakkan kekeliruan, anda boleh memilih GoSmell. Bahannya tidak sampai sepuluh, malah kurang daripada lima. Silakan klik link di bawah.",
+   "elemen": [
+    {
+     "j": "cta",
+     "bila": 0.15
+    },
+    {
+     "j": "kira",
+     "x": 880,
+     "y": 540,
+     "s": 0.62,
+     "dari": 10,
+     "ke": 5,
+     "awalan": "<",
+     "bawah": "BAHAN",
+     "bila": "lima-0.6",
+     "tempoh": 0.6
+    },
+    {
+     "j": "butang",
+     "bila": "silakan-0.2"
+    }
+   ]
   }
  ]
 }

@@ -17,7 +17,35 @@
     "ANTIPERSPIRAN"
    ],
    "suara": "Deodoran dan antiperspiran sebenarnya bukan perkara yang sama.",
-   "sebutan": "Dio-doran dan antiperspiran sebenarnya bukan perkara yang sama."
+   "sebutan": "Dio-doran dan antiperspiran sebenarnya bukan perkara yang sama.",
+   "elemen": [
+    {
+     "j": "tin",
+     "x": 280,
+     "y": 860,
+     "warna": "biru",
+     "teks": "DEO",
+     "bila": 0.1,
+     "label": "DEODORAN",
+     "label_dy": 240
+    },
+    {
+     "j": "vs",
+     "x": 540,
+     "y": 800,
+     "bila": "dan"
+    },
+    {
+     "j": "tin",
+     "x": 800,
+     "y": 860,
+     "warna": "merah",
+     "teks": "ANTI",
+     "bila": "antiperspiran",
+     "label": "ANTIPERSPIRAN",
+     "label_dy": 240
+    }
+   ]
   },
   {
    "id": "fungsi",
@@ -27,7 +55,43 @@
     "VS KURANG *PELUH*"
    ],
    "suara": "Deodoran berfungsi mengawal bau dan bakteria, manakala antiperspiran pula mengurangkan peluh.",
-   "sebutan": "Dio-doran berfungsi mengawal bau dan bakteria, manakala antiperspiran pula mengurangkan peluh."
+   "sebutan": "Dio-doran berfungsi mengawal bau dan bakteria, manakala antiperspiran pula mengurangkan peluh.",
+   "elemen": [
+    {
+     "j": "tin",
+     "x": 290,
+     "y": 740,
+     "s": 0.8,
+     "warna": "biru",
+     "teks": "DEO",
+     "bila": 0.1
+    },
+    {
+     "j": "bakteria",
+     "x": 290,
+     "y": 1100,
+     "s": 0.8,
+     "bila": "bau",
+     "tanda": "salah"
+    },
+    {
+     "j": "tin",
+     "x": 790,
+     "y": 740,
+     "s": 0.8,
+     "warna": "merah",
+     "teks": "ANTI",
+     "bila": "antiperspiran"
+    },
+    {
+     "j": "titis",
+     "x": 790,
+     "y": 1090,
+     "s": 1.3,
+     "bila": "peluh",
+     "tanda": "salah"
+    }
+   ]
   },
   {
    "id": "peluh",
@@ -36,7 +100,43 @@
     "*< 1%*",
     "DARIPADA PELUH BADAN"
    ],
-   "suara": "Peluh ketiak hanyalah kurang daripada satu peratus daripada keseluruhan peluh badan. Walau bagaimanapun, ramai yang bimbang antiperspiran boleh mengganggu cara badan menyejukkan diri."
+   "suara": "Peluh ketiak hanyalah kurang daripada satu peratus daripada keseluruhan peluh badan. Walau bagaimanapun, ramai yang bimbang antiperspiran boleh mengganggu cara badan menyejukkan diri.",
+   "elemen": [
+    {
+     "j": "badan",
+     "x": 320,
+     "y": 860,
+     "bila": 0.1
+    },
+    {
+     "j": "kira",
+     "x": 780,
+     "y": 680,
+     "s": 0.85,
+     "dari": 0,
+     "ke": 1,
+     "awalan": "<",
+     "akhiran": "%",
+     "bawah": "PELUH KETIAK",
+     "bila": "satu-0.5",
+     "tempoh": 0.6
+    },
+    {
+     "j": "termometer",
+     "x": 760,
+     "y": 1010,
+     "s": 0.75,
+     "bila": "menyejukkan-0.6"
+    },
+    {
+     "j": "pil",
+     "teks": "SEJUK BADAN?",
+     "warna": "kuning",
+     "x": 760,
+     "y": 1200,
+     "bila": "menyejukkan"
+    }
+   ]
   },
   {
    "id": "pakar",
@@ -46,7 +146,39 @@
     "BUKAN UNTUK BAU"
    ],
    "suara": "Menurut Dr. Kelworth, antiperspiran lebih sesuai untuk masalah peluh berlebihan, bukannya untuk masalah bau.",
-   "sebutan": "Menurut Doktor Kelworth, antiperspiran lebih sesuai untuk masalah peluh berlebihan, bukannya untuk masalah bau."
+   "sebutan": "Menurut Doktor Kelworth, antiperspiran lebih sesuai untuk masalah peluh berlebihan, bukannya untuk masalah bau.",
+   "elemen": [
+    {
+     "j": "doktor",
+     "x": 290,
+     "y": 830,
+     "bila": 0.1
+    },
+    {
+     "j": "gelembung",
+     "x": 740,
+     "y": 640,
+     "w": 500,
+     "h": 200,
+     "teks": "PELUH|BERLEBIHAN",
+     "bila": "peluh",
+     "tanda": "betul",
+     "tanda_dx": 240,
+     "tanda_dy": 100
+    },
+    {
+     "j": "gelembung",
+     "x": 740,
+     "y": 990,
+     "w": 500,
+     "h": 160,
+     "teks": "MASALAH BAU",
+     "bila": "bau",
+     "tanda": "salah",
+     "tanda_dx": 240,
+     "tanda_dy": 80
+    }
+   ]
   },
   {
    "id": "soalan",
@@ -55,7 +187,35 @@
     "MASALAH SAYA",
     "*PELUH* ATAU *BAU?*"
    ],
-   "suara": "Jadi, cuba tanya diri anda terlebih dahulu: masalah saya peluh, atau bau?"
+   "suara": "Jadi, cuba tanya diri anda terlebih dahulu: masalah saya peluh, atau bau?",
+   "elemen": [
+    {
+     "j": "muka",
+     "mood": "fikir",
+     "x": 540,
+     "y": 650,
+     "s": 1.1,
+     "bila": 0.1
+    },
+    {
+     "j": "pil",
+     "teks": "PELUH?",
+     "warna": "air",
+     "x": 320,
+     "y": 980,
+     "saiz": 64,
+     "bila": "peluh"
+    },
+    {
+     "j": "pil",
+     "teks": "BAU?",
+     "warna": "limau",
+     "x": 770,
+     "y": 980,
+     "saiz": 64,
+     "bila": "bau"
+    }
+   ]
   },
   {
    "id": "cta",
@@ -64,7 +224,17 @@
     "KAWAL *BAKTERIA*",
     "DI KETIAK"
    ],
-   "suara": "Jika masalahnya bau, anda boleh menggunakan GoSmell, kerana fungsinya memang untuk mengawal bakteria di ketiak."
+   "suara": "Jika masalahnya bau, anda boleh menggunakan GoSmell, kerana fungsinya memang untuk mengawal bakteria di ketiak.",
+   "elemen": [
+    {
+     "j": "cta",
+     "bila": 0.15
+    },
+    {
+     "j": "butang",
+     "bila": "akhir-2.0"
+    }
+   ]
   }
  ]
 }

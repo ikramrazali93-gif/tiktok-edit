@@ -15,7 +15,29 @@
     "TAWAS ADA *ALUMINIUM*",
     "SELAMATKAH?"
    ],
-   "suara": "Tawas mengandungi aluminium. Adakah ia selamat?"
+   "suara": "Tawas mengandungi aluminium. Adakah ia selamat?",
+   "elemen": [
+    {
+     "j": "kristal",
+     "x": 320,
+     "y": 830,
+     "s": 1.2,
+     "bila": "tawas"
+    },
+    {
+     "j": "periodik",
+     "x": 770,
+     "y": 820,
+     "bila": "aluminium"
+    },
+    {
+     "j": "teka",
+     "x": 540,
+     "y": 520,
+     "s": 0.7,
+     "bila": "selamat"
+    }
+   ]
   },
   {
    "id": "kajian",
@@ -25,7 +47,32 @@
     "*SCCS* KESATUAN EROPAH"
    ],
    "suara": "Ya, memang benar tawas mengandungi aluminium. Jawatankuasa Saintifik Keselamatan Pengguna Kesatuan Eropah (SCCS) telah mengkajinya pada tahun 2020.",
-   "sebutan": "Ya, memang benar tawas mengandungi aluminium. Jawatankuasa Saintifik Keselamatan Pengguna Kesatuan Eropah, S C C S, telah mengkajinya pada tahun dua ribu dua puluh."
+   "sebutan": "Ya, memang benar tawas mengandungi aluminium. Jawatankuasa Saintifik Keselamatan Pengguna Kesatuan Eropah, S C C S, telah mengkajinya pada tahun dua ribu dua puluh.",
+   "elemen": [
+    {
+     "j": "bendera",
+     "negara": "eu",
+     "x": 540,
+     "y": 540,
+     "s": 1.2,
+     "bila": "kesatuan"
+    },
+    {
+     "j": "dokumen",
+     "x": 540,
+     "y": 930,
+     "tajuk": "SCCS",
+     "bila": "sccs-0.3"
+    },
+    {
+     "j": "cop",
+     "teks": "2020",
+     "x": 720,
+     "y": 1060,
+     "warna": "merah",
+     "bila": "2020"
+    }
+   ]
   },
   {
    "id": "dapatan",
@@ -35,7 +82,35 @@
     "DISERAP KULIT"
    ],
    "suara": "Mereka mendapati hanya sekitar 0.002% aluminium yang diserap melalui kulit, dan mereka telah menetapkan had selamat untuk penggunaan dalam deodoran.",
-   "sebutan": "Mereka mendapati hanya sekitar kosong perpuluhan kosong kosong dua peratus aluminium yang diserap melalui kulit, dan mereka telah menetapkan had selamat untuk penggunaan dalam dio-doran."
+   "sebutan": "Mereka mendapati hanya sekitar kosong perpuluhan kosong kosong dua peratus aluminium yang diserap melalui kulit, dan mereka telah menetapkan had selamat untuk penggunaan dalam dio-doran.",
+   "elemen": [
+    {
+     "j": "kulit",
+     "x": 540,
+     "y": 880,
+     "s": 1.4,
+     "bila": 0.1
+    },
+    {
+     "j": "panah",
+     "x": 540,
+     "y": 560,
+     "ke": [
+      540,
+      760
+     ],
+     "bila": "diserap"
+    },
+    {
+     "j": "pil",
+     "teks": "HAD SELAMAT DITETAPKAN",
+     "warna": "limau",
+     "x": 540,
+     "y": 1130,
+     "saiz": 42,
+     "bila": "had"
+    }
+   ]
   },
   {
    "id": "persoalan",
@@ -44,7 +119,25 @@
     "KANDUNGAN *JELAS*",
     "& *TERKAWAL*"
    ],
-   "suara": "Jadi, persoalannya bukanlah sama ada produk itu mengandungi aluminium atau tidak, tetapi sama ada kandungannya jelas dan terkawal."
+   "suara": "Jadi, persoalannya bukanlah sama ada produk itu mengandungi aluminium atau tidak, tetapi sama ada kandungannya jelas dan terkawal.",
+   "elemen": [
+    {
+     "j": "dokumen",
+     "x": 330,
+     "y": 830,
+     "tajuk": "LABEL",
+     "bila": "jelas-0.4",
+     "tanda": "betul"
+    },
+    {
+     "j": "tolok",
+     "x": 780,
+     "y": 880,
+     "nilai": 0.25,
+     "teks": "TERKAWAL",
+     "bila": "terkawal-0.5"
+    }
+   ]
   },
   {
    "id": "cta",
@@ -54,7 +147,17 @@
     "MUDAH DIGUNAKAN"
    ],
    "suara": "Jika anda ingin mencuba deodoran berasaskan tawas yang mudah digunakan, GoSmell boleh menjadi pilihan anda.",
-   "sebutan": "Jika anda ingin mencuba dio-doran berasaskan tawas yang mudah digunakan, GoSmell boleh menjadi pilihan anda."
+   "sebutan": "Jika anda ingin mencuba dio-doran berasaskan tawas yang mudah digunakan, GoSmell boleh menjadi pilihan anda.",
+   "elemen": [
+    {
+     "j": "cta",
+     "bila": 0.15
+    },
+    {
+     "j": "butang",
+     "bila": "akhir-2.0"
+    }
+   ]
   }
  ]
 }

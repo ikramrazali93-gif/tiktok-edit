@@ -15,7 +15,39 @@
     "APA SEBENARNYA",
     "*TAWAS?*"
    ],
-   "suara": "Apa sebenarnya tawas? Mungkin anda masih ingat batu putih yang dahulu selalu ada di rumah nenek kita."
+   "suara": "Apa sebenarnya tawas? Mungkin anda masih ingat batu putih yang dahulu selalu ada di rumah nenek kita.",
+   "elemen": [
+    {
+     "j": "kristal",
+     "x": 560,
+     "y": 840,
+     "s": 1.6,
+     "bila": "tawas"
+    },
+    {
+     "j": "segar",
+     "x": 560,
+     "y": 840,
+     "s": 1.6,
+     "bila": "putih"
+    },
+    {
+     "j": "rumah",
+     "x": 240,
+     "y": 620,
+     "s": 0.75,
+     "bila": "rumah",
+     "label": "RUMAH NENEK",
+     "label_dy": 160
+    },
+    {
+     "j": "teka",
+     "x": 860,
+     "y": 560,
+     "s": 0.75,
+     "bila": 0.2
+    }
+   ]
   },
   {
    "id": "fakta",
@@ -24,7 +56,35 @@
     "GARAM MINERAL",
     "*POTASSIUM ALUM*"
    ],
-   "suara": "Sebenarnya, tawas ialah sejenis garam mineral yang dikenali sebagai potassium alum."
+   "suara": "Sebenarnya, tawas ialah sejenis garam mineral yang dikenali sebagai potassium alum.",
+   "elemen": [
+    {
+     "j": "kristal",
+     "x": 320,
+     "y": 790,
+     "s": 1.15,
+     "bila": 0.1,
+     "label": "TAWAS",
+     "label_dy": 170
+    },
+    {
+     "j": "garam",
+     "x": 780,
+     "y": 800,
+     "s": 1.15,
+     "teks": "MINERAL",
+     "bila": "garam"
+    },
+    {
+     "j": "pil",
+     "teks": "KAl(SO4)2",
+     "x": 540,
+     "y": 1120,
+     "warna": "kuning",
+     "saiz": 48,
+     "bila": "potassium"
+    }
+   ]
   },
   {
    "id": "sifat",
@@ -33,7 +93,25 @@
     "*ASTRINGENT*",
     "KETATKAN KULIT SEMENTARA"
    ],
-   "suara": "Sifatnya astringent, iaitu membantu mengetatkan kulit buat sementara waktu."
+   "suara": "Sifatnya astringent, iaitu membantu mengetatkan kulit buat sementara waktu.",
+   "elemen": [
+    {
+     "j": "kulit",
+     "x": 540,
+     "y": 760,
+     "s": 1.4,
+     "ketat": true,
+     "bila": 0.1
+    },
+    {
+     "j": "jam",
+     "x": 540,
+     "y": 1060,
+     "s": 0.7,
+     "teks": "SEMENTARA",
+     "bila": "sementara"
+    }
+   ]
   },
   {
    "id": "guna",
@@ -42,7 +120,51 @@
     "BATANG *STIPTIK*",
     "& KAJIAN BAU KETIAK"
    ],
-   "suara": "Kerana itulah tawas sudah lama digunakan dalam batang stiptik untuk menutup luka kecil selepas bercukur. Atas sebab yang sama juga, para penyelidik mengkaji kegunaannya untuk bau ketiak."
+   "suara": "Kerana itulah tawas sudah lama digunakan dalam batang stiptik untuk menutup luka kecil selepas bercukur. Atas sebab yang sama juga, para penyelidik mengkaji kegunaannya untuk bau ketiak.",
+   "elemen": [
+    {
+     "j": "pisau_cukur",
+     "x": 250,
+     "y": 690,
+     "bila": 0.1,
+     "hingga": "atas"
+    },
+    {
+     "j": "luka",
+     "x": 600,
+     "y": 720,
+     "s": 1.1,
+     "bila": "luka-0.6",
+     "hingga": "atas"
+    },
+    {
+     "j": "stiptik",
+     "x": 860,
+     "y": 660,
+     "bila": "stiptik",
+     "hingga": "atas"
+    },
+    {
+     "j": "mikroskop",
+     "x": 320,
+     "y": 820,
+     "s": 1.1,
+     "bila": "penyelidik"
+    },
+    {
+     "j": "badan",
+     "x": 760,
+     "y": 860,
+     "s": 0.8,
+     "bila": "bau-0.4"
+    },
+    {
+     "j": "bau",
+     "x": 900,
+     "y": 620,
+     "bila": "bau"
+    }
+   ]
   },
   {
    "id": "cta",
@@ -51,7 +173,17 @@
     "PILIHAN ANDA:",
     "*GOSMELL*"
    ],
-   "suara": "Jika anda ingin mencubanya sendiri, GoSmell boleh menjadi pilihan. Silakan klik link di bawah."
+   "suara": "Jika anda ingin mencubanya sendiri, GoSmell boleh menjadi pilihan. Silakan klik link di bawah.",
+   "elemen": [
+    {
+     "j": "cta",
+     "bila": 0.15
+    },
+    {
+     "j": "butang",
+     "bila": "silakan-0.2"
+    }
+   ]
   }
  ]
 }

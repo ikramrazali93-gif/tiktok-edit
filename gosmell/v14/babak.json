@@ -15,7 +15,31 @@
     "BULU KETIAK",
     "*PUNCA BAU?*"
    ],
-   "suara": "Benarkah bulu ketiak yang banyak menyebabkan ketiak berbau? Adakah bercukur benar-benar boleh mengurangkan bau, atau ia sekadar mitos?"
+   "suara": "Benarkah bulu ketiak yang banyak menyebabkan ketiak berbau? Adakah bercukur benar-benar boleh mengurangkan bau, atau ia sekadar mitos?",
+   "elemen": [
+    {
+     "j": "badan",
+     "x": 330,
+     "y": 870,
+     "s": 0.9,
+     "bila": 0.1
+    },
+    {
+     "j": "pisau_cukur",
+     "x": 770,
+     "y": 760,
+     "bila": "bercukur"
+    },
+    {
+     "j": "pil",
+     "teks": "MITOS?",
+     "warna": "merah",
+     "x": 770,
+     "y": 1060,
+     "saiz": 52,
+     "bila": "mitos"
+    }
+   ]
   },
   {
    "id": "kajian",
@@ -25,7 +49,45 @@
     "*BAU -57.3%*"
    ],
    "suara": "Satu kajian ke atas lelaki mendapati bercukur dan membasuh dengan sabun mengurangkan bau sebanyak 57.3%, berbanding membasuh dengan sabun sahaja.",
-   "sebutan": "Satu kajian ke atas lelaki mendapati bercukur dan membasuh dengan sabun mengurangkan bau sebanyak lima puluh tujuh perpuluhan tiga peratus, berbanding membasuh dengan sabun sahaja."
+   "sebutan": "Satu kajian ke atas lelaki mendapati bercukur dan membasuh dengan sabun mengurangkan bau sebanyak lima puluh tujuh perpuluhan tiga peratus, berbanding membasuh dengan sabun sahaja.",
+   "elemen": [
+    {
+     "j": "pisau_cukur",
+     "x": 260,
+     "y": 690,
+     "s": 0.9,
+     "bila": "bercukur"
+    },
+    {
+     "j": "simbol",
+     "teks": "+",
+     "x": 470,
+     "y": 700,
+     "bila": "membasuh"
+    },
+    {
+     "j": "sabun",
+     "x": 700,
+     "y": 700,
+     "s": 0.9,
+     "bila": "sabun"
+    },
+    {
+     "j": "kira",
+     "x": 540,
+     "y": 1040,
+     "s": 0.9,
+     "dari": 0,
+     "ke": 57.3,
+     "perpuluhan": 1,
+     "awalan": "-",
+     "akhiran": "%",
+     "saiz": 86,
+     "bawah": "BAU",
+     "bila": "57.3-0.8",
+     "tempoh": 1.0
+    }
+   ]
   },
   {
    "id": "nota",
@@ -34,7 +96,26 @@
     "MEMBANTU *SEDIKIT*",
     "BUKAN PENYELESAIAN PENUH"
    ],
-   "suara": "Namun, kajian lain mendapati kesan bercukur agak kecil. Jadi, bercukur memang membantu sedikit, tetapi bukan penyelesaian sepenuhnya."
+   "suara": "Namun, kajian lain mendapati kesan bercukur agak kecil. Jadi, bercukur memang membantu sedikit, tetapi bukan penyelesaian sepenuhnya.",
+   "elemen": [
+    {
+     "j": "tolok",
+     "x": 540,
+     "y": 860,
+     "nilai": 0.25,
+     "teks": "MEMBANTU SEDIKIT",
+     "bila": "kecil"
+    },
+    {
+     "j": "pil",
+     "teks": "BUKAN PENYELESAIAN PENUH",
+     "warna": "putih",
+     "x": 540,
+     "y": 1130,
+     "saiz": 40,
+     "bila": "bukan"
+    }
+   ]
   },
   {
    "id": "tips",
@@ -43,7 +124,34 @@
     "BARU CUKUR?",
     "*JANGAN TERUS SEMBUR*"
    ],
-   "suara": "Satu perkara lagi: kulit yang baru dicukur lebih mudah menjadi sensitif. Oleh itu, elakkan menyembur produk dengan segera."
+   "suara": "Satu perkara lagi: kulit yang baru dicukur lebih mudah menjadi sensitif. Oleh itu, elakkan menyembur produk dengan segera.",
+   "elemen": [
+    {
+     "j": "kulit",
+     "x": 540,
+     "y": 680,
+     "s": 1.2,
+     "merah": true,
+     "bila": "sensitif-0.5"
+    },
+    {
+     "j": "tin",
+     "x": 430,
+     "y": 1030,
+     "s": 0.6,
+     "warna": "merah",
+     "teks": "DEO",
+     "sembur": true,
+     "bila": "menyembur"
+    },
+    {
+     "j": "tanda",
+     "jenis": "salah",
+     "x": 650,
+     "y": 930,
+     "bila": "elakkan"
+    }
+   ]
   },
   {
    "id": "cta",
@@ -52,7 +160,26 @@
     "TUNGGU *SEHARI*",
     "SEBELUM GUNA GOSMELL"
    ],
-   "suara": "Tunggulah seketika, mungkin sehari, sebelum menggunakan GoSmell untuk mengelakkan kerengsaan. Silakan klik link di bawah."
+   "suara": "Tunggulah seketika, mungkin sehari, sebelum menggunakan GoSmell untuk mengelakkan kerengsaan. Silakan klik link di bawah.",
+   "elemen": [
+    {
+     "j": "cta",
+     "bila": 0.15
+    },
+    {
+     "j": "kalendar",
+     "x": 170,
+     "y": 520,
+     "s": 0.55,
+     "atas": "TUNGGU",
+     "teks": "1",
+     "bila": "sehari"
+    },
+    {
+     "j": "butang",
+     "bila": "silakan-0.2"
+    }
+   ]
   }
  ]
 }

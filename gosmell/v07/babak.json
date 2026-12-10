@@ -18,7 +18,26 @@
     "SEBELUM BELI DEODORAN"
    ],
    "suara": "Berikut lima perkara yang elok anda semak sebelum membeli deodoran:",
-   "sebutan": "Berikut lima perkara yang elok anda semak sebelum membeli dio-doran:"
+   "sebutan": "Berikut lima perkara yang elok anda semak sebelum membeli dio-doran:",
+   "elemen": [
+    {
+     "j": "nombor",
+     "teks": "5",
+     "x": 540,
+     "y": 700,
+     "s": 1.4,
+     "bila": 0.1
+    },
+    {
+     "j": "pil",
+     "teks": "SEMAK SEBELUM BELI",
+     "warna": "putih",
+     "x": 540,
+     "y": 1010,
+     "saiz": 46,
+     "bila": "semak"
+    }
+   ]
   },
   {
    "id": "s1",
@@ -26,7 +45,31 @@
    "teks": [
     "ADA *WANGIAN?*"
    ],
-   "suara": "Satu. Adakah ia mengandungi wangian?"
+   "suara": "Satu. Adakah ia mengandungi wangian?",
+   "elemen": [
+    {
+     "j": "nombor",
+     "teks": "1",
+     "x": 920,
+     "y": 470,
+     "s": 0.62,
+     "bila": 0.05,
+     "goyang": 0
+    },
+    {
+     "j": "bunga",
+     "x": 540,
+     "y": 820,
+     "s": 2.2,
+     "bila": 0.3
+    },
+    {
+     "j": "kanta",
+     "x": 700,
+     "y": 950,
+     "bila": "wangian"
+    }
+   ]
   },
   {
    "id": "s2",
@@ -34,7 +77,31 @@
    "teks": [
     "ADA *PROPYLENE GLYCOL?*"
    ],
-   "suara": "Dua. Adakah ia mengandungi propylene glycol?"
+   "suara": "Dua. Adakah ia mengandungi propylene glycol?",
+   "elemen": [
+    {
+     "j": "nombor",
+     "teks": "2",
+     "x": 920,
+     "y": 470,
+     "s": 0.62,
+     "bila": 0.05,
+     "goyang": 0
+    },
+    {
+     "j": "kelalang",
+     "x": 540,
+     "y": 830,
+     "s": 2.0,
+     "bila": 0.3
+    },
+    {
+     "j": "kanta",
+     "x": 700,
+     "y": 950,
+     "bila": "propylene"
+    }
+   ]
   },
   {
    "id": "s3",
@@ -44,7 +111,33 @@
     "*24 JAM*"
    ],
    "suara": "Tiga. Cuba dahulu pada kawasan kulit yang kecil selama 24 jam.",
-   "sebutan": "Tiga. Cuba dahulu pada kawasan kulit yang kecil selama dua puluh empat jam."
+   "sebutan": "Tiga. Cuba dahulu pada kawasan kulit yang kecil selama dua puluh empat jam.",
+   "elemen": [
+    {
+     "j": "nombor",
+     "teks": "3",
+     "x": 920,
+     "y": 470,
+     "s": 0.62,
+     "bila": 0.05,
+     "goyang": 0
+    },
+    {
+     "j": "kulit",
+     "x": 540,
+     "y": 740,
+     "s": 1.1,
+     "bila": 0.3
+    },
+    {
+     "j": "jam",
+     "x": 540,
+     "y": 1030,
+     "s": 0.8,
+     "teks": "24 JAM",
+     "bila": "24"
+    }
+   ]
   },
   {
    "id": "s4",
@@ -53,7 +146,41 @@
     "JANGAN PAKAI SEJURUS",
     "*SELEPAS CUKUR*"
    ],
-   "suara": "Empat. Elakkan memakainya sejurus selepas bercukur."
+   "suara": "Empat. Elakkan memakainya sejurus selepas bercukur.",
+   "elemen": [
+    {
+     "j": "nombor",
+     "teks": "4",
+     "x": 920,
+     "y": 470,
+     "s": 0.62,
+     "bila": 0.05,
+     "goyang": 0
+    },
+    {
+     "j": "pisau_cukur",
+     "x": 400,
+     "y": 820,
+     "s": 1.2,
+     "bila": 0.3
+    },
+    {
+     "j": "tin",
+     "x": 740,
+     "y": 900,
+     "s": 0.8,
+     "warna": "merah",
+     "teks": "DEO",
+     "bila": "memakainya"
+    },
+    {
+     "j": "tanda",
+     "jenis": "salah",
+     "x": 740,
+     "y": 620,
+     "bila": "elakkan+0.4"
+    }
+   ]
   },
   {
    "id": "s5",
@@ -62,7 +189,61 @@
     "KEBAS, KETAT, KERING, GATAL?",
     "*HENTIKAN*"
    ],
-   "suara": "Lima. Jika terasa kebas, ketat, kering atau gatal, sebaiknya hentikan penggunaan."
+   "suara": "Lima. Jika terasa kebas, ketat, kering atau gatal, sebaiknya hentikan penggunaan.",
+   "elemen": [
+    {
+     "j": "nombor",
+     "teks": "5",
+     "x": 920,
+     "y": 470,
+     "s": 0.62,
+     "bila": 0.05,
+     "goyang": 0
+    },
+    {
+     "j": "pil",
+     "teks": "KEBAS",
+     "warna": "merah",
+     "x": 320,
+     "y": 640,
+     "saiz": 52,
+     "bila": "kebas"
+    },
+    {
+     "j": "pil",
+     "teks": "KETAT",
+     "warna": "kuning",
+     "x": 760,
+     "y": 640,
+     "saiz": 52,
+     "bila": "ketat"
+    },
+    {
+     "j": "pil",
+     "teks": "KERING",
+     "warna": "putih",
+     "x": 320,
+     "y": 800,
+     "saiz": 52,
+     "bila": "kering"
+    },
+    {
+     "j": "pil",
+     "teks": "GATAL",
+     "warna": "merah_jambu",
+     "x": 760,
+     "y": 800,
+     "saiz": 52,
+     "bila": "gatal"
+    },
+    {
+     "j": "henti",
+     "x": 540,
+     "y": 1060,
+     "s": 0.9,
+     "bila": "hentikan"
+    }
+   ]
   },
   {
    "id": "cta",
@@ -71,7 +252,17 @@
     "KAWAL *BAKTERIA*",
     "PENYEBAB BAU"
    ],
-   "suara": "Jika anda mencari spray yang fungsinya satu sahaja, iaitu mengawal bakteria penyebab bau, anda boleh cuba GoSmell. Silakan klik link di bawah."
+   "suara": "Jika anda mencari spray yang fungsinya satu sahaja, iaitu mengawal bakteria penyebab bau, anda boleh cuba GoSmell. Silakan klik link di bawah.",
+   "elemen": [
+    {
+     "j": "cta",
+     "bila": 0.15
+    },
+    {
+     "j": "butang",
+     "bila": "silakan-0.2"
+    }
+   ]
   }
  ]
 }
