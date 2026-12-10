@@ -41,7 +41,8 @@ def kick():
 
 def main():
     data = json.loads((ROOT / "babak.json").read_text())
-    dur = data["tempoh"]
+    masa = BUILD / "masa.json"
+    dur = json.loads(masa.read_text())["jumlah"] if masa.exists() else data["tempoh"]
     n = int(dur * SR)
     mus = np.zeros(n + SR * 3, np.float32)
     bar = 4 * BEAT
@@ -61,13 +62,26 @@ def main():
     mus *= 0.25 / (np.abs(mus).max() + 1e-6)
     sfx = np.zeros(n + SR, np.float32)
     pops = json.loads((BUILD / "pops.json").read_text())
-    starts = [b["mula"] for b in data["babak"]][1:]
+    starts = json.loads((BUILD / "starts.json").read_text())[1:]
     for i, p in enumerate(pops):
         if any(abs(p - s) < 1e-6 for s in starts):
             add(sfx, 0.25 * whoosh(), p - 0.25)
         else:
             add(sfx, 0.18 * blip(700 + 150 * (i % 4)), p + 0.05)
-    mix = mus + sfx[:n]
+    voice_f = BUILD / "narasi.wav"
+    if voice_f.exists():  # suara latar + muzik merendah ketika bercakap
+        import wave
+        with wave.open(str(voice_f)) as w:
+            v = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+        voice = np.zeros(n, np.float32)
+        voice[: min(n, len(v))] = v[:n]
+        hop = SR // 100
+        rms = np.sqrt(np.convolve(voice ** 2, np.ones(hop * 5) / (hop * 5), "same"))
+        talk = np.convolve(np.clip(rms / 0.04, 0, 1), np.ones(SR // 4) / (SR // 4), "same")
+        mus *= 1 - 0.55 * np.clip(talk, 0, 1)
+        mix = 0.8 * mus + 0.8 * sfx[:n] + voice
+    else:
+        mix = mus + sfx[:n]
     write_wav(BUILD / "audio.wav", mix * (0.9 / max(1e-6, np.abs(mix).max())))
     print("build/audio.wav", dur, "s")
 

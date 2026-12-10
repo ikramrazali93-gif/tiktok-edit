@@ -670,6 +670,7 @@ def main():
     a = ap.parse_args()
     BUILD.mkdir(exist_ok=True)
     (BUILD / "pops.json").write_text(json.dumps(POPS))
+    (BUILD / "starts.json").write_text(json.dumps(STARTS))
     if a.sheet:
         from PIL import Image
         times = [s + (e - s) * 0.75 for s, e in zip(STARTS, ENDS)]
