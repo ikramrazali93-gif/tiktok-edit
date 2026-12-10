@@ -583,14 +583,21 @@ WAJIB = {
     "propylene": ["propyleneglycol", "propilenaglikol", "propileneglikol", "propilinglaikol", "propyleneglikol"],
     "deodoran": ["deodoran", "deodorant", "diodoran"],
     "antiperspiran": ["antiperspiran", "antiperspirant"],
+    "0.00052": ["000052", "00052", "limadua"],
 }
 CUBAAN_WAJIB = 12
+
+
+def ayat(teks):
+    """Pecah kepada ayat pada . ? ! yang diikuti ruang/hujung (bukan titik perpuluhan seperti 0.00052% atau 57.3%)."""
+    import re
+    return [p.strip() for p in re.split(r"(?<=[.?!])\s+", teks.strip()) if p.strip()]
 
 
 def dengar_ada(heard, forms):
     import difflib
     import re
-    h = re.sub(r"[^a-z]", "", heard.lower())
+    h = re.sub(r"[^a-z0-9]", "", heard.lower())
     for f in forms:
         if f in h:
             return True
@@ -617,7 +624,7 @@ def gen_suara(v):
     for b in v.babak:
         teks, sebut = b["suara"], b.get("sebutan", b["suara"])
         kata_masa, bahagian, off = [], [], 0.0
-        ayat_t, ayat_s = sl.ayat(teks), sl.ayat(sebut)
+        ayat_t, ayat_s = ayat(teks), ayat(sebut)
         if len(ayat_t) != len(ayat_s):
             raise ValueError(f"{v.dir.name}/{b['id']}: bilangan ayat 'suara' ({len(ayat_t)}) != 'sebutan' ({len(ayat_s)})")
         for s_teks, s_sebut in zip(ayat_t, ayat_s):

@@ -61,7 +61,7 @@ Tawas mengandungi aluminium. Adakah ia selamat? 🧐
 
 ✅ Ya, tawas memang mengandungi aluminium.
 📋 Jawatankuasa Saintifik Keselamatan Pengguna Kesatuan Eropah (SCCS) telah mengkajinya pada tahun 2020.
-✅ Hanya sebahagian sangat kecil diserap melalui kulit, dan had selamat untuk deodoran telah ditetapkan.
+✅ Hanya sekitar 0.00052% aluminium diserap melalui kulit, dan had selamat untuk deodoran telah ditetapkan.
 
 Persoalannya bukan sama ada ada aluminium atau tidak, tetapi sama ada kandungannya jelas dan terkawal.
 
@@ -69,7 +69,6 @@ Ingin mencuba deodoran berasaskan tawas yang mudah digunakan? GoSmell boleh menj
 
 #GoSmell #tawas #aluminium #deodoran #faktakesihatan #fypmalaysia
 ```
-> Nota: angka penyerapan sengaja tidak ditulis sehingga angka dalam video 05 disahkan.
 
 ## 06: Mitos deodoran dan kanser
 **Caption:** Deodoran sebabkan kanser? Ini kata NCI 📋

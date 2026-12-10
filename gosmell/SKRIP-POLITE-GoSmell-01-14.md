@@ -5,7 +5,7 @@ formal ("anda", "silakan", "eloklah"), tanpa perkataan pengisi.
 
 **Perlu disemak sebelum digunakan:**
 - Skrip 04: ejaan nama "Dr. Kelworth".
-- Skrip 05: angka 0.002%. Angka SCCS yang pengguna tahu ialah 0.00052%.
+- Skrip 05: angka 0.002%. Angka SCCS yang pengguna tahu ialah 0.00052%. **Diputuskan: guna 0.00052%.**
 
 ---
 
@@ -34,7 +34,7 @@ Jadi, cuba tanya diri anda terlebih dahulu: masalah saya peluh, atau bau? Jika m
 
 **05: Tawas ada aluminium. Selamatkah?**
 Tawas mengandungi aluminium. Adakah ia selamat?
-Ya, memang benar tawas mengandungi aluminium. Jawatankuasa Saintifik Keselamatan Pengguna Kesatuan Eropah (SCCS) telah mengkajinya pada tahun 2020. Mereka mendapati hanya sekitar 0.002% aluminium yang diserap melalui kulit, dan mereka telah menetapkan had selamat untuk penggunaan dalam deodoran.
+Ya, memang benar tawas mengandungi aluminium. Jawatankuasa Saintifik Keselamatan Pengguna Kesatuan Eropah (SCCS) telah mengkajinya pada tahun 2020. Mereka mendapati hanya sekitar 0.00052% aluminium yang diserap melalui kulit, dan mereka telah menetapkan had selamat untuk penggunaan dalam deodoran.
 Jadi, persoalannya bukanlah sama ada produk itu mengandungi aluminium atau tidak, tetapi sama ada kandungannya jelas dan terkawal.
 Jika anda ingin mencuba deodoran berasaskan tawas yang mudah digunakan, GoSmell boleh menjadi pilihan anda.
 
