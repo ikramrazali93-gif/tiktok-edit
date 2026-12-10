@@ -75,7 +75,7 @@
      "s": 1.1,
      "atas": "UMUR",
      "teks": "8-9",
-     "bila": "lapan"
+     "bila": 0.3
     },
     {
      "j": "figura",
@@ -163,7 +163,7 @@
      "j": "sabun",
      "x": 310,
      "y": 820,
-     "bila": "kebersihan",
+     "bila": 0.3,
      "label": "KEBERSIHAN",
      "label_dy": 160
     },

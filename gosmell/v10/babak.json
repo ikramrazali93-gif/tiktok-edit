@@ -50,7 +50,7 @@
      "j": "hati",
      "x": 290,
      "y": 800,
-     "bila": "fizikal-0.4",
+     "bila": 0.15,
      "label": "FIZIKAL",
      "label_dy": 180,
      "tanda": "betul",
@@ -129,7 +129,7 @@
      "x": 300,
      "y": 540,
      "s": 0.85,
-     "bila": "universiti"
+     "bila": 0.2
     },
     {
      "j": "bendera",

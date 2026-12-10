@@ -122,7 +122,7 @@
      "x": 540,
      "y": 620,
      "saiz": 56,
-     "bila": "menarik"
+     "bila": 0.3
     },
     {
      "j": "pil",
@@ -195,7 +195,7 @@
      "x": 540,
      "y": 500,
      "saiz": 46,
-     "bila": "kecil"
+     "bila": 0.2
     },
     {
      "j": "pinggan",

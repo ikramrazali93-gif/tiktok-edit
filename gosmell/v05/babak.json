@@ -50,19 +50,42 @@
    "sebutan": "Ya, memang benar tawas mengandungi aluminium. Jawatankuasa Saintifik Keselamatan Pengguna Kesatuan Eropah, S C C S, telah mengkajinya pada tahun dua ribu dua puluh.",
    "elemen": [
     {
+     "j": "kristal",
+     "x": 320,
+     "y": 820,
+     "s": 1.0,
+     "bila": 0.15,
+     "hingga": "jawatankuasa"
+    },
+    {
+     "j": "periodik",
+     "x": 760,
+     "y": 820,
+     "bila": 0.4,
+     "hingga": "jawatankuasa"
+    },
+    {
+     "j": "tanda",
+     "jenis": "betul",
+     "x": 540,
+     "y": 600,
+     "bila": "benar",
+     "hingga": "jawatankuasa"
+    },
+    {
      "j": "bendera",
      "negara": "eu",
      "x": 540,
      "y": 540,
      "s": 1.2,
-     "bila": "kesatuan"
+     "bila": "jawatankuasa"
     },
     {
      "j": "dokumen",
      "x": 540,
      "y": 930,
      "tajuk": "SCCS",
-     "bila": "sccs-0.3"
+     "bila": "keselamatan"
     },
     {
      "j": "cop",
@@ -126,7 +149,7 @@
      "x": 330,
      "y": 830,
      "tajuk": "LABEL",
-     "bila": "jelas-0.4",
+     "bila": 0.2,
      "tanda": "betul"
     },
     {
@@ -135,7 +158,7 @@
      "y": 880,
      "nilai": 0.25,
      "teks": "TERKAWAL",
-     "bila": "terkawal-0.5"
+     "bila": "kandungannya"
     }
    ]
   },

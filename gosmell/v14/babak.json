@@ -56,7 +56,7 @@
      "x": 260,
      "y": 690,
      "s": 0.9,
-     "bila": "bercukur"
+     "bila": 0.2
     },
     {
      "j": "simbol",
@@ -104,7 +104,7 @@
      "y": 860,
      "nilai": 0.25,
      "teks": "MEMBANTU SEDIKIT",
-     "bila": "kecil"
+     "bila": 0.3
     },
     {
      "j": "pil",
@@ -132,7 +132,7 @@
      "y": 680,
      "s": 1.2,
      "merah": true,
-     "bila": "sensitif-0.5"
+     "bila": 0.3
     },
     {
      "j": "tin",
