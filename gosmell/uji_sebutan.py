@@ -24,6 +24,12 @@ UJIAN = {
     "propylene glycol": ("Adakah ia mengandungi {}?",
                          ["propylene glycol", "propilin glaikol", "propilena glikol", "pro-pi-lin glai-kol"],
                          ["propyleneglycol", "propilinglaikol", "propilenaglikol", "propileneglikol"]),
+    "antiperspiran": ("Deodoran dan {} sebenarnya bukan perkara yang sama.",
+                      ["antiperspiran", "anti-perspiran", "antiperspirant", "anti perspiran"],
+                      ["antiperspiran", "antiperspirant"]),
+    "deodoran (awal ayat)": ("{} dan antiperspiran sebenarnya bukan perkara yang sama.",
+                             ["Dio-doran", "Deodorant", "Deo-doran", "Di-o-do-ran"],
+                             ["deodoran", "deodorant", "diodoran"]),
 }
 
 
