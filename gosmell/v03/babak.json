@@ -1,0 +1,57 @@
+{
+ "tajuk": "Apa itu tawas?",
+ "video": 3,
+ "senarai_semak": [
+  "FAKTA",
+  "SIFAT",
+  "KEGUNAAN",
+  "PILIHAN"
+ ],
+ "babak": [
+  {
+   "id": "hook",
+   "pil": "APA ITU?",
+   "teks": [
+    "APA SEBENARNYA",
+    "*TAWAS?*"
+   ],
+   "suara": "Apa sebenarnya tawas? Mungkin anda masih ingat batu putih yang dahulu selalu ada di rumah nenek kita."
+  },
+  {
+   "id": "fakta",
+   "pil": "FAKTA",
+   "teks": [
+    "GARAM MINERAL",
+    "*POTASSIUM ALUM*"
+   ],
+   "suara": "Sebenarnya, tawas ialah sejenis garam mineral yang dikenali sebagai potassium alum."
+  },
+  {
+   "id": "sifat",
+   "pil": "SIFAT",
+   "teks": [
+    "*ASTRINGENT*",
+    "KETATKAN KULIT SEMENTARA"
+   ],
+   "suara": "Sifatnya astringent, iaitu membantu mengetatkan kulit buat sementara waktu."
+  },
+  {
+   "id": "guna",
+   "pil": "KEGUNAAN",
+   "teks": [
+    "BATANG *STIPTIK*",
+    "& KAJIAN BAU KETIAK"
+   ],
+   "suara": "Kerana itulah tawas sudah lama digunakan dalam batang stiptik untuk menutup luka kecil selepas bercukur. Atas sebab yang sama juga, para penyelidik mengkaji kegunaannya untuk bau ketiak."
+  },
+  {
+   "id": "cta",
+   "pil": "CUBA SENDIRI",
+   "teks": [
+    "PILIHAN ANDA:",
+    "*GOSMELL*"
+   ],
+   "suara": "Jika anda ingin mencubanya sendiri, GoSmell boleh menjadi pilihan. Silakan klik link di bawah."
+  }
+ ]
+}

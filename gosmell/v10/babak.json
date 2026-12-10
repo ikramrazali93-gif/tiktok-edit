@@ -1,0 +1,67 @@
+{
+ "tajuk": "Bau badan dan perasaan",
+ "video": 10,
+ "senarai_semak": [
+  "FIZIKAL",
+  "SOSIAL",
+  "KAJIAN",
+  "NOTA",
+  "PILIHAN"
+ ],
+ "babak": [
+  {
+   "id": "hook",
+   "pil": "PERNAH RASA?",
+   "teks": [
+    "TERLALU RISAU",
+    "*BAU BADAN?*"
+   ],
+   "suara": "Kadang-kadang, kita terlalu risau tentang bau badan, bukan?"
+  },
+  {
+   "id": "fizikal",
+   "pil": "SEBENARNYA",
+   "teks": [
+    "FIZIKAL *OK*,",
+    "PERASAAN *TERJEJAS*"
+   ],
+   "suara": "Sebenarnya, bau badan tidak menjejaskan kesihatan fizikal kita. Namun, ia boleh menjejaskan perasaan."
+  },
+  {
+   "id": "sosial",
+   "pil": "BILA BERSOSIAL",
+   "teks": [
+    "RASA KURANG *SELESA*",
+    "BILA ORANG PANDANG"
+   ],
+   "suara": "Bagi kita yang selalu bersosial, berkawan dan berjumpa orang, ia boleh membuatkan kita rasa kurang selesa, terutamanya apabila orang memandang kita."
+  },
+  {
+   "id": "kajian",
+   "pil": "KAJIAN DI CHINA",
+   "teks": [
+    "MURUNG, CEMAS,",
+    "*SUNYI, TERASING*"
+   ],
+   "suara": "Satu kajian terhadap pelajar universiti di China mendapati mereka yang mempunyai masalah bau ketiak lebih kerap berasa murung, cemas, sunyi dan terasing."
+  },
+  {
+   "id": "nota",
+   "pil": "NOTA",
+   "teks": [
+    "KAITAN, *BUKAN PUNCA*",
+    "SELESA DIRI PENTING"
+   ],
+   "suara": "Kajian ini menunjukkan kaitan, bukan sebab dan akibat. Namun, ia mengingatkan kita bahawa rasa selesa dengan diri sendiri juga sangat penting."
+  },
+  {
+   "id": "cta",
+   "pil": "ALHAMDULILLAH",
+   "teks": [
+    "BOLEH DIKAWAL,",
+    "*LANGKAH MUDAH*"
+   ],
+   "suara": "Alhamdulillah, bau ketiak boleh dikawal dengan langkah yang mudah. Silakan klik link di bawah untuk GoSmell."
+  }
+ ]
+}

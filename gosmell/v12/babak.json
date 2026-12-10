@@ -1,0 +1,47 @@
+{
+ "tajuk": "Stres buat bau badan lebih busuk?",
+ "video": 12,
+ "senarai_semak": [
+  "STRES",
+  "SENAMAN",
+  "PILIHAN"
+ ],
+ "babak": [
+  {
+   "id": "hook",
+   "pil": "BENARKAH?",
+   "teks": [
+    "STRES, BAU BADAN",
+    "*LEBIH KUAT?*"
+   ],
+   "suara": "Benarkah apabila kita stres, bau badan menjadi lebih kuat?"
+  },
+  {
+   "id": "stres",
+   "pil": "MENURUT KAJIAN",
+   "teks": [
+    "PELUH STRES",
+    "*LEBIH PEKAT*"
+   ],
+   "suara": "Sebenarnya, ini bukan sekadar perasaan anda. Menurut kajian, peluh yang dikeluarkan ketika stres adalah lebih pekat."
+  },
+  {
+   "id": "senaman",
+   "pil": "BANDINGAN",
+   "teks": [
+    "PELUH SENAMAN",
+    "*LEBIH CAIR*"
+   ],
+   "suara": "Apabila kita bersenam pula, peluhnya lebih cair kerana kita mengeluarkan peluh dalam kuantiti yang banyak."
+  },
+  {
+   "id": "cta",
+   "pil": "PILIHAN",
+   "teks": [
+    "ELAK BAU KUAT",
+    "*AKIBAT STRES*"
+   ],
+   "suara": "Jadi, jika anda ingin mengelakkan bau badan yang kuat akibat stres, anda boleh cuba menggunakan GoSmell. Silakan klik link di bawah."
+  }
+ ]
+}

@@ -405,9 +405,11 @@ class Video:
         self.dir = Path(folder).resolve()
         self.build = self.dir / "build"
         self.data = json.loads((self.dir / "babak.json").read_text())
-        spec = importlib.util.spec_from_file_location(f"babak_{self.dir.name}", self.dir / "babak.py")
-        self.mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(self.mod)
+        self.mod = None
+        if (self.dir / "babak.py").exists():
+            spec = importlib.util.spec_from_file_location(f"babak_{self.dir.name}", self.dir / "babak.py")
+            self.mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(self.mod)
         self.babak = self.data["babak"]
         masa = self.build / "masa.json"
         if masa.exists():
@@ -557,7 +559,7 @@ def gen_suara(v):
     from faster_whisper import WhisperModel
 
     sl.CACHE = v.build / "tts_lelaki"
-    sl.CUBAAN, sl.LAJU, sl.PIC = 12, 1.0, 0.97
+    sl.CUBAAN, sl.LAJU, sl.PIC = 8, 1.0, 0.97
     v.build.mkdir(exist_ok=True)
     sl.CACHE.mkdir(parents=True, exist_ok=True)
     whisper = WhisperModel("small", device="cpu", compute_type="int8")

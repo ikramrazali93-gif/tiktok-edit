@@ -1,0 +1,60 @@
+{
+ "tajuk": "Tawas ada aluminium. Selamatkah?",
+ "video": 5,
+ "senarai_semak": [
+  "KAJIAN",
+  "DAPATAN",
+  "PERSOALAN",
+  "PILIHAN"
+ ],
+ "babak": [
+  {
+   "id": "hook",
+   "pil": "SELAMATKAH?",
+   "teks": [
+    "TAWAS ADA *ALUMINIUM*",
+    "SELAMATKAH?"
+   ],
+   "suara": "Tawas mengandungi aluminium. Adakah ia selamat?"
+  },
+  {
+   "id": "kajian",
+   "pil": "KAJIAN SCCS 2020",
+   "teks": [
+    "DIKAJI OLEH",
+    "*SCCS* KESATUAN EROPAH"
+   ],
+   "suara": "Ya, memang benar tawas mengandungi aluminium. Jawatankuasa Saintifik Keselamatan Pengguna Kesatuan Eropah (SCCS) telah mengkajinya pada tahun 2020.",
+   "sebutan": "Ya, memang benar tawas mengandungi aluminium. Jawatankuasa Saintifik Keselamatan Pengguna Kesatuan Eropah, S C C S, telah mengkajinya pada tahun dua ribu dua puluh."
+  },
+  {
+   "id": "dapatan",
+   "pil": "DAPATAN",
+   "teks": [
+    "HANYA *~0.002%*",
+    "DISERAP KULIT"
+   ],
+   "suara": "Mereka mendapati hanya sekitar 0.002% aluminium yang diserap melalui kulit, dan mereka telah menetapkan had selamat untuk penggunaan dalam deodoran.",
+   "sebutan": "Mereka mendapati hanya sekitar kosong perpuluhan kosong kosong dua peratus aluminium yang diserap melalui kulit, dan mereka telah menetapkan had selamat untuk penggunaan dalam dio-doran."
+  },
+  {
+   "id": "persoalan",
+   "pil": "PERSOALAN SEBENAR",
+   "teks": [
+    "KANDUNGAN *JELAS*",
+    "& *TERKAWAL*"
+   ],
+   "suara": "Jadi, persoalannya bukanlah sama ada produk itu mengandungi aluminium atau tidak, tetapi sama ada kandungannya jelas dan terkawal."
+  },
+  {
+   "id": "cta",
+   "pil": "PILIHAN",
+   "teks": [
+    "BERASASKAN *TAWAS*",
+    "MUDAH DIGUNAKAN"
+   ],
+   "suara": "Jika anda ingin mencuba deodoran berasaskan tawas yang mudah digunakan, GoSmell boleh menjadi pilihan anda.",
+   "sebutan": "Jika anda ingin mencuba dio-doran berasaskan tawas yang mudah digunakan, GoSmell boleh menjadi pilihan anda."
+  }
+ ]
+}

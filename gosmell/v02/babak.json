@@ -1,0 +1,59 @@
+{
+ "tajuk": "Deodoran boleh ubah bakteria ketiak",
+ "video": 2,
+ "senarai_semak": [
+  "KAJIAN",
+  "HASIL",
+  "NOTA",
+  "PILIHAN"
+ ],
+ "babak": [
+  {
+   "id": "hook",
+   "pil": "TAHUKAH ANDA?",
+   "teks": [
+    "DEODORAN BOLEH UBAH",
+    "*BAKTERIA* KETIAK?"
+   ],
+   "suara": "Tahukah anda, deodoran sebenarnya boleh mengubah bakteria di ketiak kita?",
+   "sebutan": "Tahukah anda, dio-doran sebenarnya boleh mengubah bakteria di ketiak kita?"
+  },
+  {
+   "id": "kajian",
+   "pil": "KAJIAN BELGIUM 2014",
+   "teks": [
+    "*9 PESERTA*",
+    "BERHENTI, GUNA SEMULA"
+   ],
+   "suara": "Satu kajian di Belgium pada tahun 2014 meminta sembilan orang peserta berhenti, kemudian kembali menggunakan deodoran dan antiperspiran.",
+   "sebutan": "Satu kajian di Belgium pada tahun dua ribu empat belas meminta sembilan orang peserta berhenti, kemudian kembali menggunakan dio-doran dan antiperspiran."
+  },
+  {
+   "id": "hasil",
+   "pil": "HASIL",
+   "teks": [
+    "KOMUNITI BAKTERIA",
+    "*BERUBAH*"
+   ],
+   "suara": "Hasilnya, komuniti bakteria di ketiak mereka berubah, dan produk tersebut boleh merangsang bakteria yang menghasilkan bau."
+  },
+  {
+   "id": "nota",
+   "pil": "NOTA",
+   "teks": [
+    "BAU BADAN BERKAIT",
+    "*BAKTERIA KULIT*"
+   ],
+   "suara": "Kajian ini kecil dan bukan khusus tentang tawas. Namun, ia menunjukkan bahawa bau badan berkait rapat dengan bakteria di kulit."
+  },
+  {
+   "id": "cta",
+   "pil": "PILIHAN",
+   "teks": [
+    "FOKUS PADA BAKTERIA",
+    "*PENYEBAB BAU*"
+   ],
+   "suara": "Atas sebab itu, GoSmell Natural Deodorant Spray memberi fokus kepada bakteria penyebab bau. Anda boleh dapatkannya melalui link di bawah."
+  }
+ ]
+}

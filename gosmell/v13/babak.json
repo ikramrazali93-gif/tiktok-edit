@@ -1,0 +1,68 @@
+{
+ "tajuk": "Makan bawang, ketiak berbau?",
+ "video": 13,
+ "senarai_semak": [
+  "KAJIAN",
+  "DAPATAN",
+  "BAWANG",
+  "NOTA",
+  "PILIHAN"
+ ],
+ "babak": [
+  {
+   "id": "hook",
+   "pil": "BENARKAH?",
+   "teks": [
+    "MAKAN BAWANG,",
+    "*KETIAK BERBAU?*"
+   ],
+   "suara": "Benarkah makan bawang boleh menyebabkan ketiak berbau? Sebenarnya, makanan memang boleh mempengaruhi bau badan."
+  },
+  {
+   "id": "kajian",
+   "pil": "KAJIAN REPUBLIK CZECH",
+   "teks": [
+    "*17 LELAKI*",
+    "BERHENTI DAGING MERAH"
+   ],
+   "suara": "Satu kajian di Republik Czech melibatkan 17 orang lelaki yang makan daging merah, kemudian berhenti selama dua minggu.",
+   "sebutan": "Satu kajian di Republik Cek melibatkan tujuh belas orang lelaki yang makan daging merah, kemudian berhenti selama dua minggu."
+  },
+  {
+   "id": "dapatan",
+   "pil": "DAPATAN",
+   "teks": [
+    "TANPA DAGING:",
+    "*LEBIH MENYENANGKAN*"
+   ],
+   "suara": "Bau mereka ketika tidak makan daging dinilai lebih menarik, lebih menyenangkan dan kurang kuat."
+  },
+  {
+   "id": "bawang",
+   "pil": "MENARIKNYA",
+   "teks": [
+    "BAWANG PUTIH:",
+    "*MUNGKIN POSITIF*"
+   ],
+   "suara": "Menariknya, kajian lain mendapati bawang putih mungkin memberi kesan positif kepada bau badan."
+  },
+  {
+   "id": "nota",
+   "pil": "NOTA",
+   "teks": [
+    "KAJIAN KECIL,",
+    "*JANGAN TERUS UBAH DIET*"
+   ],
+   "suara": "Walau bagaimanapun, kajian ini kecil, jadi janganlah terus mengubah diet anda. Ia sekadar menunjukkan bahawa bau badan dipengaruhi oleh banyak perkara."
+  },
+  {
+   "id": "cta",
+   "pil": "ALTERNATIF",
+   "teks": [
+    "BANTU *KAWAL",
+    "BAKTERIA*"
+   ],
+   "suara": "Sebagai salah satu alternatif, anda boleh menggunakan GoSmell untuk membantu mengawal bakteria di ketiak."
+  }
+ ]
+}

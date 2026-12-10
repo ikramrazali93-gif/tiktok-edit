@@ -1,0 +1,57 @@
+{
+ "tajuk": "Budak kecil vs remaja",
+ "video": 11,
+ "senarai_semak": [
+  "UMUR",
+  "PROSES",
+  "LANGKAH",
+  "PILIHAN"
+ ],
+ "babak": [
+  {
+   "id": "hook",
+   "pil": "PERNAH PERASAN?",
+   "teks": [
+    "KANAK-KANAK *VS*",
+    "REMAJA"
+   ],
+   "suara": "Pernahkah anda perasan, mengapa kanak-kanak kurang berbau, tetapi apabila meningkat remaja, baunya semakin kuat?"
+  },
+  {
+   "id": "umur",
+   "pil": "BILA BERMULA?",
+   "teks": [
+    "SEAWAL UMUR",
+    "*8-9 TAHUN*"
+   ],
+   "suara": "Bau badan biasanya bermula seawal umur lapan atau sembilan tahun, iaitu ketika akil baligh bermula."
+  },
+  {
+   "id": "proses",
+   "pil": "PROSESNYA",
+   "teks": [
+    "PELUH + MINYAK",
+    "*+ BAKTERIA = BAU*"
+   ],
+   "suara": "Pada waktu ini, kelenjar di ketiak mula merembeskan peluh bersama minyak. Bakteria di kulit kemudian memakan minyak tersebut, lalu menghasilkan bau daripada proses itu."
+  },
+  {
+   "id": "langkah",
+   "pil": "LANGKAH",
+   "teks": [
+    "JAGA *KEBERSIHAN*",
+    "& *KAWAL BAKTERIA*"
+   ],
+   "suara": "Jadi, langkah yang boleh kita ambil ialah menjaga kebersihan dan mengawal bakteria."
+  },
+  {
+   "id": "cta",
+   "pil": "PILIHAN",
+   "teks": [
+    "BAHAN *RINGKAS*",
+    "& SEMULA JADI"
+   ],
+   "suara": "GoSmell menggunakan bahan yang ringkas dan semula jadi. Silakan klik link di bawah."
+  }
+ ]
+}

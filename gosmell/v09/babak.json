@@ -1,0 +1,59 @@
+{
+ "tajuk": "Kenapa baju sukan cepat berbau?",
+ "video": 9,
+ "senarai_semak": [
+  "KAJIAN",
+  "DAPATAN",
+  "PUNCA",
+  "TIPS"
+ ],
+ "babak": [
+  {
+   "id": "hook",
+   "pil": "PERNAH PERASAN?",
+   "teks": [
+    "BAJU SUKAN",
+    "*CEPAT BERBAU?*"
+   ],
+   "suara": "Pernahkah anda perasan, mengapa baju sukan cepat berbau?"
+  },
+  {
+   "id": "kajian",
+   "pil": "KAJIAN BELGIUM",
+   "teks": [
+    "*26 ATLET*",
+    "BERBASIKAL"
+   ],
+   "suara": "Satu kajian di Belgium melibatkan 26 orang atlet berbasikal.",
+   "sebutan": "Satu kajian di Belgium melibatkan dua puluh enam orang atlet berbasikal."
+  },
+  {
+   "id": "dapatan",
+   "pil": "DAPATAN",
+   "teks": [
+    "*POLIESTER* LEBIH BAU",
+    "BERBANDING KAPAS"
+   ],
+   "suara": "Didapati baju poliester berbau lebih kuat dan kurang menyenangkan berbanding baju kapas."
+  },
+  {
+   "id": "punca",
+   "pil": "PUNCA",
+   "teks": [
+    "BAKTERIA *MIKROKOKI*",
+    "SUKA POLIESTER"
+   ],
+   "suara": "Para penyelidik mendapati bakteria mikrokoki tumbuh dengan lebih baik pada kain poliester. Ini menunjukkan bahawa bau badan bukan sahaja datang dari ketiak, malah juga dari kain yang kita pakai."
+  },
+  {
+   "id": "cta",
+   "pil": "TIPS",
+   "teks": [
+    "PILIH KAIN SESUAI",
+    "& *JAGA KETIAK*"
+   ],
+   "suara": "Oleh itu, pilihlah kain yang sesuai dan jagalah ketiak anda dengan deodoran GoSmell. Anda boleh mendapatkannya melalui link di bawah.",
+   "sebutan": "Oleh itu, pilihlah kain yang sesuai dan jagalah ketiak anda dengan dio-doran GoSmell. Anda boleh mendapatkannya melalui link di bawah."
+  }
+ ]
+}

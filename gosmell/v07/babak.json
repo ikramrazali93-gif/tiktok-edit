@@ -1,0 +1,77 @@
+{
+ "tajuk": "5 perkara sebelum membeli deodoran",
+ "video": 7,
+ "senarai_semak": [
+  "#1",
+  "#2",
+  "#3",
+  "#4",
+  "#5",
+  "PILIHAN"
+ ],
+ "babak": [
+  {
+   "id": "intro",
+   "pil": "SEBELUM BELI",
+   "teks": [
+    "*5 PERKARA*",
+    "SEBELUM BELI DEODORAN"
+   ],
+   "suara": "Berikut lima perkara yang elok anda semak sebelum membeli deodoran:",
+   "sebutan": "Berikut lima perkara yang elok anda semak sebelum membeli dio-doran:"
+  },
+  {
+   "id": "s1",
+   "pil": "PERKARA #1",
+   "teks": [
+    "ADA *WANGIAN?*"
+   ],
+   "suara": "Satu. Adakah ia mengandungi wangian?"
+  },
+  {
+   "id": "s2",
+   "pil": "PERKARA #2",
+   "teks": [
+    "ADA *PROPYLENE GLYCOL?*"
+   ],
+   "suara": "Dua. Adakah ia mengandungi propylene glycol?"
+  },
+  {
+   "id": "s3",
+   "pil": "PERKARA #3",
+   "teks": [
+    "UJI KULIT KECIL",
+    "*24 JAM*"
+   ],
+   "suara": "Tiga. Cuba dahulu pada kawasan kulit yang kecil selama 24 jam.",
+   "sebutan": "Tiga. Cuba dahulu pada kawasan kulit yang kecil selama dua puluh empat jam."
+  },
+  {
+   "id": "s4",
+   "pil": "PERKARA #4",
+   "teks": [
+    "JANGAN PAKAI SEJURUS",
+    "*SELEPAS CUKUR*"
+   ],
+   "suara": "Empat. Elakkan memakainya sejurus selepas bercukur."
+  },
+  {
+   "id": "s5",
+   "pil": "PERKARA #5",
+   "teks": [
+    "KEBAS, KETAT, KERING, GATAL?",
+    "*HENTIKAN*"
+   ],
+   "suara": "Lima. Jika terasa kebas, ketat, kering atau gatal, sebaiknya hentikan penggunaan."
+  },
+  {
+   "id": "cta",
+   "pil": "SATU FUNGSI",
+   "teks": [
+    "KAWAL *BAKTERIA*",
+    "PENYEBAB BAU"
+   ],
+   "suara": "Jika anda mencari spray yang fungsinya satu sahaja, iaitu mengawal bakteria penyebab bau, anda boleh cuba GoSmell. Silakan klik link di bawah."
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "tajuk": "Bulu ketiak dan bau",
+ "video": 14,
+ "senarai_semak": [
+  "KAJIAN",
+  "NOTA",
+  "TIPS",
+  "PILIHAN"
+ ],
+ "babak": [
+  {
+   "id": "hook",
+   "pil": "MITOS ATAU FAKTA?",
+   "teks": [
+    "BULU KETIAK",
+    "*PUNCA BAU?*"
+   ],
+   "suara": "Benarkah bulu ketiak yang banyak menyebabkan ketiak berbau? Adakah bercukur benar-benar boleh mengurangkan bau, atau ia sekadar mitos?"
+  },
+  {
+   "id": "kajian",
+   "pil": "KAJIAN",
+   "teks": [
+    "CUKUR + SABUN",
+    "*BAU -57.3%*"
+   ],
+   "suara": "Satu kajian ke atas lelaki mendapati bercukur dan membasuh dengan sabun mengurangkan bau sebanyak 57.3%, berbanding membasuh dengan sabun sahaja.",
+   "sebutan": "Satu kajian ke atas lelaki mendapati bercukur dan membasuh dengan sabun mengurangkan bau sebanyak lima puluh tujuh perpuluhan tiga peratus, berbanding membasuh dengan sabun sahaja."
+  },
+  {
+   "id": "nota",
+   "pil": "NOTA",
+   "teks": [
+    "MEMBANTU *SEDIKIT*",
+    "BUKAN PENYELESAIAN PENUH"
+   ],
+   "suara": "Namun, kajian lain mendapati kesan bercukur agak kecil. Jadi, bercukur memang membantu sedikit, tetapi bukan penyelesaian sepenuhnya."
+  },
+  {
+   "id": "tips",
+   "pil": "SATU LAGI",
+   "teks": [
+    "BARU CUKUR?",
+    "*JANGAN TERUS SEMBUR*"
+   ],
+   "suara": "Satu perkara lagi: kulit yang baru dicukur lebih mudah menjadi sensitif. Oleh itu, elakkan menyembur produk dengan segera."
+  },
+  {
+   "id": "cta",
+   "pil": "TIPS",
+   "teks": [
+    "TUNGGU *SEHARI*",
+    "SEBELUM GUNA GOSMELL"
+   ],
+   "suara": "Tunggulah seketika, mungkin sehari, sebelum menggunakan GoSmell untuk mengelakkan kerengsaan. Silakan klik link di bawah."
+  }
+ ]
+}

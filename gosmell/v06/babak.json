@@ -1,0 +1,59 @@
+{
+ "tajuk": "Mitos deodoran dan kanser",
+ "video": 6,
+ "senarai_semak": [
+  "FAKTA",
+  "PARABEN",
+  "NOTA",
+  "PILIHAN"
+ ],
+ "babak": [
+  {
+   "id": "hook",
+   "pil": "MITOS ATAU FAKTA?",
+   "teks": [
+    "DEODORAN SEBABKAN",
+    "*KANSER?*"
+   ],
+   "suara": "Benarkah deodoran boleh menyebabkan kanser? Mesej seperti ini sering tular di media sosial.",
+   "sebutan": "Benarkah dio-doran boleh menyebabkan kanser? Mesej seperti ini sering tular di media sosial."
+  },
+  {
+   "id": "fakta",
+   "pil": "FAKTA NCI",
+   "teks": [
+    "*TIADA BUKTI*",
+    "KAITAN KANSER PAYUDARA"
+   ],
+   "suara": "Institut Kanser Kebangsaan Amerika Syarikat (NCI) menyatakan bahawa tiada bukti saintifik yang mengaitkan deodoran atau antiperspiran dengan kanser payudara.",
+   "sebutan": "Institut Kanser Kebangsaan Amerika Syarikat, N C I, menyatakan bahawa tiada bukti saintifik yang mengaitkan dio-doran atau antiperspiran dengan kanser payudara."
+  },
+  {
+   "id": "paraben",
+   "pil": "PARABEN",
+   "teks": [
+    "PERNAH DIJUMPAI,",
+    "*BUKAN BUKTI PUNCA*"
+   ],
+   "suara": "Paraben memang pernah dijumpai dalam tisu tumor, namun tiada bukti bahawa ia merupakan punca kanser."
+  },
+  {
+   "id": "nota",
+   "pil": "NOTA",
+   "teks": [
+    "TAK PERLU *BIMBANG*",
+    "PILIH YANG *RINGKAS*"
+   ],
+   "suara": "Oleh itu, tidak perlulah kita terlalu bimbang. Walau bagaimanapun, memilih produk dengan bahan yang lebih ringkas juga bukanlah satu kesalahan."
+  },
+  {
+   "id": "cta",
+   "pil": "PILIHAN",
+   "teks": [
+    "BAHAN *KURANG",
+    "DARIPADA 5*"
+   ],
+   "suara": "Untuk mengelakkan kekeliruan, anda boleh memilih GoSmell. Bahannya tidak sampai sepuluh, malah kurang daripada lima. Silakan klik link di bawah."
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "tajuk": "Berpeluh tetapi tidak berbau?",
+ "video": 8,
+ "senarai_semak": [
+  "GENETIK",
+  "KAITAN",
+  "KESIMPULAN",
+  "PILIHAN"
+ ],
+ "babak": [
+  {
+   "id": "hook",
+   "pil": "PERNAH TERFIKIR?",
+   "teks": [
+    "BERPELUH TAPI",
+    "*TAK BERBAU?*"
+   ],
+   "suara": "Pernahkah anda tertanya-tanya, mengapa ada orang yang berpeluh tetapi badannya tidak berbau?"
+  },
+  {
+   "id": "gen",
+   "pil": "GENETIK",
+   "teks": [
+    "GEN *ABCC11*",
+    "TAHI TELINGA KERING / BASAH"
+   ],
+   "suara": "Jawapannya terletak pada genetik. Gen ABCC11 menentukan jenis tahi telinga seseorang, sama ada kering atau basah. Jenis kering lebih biasa dalam kalangan orang Asia Timur.",
+   "sebutan": "Jawapannya terletak pada genetik. Gen A B C C sebelas menentukan jenis tahi telinga seseorang, sama ada kering atau basah. Jenis kering lebih biasa dalam kalangan orang Asia Timur."
+  },
+  {
+   "id": "kaitan",
+   "pil": "KAITAN",
+   "teks": [
+    "GEN SAMA, BERKAIT",
+    "*BAU KETIAK*"
+   ],
+   "suara": "Kajian lain pula mendapati gen yang sama berkait dengan bau ketiak. Mereka yang mempunyai versi tertentu gen ini lebih cenderung untuk berbau."
+  },
+  {
+   "id": "simpul",
+   "pil": "KESIMPULAN",
+   "teks": [
+    "SOAL *GENETIK*",
+    "BUKAN BERSIH / KOTOR"
+   ],
+   "suara": "Jadi, ini soal genetik, bukannya soal bersih atau kotor. Kita tidak boleh mengubah genetik kita, tetapi kita boleh mengawal bakteria."
+  },
+  {
+   "id": "cta",
+   "pil": "PILIHAN",
+   "teks": [
+    "BANTU *KAWAL",
+    "BAKTERIA*"
+   ],
+   "suara": "InsyaAllah, anda boleh menggunakan GoSmell untuk membantu mengawal bakteria. Pautannya ada di bawah."
+  }
+ ]
+}

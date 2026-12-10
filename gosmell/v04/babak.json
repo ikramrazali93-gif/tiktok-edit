@@ -1,0 +1,70 @@
+{
+ "tajuk": "Deodoran vs antiperspiran",
+ "video": 4,
+ "senarai_semak": [
+  "FUNGSI",
+  "PELUH",
+  "PAKAR",
+  "SOALAN",
+  "PILIHAN"
+ ],
+ "babak": [
+  {
+   "id": "hook",
+   "pil": "TAHUKAH ANDA?",
+   "teks": [
+    "DEODORAN *VS*",
+    "ANTIPERSPIRAN"
+   ],
+   "suara": "Deodoran dan antiperspiran sebenarnya bukan perkara yang sama.",
+   "sebutan": "Dio-doran dan antiperspiran sebenarnya bukan perkara yang sama."
+  },
+  {
+   "id": "fungsi",
+   "pil": "FUNGSI",
+   "teks": [
+    "KAWAL *BAU*",
+    "VS KURANG *PELUH*"
+   ],
+   "suara": "Deodoran berfungsi mengawal bau dan bakteria, manakala antiperspiran pula mengurangkan peluh.",
+   "sebutan": "Dio-doran berfungsi mengawal bau dan bakteria, manakala antiperspiran pula mengurangkan peluh."
+  },
+  {
+   "id": "peluh",
+   "pil": "PELUH KETIAK",
+   "teks": [
+    "*< 1%*",
+    "DARIPADA PELUH BADAN"
+   ],
+   "suara": "Peluh ketiak hanyalah kurang daripada satu peratus daripada keseluruhan peluh badan. Walau bagaimanapun, ramai yang bimbang antiperspiran boleh mengganggu cara badan menyejukkan diri."
+  },
+  {
+   "id": "pakar",
+   "pil": "KATA PAKAR",
+   "teks": [
+    "UNTUK *PELUH BERLEBIHAN*",
+    "BUKAN UNTUK BAU"
+   ],
+   "suara": "Menurut Dr. Kelworth, antiperspiran lebih sesuai untuk masalah peluh berlebihan, bukannya untuk masalah bau.",
+   "sebutan": "Menurut Doktor Kelworth, antiperspiran lebih sesuai untuk masalah peluh berlebihan, bukannya untuk masalah bau."
+  },
+  {
+   "id": "soalan",
+   "pil": "TANYA DIRI",
+   "teks": [
+    "MASALAH SAYA",
+    "*PELUH* ATAU *BAU?*"
+   ],
+   "suara": "Jadi, cuba tanya diri anda terlebih dahulu: masalah saya peluh, atau bau?"
+  },
+  {
+   "id": "cta",
+   "pil": "JIKA BAU",
+   "teks": [
+    "KAWAL *BAKTERIA*",
+    "DI KETIAK"
+   ],
+   "suara": "Jika masalahnya bau, anda boleh menggunakan GoSmell, kerana fungsinya memang untuk mengawal bakteria di ketiak."
+  }
+ ]
+}
