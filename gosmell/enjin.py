@@ -704,9 +704,12 @@ def gen_audio(v, pops):
             vo = np.frombuffer(wf.readframes(wf.getnframes()), np.int16).astype(np.float32) / 32768
         voice = np.zeros(n, np.float32)
         voice[: min(n, len(vo))] = vo[:n]
-        hop = SR // 100
-        rms = np.sqrt(np.convolve(voice ** 2, np.ones(hop * 5) / (hop * 5), "same"))
-        talk = np.convolve(np.clip(rms / 0.04, 0, 1), np.ones(SR // 4) / (SR // 4), "same")
+        def purata(x, k):  # purata bergerak O(N) (np.convolve terlalu perlahan untuk tetingkap besar)
+            c = np.cumsum(np.concatenate([np.zeros(k // 2 + 1), x, np.zeros(k)]))
+            return ((c[k:k + len(x)] - c[:len(x)]) / k).astype(np.float32)
+
+        rms = np.sqrt(np.maximum(purata(voice ** 2, SR // 20), 0))
+        talk = purata(np.clip(rms / 0.04, 0, 1), SR // 4)
         mus *= 1 - 0.55 * np.clip(talk, 0, 1)
         mix = 0.8 * mus + 0.8 * sfx[:n] + voice
     write_wav(v.build / "audio.wav", mix * (0.9 / max(1e-6, np.abs(mix).max())))
