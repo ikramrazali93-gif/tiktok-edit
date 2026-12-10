@@ -1,0 +1,70 @@
+{
+ "tajuk": "Apa ada dalam deodoran?",
+ "video": 1,
+ "senarai_semak": [
+  "KAJIAN",
+  "DAPATAN",
+  "KESAN",
+  "TIPS",
+  "PILIHAN"
+ ],
+ "babak": [
+  {
+   "id": "hook",
+   "pil": "TAHUKAH ANDA?",
+   "teks": [
+    "APA ADA DALAM",
+    "*DEODORAN* ANDA?"
+   ],
+   "suara": "Assalamualaikum. Pernahkah anda terfikir apa yang ada dalam deodoran yang anda gunakan? Cuba lihat sebentar label di belakang botolnya.",
+   "sebutan": "Assalamualaikum. Pernahkah anda terfikir apa yang ada dalam dio-doran yang anda gunakan? Cuba lihat sebentar label di belakang botolnya."
+  },
+  {
+   "id": "kajian",
+   "pil": "KAJIAN",
+   "teks": [
+    "*107* JENIS DEODORAN",
+    "DI FARMASI AS"
+   ],
+   "suara": "Satu kajian di farmasi Amerika Syarikat telah meneliti 107 jenis deodoran.",
+   "sebutan": "Satu kajian di farmasi Amerika Syarikat telah meneliti seratus tujuh jenis deodorant."
+  },
+  {
+   "id": "dapatan",
+   "pil": "DAPATAN",
+   "teks": [
+    "*97* WANGIAN",
+    "*51* PROPYLENE GLYCOL"
+   ],
+   "suara": "Daripada jumlah itu, 97 mengandungi wangian dan 51 mengandungi propylene glycol.",
+   "sebutan": "Daripada jumlah itu, sembilan puluh tujuh mengandungi wangian dan lima puluh satu mengandungi propylene glycol."
+  },
+  {
+   "id": "kesan",
+   "pil": "KESAN",
+   "teks": [
+    "PUNCA UTAMA",
+    "*ALAHAN KULIT* KETIAK"
+   ],
+   "suara": "Kedua-dua bahan ini antara punca utama alahan kulit di ketiak."
+  },
+  {
+   "id": "tips",
+   "pil": "TIPS",
+   "teks": [
+    "MUDAH MERAH / GATAL?",
+    "*SEMAK LABEL* DULU"
+   ],
+   "suara": "Tidak semua orang akan mengalami alahan. Namun, jika ketiak anda mudah merah atau gatal, eloklah anda semak label tersebut terlebih dahulu."
+  },
+  {
+   "id": "cta",
+   "pil": "PILIHAN RINGKAS",
+   "teks": [
+    "GOSMELL NATURAL",
+    "*DEODORANT SPRAY*"
+   ],
+   "suara": "Jika anda mencari pilihan yang lebih ringkas, anda boleh cuba GoSmell Natural Deodorant Spray. Bahannya lebih ringkas. Silakan klik link di bawah."
+  }
+ ]
+}
