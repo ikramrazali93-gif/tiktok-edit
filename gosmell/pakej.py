@@ -1,6 +1,7 @@
 """Kumpulkan semua video siri GoSmell (01-15) dalam satu pakej.
 
-Setiap video satu folder: video, thumbnail (cover) dan caption.txt (caption + description).
+Setiap video satu folder: video, thumbnail (cover), caption.txt (caption TikTok pendek + hashtag)
+dan description-panjang.txt (versi panjang, pilihan).
 Juga SEMUA-CAPTION.txt, gambar profil dan wallpaper. Hasil: pakej/GoSmell-Siri-01-15.zip
 
   python3 pakej.py
@@ -44,6 +45,12 @@ def descriptions():
     return out
 
 
+def caption_pendek():
+    """{nombor: caption TikTok pendek} daripada jenama/caption-tiktok.md"""
+    txt = (ROOT / "jenama" / "caption-tiktok.md").read_text()
+    return {int(m.group(1)): m.group(2).strip() for m in re.finditer(r"^## (\d+)\s*\n```\n(.*?)\n```", txt, re.S | re.M)}
+
+
 def video_path(n):
     if n == 15:
         return ROOT.parent / "ketiak-pedih" / "output" / "ketiak-pedih.mp4"
@@ -52,20 +59,21 @@ def video_path(n):
 
 def main():
     d = descriptions()
+    pendek = caption_pendek()
     base = OUT / NAMA
     if base.exists():
         shutil.rmtree(base)
     base.mkdir(parents=True)
-    semua = [f"SIRI GOSMELL 01-15: CAPTION & DESCRIPTION\n{'=' * 44}\n"]
+    semua = [f"SIRI GOSMELL 01-15: CAPTION TIKTOK\n{'=' * 44}"]
     for n in range(1, 16):
         cap, desc = d[n]
         folder = base / f"{n:02d}-{slug(TAJUK[n])}"
         folder.mkdir()
         shutil.copy(video_path(n), folder / f"GoSmell-{n:02d}.mp4")
         shutil.copy(ROOT / "jenama" / f"thumbnail-{n:02d}.jpg", folder / f"GoSmell-{n:02d}-thumbnail.jpg")
-        teks = f"VIDEO {n:02d}: {TAJUK[n]}\n\nCAPTION:\n{cap}\n\nDESCRIPTION:\n{desc}\n"
-        (folder / "caption.txt").write_text(teks)
-        semua.append(f"\n{teks}\n{'-' * 44}")
+        (folder / "caption.txt").write_text(pendek[n] + "\n")  # sedia tampal ke TikTok
+        (folder / "description-panjang.txt").write_text(f"{cap}\n\n{desc}\n")  # versi panjang (pilihan)
+        semua.append(f"\nVIDEO {n:02d}: {TAJUK[n]}\n{pendek[n]}\n")
     (base / "SEMUA-CAPTION.txt").write_text("\n".join(semua))
     for f in ("profil.png", "wallpaper.png"):
         shutil.copy(ROOT / "jenama" / f, base / f"GoSmell-{f}")
