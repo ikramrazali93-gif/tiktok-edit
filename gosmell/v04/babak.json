@@ -17,7 +17,7 @@
     "ANTIPERSPIRAN"
    ],
    "suara": "Deodoran dan antiperspiran sebenarnya bukan perkara yang sama.",
-   "sebutan": "Dio-doran dan antiperspiran sebenarnya bukan perkara yang sama.",
+   "sebutan": "Deodorant dan antiperspirant sebenarnya bukan perkara yang sama.",
    "elemen": [
     {
      "j": "tin",
@@ -55,7 +55,7 @@
     "VS KURANG *PELUH*"
    ],
    "suara": "Deodoran berfungsi mengawal bau dan bakteria, manakala antiperspiran pula mengurangkan peluh.",
-   "sebutan": "Dio-doran berfungsi mengawal bau dan bakteria, manakala antiperspiran pula mengurangkan peluh.",
+   "sebutan": "Deodorant berfungsi mengawal bau dan bakteria, manakala antiperspirant pula mengurangkan peluh.",
    "elemen": [
     {
      "j": "tin",
@@ -136,7 +136,8 @@
      "y": 1200,
      "bila": "menyejukkan"
     }
-   ]
+   ],
+   "sebutan": "Peluh ketiak hanyalah kurang daripada satu peratus daripada keseluruhan peluh badan. Walau bagaimanapun, ramai yang bimbang antiperspirant boleh mengganggu cara badan menyejukkan diri."
   },
   {
    "id": "pakar",
@@ -146,7 +147,7 @@
     "BUKAN UNTUK BAU"
    ],
    "suara": "Menurut Doktor Kelworth, antiperspiran lebih sesuai untuk masalah peluh berlebihan, bukannya untuk masalah bau.",
-   "sebutan": "Menurut Doktor Kelworth, antiperspiran lebih sesuai untuk masalah peluh berlebihan, bukannya untuk masalah bau.",
+   "sebutan": "Menurut Doktor Kelworth, antiperspirant lebih sesuai untuk masalah peluh berlebihan, bukannya untuk masalah bau.",
    "elemen": [
     {
      "j": "doktor",
