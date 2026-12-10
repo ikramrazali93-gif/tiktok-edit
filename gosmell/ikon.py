@@ -756,6 +756,7 @@ def render_elemen(c, S, elems):
             E.cta_button(c, S, S.when(e.get("bila", max(0.5, S.dur - 2.2))))
             continue
         t0 = S.when(e.get("bila", 0.15 + i * 0.25))
+        t0 = min(t0, max(0.1, S.dur - 1.2))  # pastikan elemen kelihatan sekurang-kurangnya ~1.2s sebelum babak tamat
         x, y, s = e.get("x", 540), e.get("y", 850), e.get("s", 1.0)
         a = 1.0
         if "hingga" in e:

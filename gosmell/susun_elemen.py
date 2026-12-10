@@ -159,7 +159,7 @@ E["v09"] = {
     "hook": [{"j": "baju", "x": 540, "y": 840, "s": 1.4, "warna": "biru", "nombor": "10", "bila": 0.1},
              {"j": "bau", "x": 540, "y": 560, "s": 1.3, "bila": "berbau-0.3"}],
     "kajian": [{"j": "bendera", "negara": "be", "x": 250, "y": 520, "bila": "belgium"},
-               {"j": "basikal", "x": 520, "y": 880, "s": 1.2, "bila": "berbasikal-0.5"},
+               {"j": "basikal", "x": 520, "y": 880, "s": 1.2, "bila": "melibatkan"},
                {"j": "kira", "x": 830, "y": 560, "s": 0.7, "ke": 26, "bawah": "ATLET", "bila": "26-0.6"}],
     "dapatan": [{"j": "baju", "x": 300, "y": 800, "s": 0.9, "warna": "ungu", "teks": "POLIESTER", "bila": "poliester"},
                 {"j": "bau", "x": 300, "y": 560, "bila": "kuat"},
