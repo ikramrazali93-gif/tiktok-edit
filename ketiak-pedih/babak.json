@@ -1,0 +1,79 @@
+{
+ "tajuk": "Ketiak Pedih Lepas Deodoran?",
+ "video": 15,
+ "klip": "IMG_6970",
+ "tempoh": 35.5,
+ "nota": "Teks berbintang *...* = kata kunci (kotak hijau). Masa ikut jadual pengguna.",
+ "babak": [
+  {
+   "id": "hook",
+   "mula": 0,
+   "pil": "MASALAH",
+   "teks": [
+    "KETIAK *PEDIH*",
+    "LEPAS *DEODORAN?*"
+   ]
+  },
+  {
+   "id": "punca",
+   "mula": 4,
+   "pil": "PUNCA BIASA",
+   "teks": [
+    "MUNGKIN SEBAB",
+    "*ALKOHOL*"
+   ]
+  },
+  {
+   "id": "kesan",
+   "mula": 7,
+   "pil": "KESAN PADA KULIT",
+   "teks": [
+    "BOLEH SERAP",
+    "*KELEMBAPAN* KULIT"
+   ]
+  },
+  {
+   "id": "produk",
+   "mula": 12,
+   "pil": "ADA DI MANA?",
+   "teks": [
+    "ALKOHOL BIASA ADA",
+    "DALAM *4 PRODUK*"
+   ]
+  },
+  {
+   "id": "sensitif",
+   "mula": 16,
+   "pil": "KULIT SENSITIF?",
+   "teks": [
+    "SEMAK *SENARAI BAHAN*"
+   ],
+   "kecil": "Kesan berbeza ikut individu"
+  },
+  {
+   "id": "label",
+   "mula": 22,
+   "pil": "TIPS UTAMA",
+   "teks": [
+    "*BACA LABEL* DULU"
+   ]
+  },
+  {
+   "id": "cta",
+   "mula": 29,
+   "pil": "ALTERNATIF",
+   "teks": [
+    "BAHAN *RINGKAS*,",
+    "TAK *MENGELIRUKAN*"
+   ]
+  }
+ ],
+ "senarai_semak": [
+  "PUNCA",
+  "KESAN",
+  "PRODUK",
+  "SENSITIF",
+  "LABEL",
+  "ALTERNATIF"
+ ]
+}
