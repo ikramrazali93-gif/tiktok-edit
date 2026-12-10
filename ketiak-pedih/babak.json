@@ -12,7 +12,8 @@
    "teks": [
     "KETIAK *PEDIH*",
     "LEPAS *DEODORAN?*"
-   ]
+   ],
+   "suara": "Ketiak anda pernah rasa pedih tak? Bila lepas guna deodoran?"
   },
   {
    "id": "punca",
@@ -21,7 +22,8 @@
    "teks": [
     "MUNGKIN SEBAB",
     "*ALKOHOL*"
-   ]
+   ],
+   "suara": "Mungkin sebab alkohol."
   },
   {
    "id": "kesan",
@@ -30,7 +32,8 @@
    "teks": [
     "BOLEH SERAP",
     "*KELEMBAPAN* KULIT"
-   ]
+   ],
+   "suara": "Alkohol boleh menyerap kelembapan kulit dan menyebabkan pedih, kering atau ruam."
   },
   {
    "id": "produk",
@@ -39,7 +42,8 @@
    "teks": [
     "ALKOHOL BIASA ADA",
     "DALAM *4 PRODUK*"
-   ]
+   ],
+   "suara": "Alkohol biasa digunakan dalam deodoran, roll-on, aerosol dan gel."
   },
   {
    "id": "sensitif",
@@ -48,7 +52,8 @@
    "teks": [
     "SEMAK *SENARAI BAHAN*"
    ],
-   "kecil": "Kesan berbeza ikut individu"
+   "kecil": "Kesan berbeza ikut individu",
+   "suara": "Jadi, orang berkulit sensitif boleh semak senarai bahan, dan tak semua orang dapat kesan yang sama."
   },
   {
    "id": "label",
@@ -56,7 +61,8 @@
    "pil": "TIPS UTAMA",
    "teks": [
     "*BACA LABEL* DULU"
-   ]
+   ],
+   "suara": "Tapi kalau ketiak anda cepat rasa kering, label produk ialah tempat yang pertama perlu anda perhatikan."
   },
   {
    "id": "cta",
@@ -65,7 +71,8 @@
    "teks": [
     "BAHAN *RINGKAS*,",
     "TAK *MENGELIRUKAN*"
-   ]
+   ],
+   "suara": "Jadi untuk alternatif yang bahan tidak terlalu banyak dan tidak mengelirukan, boleh gunakan GoSmell, link di bawah."
   }
  ],
  "senarai_semak": [

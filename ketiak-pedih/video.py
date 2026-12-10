@@ -18,9 +18,29 @@ BUILD = ROOT / "build"
 W, H, FPS = 1080, 1920, 30
 DATA = json.loads((ROOT / "babak.json").read_text())
 BABAK = DATA["babak"]
-TEMPOH = DATA["tempoh"]
-STARTS = [b["mula"] for b in BABAK]
+# animasi direka pada garis masa asal jadual pengguna (OLD); jika suara latar sudah dijana,
+# setiap babak diregang/dimampat supaya selari dengan masa suara (build/masa.json)
+OLD = [b["mula"] for b in BABAK] + [DATA["tempoh"]]
+_masa = BUILD / "masa.json"
+if _masa.exists():
+    _m = json.loads(_masa.read_text())
+    STARTS = [0.0] + [max(0.0, x["mula"] - 0.15) for x in _m["babak"][1:]]
+    TEMPOH = _m["jumlah"]
+else:
+    STARTS = OLD[:-1]
+    TEMPOH = DATA["tempoh"]
 ENDS = STARTS[1:] + [TEMPOH]
+NEW = STARTS + [TEMPOH]
+
+
+def to_old(t):
+    k = max(i for i, s in enumerate(STARTS) if s <= t)
+    return OLD[k] + (t - NEW[k]) * (OLD[k + 1] - OLD[k]) / (NEW[k + 1] - NEW[k])
+
+
+def to_new(t_old):
+    k = max(i for i, s in enumerate(OLD[:-1]) if s <= t_old)
+    return NEW[k] + (t_old - OLD[k]) * (NEW[k + 1] - NEW[k]) / (OLD[k + 1] - OLD[k])
 FD = "/usr/share/fonts/truetype/montserrat/"
 TF_BLACK = skia.Typeface.MakeFromFile(FD + "Montserrat-Black.ttf")
 TF_XB = skia.Typeface.MakeFromFile(FD + "Montserrat-ExtraBold.ttf")
@@ -446,34 +466,52 @@ def b_label(c, t, lt):
         c.restore()
 
 
-def bottle_gosmell(c, x, y, s=1.0):
-    shape(c, rrect(x - 140 * s, y - 220 * s, 280 * s, 470 * s, 70 * s), (240, 252, 248))
-    shape(c, rrect(x - 95 * s, y - 330 * s, 190 * s, 120 * s, 26 * s), LIME)
-    c.drawPath(rrect(x - 110 * s, y - 180 * s, 30 * s, 330 * s, 15 * s), paint(WHITE, 0.9))
-    shape(c, rrect(x - 115 * s, y - 60 * s, 230 * s, 170 * s, 20 * s), WHITE, w=5)
-    text(c, "GoSmell", x, y + 20 * s, 50 * s, TF_BLACK, INK)
-    text(c, "bahan ringkas", x, y + 70 * s, 26 * s, TF_SB, BLUE_D)
+BOTOL = {n: skia.Image.open(str(ROOT / "aset" / f"botol_{n}.png"))
+         for n in ("original", "buzz-berry", "moon-melon", "lust-lime", "king-kiwi", "original-30ml")}
+SAMPLING = skia.SamplingOptions(skia.FilterMode.kLinear, skia.MipmapMode.kLinear)
+
+
+def product(c, name, cx, bottom, height, rot=0.0, shadow=True):
+    """Lukis botol GoSmell (potongan gambar sebenar) dengan dasar di (cx, bottom)."""
+    img = BOTOL[name]
+    w = img.width() * height / img.height()
+    if shadow:
+        c.drawPath(oval(cx, bottom, w * 0.55, w * 0.12), paint(INK, 0.22, glow=8))
+    c.save()
+    c.translate(cx, bottom)
+    c.rotate(rot)
+    c.drawImageRect(img, skia.Rect.MakeXYWH(-w / 2, -height, w, height), SAMPLING)
+    c.restore()
 
 
 def b_cta(c, t, lt):
-    if pop(c, t, 29.15, 330, 850, 0.5):
-        bottle_gosmell(c, 330, 870 + bob(lt, 6), 1.0)
-        for i in range(5):  # kilauan
-            a = lt * 1.6 + i * 1.3
-            sx, sy = 330 + math.cos(a) * 230, 820 + math.sin(a * 1.3) * 260
-            sz = 12 + 8 * math.sin(lt * 4 + i)
-            star = poly([(sx, sy - sz * 2), (sx + sz * 0.5, sy - sz * 0.5), (sx + sz * 2, sy), (sx + sz * 0.5, sy + sz * 0.5),
-                         (sx, sy + sz * 2), (sx - sz * 0.5, sy + sz * 0.5), (sx - sz * 2, sy), (sx - sz * 0.5, sy - sz * 0.5)])
-            c.drawPath(star, paint(WHITE, 0.9))
-        c.restore()
-    for i, lab in enumerate(("Bahan ringkas", "Tak mengelirukan")):
-        if pop(c, t, 29.9 + i * 0.5, 760, 700 + i * 170, 0.35):
-            y = 700 + i * 170
-            shape(c, circle(600, y, 40), LIME, w=6)
-            line(c, [(580, y), (595, y + 16), (622, y - 16)], 9)
-            f = skia.Font(TF_XB, 36)
-            c.drawString(lab, 656, y + 13, f, paint(INK))
+    # perisa lain masuk dari tepi (di belakang)
+    side = (("buzz-berry", 150, 1110, 470, -7, -1, 29.7), ("king-kiwi", 930, 1110, 470, 7, 1, 29.7),
+            ("moon-melon", 300, 1150, 540, -4, -1, 30.0), ("lust-lime", 780, 1150, 540, 4, 1, 30.0))
+    for name, x, btm, hgt, rot, d, t0 in side:
+        k = ease(prog(t, t0, t0 + 0.45))
+        if k > 0:
+            c.saveLayerAlpha(None, int(255 * k))
+            product(c, name, x + d * 260 * (1 - k), btm + bob(lt, 5, 2, x), hgt, rot)
             c.restore()
+    # bintang utama: Original 90ml
+    if pop(c, t, 29.15, 540, 1000, 0.5):
+        c.drawCircle(540, 850, 330, paint(WHITE, 0.45, glow=60))
+        product(c, "original", 540, 1210 + bob(lt, 6), 720)
+        c.restore()
+    if pop(c, t, 30.3, 905, 1180, 0.4):                       # saiz kecil 30ml di depan
+        product(c, "original-30ml", 905, 1240, 330, 3)
+        pill(c, "30 ML", 905, 1265, 26, WHITE)
+        c.restore()
+    for i in range(6):  # kilauan
+        if t < 29.4:
+            break
+        a = lt * 1.4 + i * 1.05
+        sx, sy = 540 + math.cos(a) * 300, 820 + math.sin(a * 1.3) * 300
+        sz = 10 + 7 * math.sin(lt * 4 + i)
+        star = poly([(sx, sy - sz * 2), (sx + sz * 0.5, sy - sz * 0.5), (sx + sz * 2, sy), (sx + sz * 0.5, sy + sz * 0.5),
+                     (sx, sy + sz * 2), (sx - sz * 0.5, sy + sz * 0.5), (sx - sz * 2, sy), (sx - sz * 0.5, sy - sz * 0.5)])
+        c.drawPath(star, paint(WHITE, 0.95))
 
 
 SCENES = {"hook": b_hook, "punca": b_punca, "kesan": b_kesan, "produk": b_produk, "sensitif": b_sensitif,
@@ -590,21 +628,23 @@ def render(t, scale=1.0, buf=None):
         c.drawCircle(cx + 20 * math.sin(t * 0.3 + i), cy, r, paint(WHITE, 0.25))
     k = max(i for i, s in enumerate(STARTS) if s <= t)
     b = BABAK[k]
-    lt = t - b["mula"]
+    lt = t - STARTS[k]
+    t_old = to_old(t)
     c.save()
     pill(c, b["pil"], W / 2, 300, 36, WHITE) if prog(lt, 0.05, 0.3) > 0 else None
-    SCENES[b["id"]](c, t, lt)
+    SCENES[b["id"]](c, t_old, t_old - OLD[k])
     c.restore()
     headline(c, b, lt)
     checklist(c, t)
     if b["id"] == "cta":
-        cta_button(c, t)
+        cta_button(c, t_old)
     wipe(c, t)
     return buf
 
 
-POPS = sorted([0.15, 0.6, 1.1, 4.15, 4.6, 5.0, 7.15, 8.6, 9.3, 10.0, 12.2, 12.75, 13.3, 13.85, 16.15, 18.0, 18.5,
-               19.0, 22.15, 24.4, 25.5, 29.15, 29.9, 30.4, 30.8] + STARTS[1:])
+POPS = sorted([round(to_new(p), 3) for p in (0.15, 0.6, 1.1, 4.15, 4.6, 5.0, 7.15, 8.6, 9.3, 10.0, 12.2, 12.75, 13.3,
+                                              13.85, 16.15, 18.0, 18.5, 19.0, 22.15, 24.4, 25.5, 29.15, 29.7, 30.0,
+                                              30.3, 30.8)] + STARTS[1:])
 
 
 def encode(path, scale, audio=None, crf="24"):
