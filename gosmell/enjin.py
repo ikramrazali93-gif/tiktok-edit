@@ -582,7 +582,7 @@ def gen_suara(v):
     from faster_whisper import WhisperModel
 
     sl.CACHE = v.build / "tts_lelaki"
-    sl.CUBAAN, sl.LAJU, sl.PIC = 8, 1.0, 0.97
+    sl.CUBAAN, sl.LAJU, sl.PIC = 5, 1.0, 0.97
     v.build.mkdir(exist_ok=True)
     sl.CACHE.mkdir(parents=True, exist_ok=True)
     whisper = WhisperModel("small", device="cpu", compute_type="int8")
@@ -600,7 +600,7 @@ def gen_suara(v):
                 err, heard = fuzzy_score(sl, whisper, p, s_teks)
                 if best is None or err < best[0]:
                     best = (err, p, heard, seed)
-                if err == 0:
+                if err <= 0.12:  # cukup baik (biasanya cuma beza ejaan transkripsi) - jimat masa CPU
                     break
             print(f"  ralat {best[0]:.2f} benih {best[3]:2d}  {s_sebut}  [{best[2]}]", flush=True)
             wav = sl.CACHE / (best[1].stem + "_p.wav")
