@@ -38,7 +38,9 @@ def main():
         kata_masa, bahagian, off = [], [], 0.0
         for s_teks, s_sebut in zip(sl.ayat(teks), sl.ayat(sebut)):
             best = None
-            for seed in range(1, sl.CUBAAN + 1):
+            # 'benih' dalam babak.json: cubaan yang telah disemak & dipilih secara manual
+            seeds = [b["benih"][s_sebut]] if s_sebut in b.get("benih", {}) else range(1, sl.CUBAAN + 1)
+            for seed in seeds:
                 p = sl.synth(s_sebut, seed)
                 err, heard = sl.score(whisper, p, s_sebut)
                 if best is None or err < best[0]:

@@ -13,7 +13,11 @@
     "KETIAK *PEDIH*",
     "LEPAS *DEODORAN?*"
    ],
-   "suara": "Ketiak anda pernah rasa pedih tak? Bila lepas guna deodoran?"
+   "suara": "Ketiak anda pernah rasa pedih tak? Bila lepas guna deodoran?",
+   "sebutan": "Ketiak anda pernah rasa pedih tak? Bila lepas guna dio-doran?",
+   "benih": {
+    "Bila lepas guna dio-doran?": 1
+   }
   },
   {
    "id": "punca",
@@ -43,7 +47,11 @@
     "ALKOHOL BIASA ADA",
     "DALAM *4 PRODUK*"
    ],
-   "suara": "Alkohol biasa digunakan dalam deodoran, roll-on, aerosol dan gel."
+   "suara": "Alkohol biasa digunakan dalam deodoran, roll-on, aerosol dan gel.",
+   "sebutan": "Alkohol biasa digunakan dalam deodorant, roll-on, aerosol dan gel.",
+   "benih": {
+    "Alkohol biasa digunakan dalam deodorant, roll-on, aerosol dan gel.": 2
+   }
   },
   {
    "id": "sensitif",
