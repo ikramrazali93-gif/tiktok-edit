@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1536" />
+<title>perangkap-cicak-7 cover</title>
+<!-- Cover 1080x1536 for perangkap cicak & lipas, video 7 (IMG_4873), "Kitchen gingham / recipe card" look: frame
+     12.0s (she holds the red paper-house trap + the green box), gingham strips on the top/bottom edges, two gingham
+     jar-lid tags "Lipas" / "Cicak" on the left edge, a cream recipe card at the bottom ("Resepi dapur kita",
+     "Mak-mak mesti ada!", olive pill "Perangkap cicak & lipas · umpan ada sekali"). Main text inside the 3:4 area;
+     face and product left clear. Caveat + Fraunces (OFL, licences in this folder).
+     Render: cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap -->
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Caveat"; src: url("caveat-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Fraunces"; src: url("fraunces-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Fraunces"; src: url("fraunces-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
+  :root { --tom: #D7392B; --tomd: #A62A1F; --cream: #FFF6E3; --olive: #6B7F2A; --ink: #3A2A1F; --gg: rgba(215, 57, 43, 0.55); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--cream); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Fraunces", "Noto Color Emoji", serif; color: var(--ink); }
+  #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1536px; object-fit: cover; object-position: 50% 38%; }
+  .ging { background-color: #FFFDF7; background-size: 24px 24px;
+          background-image: linear-gradient(90deg, var(--gg) 50%, transparent 50%), linear-gradient(var(--gg) 50%, transparent 50%); }
+  .edge { position: absolute; left: 0; right: 0; height: 30px; box-shadow: 0 0 12px rgba(0, 0, 0, 0.25); }
+  .cv { font-family: "Caveat", "Noto Color Emoji", cursive; font-weight: 700; line-height: 1; white-space: nowrap; }
+  #card { position: absolute; left: 66px; right: 66px; bottom: 92px; padding: 44px 44px 32px; background: var(--cream);
+          border-radius: 18px; transform: rotate(-1.4deg); box-shadow: 0 9px 0 rgba(58, 42, 31, 0.3), 0 18px 40px rgba(0, 0, 0, 0.3); }
+  #card .strip { position: absolute; left: 0; right: 0; top: 0; height: 22px; border-radius: 18px 18px 0 0; }
+  #card .tape { position: absolute; top: -20px; right: 90px; width: 150px; height: 42px; background: rgba(255, 255, 255, 0.72);
+                transform: rotate(5deg); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2); }
+  #card .hd { display: inline-block; font-weight: 500; font-size: 28px; letter-spacing: 5px; text-transform: uppercase;
+              color: var(--olive); border-bottom: 3px dashed rgba(107, 127, 42, 0.6); padding-bottom: 4px; }
+  #card .h1 { margin-top: 14px; font-size: 112px; color: var(--ink); }
+  #card .h1 .r { color: var(--tom); text-decoration: underline wavy var(--olive) 5px; text-underline-offset: 16px; }
+  #card .sub { display: inline-block; margin-top: 26px; background: var(--olive); color: var(--cream); font-weight: 700;
+               font-size: 34px; padding: 10px 26px 12px; border-radius: 32px; }
+  .lid { position: absolute; width: 196px; height: 196px; border-radius: 50%;
+         box-shadow: 0 7px 0 rgba(58, 42, 31, 0.3), 0 12px 24px rgba(0, 0, 0, 0.25); }
+  .lid .in { position: absolute; inset: 18px; border-radius: 50%; background: var(--cream); border: 4px dashed var(--tom);
+             display: flex; align-items: center; justify-content: center; font-size: 64px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
+  <img id="photo" src="frame.jpg" alt="" />
+  <div class="edge ging" style="top:0"></div>
+  <div class="edge ging" style="bottom:0"></div>
+  <div class="lid ging" style="left:34px; top:560px; transform:rotate(-8deg)"><div class="in cv" style="color:#C8321F">Lipas</div></div>
+  <div class="lid ging" style="left:70px; top:790px; transform:rotate(7deg)"><div class="in cv" style="color:#5E7A1F; border-color:#5E7A1F">Cicak</div></div>
+  <div id="card">
+    <div class="strip ging"></div><div class="tape"></div>
+    <div class="hd">✿ Resepi dapur kita</div>
+    <div class="h1 cv">Mak-mak <span class="r">mesti ada!</span></div>
+    <div class="sub">Perangkap cicak &amp; lipas · umpan ada sekali</div>
+  </div>
+</div>
+<script>
+  Promise.all([document.fonts.load('700 30px "Caveat"'), document.fonts.load('700 30px "Fraunces"'), document.fonts.load('500 30px "Fraunces"')]).then(() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 1 }, 0);
+    window.__timelines["cover"] = tl;
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>perangkap-cicak-7</title>
+<!-- Perangkap cicak & lipas, video 7 (IMG_4873), "Kitchen gingham / recipe card" look: cream recipe-card captions
+     with a red-and-white gingham top strip and a tomato chip on the spoken word, a recipe card for the hook
+     ("Resepi dapur kita": "Mak-mak ni / mesti kena ada / lah ni!" written in as she says it), round gingham jar-lid
+     tags "Lipas" / "Cicak", numbered recipe-step cards, a recipe title card with a little tomato, gingham corner folds
+     on cuts (top-left only), a gingham ribbon progress bar in the left strip, end card title card + tomato
+     "TEKAN BEG KUNING 🛒" button. Caveat (handwritten) + Fraunces (soft serif), OFL, licences next to the fonts.
+     Tomato red / cream / olive green. Nothing is drawn in the centre keep-out box and every graphic keeps 44px clear
+     of her head boxes (placement below). -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "Caveat"; src: url("caveat-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Fraunces"; src: url("fraunces-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Fraunces"; src: url("fraunces-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
+  :root { --tom: #D7392B; --tomd: #A62A1F; --cream: #FFF6E3; --olive: #6B7F2A; --olived: #4D5D1B; --ink: #3A2A1F;
+          --gg: rgba(215, 57, 43, 0.55); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Fraunces", "Noto Color Emoji", serif; color: var(--ink); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+  .bang { font-family: "Caveat", "Noto Color Emoji", cursive; font-weight: 700; line-height: 1; white-space: nowrap;
+          letter-spacing: 0.5px; }
+  /* red-and-white gingham */
+  .ging { background-color: #FFFDF7;
+          background-image: linear-gradient(90deg, var(--gg) 50%, transparent 50%), linear-gradient(var(--gg) 50%, transparent 50%);
+          background-size: 16px 16px; }
+  .card { background-color: var(--cream); border-radius: 12px;
+          box-shadow: 0 5px 0 rgba(58, 42, 31, 0.28), 0 10px 22px rgba(0, 0, 0, 0.18); }
+  .strip { position: absolute; left: 0; right: 0; top: 0; height: 12px; border-radius: 12px 12px 0 0; }
+  .hd { font-family: "Fraunces", serif; font-weight: 500; font-size: 21px; letter-spacing: 3px; text-transform: uppercase;
+        color: var(--olive); border-bottom: 2px dashed rgba(107, 127, 42, 0.6); padding-bottom: 2px; display: inline-block;
+        white-space: nowrap; }
+
+  /* hook recipe card: her words written in */
+  .sh { position: absolute; left: 0; top: 0; opacity: 0; padding: 20px 28px 8px; }
+  .sh .tx { display: flex; gap: 14px; align-items: baseline; margin-top: 2px; color: var(--ink); }
+  .sh .tx span { display: inline-block; }
+  .sh .tx span.r { color: var(--tom); text-decoration: underline wavy var(--olive) 3px; text-underline-offset: 7px; }
+
+  /* round gingham jar-lid tag (her word) */
+  .bu { position: absolute; left: 0; top: 0; opacity: 0; width: 136px; height: 136px; border-radius: 50%;
+        box-shadow: 0 5px 0 rgba(58, 42, 31, 0.3), 0 8px 16px rgba(0, 0, 0, 0.2); }
+  .bu .in { position: absolute; inset: 13px; border-radius: 50%; background: var(--cream); border: 3px dashed var(--tom);
+            display: flex; align-items: center; justify-content: center; }
+  .bu .tx { font-size: 44px; }
+
+  /* recipe step card: gingham edge, numbered tomato dot, handwritten step */
+  .sb { position: absolute; left: 0; top: 0; opacity: 0; display: flex; align-items: center; gap: 12px;
+        padding: 6px 24px 6px 24px; }
+  .sb .edge { position: absolute; left: 0; top: 0; bottom: 0; width: 12px; border-radius: 12px 0 0 12px; }
+  .sb .num { width: 44px; height: 44px; border-radius: 50%; background: var(--tom); color: var(--cream); flex: none;
+             font-weight: 700; font-size: 26px; display: flex; align-items: center; justify-content: center;
+             box-shadow: inset 0 -3px 0 var(--tomd); }
+  .sb .mn { font-size: 46px; color: var(--ink); }
+
+  /* recipe title card with a little tomato */
+  .pn { position: absolute; left: 0; top: 0; opacity: 0; padding: 20px 30px 10px 88px; }
+  .pn .mn { font-size: 54px; color: var(--tomd); margin-top: 2px; }
+  .pn .st { position: absolute; left: 20px; top: 50%; width: 52px; height: 52px; margin-top: -18px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #F0705C, var(--tom) 58%, var(--tomd)); }
+  .pn .st::before { content: ""; position: absolute; left: 15px; top: -9px; width: 24px; height: 14px; background: var(--olive);
+                    border-radius: 50%; transform: rotate(-14deg); }
+
+  /* captions: cream recipe strip, gingham top edge, tomato chip behind the spoken word */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 12px; align-items: baseline;
+         padding: 17px 20px 8px; font-weight: 700; font-size: 42px; line-height: 1.12; white-space: nowrap;
+         background: var(--cream); border-radius: 12px; color: var(--ink);
+         box-shadow: 0 5px 0 rgba(58, 42, 31, 0.28), 0 8px 18px rgba(0, 0, 0, 0.18); }
+  .cap::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 9px; border-radius: 12px 12px 0 0;
+                 background-color: #FFFDF7; background-size: 12px 12px;
+                 background-image: linear-gradient(90deg, var(--gg) 50%, transparent 50%), linear-gradient(var(--gg) 50%, transparent 50%); }
+  .cap .word { position: relative; display: inline-block; z-index: 1; }
+  .cap .hl { position: absolute; left: 0; top: 0; background: var(--tom); border-radius: 10px; width: 10px; z-index: 0; }
+
+  /* gingham corner fold on cuts (top-left only) */
+  .mk { position: absolute; width: 78px; height: 78px; opacity: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
+  .mk::after { content: ""; position: absolute; inset: 0; background: linear-gradient(135deg, transparent 60%, var(--olive) 60%, var(--olive) 66%, transparent 66%); }
+
+  /* gingham ribbon progress bar in the left strip, little tomato pin */
+  #rule { position: absolute; width: 22px; }
+  #rule .ax { position: absolute; left: 5px; top: 0; bottom: 0; width: 12px; background: var(--cream); border-radius: 6px;
+              box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25); overflow: hidden; }
+  #rule .fill { position: absolute; inset: 0; transform-origin: 50% 0; background-color: #FFFDF7; background-size: 8px 8px;
+                background-image: linear-gradient(90deg, var(--gg) 50%, transparent 50%), linear-gradient(var(--gg) 50%, transparent 50%); }
+  #rule .pin { position: absolute; left: 0; width: 22px; height: 22px; border-radius: 50%;
+               background: radial-gradient(circle at 35% 35%, #F0705C, var(--tom) 58%, var(--tomd)); }
+  #rule .pin::before { content: ""; position: absolute; left: 6px; top: -5px; width: 11px; height: 7px; background: var(--olive); border-radius: 50%; }
+
+  /* end card CTA: tomato button */
+  .cta { position: absolute; left: 0; top: 0; opacity: 0; }
+  .cta .btn { background: var(--tom); color: var(--cream); padding: 6px 34px 10px; font-size: 56px; border-radius: 40px;
+              border: 3px dashed rgba(255, 246, 227, 0.75); box-shadow: 0 6px 0 var(--tomd), 0 10px 20px rgba(0, 0, 0, 0.25); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="21.624" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="21.624" muted playsinline></video>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 30;
+  const KO = E.keep_out;
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  const MARGIN = 44;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = S.l, x1 = Math.max(S.l, S.r - w), y0 = S.t + 4, y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 2) {
+      for (let x = x0; x <= x1; x += 4) {
+        const r = [x, y, x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        if (!o.isCaption) { const a = ovl(r, KO); if (a > 0) c += 1e7 + a * 10; }
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+  const reserve = (t0, t1, x, y, w, h) => placed.push({ t0, t1, r: [x - 6, y - 6, x + w + 6, y + h + 6] });
+  // soft place-down: settle from slightly smaller with a small overshoot (no wipes)
+  const popIn = (n, t, rot = 0) => {
+    tl.set(n, { opacity: 1 }, t);
+    tl.fromTo(n, { scale: 0.6, rotation: rot - 6, opacity: 0 },
+              { scale: 1, rotation: rot, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, t);
+  };
+
+  // ------------------------------------------------------------ captions (cream recipe strip)
+  function caption(C) {
+    const cap = el("div", "cap");
+    const hl = el("div", "hl", cap);
+    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
+    let fs = 42;
+    while (cap.offsetWidth > MAXW && fs > 30) { fs -= 2; cap.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+    cap.style.left = p.x + "px";
+    reserve(C.t0 - 0.05, C.t1 + 0.05, p.x, p.y, cw, ch);
+    C.placed = { x: p.x, y: p.y, w: cw, h: ch, clear: p.clear };
+    tl.fromTo(cap, { opacity: 0, y: p.y + 10, rotation: 0 }, { opacity: 1, y: p.y, rotation: 0, duration: 0.18, ease: "back.out(2)" }, C.t0);
+    hl.style.top = (spans[0].offsetTop - 1) + "px";
+    hl.style.height = (spans[0].offsetHeight + 2) + "px";
+    tl.set(hl, { x: spans[0].offsetLeft - 6, width: spans[0].offsetWidth + 12, opacity: 1 }, C.t0);
+    C.words.forEach((w, i) => {
+      const s = spans[i];
+      tl.to(hl, { x: s.offsetLeft - 6, width: s.offsetWidth + 12, duration: 0.1, ease: "power2.out" }, w.s);
+      tl.set(s, { color: "#FFF6E3" }, w.s);
+      const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
+      tl.set(s, { color: w.key ? "#5E7A1F" : "#3A2A1F" }, off);
+    });
+    tl.to(cap, { opacity: 0, duration: 0.1 }, C.t1 - 0.1);
+  }
+
+  // ------------------------------------------------------------ hook recipe card, her words written in as she says them
+  function shout(L) {
+    const b = el("div", "sh card");
+    el("div", "strip ging", b);
+    el("div", "hd", b, "✿ " + L.head);
+    const tx = el("div", "tx bang", b);
+    const spans = L.lines.map((s, i) => el("span", i === 1 ? "r" : "", tx, s));
+    let fs = 60; tx.style.fontSize = fs + "px";
+    while (b.offsetWidth > MAXW && fs > 36) { fs -= 2; tx.style.fontSize = fs + "px"; }
+    const w = b.offsetWidth + 8, h = b.offsetHeight + 8;
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px: CX, py: L.py, wy: 1, wx: 0.6 });
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    tl.set(b, { opacity: 1 }, L.t0);
+    tl.fromTo(b, { y: 22, rotation: -3, opacity: 0 }, { y: 0, rotation: -0.5, opacity: 1, duration: 0.34, ease: "back.out(1.7)" }, L.t0);
+    spans.forEach((s, i) => {
+      tl.set(s, { opacity: 0 }, L.t0);
+      tl.fromTo(s, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.22, ease: "power2.out" }, L.beats[i]);
+    });
+    tl.to(b, { scale: 1.03, duration: 0.12, yoyo: true, repeat: 1 }, L.beats[1]);
+    tl.to(b, { opacity: 0, y: 10, duration: 0.14 }, L.t1 - 0.14);
+  }
+
+  // ------------------------------------------------------------ round gingham jar-lid tag (her word)
+  function burst(L) {
+    const b = el("div", "bu ging");
+    const inn = el("div", "in", b);
+    const tx = el("div", "tx bang", inn, L.main);
+    tx.style.color = L.fill; inn.style.borderColor = L.fill;
+    const w = b.offsetWidth + 10, h = b.offsetHeight + 10;
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px: S.l + w / 2 + 10, py: L.py, wy: 1, wx: 0.5 });
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    popIn(b, L.t0, L.rot);
+    tl.to(b, { rotation: L.rot + 7, duration: 0.45, yoyo: true, repeat: 1, ease: "sine.inOut" }, L.t0 + 0.4);
+    tl.to(b, { opacity: 0, scale: 0.7, duration: 0.14 }, L.t1 - 0.14);
+  }
+
+  // ------------------------------------------------------------ recipe step card
+  function bubble(L) {
+    const b = el("div", "sb card");
+    el("div", "edge ging", b);
+    el("div", "num", b, L.num || "✓");
+    el("div", "mn bang", b, L.main);
+    const w = b.offsetWidth + 8, h = b.offsetHeight + 8;
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px: CX, py: L.py, wy: 1.2, wx: 0.4 });
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    tl.set(b, { opacity: 1 }, L.t0);
+    tl.fromTo(b, { x: -28, opacity: 0 }, { x: 0, opacity: 1, duration: 0.26, ease: "back.out(1.8)" }, L.t0);
+    tl.to(b, { opacity: 0, y: 8, duration: 0.14 }, L.t1 - 0.14);
+  }
+
+  // ------------------------------------------------------------ recipe title card (gingham strip, little tomato)
+  function panel(L) {
+    const b = el("div", "pn card");
+    el("div", "strip ging", b);
+    if (!L.nohd) el("div", "hd", b, "✿ Resepi dapur kita");   // end card: no header, so it fits the top band
+    const mn = el("div", "mn bang", b, L.main);
+    const st = el("div", "st", b);
+    const fs0 = L.fs || 54;
+    const cfgs = [[L.main, fs0], [L.main, fs0 - 8]].concat(L.main2 ? [[L.main2, fs0 - 6], [L.main2, fs0 - 14]] : []);
+    let pick = null;
+    for (const [txt, f0] of cfgs) {
+      mn.innerHTML = txt; let fs = f0; mn.style.fontSize = fs + "px";
+      while (b.offsetWidth > MAXW && fs > 30) { fs -= 2; mn.style.fontSize = fs + "px"; }
+      const w0 = b.offsetWidth + 8, h0 = b.offsetHeight + 8;
+      const p0 = place(w0, h0, { t0: L.t0, t1: L.t1, heads: L.heads, px: CX, py: L.py, wy: 1.1, wx: 0.5 });
+      if (!pick || p0.c < pick.p.c) pick = { txt, fs, w: w0, h: h0, p: p0 };
+      if (p0.clear) { pick = { txt, fs, w: w0, h: h0, p: p0 }; break; }
+    }
+    mn.innerHTML = pick.txt; mn.style.fontSize = pick.fs + "px";
+    if (L.needClear && !pick.p.clear) { b.remove(); L.placed = { skipped: true }; return L.placed; }
+    const w = pick.w, h = pick.h, p = pick.p;
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    const fromLeft = p.x + w / 2 < CX;
+    tl.set(b, { opacity: 1 }, L.t0);
+    tl.fromTo(b, { x: fromLeft ? -50 : 50, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(1.6)" }, L.t0);
+    tl.fromTo(st, { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.5)" }, L.t0 + 0.18);
+    tl.to(st, { rotation: 10, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, L.t0 + 0.5);
+    tl.to(b, { opacity: 0, duration: 0.14 }, L.t1 - 0.14);
+    return L.placed;
+  }
+
+  // ------------------------------------------------------------ gingham corner fold (top-left only, on cuts)
+  function mark(M) {
+    const r = el("div", "mk ging");
+    r.style.left = (S.l + 2) + "px"; r.style.top = (S.t + 6) + "px";
+    tl.fromTo(r, { opacity: 0, scale: 0.4, transformOrigin: "0% 0%" }, { opacity: 1, scale: 1, duration: 0.16, ease: "back.out(2)" }, M.t);
+    tl.to(r, { opacity: 0, duration: 0.25 }, M.t + 0.5);
+  }
+
+  // ------------------------------------------------------------ gingham ribbon progress bar (left strip)
+  function ruler() {
+    const top = KO[1] + 20, bot = KO[3] - 20;
+    const r = el("div", "", fx);
+    r.id = "rule";
+    r.style.left = (S.l + 6) + "px"; r.style.top = top + "px"; r.style.height = (bot - top) + "px";
+    const ax = el("div", "ax", r);
+    const f = el("div", "fill", ax);
+    const pin = el("div", "pin", r);
+    tl.fromTo(r, { opacity: 0 }, { opacity: 0.95, duration: 0.4 }, 0.05);
+    tl.fromTo(f, { scaleY: 0 }, { scaleY: 1, duration: E.total, ease: "none" }, 0);
+    pin.style.top = "-12px";
+    tl.fromTo(pin, { y: 0 }, { y: bot - top, duration: E.total, ease: "none" }, 0);
+  }
+
+  // ------------------------------------------------------------ end card: recipe title card + tomato CTA button
+  function endcard(N) {
+    const box = el("div", "cta");
+    const btn = el("div", "btn bang", box, N.cta);
+    const cw = box.offsetWidth + 8, ch = box.offsetHeight + 8;
+    const pc = place(cw, ch, { t0: N.t0, t1: N.t1, heads: N.heads, px: S.r - cw / 2, py: E.cap_y + 4, wy: 1.2, wx: 0.6 });
+    box.style.left = pc.x + "px"; box.style.top = pc.y + "px";
+    reserve(N.t0, N.t1 + 1, pc.x, pc.y, cw, ch);
+    const t = { t0: N.t0 + 0.25, t1: N.t1 + 1, main: N.main, main2: N.main2, heads: N.heads, py: S.t + 70, fs: 46,
+                needClear: true };   // recipe title card in the top band (above her head), CTA in the bottom band
+    const tp = panel(t);
+    N.placed = { tab: tp, cta: { x: pc.x, y: pc.y, w: cw, h: ch, clear: pc.clear } };
+    popIn(box, N.t0, -1.5);
+    tl.to(btn, { scale: 1.08, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut" }, N.pulse);
+    tl.to(btn, { scale: 1.06, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, N.pulse2);
+  }
+
+  function build() {
+    ruler();
+    E.captions.forEach(caption);
+    const by = { shout, burst, bubble, panel };
+    E.labels.forEach(L => by[L.style](L));
+    endcard(E.end);
+    E.marks.forEach(mark);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed), end: E.end.placed };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('700 30px "Caveat"'), document.fonts.load('700 30px "Fraunces"'), document.fonts.load('500 30px "Fraunces"')]).then(build);
+})();
+</script>
+</body>
+</html>

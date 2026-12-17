@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "historyId": "1213b916-f375-4870-9bf6-7d6ae9e86613",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "CAVEAT-OFL.txt": {
+      "hash": "163a2b400e16916ad3196296c946c526d0efce6baf22a2164269ffc62fb9f671",
+      "content": "/root/.cache/hyperframes/history/1213b916-f375-4870-9bf6-7d6ae9e86613/blobs/16/163a2b400e16916ad3196296c946c526d0efce6baf22a2164269ffc62fb9f671"
+    },
+    "FRAUNCES-OFL.txt": {
+      "hash": "cd3384cafac6f2bddc3955273958a2e029f97027c8037ac539ef5744a77b579e",
+      "content": "/root/.cache/hyperframes/history/1213b916-f375-4870-9bf6-7d6ae9e86613/blobs/cd/cd3384cafac6f2bddc3955273958a2e029f97027c8037ac539ef5744a77b579e"
+    },
+    "caveat-latin-700-normal.woff2": {
+      "hash": "15f9638095ad5ec9816f93d66805ca1a87e71dc5a76b596bfce1c78d4704c405",
+      "content": "/root/.cache/hyperframes/history/1213b916-f375-4870-9bf6-7d6ae9e86613/blobs/15/15f9638095ad5ec9816f93d66805ca1a87e71dc5a76b596bfce1c78d4704c405"
+    },
+    "frame.jpg": {
+      "hash": "075a813f5265d8608f7b2e898f584a49ceb31d880a156910c50e9c5113e60a6c",
+      "content": "/root/.cache/hyperframes/history/1213b916-f375-4870-9bf6-7d6ae9e86613/blobs/07/075a813f5265d8608f7b2e898f584a49ceb31d880a156910c50e9c5113e60a6c"
+    },
+    "fraunces-latin-500-normal.woff2": {
+      "hash": "7975c1ef7caf89d0606dd985d35abe31a619c19262cf13f5a05938cc68fb27b2",
+      "content": "/root/.cache/hyperframes/history/1213b916-f375-4870-9bf6-7d6ae9e86613/blobs/79/7975c1ef7caf89d0606dd985d35abe31a619c19262cf13f5a05938cc68fb27b2"
+    },
+    "fraunces-latin-700-normal.woff2": {
+      "hash": "08ebf8f161a2f6497a5f278cae80a526858b9e1aee3e21009362032d8f0c16fb",
+      "content": "/root/.cache/hyperframes/history/1213b916-f375-4870-9bf6-7d6ae9e86613/blobs/08/08ebf8f161a2f6497a5f278cae80a526858b9e1aee3e21009362032d8f0c16fb"
+    },
+    "gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "/root/.cache/hyperframes/history/1213b916-f375-4870-9bf6-7d6ae9e86613/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "index.html": {
+      "hash": "434a46c64595f9a9f744e5b8ff61f53cadee16d8b1b66e0fbdec7185bb5b0df4",
+      "content": "/root/.cache/hyperframes/history/1213b916-f375-4870-9bf6-7d6ae9e86613/blobs/43/434a46c64595f9a9f744e5b8ff61f53cadee16d8b1b66e0fbdec7185bb5b0df4"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "a692aa91-3713-4d13-8588-47506db5a9ec-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "a692aa91-3713-4d13-8588-47506db5a9ec-0",
+        "image": "/home/user/tiktok-edit/projects/perangkap-cicak-7/cover/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1536,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797533873569,
+        "contentHash": "1a29497141b3c6a079d71fe3d410c135b716e49d05e1064c987a1f3c88be7f27",
+        "revision": null,
+        "inputFingerprint": "3bbf6420a35e252a1b3d3089e6efc587a880845538a304e019d8208cb2bc46fb",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1536" />
+<!-- Cover 1080x1536 for perangkap cicak & lipas, video 5 (IMG_4870), "Comic pop-art" look: a jagged yellow shout
+     bubble "SANGAT-SANGAT BERGUNA!" in the top band above her hood, red / cyan POW starbursts "LIPAS!" "CICAK!" in the
+     left column (over her hijab drape, clear of her face), and a cyan halftone panel over her lap: "Rumah banyak" +
+     "LIPAS & CICAK?" + a speech bubble "Gam + umpan ada sekali ✓". Thick black outlines, Bangers + Comic Neue.
+     frame.jpg is the 1080x1920 frame at 9.9s (red trap + green box held up at the right), shifted up 110px. Her face
+     (hood x ~320-830, y ~180-640 here) and both products (x ~640-990, y ~470-1050) are left clear; key text sits
+     inside the 3:4 crop (y 48-1488).
+     Render: cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap -->
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Bangers"; src: url("bangers-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "ComicN"; src: url("comic-neue-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
+  :root { --yel: #FFE11A; --red: #E8222E; --cyan: #19B5E8; --ink: #111111; --white: #FFFFFF; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--ink); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "ComicN", "Noto Color Emoji", sans-serif; color: var(--ink); }
+  #photo { position: absolute; left: 0; top: -110px; width: 1080px; height: 1920px; }
+  .bang { font-family: "Bangers", "Noto Color Emoji", sans-serif; font-weight: 400; text-transform: uppercase; letter-spacing: 2px;
+          line-height: 1; white-space: nowrap; }
+  .outl { color: var(--white);
+          text-shadow: -4px -4px 0 var(--ink), 4px -4px 0 var(--ink), -4px 4px 0 var(--ink), 4px 4px 0 var(--ink),
+                       0 -4px 0 var(--ink), 0 4px 0 var(--ink), -4px 0 0 var(--ink), 4px 0 0 var(--ink), 7px 8px 0 var(--ink); }
+  svg.bg { position: absolute; left: 0; top: 0; overflow: visible; }
+  /* halftone edge dots, corners only */
+  .dots { position: absolute; width: 300px; height: 300px; background-image: radial-gradient(var(--red) 4px, transparent 4.6px);
+          background-size: 16px 16px; opacity: 0.85; }
+  #shout { position: absolute; left: 40px; top: 22px; width: 1000px; height: 168px; }
+  #shout .tx { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); font-size: 86px; display: flex; gap: 22px; }
+  #shout .tx .r { color: var(--red); text-shadow: 4px 4px 0 var(--ink); }
+  .bu { position: absolute; }
+  .bu .tx { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); font-size: 62px; }
+  #panel { position: absolute; left: 44px; right: 44px; bottom: 66px; background-color: var(--cyan); border: 7px solid var(--ink);
+           border-radius: 8px; box-shadow: 12px 12px 0 var(--ink); padding: 26px 36px 30px;
+           background-image: radial-gradient(rgba(255, 255, 255, 0.38) 3.4px, transparent 4px); background-size: 16px 16px; }
+  #panel .k { display: inline-block; background: var(--yel); border: 5px solid var(--ink); padding: 6px 20px 2px; font-size: 48px;
+              transform: rotate(-2.5deg); box-shadow: 5px 5px 0 var(--ink); }
+  #panel .h { margin-top: 14px; font-size: 140px; }
+  #panel .h b { color: var(--yel); font-weight: 400; }
+  #panel .sb { position: relative; display: inline-flex; align-items: center; margin-top: 18px; margin-left: 26px; background: var(--white);
+               border: 6px solid var(--ink); border-radius: 40px; padding: 10px 30px 8px; box-shadow: 7px 7px 0 var(--ink); }
+  #panel .sb .t { font-size: 50px; }
+  #panel .sb .t b { color: var(--red); font-weight: 400; }
+  #panel .sb svg { position: absolute; left: -34px; top: 8px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
+  <img id="photo" src="frame.jpg" alt="" />
+  <div class="dots" style="left:-120px; top:-120px; border-radius:50%"></div>
+  <div id="shout"><div class="tx bang"><span>Sangat-sangat</span><span class="r">berguna!</span></div></div>
+  <div class="bu" id="b1" style="left:26px; top:300px; width:268px; height:150px"><div class="tx bang outl">Lipas!</div></div>
+  <div class="bu" id="b2" style="left:30px; top:476px; width:268px; height:150px"><div class="tx bang outl">Cicak!</div></div>
+  <div id="panel">
+    <div class="k bang">Rumah banyak</div>
+    <div class="h bang outl">Lipas &amp; <b>cicak?</b></div>
+    <div class="sb"><svg width="44" height="40" viewBox="0 0 44 40"><polygon points="44,6 0,30 44,30" fill="#fff" stroke="#111" stroke-width="6" stroke-linejoin="miter"/></svg><span class="t bang"><b>Gam</b> + <b>umpan</b> ada sekali ✓</span></div>
+  </div>
+</div>
+<script>
+  function starPts(W, H, o) {
+    const n = o.n, inner = o.inner, jit = o.jit, p = o.p || 2;
+    let s = o.seed; const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
+    const pts = [];
+    for (let i = 0; i < n * 2; i++) {
+      const a = -Math.PI / 2 + (i + 0.3 * (rnd() - 0.5)) * Math.PI / n;
+      const r = i % 2 === 0 ? 1 - jit * rnd() : inner + jit * (rnd() - 0.5);
+      const c = Math.cos(a), sn = Math.sin(a);
+      const ex = Math.sign(c) * Math.pow(Math.abs(c), 2 / p), ey = Math.sign(sn) * Math.pow(Math.abs(sn), 2 / p);
+      pts.push((W / 2 + ex * r * W / 2).toFixed(1) + "," + (H / 2 + ey * r * H / 2).toFixed(1));
+    }
+    return pts.join(" ");
+  }
+  function burstSVG(w, h, fill, dots, o) {
+    const sw = 8, sh = 10, W = w - sw - sh, H = h - sw - sh, pts = starPts(W, H, o);
+    return `<svg class="bg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
+      `<polygon transform="translate(${sw / 2 + sh},${sw / 2 + sh})" points="${pts}" fill="#111"/>` +
+      `<g transform="translate(${sw / 2},${sw / 2})"><polygon points="${pts}" fill="${fill}"/><polygon points="${pts}" fill="url(#${dots})"/>` +
+      `<polygon points="${pts}" fill="none" stroke="#111" stroke-width="${sw}" stroke-linejoin="miter" stroke-miterlimit="3"/></g></svg>`;
+  }
+  document.getElementById("root").insertAdjacentHTML("afterbegin", '<svg width="0" height="0" style="position:absolute"><defs>' +
+    '<pattern id="htR" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="2.8" fill="rgba(232,34,46,0.30)"/></pattern>' +
+    '<pattern id="htW" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="3" fill="rgba(255,255,255,0.35)"/></pattern></defs></svg>');
+  const put = (id, fill, dots, o) => { const e = document.getElementById(id); e.insertAdjacentHTML("afterbegin", burstSVG(e.offsetWidth, e.offsetHeight, fill, dots, o)); };
+  put("shout", "#FFE11A", "htR", { n: 30, inner: 0.86, jit: 0.06, p: 5, seed: 11 });
+  put("b1", "#E8222E", "htW", { n: 13, inner: 0.66, jit: 0.1, p: 2.2, seed: 42 });
+  put("b2", "#19B5E8", "htW", { n: 13, inner: 0.66, jit: 0.1, p: 2.2, seed: 35 });
+  document.getElementById("b1").style.transform = "rotate(-8deg)";
+  document.getElementById("b2").style.transform = "rotate(6deg)";
+  Promise.all([document.fonts.load('400 30px "Bangers"'), document.fonts.load('700 30px "ComicN"')]).then(() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 1 }, 0);
+    window.__timelines["cover"] = tl;
+  });
+</script>
+</body>
+</html>
