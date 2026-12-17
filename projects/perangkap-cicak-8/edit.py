@@ -1,20 +1,24 @@
 #!/usr/bin/env python3
-"""Edit for the glue trap for geckos and cockroaches ("perangkap cicak & lipas"), series video 5 (IMG_4870),
-"Comic pop-art" look. Angle: SANGAT BERGUNA for homes with many geckos AND cockroaches: "Sangat-sangat berguna tau!
-Sebab apa dia, bila rumah kita banyak lipas, banyak cicak kan, kita perangkap kat depan ni lah. Ada gam kat tengah
-dia, ada sekali dengan umpan dia bagi. Guna, guna, guna ni." The graphics layer is a HyperFrames (HTML + GSAP)
-composition: yellow comic narration-box captions with a cyan highlight chip, a jagged shout bubble for the hook
-(her words pop in as she says them), red POW-style starburst stickers on "LIPAS!" / "CICAK!", white speech bubbles
-for the gam / umpan points, a cyan halftone title panel, halftone corner flashes on cuts, a comic progress bar in
-the left strip. Bangers + Comic Neue (OFL, bundled), thick black outlines, primary yellow / red / cyan.
+"""Edit for the glue trap for geckos and cockroaches ("perangkap cicak & lipas"), series video 8 (IMG_4874),
+"8-bit arcade" look. Angle: RUNSING? The feeling of being fed up (cicak + tahi cicak + tahi lipas + bau) and the
+simple answer in one box (perangkap + gam + umpan): "Yang mana runsing-runsing tu, cicak banyak, tahi cicak pula
+banyak, ya Allah, tahi lipas banyak, bau pula kan? Nah ni, beli ni perangkap lipas ni, dapat banyak ni, 10 pieces
+satu kotak ni. Dapat sekali dengan perangkap gam ni dan juga dapat dia punya umpan. Senanglah nak hapuskan, banteras
+keturunan-keturunan cicak dengan lipas." The graphics layer is a HyperFrames (HTML + GSAP) composition: a pixel-art
+HUD in the left edge strip (MISI / LV / SKOR counter that ticks up each time she names a thing / segmented time bar),
+black RPG dialog-box captions with a neon-green pixel border and a magenta cursor block on the spoken word, a typed
+"RUNSING?" title box for the hook, pixel cicak and lipas sprites on the top/left edge only (droppings pellets on
+"tahi", stink lines on "bau"), dialog labels ITEM BARU / x10 / BONUS slots GAM + UMPAN / LEVEL UP!, HUD flashes on
+cuts, PRESS-START style end card. Press Start 2P (short tags, HUD) + VT323 (captions, dialog text), OFL, bundled.
+Black + neon green + magenta + yellow.
 User rules: ONE clip = ONE video and MORE than 15s; keep the CENTRE (x 160-920, y 480-1340) free of text and
-animation; never cover her face (white hijab + face veil + glasses); no voucher / price / promo / "ambil laju"
-lines; generic product name only; no claims beyond what she says (nothing about health/hygiene); few compact
+animation; never cover her face (white hijab + face veil + glasses); no price / promo lines (none in this clip);
+generic product name only; no claims beyond what she says (no label about elimination or health); few compact
 labels; no full-screen wipes.
 
 Pipeline (all times in BLOCKS are source times of the clip, same timeline as the proxy):
-  1. base.mp4      - cut/zoomed video + cleaned voice (v2 chain, -11.5 LUFS) + soft music bed + SFX   (ffmpeg)
-  2. comp/data.js  - captions, labels, corner marks, end card + her head boxes for each (this script)
+  1. base.mp4      - cut/zoomed video + cleaned voice (v2 chain, -11.5 LUFS) + chiptune bed + SFX   (ffmpeg)
+  2. comp/data.js  - captions, labels, HUD events, end card + her head boxes for each (this script)
   3. hf.mp4        - comp/index.html rendered by HyperFrames with base.mp4 as its muted video layer; the
                      composition places every graphic itself, scanning the safe area for the spot nearest its
                      preferred position that keeps a margin clear of every head box in its time window
@@ -39,80 +43,87 @@ VOICE_LUFS = -11.5
 SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
 
 # ---------------------------------------------------------------- EDL
-# One 25.9s take: she sits on a chair on the grass with the red paper-house trap, the strip of bait sachets and the
-# green box. Her lav mic carries all speech. Speech (Whisper medium + one large-v3 pass on the unclear ranges):
-#   0.00-2.56  "Voucher, voucher. Siapa ada voucher sebab tekan."   -> CUT (voucher)
-#   3.20-7.72  "Murah-murah. Harga promo, harga promo. Okey ni last day promo."  -> CUT (price/promo); its picture
-#              (she holds up the trap + the green box) is reused MUTED as the reveal / show footage
-#   7.88-9.10  "Ambil laju-laju."                                   -> CUT (urgency)
-#   9.50-11.66 "Sangat-sangat berguna tau."                         HOOK (kept as the opening)
-#   12.00-15.80 "Sebab apa dia, bila rumah kita banyak lipas, banyak cicak kan."   (dialect "kelipas/cicok")
-#   15.95-17.55 "Kita perangkap kat depan ni lah."                  (Whisper "berangkat/berperangkat": UNCERTAIN)
-#   18.38-18.54 "Nah, okey"                                         -> CUT (fillers)
-#   18.54-19.80 "Ada gam kat tengah dia."
-#   20.20-21.70 "Ada sekali dengan umpan dia bagi."  (+0.9s natural hold of her showing the bait, room tone only)
-#   22.75-24.05 "(Ha) guna, guna, guna ni."                         (first word "Ha"/"guna" uncertain)
-#   24.15-25.88 no speech: she shows the trap, then the box         -> end card picture, slowed, music only
-# Her face is behind the veil, so moving an audio line onto nearby picture shows no lip mismatch.
+# One 27.2s take: she stands by a white pillar outdoors, holding the red paper-house trap, the strip of bait sachets
+# and the green box. Lav mic carries all speech. East-coast dialect ("hok" = yang, "cicok" = cicak, "lipah" = lipas).
+# Speech (Whisper medium + one large-v3 pass, word edges from a 20 ms level envelope):
+#   1.32-5.64  "Yang mana runsing-runsing tu, cicak banyak, tahi cicak pula banyak, ya Allah,"   HOOK (original opening)
+#              ("Hok mana"; "runsing" large-v3; "tahi" heard as "tak" by both models: UNCERTAIN, context = droppings)
+#   5.68-6.90  "tahi cicak banyak,"  (repeat)                                   -> CUT
+#   6.94-10.28 "tahi lipas banyak, bau pula kan?"  ("lipah"; "banyaaak" and "kaaan?" drawn out)
+#   10.30-10.58 "Nah ni,"
+#   10.74-11.17 one unclear word ("ambo/ampun/pembe-")                           -> CUT
+#   11.23-15.18 "beli ni perangkap lipas ni, dapat banyak ni, 10 pieces satu kotak ni."
+#   15.68-16.70 "Dapat sekali dengan" | 16.72-17.18 pause + breathy false start  -> CUT
+#   17.20-19.76 "perangkap gam ni dan juga dapat dia punya umpan."
+#   19.88-20.80 "Haa" (filler)                                                    -> CUT
+#   20.81-25.63 "Senanglah nak hapuskan, banteras keturunan-keturunan cicak dengan lipas,"  (/s/ from 20.81)
+#   25.70-26.10 "okey?"                                                           -> CUT (end card picture, music only)
+# No price / promo / voucher words anywhere in this clip.
+# Her face is behind the veil, so small jump cuts are masked by a zoom change on the cut.
 # v: list of (src_in, src_out, speed, zoom); a: 'same' (follow v at 1x), None (silence) or list of (src_in, src_out)
 BLOCKS = [
-    # HOOK "Sangat-sangat berguna tau." (small punch-in on "berguna")
-    dict(name="hook", a="same", v=[(9.42, 10.66, 1, 1.0), (10.66, 11.70, 1, 1.07)]),
-    # "Sebab apa dia, bila rumah kita | banyak lipas, banyak cicak kan." (punch-in on "banyak lipas")
-    dict(name="why", a="same", v=[(11.96, 13.84, 1, 1.0), (13.84, 15.86, 1, 1.07)]),
-    # "Kita perangkap kat depan ni lah." over her holding up the trap + box (picture from the cut promo line, muted)
-    dict(name="reveal", a=[(15.92, 17.55)], v=[(3.40, 5.03, 1, 1.0)]),
-    # show beat: same shot continues, music only, title panel in the bottom band (no captions here)
-    dict(name="show", a=None, v=[(5.03, 6.70, 1, 1.04)]),
-    # "Ada gam kat tengah dia."
-    dict(name="gam", a="same", v=[(18.52, 19.95, 1, 1.0)]),
-    # "Ada sekali dengan umpan dia bagi." + natural hold showing the bait
-    dict(name="umpan", a="same", v=[(20.15, 22.60, 1, 1.0)]),
-    # "Guna, guna, guna ni."
-    dict(name="guna", a="same", v=[(22.72, 24.15, 1, 1.05)]),
-    # end card: she shows the trap and the box, slowed a little, music only
-    dict(name="cta", a=None, v=[(24.15, 25.85, 0.6, 1.0)]),
+    # HOOK "Yang mana runsing-runsing tu, cicak banyak, | tahi cicak pula banyak, ya Allah," (punch-in on "tahi")
+    dict(name="hook", a="same", v=[(1.30, 3.72, 1, 1.0), (3.72, 5.66, 1, 1.05)]),
+    # "tahi lipas banyak, | bau pula kan?" (punch-in on "bau")
+    dict(name="lipas", a="same", v=[(6.91, 8.60, 1, 1.0), (8.60, 10.29, 1, 1.06)]),
+    # "Nah ni, | beli ni perangkap lipas ni, dapat banyak ni, 10 pieces satu kotak ni."
+    dict(name="beli", a="same", v=[(10.29, 10.60, 1, 1.0), (11.19, 15.22, 1, 1.05)]),
+    # "Dapat sekali dengan | perangkap gam ni dan juga dapat dia punya umpan."
+    dict(name="gam", a="same", v=[(15.65, 16.73, 1, 1.0), (17.17, 19.79, 1, 1.05)]),
+    # "Senanglah nak hapuskan, | banteras keturunan-keturunan cicak dengan lipas,"
+    dict(name="senang", a="same", v=[(20.81, 23.44, 1, 1.0), (23.44, 25.66, 1, 1.05)]),
+    # end card: she holds up the trap and the box, slowed a little, music only
+    dict(name="cta", a=None, v=[(25.66, 27.20, 0.6, 1.0)]),
 ]
 
 
-# hand-checked words (source times); standard spelling for dialect words ("kelipas" = lipas, "cicok" = cicak)
+# hand-checked words (source times); standard spelling for dialect words ("hok" = yang, "cicok" = cicak,
+# "lipah" = lipas)
 WORDS = [
-    ("Sangat-sangat", 9.52, 10.62), ("berguna", 10.70, 11.38), ("tau!", 11.40, 11.66),
-    ("Sebab", 12.00, 12.24), ("apa", 12.26, 12.40), ("dia,", 12.42, 12.80),
-    ("bila", 12.86, 13.36), ("rumah", 13.40, 13.66), ("kita", 13.68, 13.86), ("banyak", 13.88, 14.26),
-    ("lipas,", 14.28, 14.90), ("banyak", 14.94, 15.10), ("cicak", 15.12, 15.50), ("kan.", 15.52, 15.80),
-    ("Kita", 15.98, 16.26), ("perangkap", 16.28, 16.92), ("kat", 16.94, 17.08), ("depan", 17.10, 17.30),
-    ("ni", 17.32, 17.40), ("lah.", 17.42, 17.54),
-    ("Ada", 18.56, 18.80), ("gam", 18.82, 19.00), ("kat", 19.02, 19.20), ("tengah", 19.22, 19.42),
-    ("dia.", 19.44, 19.78),
-    ("Ada", 20.22, 20.40), ("sekali", 20.42, 20.64), ("dengan", 20.66, 20.80), ("umpan", 20.82, 21.26),
-    ("dia", 21.28, 21.42), ("bagi.", 21.44, 21.70),
-    ("Guna,", 22.86, 23.22), ("guna,", 23.22, 23.44), ("guna", 23.46, 23.74), ("ni.", 23.76, 24.02),
+    ("Yang", 1.34, 1.58), ("mana", 1.60, 1.94), ("runsing-runsing", 2.04, 2.68), ("tu,", 2.72, 2.86),
+    ("cicak", 2.92, 3.34), ("banyak,", 3.38, 3.70), ("tahi", 3.74, 3.88), ("cicak", 3.90, 4.28), ("pula", 4.30, 4.46),
+    ("banyak,", 4.48, 4.82), ("ya", 4.94, 5.16), ("Allah,", 5.18, 5.62),
+    ("tahi", 6.94, 7.18), ("lipas", 7.26, 7.52), ("banyak,", 7.54, 8.58), ("bau", 8.62, 8.98), ("pula", 9.02, 9.60),
+    ("kan?", 9.64, 10.28),
+    ("Nah", 10.30, 10.44), ("ni,", 10.46, 10.58), ("beli", 11.23, 11.58), ("ni", 11.60, 11.78),
+    ("perangkap", 11.86, 12.20), ("lipas", 12.22, 12.54), ("ni,", 12.56, 12.84), ("dapat", 12.86, 13.18),
+    ("banyak", 13.20, 13.42), ("ni,", 13.44, 13.62), ("10", 13.78, 14.02), ("pieces", 14.04, 14.38),
+    ("satu", 14.40, 14.78), ("kotak", 14.80, 15.06), ("ni.", 15.08, 15.18),
+    ("Dapat", 15.68, 16.04), ("sekali", 16.06, 16.40), ("dengan", 16.42, 16.70),
+    ("perangkap", 17.20, 17.88), ("gam", 17.90, 18.12), ("ni", 18.14, 18.32), ("dan", 18.34, 18.60),
+    ("juga", 18.62, 18.82), ("dapat", 18.84, 19.14), ("dia", 19.18, 19.32), ("punya", 19.34, 19.48),
+    ("umpan.", 19.50, 19.76),
+    ("Senanglah", 20.86, 21.40), ("nak", 21.42, 21.68), ("hapuskan,", 21.70, 22.30), ("banteras", 22.74, 23.40),
+    ("keturunan-keturunan", 23.44, 24.56), ("cicak", 24.60, 24.86), ("dengan", 24.88, 25.14), ("lipas.", 25.16, 25.63),
 ]
-BREAK_BEFORE = {12.86, 14.94, 20.82}   # forced caption chunk starts (source times)
-KEYWORDS = {"BERGUNA", "LIPAS", "CICAK", "PERANGKAP", "GAM", "UMPAN", "GUNA"}
+BREAK_BEFORE = {2.92, 3.74, 4.94, 6.94, 8.62, 11.86, 12.86, 13.78, 17.20, 18.84, 22.74, 24.60}   # forced chunk starts
+KEYWORDS = {"RUNSING-RUNSING", "CICAK", "TAHI", "LIPAS", "BAU", "PERANGKAP", "10", "KOTAK", "GAM", "UMPAN",
+            "SENANGLAH"}
 
 # ---------------------------------------------------------------- her head (face avoidance)
 # Head + hood box (hijab crown to below the face veil, incl. glasses) read once from a gridded proxy sheet
-# (work dir headgrid.jpg, 1 frame/s), fractions of the frame (x0, y0, x1, y1), padded HP each side below.
+# (work dir headgrid.jpg, 1 frame/s at src i+0.5), fractions of the frame (x0, y0, x1, y1), padded HP each side.
 _RAW = [
-    (0.3, (0.47, 0.11, 0.80, 0.32)), (1.5, (0.40, 0.15, 0.75, 0.36)), (3.4, (0.27, 0.17, 0.69, 0.38)),
-    (4.2, (0.30, 0.19, 0.70, 0.39)), (5.0, (0.27, 0.21, 0.70, 0.41)), (5.8, (0.20, 0.22, 0.60, 0.42)),
-    (6.6, (0.24, 0.22, 0.65, 0.42)), (9.5, (0.30, 0.15, 0.76, 0.38)), (10.5, (0.32, 0.17, 0.76, 0.41)),
-    (11.5, (0.17, 0.21, 0.66, 0.42)), (12.5, (0.24, 0.25, 0.66, 0.45)), (13.5, (0.27, 0.31, 0.69, 0.52)),
-    (14.5, (0.24, 0.32, 0.69, 0.53)), (15.5, (0.29, 0.29, 0.71, 0.51)), (16.5, (0.24, 0.22, 0.66, 0.44)),
-    (18.5, (0.34, 0.14, 0.81, 0.38)), (19.5, (0.24, 0.15, 0.71, 0.39)), (20.5, (0.32, 0.21, 0.76, 0.42)),
-    (21.5, (0.34, 0.21, 0.81, 0.42)), (22.5, (0.24, 0.15, 0.71, 0.38)), (23.5, (0.17, 0.18, 0.64, 0.39)),
-    (24.5, (0.27, 0.15, 0.74, 0.38)), (25.2, (0.29, 0.13, 0.76, 0.35)), (25.8, (0.34, 0.13, 0.81, 0.34)),
+    (0.5, (0.42, 0.07, 0.82, 0.31)), (1.5, (0.30, 0.04, 0.68, 0.30)), (2.5, (0.42, 0.00, 0.84, 0.27)),
+    (3.5, (0.12, 0.00, 0.70, 0.27)), (4.5, (0.30, 0.00, 0.88, 0.28)), (5.5, (0.27, 0.00, 0.85, 0.28)),
+    (6.5, (0.22, 0.00, 0.73, 0.29)), (7.5, (0.18, 0.00, 0.69, 0.31)), (8.5, (0.12, 0.00, 0.66, 0.32)),
+    (9.5, (0.19, 0.00, 0.70, 0.31)), (10.5, (0.34, 0.11, 0.81, 0.36)), (11.5, (0.42, 0.13, 0.88, 0.38)),
+    (12.5, (0.38, 0.11, 0.83, 0.37)), (13.5, (0.26, 0.10, 0.73, 0.36)), (14.5, (0.35, 0.10, 0.83, 0.37)),
+    (15.5, (0.46, 0.14, 0.94, 0.41)), (16.5, (0.37, 0.16, 0.80, 0.42)), (17.5, (0.32, 0.17, 0.77, 0.43)),
+    (18.5, (0.34, 0.17, 0.79, 0.43)), (19.5, (0.36, 0.17, 0.83, 0.43)), (20.5, (0.42, 0.15, 0.87, 0.40)),
+    (21.5, (0.29, 0.18, 0.76, 0.44)), (22.5, (0.08, 0.18, 0.55, 0.44)), (23.5, (0.17, 0.18, 0.61, 0.43)),
+    (24.5, (0.23, 0.19, 0.68, 0.45)), (25.5, (0.25, 0.21, 0.70, 0.49)), (26.5, (0.31, 0.19, 0.76, 0.45)),
 ]
 HP = 0.03
 HEADS = [(t, (b[0] - HP, b[1] - HP, b[2] + HP, b[3] + HP)) for t, b in _RAW]
 HEAD_PAD = 0.75         # samples are ~1s apart: look a little further either side
-# preferred centres (px): bursts in the top-left band, bubbles just above the captions, captions low
-TOP_Y, LOW_Y, CAP_Y = 300, 1372, 1446
+# preferred centres (px): sprites top-left, dialog labels just above the captions, captions low
+TOP_Y, LOW_Y, CAP_Y = 260, 1376, 1450
 # centre keep-out (user rule: "kurangkan text dan animation bahagian tengah video")
 KEEP_OUT = (160, 480, 920, 1340)
-MUSIC_VOL, MUSIC_DUCK = 0.34, 0.07   # music.wav gain alone / under her voice
+# pixel HUD in the left edge strip (x 60-158), below every head box of this clip (lowest padded head y ~1000)
+HUD_BOX = (60, 1150, 158, 1332)
+MUSIC_VOL, MUSIC_DUCK = 0.30, 0.065   # music.wav gain alone / under her voice
 
 
 # ---------------------------------------------------------------- timeline
@@ -203,7 +214,7 @@ def caption_chunks(words):
     if cur:
         chunks.append(cur)
     out = []
-    chunks = [ch for ch in chunks if bend("hook") - 0.1 <= ch[0]["s"] < BT["cta"]["t0"] - 0.1]   # hook = shout bubble
+    chunks = [ch for ch in chunks if ch[0]["s"] < BT["cta"]["t0"] - 0.1]   # hook captioned too
     for i, ch in enumerate(chunks):
         end = ch[-1]["e"] + 0.22
         if i + 1 < len(chunks):
@@ -217,55 +228,78 @@ def caption_chunks(words):
 
 # ---------------------------------------------------------------- graphics (data for comp/index.html)
 def graphics():
-    """Few, compact labels (user rule), comic pop-art language, all her words or the generic product name:
-      - hook: jagged yellow shout bubble (top-left band) "SANGAT-SANGAT / BERGUNA / TAU!", each line popping in as
-        she says it
-      - "banyak lipas, banyak cicak": two red POW-style starbursts "LIPAS!" / "CICAK!" on the words (top-left band)
-      - show beat (no speech): cyan halftone title panel "PERANGKAP CICAK & LIPAS" (bottom band, no captions then)
-      - "ada gam kat tengah": white speech bubble "ADA GAM KAT TENGAH!" (above the captions)
-      - "umpan dia bagi": white speech bubble "UMPAN ADA SEKALI ✓" (above the captions)
-      - end card: title panel + yellow "TEKAN BEG KUNING 🛒" button
-    Nothing is drawn in the centre KEEP_OUT box; cuts get a small halftone flash in the top-left corner only."""
-    labels, marks, sfx = [], [], []
+    """Few, compact labels (user rule), 8-bit arcade language, all her words or the generic product name:
+      - hook: typed "RUNSING?" title dialog box (tab "MISI 1"), just above the captions
+      - "cicak banyak, tahi cicak": pixel cicak sprite on the top/left edge, droppings pellets on "tahi"
+      - "tahi lipas banyak, bau": pixel lipas sprite on the top/left edge, stink lines + "BAU!" on "bau"
+      - "Nah ni, beli ni perangkap lipas": dialog "ITEM BARU" + "Perangkap cicak & lipas"
+      - "10 pieces satu kotak": dialog "x10" (counts 1 -> 10) "keping / 1 kotak"
+      - "dapat sekali ... gam ... umpan": BONUS inventory, slots fill GAM / UMPAN as she says them
+      - "Senanglah": "LEVEL UP!" + "senang!" (no elimination claim)
+      - HUD (left strip): MISI / LV / SKOR ticks up each time she names a thing / time bar; flashes on cuts
+      - end card: title dialog + blinking yellow "TEKAN BEG KUNING 🛒" (press-start style)
+    Nothing is drawn in the centre KEEP_OUT box."""
+    labels, marks, sfx, score, levels = [], [], [], [], []
 
-    def lab(style, t0, t1, sound="pop", vol=0.30, **kw):
+    def lab(style, t0, t1, sound="blip", vol=0.26, **kw):
         labels.append(dict(style=style, t0=t0, t1=t1, heads=heads_for(t0, t1), **kw))
         if sound:
-            sfx.append((sound, t0 - 0.03, vol))
+            sfx.append((sound, t0 - 0.02, vol))
 
-    def mark(t, sound="whoosh", vol=0.20):
+    def mark(t, sound="blip", vol=0.16):
         marks.append(dict(t=t))
-        sfx.append((sound, t - 0.06, vol))
+        sfx.append((sound, t - 0.03, vol))
 
-    # HOOK "Sangat-sangat berguna tau!"  lines pop in on the words
-    beats = [0.06, tl(10.70) - 0.03, tl(11.40) - 0.03]
-    lab("shout", 0.06, bend("hook") - 0.04, lines=["Sangat-sangat", "berguna", "tau!"], beats=beats,
-        py=TOP_Y + 40, sound="boing", vol=0.30)
-    sfx += [("pop", t, 0.26) for t in beats[1:]]
-    mark(BT["why"]["t0"])
-    # "... banyak lipas, banyak cicak kan."
-    lab("burst", tl(14.28) - 0.04, bend("why") - 0.04, main="Lipas!", rot=-8, fill="#E8222E", py=TOP_Y - 40,
-        sound="pow", vol=0.32)
-    lab("burst", tl(15.12) - 0.04, bend("why") - 0.04, main="Cicak!", rot=7, fill="#19B5E8", py=TOP_Y + 120,
-        sound="pow", vol=0.32)
-    mark(BT["reveal"]["t0"])
-    # show beat (music only): title panel where the captions usually sit
-    lab("panel", BT["show"]["t0"] + 0.22, bend("show") - 0.06, main="Perangkap cicak &amp; lipas",
-        main2="Perangkap cicak<br>&amp; lipas", py=CAP_Y - 30, sound="whoosh", vol=0.26)
+    def pts(src, add):
+        t = tl(src) - 0.02
+        score.append(dict(t=t, add=add))
+        sfx.append(("coin", t, 0.20 if add < 500 else 0.24))
+
+    levels.append(dict(t=0.0, lv=1, misi="RUNSING"))
+    # HOOK title, typed in at once, glitch on "runsing-runsing"
+    lab("title", 0.06, bend("hook") - 0.04, main="RUNSING?", tab="MISI 1", glitch=tl(2.04) - 0.02, py=LOW_Y,
+        sound="hit", vol=0.24)
+    sfx += [("blip", 0.06 + i * 0.055, 0.10) for i in range(8)]
+    # "cicak banyak, tahi cicak pula banyak"
+    lab("sprite", tl(2.92) - 0.04, bend("hook") - 0.06, kind="cicak", tag="CICAK", beat=tl(3.74) - 0.02,
+        py=TOP_Y, sound="hit", vol=0.20)
+    pts(2.92, 100); pts(3.74, 100)
+    mark(BT["lipas"]["t0"])
+    # "tahi lipas banyak, bau pula kan?"
+    lab("sprite", BT["lipas"]["t0"] + 0.04, tl(10.00) - 0.02, kind="lipas", tag="LIPAS", beat=tl(8.62) - 0.02,
+        py=TOP_Y, sound="hit", vol=0.20)
+    pts(7.26, 100); pts(8.62, 100)
+    mark(BT["beli"]["t0"])
+    levels.append(dict(t=BT["beli"]["t0"], lv=2, misi="JAWAPAN"))
+    # "Nah ni, beli ni perangkap lipas ni, dapat banyak ni,"
+    lab("item", BT["beli"]["t0"] + 0.04, tl(13.62) - 0.02, head="ITEM BARU", main="Perangkap cicak &amp; lipas",
+        py=LOW_Y, sound="power", vol=0.26)
+    pts(11.86, 1000)
+    # "10 pieces satu kotak ni."
+    lab("count", tl(13.78) - 0.04, bend("beli") - 0.04, n=10, sub=["keping", "1 kotak"], py=LOW_Y, sound="blip",
+        vol=0.24)
+    sfx += [("blip", tl(13.78) + i * 0.045, 0.09) for i in range(1, 10)]
+    pts(13.78, 1000)
     mark(BT["gam"]["t0"])
-    # "Ada gam kat tengah dia."
-    lab("bubble", tl(18.82) - 0.05, bend("gam") - 0.04, main="Ada gam kat tengah!", py=LOW_Y,
-        sound="pop", vol=0.30)
-    mark(BT["umpan"]["t0"])
-    # "Ada sekali dengan umpan dia bagi."
-    lab("bubble", tl(20.82) - 0.05, bend("umpan") - 0.06, main="Umpan ada sekali ✓", py=LOW_Y,
-        sound="pop", vol=0.30)
-    mark(BT["guna"]["t0"])
+    levels.append(dict(t=BT["gam"]["t0"], lv=3, misi="BONUS"))
+    # "Dapat sekali dengan perangkap gam ni dan juga dapat dia punya umpan."
+    lab("bonus", BT["gam"]["t0"] + 0.04, bend("gam") - 0.04, head="BONUS", slots=["GAM", "UMPAN"],
+        beats=[tl(17.90) - 0.03, tl(19.50) - 0.03], py=LOW_Y, sound="blip", vol=0.22)
+    sfx += [("power", tl(17.90) - 0.03, 0.22), ("power", tl(19.50) - 0.03, 0.22)]
+    pts(17.90, 500); pts(19.50, 500)
+    mark(BT["senang"]["t0"])
+    levels.append(dict(t=BT["senang"]["t0"], lv=4, misi="SENANG"))
+    # "Senanglah nak hapuskan," (label = level up + her word "senang", nothing about elimination)
+    lab("levelup", tl(20.86) - 0.04, tl(22.70), main="LEVEL UP!", sub="senang!", py=LOW_Y, sound="levelup",
+        vol=0.26)
+    pts(20.86, 1000)
+    mark(BT["cta"]["t0"])
     e0 = BT["cta"]["t0"]
-    end = dict(t0=e0, t1=TOTAL, main="Perangkap cicak &amp; lipas", main2="Perangkap cicak<br>&amp; lipas",
-               cta="Tekan beg kuning 🛒", heads=heads_for(e0, TOTAL), pulse=e0 + 0.9, pulse2=e0 + 1.7)
-    sfx += [("whoosh", e0 - 0.04, 0.24), ("pow", e0 + 0.02, 0.22), ("ding", e0 + 0.9, 0.18)]
-    return labels, marks, end, sfx
+    levels.append(dict(t=e0, lv=4, misi="BEG KUNING"))
+    end = dict(t0=e0, t1=TOTAL, main="Perangkap cicak &amp; lipas", main2="Perangkap<br>cicak &amp; lipas",
+               cta="Tekan beg kuning 🛒", heads=heads_for(e0, TOTAL), blink=e0 + 0.6)
+    sfx += [("select", e0 - 0.02, 0.24), ("coin", e0 + 0.6, 0.16), ("coin", e0 + 1.2, 0.14)]
+    return labels, marks, end, sfx, score, levels
 
 
 # ---------------------------------------------------------------- render
@@ -367,10 +401,11 @@ def render_hyperframes():
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     words = timeline_words()
-    labels, marks, end, sfx = graphics()
+    labels, marks, end, sfx, score, levels = graphics()
     data = dict(total=TOTAL, fps=FPS, w=CW, h=CH,
                 safe=dict(l=SAFE_L, r=CW - SAFE_R, t=SAFE_T, b=CH - SAFE_B), cap_y=CAP_Y, keep_out=KEEP_OUT,
-                captions=caption_chunks(words), labels=labels, marks=marks, end=end,
+                captions=caption_chunks(words), labels=labels, marks=marks, end=end, score=score, levels=levels,
+                hud=HUD_BOX,
                 blocks=[dict(name=b["name"], t0=b["t0"], dur=b["dur"]) for b in BLOCKS])
     with open(os.path.join(OUT, "edl.json"), "w") as f:
         json.dump(dict(data, sfx=sfx, heads_tl=[(round(i * 0.25, 2), heads_for(i * 0.25, i * 0.25 + 0.01))

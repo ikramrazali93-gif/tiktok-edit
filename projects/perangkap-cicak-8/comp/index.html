@@ -3,107 +3,115 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1920" />
-<title>perangkap-cicak-5</title>
-<!-- Perangkap cicak & lipas, video 5 (IMG_4870), "Comic pop-art" look: yellow comic narration-box captions with a
-     cyan highlight chip, a jagged yellow shout bubble for the hook ("SANGAT-SANGAT BERGUNA TAU!", words pop in as
-     she says them), red / cyan POW-style starbursts "LIPAS!" / "CICAK!", white speech bubbles ("Ada gam kat
-     tengah!", "Umpan ada sekali ✓"), a cyan halftone title panel, halftone corner flash on cuts (top-left only),
-     comic progress bar in the left strip, end card title panel + yellow "TEKAN BEG KUNING 🛒" button.
-     Bangers + Comic Neue (OFL, licences next to the fonts). Nothing is drawn in the centre keep-out box and every
-     graphic keeps 44px clear of her head boxes (placement below). -->
+<title>perangkap-cicak-8</title>
+<!-- Perangkap cicak & lipas, video 8 (IMG_4874), "8-bit arcade" look: black RPG dialog-box captions with a stepped
+     neon-green pixel border and a magenta cursor block on the spoken word, a typed "RUNSING?" title box (tab MISI 1)
+     for the hook, pixel cicak / lipas sprites on the top or left edge only (droppings pellets on "tahi", stink lines
+     on "bau"), dialog labels ITEM BARU / x10 / BONUS slots GAM + UMPAN / LEVEL UP!, a pixel HUD in the left edge
+     strip (LV / SKOR that ticks up each time she names a thing / time bar, flashes on cuts, "+100" pops), end card
+     title dialog + yellow "TEKAN BEG KUNING 🛒" button with a blinking press-start cursor.
+     Press Start 2P (short tags, HUD) + VT323 (captions, dialog text), OFL, licences next to the fonts. Black + neon green +
+     magenta + yellow. Nothing is drawn in the centre keep-out box and every graphic keeps 44px clear of her head
+     boxes (placement below). Pixel motion uses stepped eases; no wipes. -->
 <script src="gsap.min.js"></script>
 <script src="data.js"></script>
 <style>
-  @font-face { font-family: "Bangers"; src: url("bangers-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
-  @font-face { font-family: "ComicN"; src: url("comic-neue-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
-  @font-face { font-family: "ComicN"; src: url("comic-neue-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "PS2P"; src: url("press-start-2p-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "VT"; src: url("vt323-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
   @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
-  :root { --yel: #FFE11A; --red: #E8222E; --cyan: #19B5E8; --ink: #111111; --white: #FFFFFF; }
+  :root { --blk: #07070C; --grn: #39FF14; --mag: #FF2BD6; --yel: #FFE600; --wht: #FFFFFF; --dim: #123A0C; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
   #root { width: 100%; height: 100%; position: relative; overflow: hidden;
-          font-family: "ComicN", "Noto Color Emoji", sans-serif; color: var(--ink); }
+          font-family: "VT", "Noto Color Emoji", monospace; color: var(--wht); }
   #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   #fx { position: absolute; inset: 0; pointer-events: none; }
-  .bg { position: absolute; left: 0; top: 0; overflow: visible; }
-  .bang { font-family: "Bangers", "Noto Color Emoji", sans-serif; font-weight: 400; text-transform: uppercase;
-          letter-spacing: 1.5px; line-height: 1; white-space: nowrap; }
-  .outl { color: var(--white);
-          text-shadow: -3px -3px 0 var(--ink), 3px -3px 0 var(--ink), -3px 3px 0 var(--ink), 3px 3px 0 var(--ink),
-                       0 -3px 0 var(--ink), 0 3px 0 var(--ink), -3px 0 0 var(--ink), 3px 0 0 var(--ink),
-                       5px 6px 0 var(--ink); }
+  .ps { font-family: "PS2P", "Noto Color Emoji", monospace; font-weight: 400; line-height: 1; white-space: nowrap;
+        text-transform: uppercase; }
+  svg.px { shape-rendering: crispEdges; display: block; }
 
-  /* hook shout bubble: jagged yellow squircle (SVG), red/black words popping in */
-  .sh { position: absolute; left: 0; top: 0; opacity: 0; }
-  .sh .tx { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -52%); display: flex; gap: 16px;
-            align-items: baseline; color: var(--ink); }
-  .sh .tx span { display: inline-block; }
-  .sh .tx span.r { color: var(--red); text-shadow: 3px 3px 0 var(--ink); }
+  /* stepped pixel border: 6px ring drawn with offset shadows (corners stay notched), hard drop shadow */
+  .pw { position: absolute; left: 0; top: 0; opacity: 0; padding: 6px; }
+  .pb { position: relative; background-color: rgba(7, 7, 12, 0.92);
+        background-image: repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 5px);
+        box-shadow: 0 -6px 0 0 var(--grn), 0 6px 0 0 var(--grn), -6px 0 0 0 var(--grn), 6px 0 0 0 var(--grn),
+                    6px 8px 0 0 rgba(0, 0, 0, 0.55); }
+  .pb.mag { box-shadow: 0 -6px 0 0 var(--mag), 0 6px 0 0 var(--mag), -6px 0 0 0 var(--mag), 6px 0 0 0 var(--mag),
+                        6px 8px 0 0 rgba(0, 0, 0, 0.55); }
+  .tab { display: inline-block; background: var(--grn); color: var(--blk); font-size: 15px; padding: 7px 8px 5px; }
+  .tab.y { background: var(--yel); }
+  .tab.m { background: var(--mag); color: var(--wht); }
 
-  /* POW-style starburst sticker */
-  .bu { position: absolute; left: 0; top: 0; opacity: 0; }
-  .bu .tx { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -54%); }
-
-  /* speech bubble: white pill, thick black outline, side tail, cyan halftone corner */
-  .sb { position: absolute; left: 0; top: 0; opacity: 0; padding-left: 22px; }
-  .sb .bd { position: relative; background: var(--white); border: 4px solid var(--ink); border-radius: 30px;
-            padding: 5px 24px 4px; box-shadow: 6px 6px 0 var(--ink); overflow: hidden; }
-  .sb .bd::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 38%;
-                   background-image: radial-gradient(rgba(25, 181, 232, 0.55) 2.6px, transparent 3px);
-                   background-size: 11px 11px; -webkit-mask-image: linear-gradient(90deg, transparent, #000);
-                   mask-image: linear-gradient(90deg, transparent, #000); }
-  .sb .mn { position: relative; z-index: 1; font-size: 38px; color: var(--ink); }
-  .sb .mn b { color: var(--red); font-weight: 400; }
-  .sb .tail { position: absolute; left: 2px; bottom: 6px; width: 34px; height: 28px; }
-
-  /* title panel: cyan halftone box, white outlined Bangers, yellow "!" starburst on the left */
-  .pn { position: absolute; left: 0; top: 0; opacity: 0; padding-left: 36px; }
-  .pn .bd { position: relative; background-color: var(--cyan); border: 5px solid var(--ink); border-radius: 6px;
-            padding: 10px 26px 8px 46px; box-shadow: 7px 7px 0 var(--ink);
-            background-image: radial-gradient(rgba(255, 255, 255, 0.38) 2.6px, transparent 3px);
-            background-size: 12px 12px; transform: skewX(-6deg); }
-  .pn .mn { font-size: 54px; transform: skewX(6deg); }
-  .pn .st { position: absolute; left: 0; top: 50%; width: 84px; height: 84px; margin-top: -44px; z-index: 2; }
-  .pn .st .tx { position: absolute; left: 0; right: 0; top: 50%; margin-top: -21px; text-align: center; font-size: 42px; }
-
-  /* captions: yellow comic narration box, cyan chip behind the spoken word */
-  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 12px; align-items: baseline;
-         padding: 8px 18px 8px; font-weight: 700; font-size: 42px; line-height: 1.1; white-space: nowrap;
-         background: var(--yel); border: 4px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); text-transform: uppercase; }
+  /* captions: dialog box, magenta cursor block behind the spoken word, keywords yellow */
+  .cap .pb { display: flex; gap: 14px; align-items: baseline; padding: 6px 18px 2px; font-weight: 400; font-size: 54px;
+             line-height: 0.85; white-space: nowrap; text-transform: uppercase; color: var(--wht); }
   .cap .word { position: relative; display: inline-block; z-index: 1; }
-  .cap .hl { position: absolute; left: 0; top: 0; background: var(--cyan); border: 3px solid var(--ink); width: 10px;
-             z-index: 0; transform: skewX(-8deg); }
+  .cap .hl { position: absolute; left: 0; top: 0; background: var(--mag); width: 10px; z-index: 0;
+             box-shadow: 3px 3px 0 0 var(--blk); }
 
-  /* halftone corner flash on cuts (top-left only) */
-  .mk { position: absolute; width: 84px; height: 84px; opacity: 0; clip-path: polygon(0 0, 100% 0, 0 100%);
-        background-color: var(--yel);
-        background-image: radial-gradient(var(--red) 3px, transparent 3.5px); background-size: 12px 12px; }
-  .mk::after { content: ""; position: absolute; inset: 0; border-top: 5px solid var(--ink); border-left: 5px solid var(--ink); }
+  /* hook title */
+  .ti .pb { display: flex; align-items: center; gap: 16px; padding: 6px 18px 6px 8px; }
+  .ti .mn { font-size: 34px; color: var(--yel); text-shadow: 4px 4px 0 var(--mag); letter-spacing: 1px; }
+  .ti .mn span { display: inline-block; }
 
-  /* comic progress bar in the left strip */
-  #rule { position: absolute; width: 22px; }
-  #rule .ax { position: absolute; left: 4px; top: 0; bottom: 0; width: 14px; background: var(--white);
-              border: 3px solid var(--ink); border-radius: 8px; box-shadow: 3px 3px 0 var(--ink); overflow: hidden; }
-  #rule .fill { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: var(--red); transform-origin: 50% 0;
-                background-image: radial-gradient(rgba(255, 225, 26, 0.75) 2px, transparent 2.5px); background-size: 7px 7px; }
-  #rule .pin { position: absolute; left: -1px; width: 24px; height: 24px; border-radius: 50%; background: var(--yel);
-               border: 4px solid var(--ink); }
+  /* item / count / bonus / level-up dialogs */
+  .dl .pb { display: flex; align-items: center; gap: 14px; padding: 5px 16px 5px 8px; }
+  .dl .mn { font-weight: 400; font-size: 44px; text-transform: uppercase; color: var(--wht); line-height: 0.85; white-space: nowrap; }
+  .dl .mn b { color: var(--yel); font-weight: 700; }
+  .dl .big { font-size: 34px; color: var(--yel); text-shadow: 4px 4px 0 var(--mag); }
+  .dl .nums { position: relative; display: inline-block; }
+  .dl .nums span { position: absolute; left: 0; top: 0; opacity: 0; }
+  .dl .sub { font-weight: 400; font-size: 42px; line-height: 0.85; color: var(--grn); text-transform: uppercase; white-space: nowrap; }
+  .slot { position: relative; padding: 3px 12px 1px; background: #15151F; font-weight: 400; font-size: 40px; line-height: 0.85; color: var(--yel);
+          text-transform: uppercase; white-space: nowrap;
+          box-shadow: 0 -4px 0 0 var(--mag), 0 4px 0 0 var(--mag), -4px 0 0 0 var(--mag), 4px 0 0 0 var(--mag); }
+  .slot .q { position: absolute; left: 0; right: 0; top: 50%; margin-top: -11px; text-align: center; font-size: 22px; color: var(--mag); }
+  .slot .f { opacity: 0; }
+  .star { display: block; }
 
-  /* end card CTA: yellow comic button */
-  .cta { position: absolute; left: 0; top: 0; opacity: 0; }
-  .cta .btn { background: var(--yel); color: var(--ink); padding: 10px 30px 8px; font-size: 48px; border: 5px solid var(--ink);
-              border-radius: 14px; box-shadow: 7px 7px 0 var(--ink); }
+  /* sprites (edge only) */
+  .sp { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; align-items: center; }
+  .sp .body { position: relative; }
+  .sp .nm { margin-top: 6px; font-size: 14px; background: var(--blk); color: var(--grn); padding: 5px 6px 3px; }
+  .sp .nm.alt { position: absolute; left: 50%; transform: translateX(-50%); bottom: 0; color: var(--yel); opacity: 0; }
+  .sp .drops { display: flex; gap: 6px; margin-top: 6px; height: 15px; }
+  .sp .drops svg { opacity: 0; }
+  .sp .stink { position: absolute; left: 0; right: 0; top: -6px; height: 40px; display: flex; justify-content: center; gap: 10px; opacity: 0; }
+
+  /* HUD (left edge strip) */
+  #hud { opacity: 0; }
+  #hud .pb { padding: 9px 6px 9px; display: flex; flex-direction: column; align-items: center; gap: 9px; }
+  #hud .k { font-size: 12px; color: var(--grn); }
+  #hud .lvr { display: flex; align-items: flex-end; gap: 8px; }
+  #hud .lv { position: relative; width: 28px; height: 28px; }
+  #hud .lv span { position: absolute; left: 0; top: 0; font-size: 28px; color: var(--yel); opacity: 0; }
+  #hud .sc { display: flex; }
+  #hud .dg { position: relative; width: 18px; height: 18px; overflow: hidden; }
+  #hud .dg .strip { position: absolute; left: 0; top: 0; font-size: 18px; line-height: 18px; color: var(--wht); white-space: pre; }
+  #hud .bar { position: relative; width: 70px; height: 10px; background: var(--dim); }
+  #hud .bar .fill { position: absolute; inset: 0; background: var(--grn); transform-origin: 0 50%; }
+  #hud .flash { position: absolute; inset: 6px; opacity: 0;
+                box-shadow: 0 -6px 0 0 var(--mag), 0 6px 0 0 var(--mag), -6px 0 0 0 var(--mag), 6px 0 0 0 var(--mag); }
+  .plus { position: absolute; left: 0; top: 0; opacity: 0; font-size: 14px; color: var(--yel); text-shadow: 2px 2px 0 var(--blk); }
+
+  /* end card CTA: yellow pixel button + blinking cursor */
+  .cta { position: absolute; left: 0; top: 0; opacity: 0; padding: 6px; }
+  .cta .btn { display: flex; align-items: center; gap: 14px; background: var(--yel); color: var(--blk); padding: 14px 20px 12px;
+              font-size: 25px;
+              box-shadow: 0 -6px 0 0 var(--blk), 0 6px 0 0 var(--blk), -6px 0 0 0 var(--blk), 6px 0 0 0 var(--blk),
+                          8px 14px 0 0 var(--mag); }
+  .cta .cur { color: var(--mag); }
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="17.623" data-width="1080" data-height="1920">
-  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="17.623" muted playsinline></video>
+<div id="root" data-composition-id="main" data-start="0" data-duration="23.197" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="23.197" muted playsinline></video>
   <div id="fx"></div>
 </div>
 <script>
 (function () {
   const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 30;
-  const KO = E.keep_out;
+  const KO = E.keep_out, HB = E.hud;
   const fx = document.getElementById("fx");
   const tl = gsap.timeline({ paused: true });
   const el = (tag, cls, parent, html) => {
@@ -114,34 +122,33 @@
     return n;
   };
 
-  // ------------------------------------------------------------ comic starburst / shout shapes (SVG)
-  function starPts(W, H, o) {
-    const n = o.n || 14, inner = o.inner || 0.72, jit = o.jit || 0.08, p = o.p || 2;
-    let s = o.seed || 7; const rnd = () => { s = (s * 9301 + 49297) % 233280; return s / 233280; };
-    const pts = [];
-    for (let i = 0; i < n * 2; i++) {
-      const a = -Math.PI / 2 + (i + 0.3 * (rnd() - 0.5)) * Math.PI / n;
-      const r = i % 2 === 0 ? 1 - jit * rnd() : inner + jit * (rnd() - 0.5);
-      const c = Math.cos(a), sn = Math.sin(a);
-      const ex = Math.sign(c) * Math.pow(Math.abs(c), 2 / p), ey = Math.sign(sn) * Math.pow(Math.abs(sn), 2 / p);
-      pts.push((W / 2 + ex * r * W / 2).toFixed(1) + "," + (H / 2 + ey * r * H / 2).toFixed(1));
-    }
-    return pts.join(" ");
+  // ------------------------------------------------------------ pixel art (SVG rects from char maps)
+  const PAL = { k: "#07070C", g: "#39FF14", l: "#B6FF9E", e: "#FFE600", m: "#FF2BD6", y: "#FFE600", r: "#E8222E",
+                w: "#FFFFFF", b: "#6B3A1E" };
+  function pix(map, s, flip) {
+    const H = map.length, W = map[0].length;
+    let r = "";
+    map.forEach((row, y) => [...row].forEach((c, x) => {
+      if (c !== "." && PAL[c]) r += `<rect x="${(flip ? W - 1 - x : x) * s}" y="${y * s}" width="${s}" height="${s}" fill="${PAL[c]}"/>`;
+    }));
+    return `<svg class="px" width="${W * s}" height="${H * s}" viewBox="0 0 ${W * s} ${H * s}">${r}</svg>`;
   }
-  function burstSVG(w, h, fill, dots, o) {
-    const sw = 6, sh = 7, W = w - sw - sh, H = h - sw - sh, pts = starPts(W, H, o);
-    return `<svg class="bg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">` +
-      `<polygon transform="translate(${sw / 2 + sh},${sw / 2 + sh})" points="${pts}" fill="#111"/>` +
-      `<g transform="translate(${sw / 2},${sw / 2})"><polygon points="${pts}" fill="${fill}"/>` +
-      `<polygon points="${pts}" fill="url(#${dots})"/>` +
-      `<polygon points="${pts}" fill="none" stroke="#111" stroke-width="${sw}" stroke-linejoin="miter" stroke-miterlimit="3"/></g></svg>`;
-  }
-  el("div", "", fx, '<svg width="0" height="0" style="position:absolute"><defs>' +
-    '<pattern id="htR" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.4" fill="rgba(232,34,46,0.30)"/></pattern>' +
-    '<pattern id="htW" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2.6" fill="rgba(255,255,255,0.35)"/></pattern>' +
-    '</defs></svg>');
+  const CICAK = ["....kkkk....", "...kggggk...", "...keggek...", "...kggggk...", ".kk.kllk.kk.", "kgkkgllgkkgk",
+                 ".kgggllgggk.", "..kkgllgkk..", "...kgllgk...", "..kkgllgkk..", ".kgggllgggk.", "kgkkgllgkkgk",
+                 ".kk.kggk.kk.", "....kggk....", ".....kggk...", "......kgk...", ".......kk..."];
+  const LIPAS = ["..k......k..", "...k....k...", "....kkkk....", "...kmmmmk...", "k..kmyymk..k", ".k.kmmmmk.k.",
+                 "..kkmmmmkk..", ".k.kmyymk.k.", "k..kmmmmk..k", "..kkmmmmkk..", ".k.kmyymk.k.", "k..kmmmmk..k",
+                 "....kmmk....", ".....kk....."];
+  const LIPAS_B = [".k........k.", "..k......k..", "....kkkk....", "...kmmmmk...", ".k.kmyymk.k.", "k..kmmmmk..k",
+                   "..kkmmmmkk..", "k..kmyymk..k", ".k.kmmmmk.k.", "..kkmmmmkk..", "k..kmyymk..k", ".k.kmmmmk.k.",
+                   "....kmmk....", ".....kk....."];
+  const TRAP = ["....kk....", "...krrk...", "..krrrrk..", ".krrrrrrk.", "krrrrrrrrk", ".kryyyyrk.", ".kryyyyrk.", ".kkkkkkkk."];
+  const PELLET = ["kk", "kk", "ww"];
+  const WAVE = [".y", "y.", ".y", "y.", ".y", "y."];
+  const ARROW = ["m....", "mm...", "mmm..", "mmmm.", "mmm..", "mm...", "m...."];
+  const STAR = ["..y..", "..y..", "yyyyy", "..y..", "..y.."];
 
-  // ------------------------------------------------------------ face- and centre-aware placement
+  // ------------------------------------------------------------ face-, centre- and HUD-aware placement
   const MARGIN = 44;
   const placed = [];
   const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
@@ -154,6 +161,8 @@
     for (let y = y0; y <= y1; y += 2) {
       for (let x = x0; x <= x1; x += 4) {
         const r = [x, y, x + w, y + h];
+        if (o.edge && !(x + w <= KO[0] || y + h <= KO[1])) continue;        // sprites: top band or left strip only
+        if (o.maxY && y + h > o.maxY) continue;
         let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
         for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
         if (!o.isCaption) { const a = ovl(r, KO); if (a > 0) c += 1e7 + a * 10; }
@@ -161,177 +170,308 @@
         if (!best || c < best.c) best = { x, y, c };
       }
     }
+    if (!best) return { x: S.l, y: S.t, c: 1e9, clear: false };
     best.clear = best.c < 1e6;
     return best;
   }
   const reserve = (t0, t1, x, y, w, h) => placed.push({ t0, t1, r: [x - 6, y - 6, x + w + 6, y + h + 6] });
-  // comic pop: scale up from a point with a little overshoot and wobble (no wipes)
-  const popIn = (n, t, rot = 0) => {
-    tl.set(n, { opacity: 1 }, t);
-    tl.fromTo(n, { scale: 0.2, rotation: rot - 10, opacity: 0 },
-              { scale: 1, rotation: rot, opacity: 1, duration: 0.32, ease: "back.out(2.6)" }, t);
+  // pixel pop: stepped scale-up (no smooth tween, no wipes)
+  const popIn = (n, t, o = "50% 50%") => {
+    tl.set(n, { opacity: 1, transformOrigin: o }, t);
+    tl.fromTo(n, { scale: 0.3 }, { scale: 1, duration: 0.2, ease: "steps(4)" }, t);
+  };
+  const popOut = (n, t) => {
+    tl.to(n, { scale: 0.4, duration: 0.12, ease: "steps(3)" }, t - 0.12);
+    tl.set(n, { opacity: 0 }, t);
+  };
+  const blink = (n, t0, t1, per) => {           // on/off flicker, ends visible
+    for (let t = t0, on = false; t < t1 - 0.01; t += per, on = !on) tl.set(n, { opacity: on ? 1 : 0 }, t);
+    tl.set(n, { opacity: 1 }, t1);
   };
 
-  // ------------------------------------------------------------ captions (yellow narration box)
+  // ------------------------------------------------------------ HUD (left edge strip): LV / SKOR / time bar
+  let hudFlash = null, plusAt = null;
+  function hud() {
+    const w = HB[2] - HB[0], h0 = HB[3] - HB[1];
+    const root = el("div", "pw", fx);
+    root.id = "hud";
+    root.style.width = w + "px";
+    const pb = el("div", "pb", root);
+    const lvr = el("div", "lvr", pb);
+    el("span", "k ps", lvr, "LV");
+    const lv = el("div", "lv", lvr);
+    el("div", "k ps", pb, "SKOR");
+    const sc = el("div", "sc", pb);
+    const bar = el("div", "bar", pb);
+    const fill = el("div", "fill", bar);
+    hudFlash = el("div", "flash", root);
+    const hh = root.offsetHeight;
+    root.style.left = HB[0] + "px"; root.style.top = (HB[3] - hh) + "px";
+    reserve(0, E.total + 1, HB[0], HB[3] - hh, w + 8, hh + 8);
+    tl.set(root, { opacity: 1 }, 0.04);
+    tl.fromTo(root, { x: -40 }, { x: 0, duration: 0.24, ease: "steps(4)" }, 0.04);
+    // level digit (one span per level change)
+    const lvs = E.levels.map(L => el("span", "ps", lv, String(L.lv)));
+    E.levels.forEach((L, i) => {
+      lvs.forEach((s, j) => tl.set(s, { opacity: j === i ? 1 : 0 }, Math.max(0.05, L.t)));
+      if (i > 0 && L.lv !== E.levels[i - 1].lv) tl.fromTo(lvs[i], { scale: 1.8 }, { scale: 1, duration: 0.24, ease: "steps(3)" }, L.t);
+    });
+    // 4-digit score: odometer columns ticking in steps
+    const DIG = 4, cols = [];
+    for (let d = 0; d < DIG; d++) {
+      const dg = el("div", "dg", sc);
+      cols.push(el("div", "strip ps", dg, "0\n1\n2\n3\n4\n5\n6\n7\n8\n9"));
+    }
+    let total = 0;
+    E.score.forEach(ev => {
+      const prev = total; total += ev.add;
+      const a = String(prev).padStart(DIG, "0"), b = String(total).padStart(DIG, "0");
+      for (let d = 0; d < DIG; d++) {
+        if (a[d] === b[d]) continue;
+        const da = +a[d], db = +b[d];
+        tl.fromTo(cols[d], { y: -18 * da }, { y: -18 * db, duration: 0.28, ease: `steps(${Math.max(1, Math.abs(db - da))})`,
+                                               immediateRender: false }, ev.t);
+      }
+      // "+100" pop floating up over the HUD
+      const p = el("div", "plus ps", fx, "+" + ev.add);
+      p.style.left = (HB[0] + (w - p.offsetWidth) / 2) + "px";
+      p.style.top = (HB[3] - hh - 26) + "px";
+      tl.set(p, { opacity: 1 }, ev.t);
+      tl.fromTo(p, { y: 10 }, { y: -36, duration: 0.6, ease: "steps(6)" }, ev.t);
+      tl.set(p, { opacity: 0 }, ev.t + 0.62);
+      tl.to(hudFlash, { opacity: 1, duration: 0.01 }, ev.t);
+      tl.to(hudFlash, { opacity: 0, duration: 0.01 }, ev.t + 0.12);
+    });
+    tl.fromTo(fill, { scaleX: 0 }, { scaleX: 1, duration: E.total, ease: "steps(35)" }, 0);
+  }
+
+  // ------------------------------------------------------------ captions (dialog box, magenta cursor block)
   function caption(C) {
-    const cap = el("div", "cap");
-    const hl = el("div", "hl", cap);
-    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
-    let fs = 42;
-    while (cap.offsetWidth > MAXW && fs > 30) { fs -= 2; cap.style.fontSize = fs + "px"; }
-    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const cap = el("div", "pw cap");
+    const pb = el("div", "pb", cap);
+    const hl = el("div", "hl", pb);
+    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), pb, w.w));
+    let fs = 54;
+    while (cap.offsetWidth > MAXW && fs > 40) { fs -= 2; pb.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth + 6, ch = cap.offsetHeight + 6;
     const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
-    cap.style.left = p.x + "px";
+    cap.style.left = p.x + "px"; cap.style.top = p.y + "px";
     reserve(C.t0 - 0.05, C.t1 + 0.05, p.x, p.y, cw, ch);
     C.placed = { x: p.x, y: p.y, w: cw, h: ch, clear: p.clear };
-    tl.fromTo(cap, { opacity: 0, y: p.y + 10, rotation: -1 }, { opacity: 1, y: p.y, rotation: 0, duration: 0.18, ease: "back.out(2)" }, C.t0);
-    hl.style.top = (spans[0].offsetTop - 1) + "px";
+    tl.set(cap, { opacity: 1, transformOrigin: "50% 100%" }, C.t0);
+    tl.fromTo(cap, { scaleY: 0.4 }, { scaleY: 1, duration: 0.1, ease: "steps(2)" }, C.t0);
+    const keyCol = "#FFE600";
+    spans.forEach((s, i) => { if (C.words[i].key) s.style.color = keyCol; });
+    hl.style.top = (spans[0].offsetTop - 2) + "px";
     hl.style.height = (spans[0].offsetHeight + 2) + "px";
-    tl.set(hl, { x: spans[0].offsetLeft - 6, width: spans[0].offsetWidth + 12, opacity: 1 }, C.t0);
+    tl.set(hl, { x: spans[0].offsetLeft - 7, width: spans[0].offsetWidth + 14, opacity: 1 }, C.t0);
     C.words.forEach((w, i) => {
       const s = spans[i];
-      tl.to(hl, { x: s.offsetLeft - 6, width: s.offsetWidth + 12, duration: 0.1, ease: "power2.out" }, w.s);
+      tl.to(hl, { x: s.offsetLeft - 7, width: s.offsetWidth + 14, duration: 0.08, ease: "steps(2)" }, w.s);
       tl.set(s, { color: "#FFFFFF" }, w.s);
       const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
-      tl.set(s, { color: w.key ? "#E8222E" : "#111111" }, off);
+      tl.set(s, { color: w.key ? keyCol : "#FFFFFF" }, off);
     });
-    tl.to(cap, { opacity: 0, duration: 0.1 }, C.t1 - 0.1);
+    tl.set(cap, { opacity: 0 }, C.t1);
   }
 
-  // ------------------------------------------------------------ hook shout bubble, words pop in as she says them
-  function shout(L) {
-    const b = el("div", "sh");
-    const tx = el("div", "tx bang", b);
-    const spans = L.lines.map((s, i) => el("span", i === 1 ? "r" : "", tx, s));
-    let fs = 64; tx.style.fontSize = fs + "px";
-    while (tx.offsetWidth / 0.74 + 30 > MAXW && fs > 36) { fs -= 2; tx.style.fontSize = fs + "px"; }
-    const w = Math.round(tx.offsetWidth / 0.74 + 30), h = Math.round(Math.min(tx.offsetHeight / 0.5, 140));
-    b.style.width = w + "px"; b.style.height = h + "px";
-    b.insertAdjacentHTML("afterbegin", burstSVG(w, h, "#FFE11A", "htR", { n: 24, inner: 0.86, jit: 0.06, p: 5, seed: 11 }));
-    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px: CX, py: L.py, wy: 1, wx: 0.6 });
-    b.style.left = p.x + "px"; b.style.top = p.y + "px";
-    reserve(L.t0, L.t1, p.x, p.y, w, h);
-    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
-    popIn(b, L.t0, -2);
-    spans.forEach((s, i) => {
-      tl.set(s, { opacity: 0 }, L.t0);
-      tl.fromTo(s, { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(2.4)" }, L.beats[i]);
-    });
-    tl.to(b, { rotation: 1.5, duration: 0.12, yoyo: true, repeat: 1 }, L.beats[2]);
-    tl.to(b, { opacity: 0, scale: 0.85, duration: 0.14 }, L.t1 - 0.14);
-  }
-
-  // ------------------------------------------------------------ POW-style starburst sticker (her word)
-  function burst(L) {
-    const b = el("div", "bu");
-    const tx = el("div", "tx bang outl", b, L.main);
-    tx.style.fontSize = "46px";
-    const w = Math.round(tx.offsetWidth / 0.6 + 16), h = Math.round(Math.min(tx.offsetHeight / 0.42, 132));
-    b.style.width = w + "px"; b.style.height = h + "px";
-    b.insertAdjacentHTML("afterbegin", burstSVG(w, h, L.fill, "htW", { n: 13, inner: 0.66, jit: 0.1, p: 2.2, seed: L.main.length * 7 }));
-    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px: S.l + w / 2 + 20, py: L.py, wy: 1, wx: 0.5 });
-    b.style.left = p.x + "px"; b.style.top = p.y + "px";
-    reserve(L.t0, L.t1, p.x, p.y, w, h);
-    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
-    popIn(b, L.t0, L.rot);
-    tl.to(b, { scale: 1.06, duration: 0.18, yoyo: true, repeat: 3, ease: "sine.inOut" }, L.t0 + 0.4);
-    tl.to(b, { opacity: 0, scale: 0.6, duration: 0.14 }, L.t1 - 0.14);
-  }
-
-  // ------------------------------------------------------------ speech bubble
-  function bubble(L) {
-    const b = el("div", "sb");
-    const bd = el("div", "bd", b);
-    el("div", "mn bang", bd, L.main.replace(/^(Ada )(gam)/i, "$1<b>$2</b>").replace(/^(Umpan)/i, "<b>$1</b>"));
-    b.insertAdjacentHTML("beforeend", '<svg class="tail" viewBox="0 0 34 28"><polygon points="34,4 0,26 34,22" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="miter"/></svg>');
+  // place a dialog wrapper (pw) and reserve it
+  function putBox(b, L, wy, wx) {
     const w = b.offsetWidth + 6, h = b.offsetHeight + 6;
-    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px: CX, py: L.py, wy: 1.2, wx: 0.4 });
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px: L.px || CX, py: L.py, wy: wy || 1.2, wx: wx || 0.4 });
     b.style.left = p.x + "px"; b.style.top = p.y + "px";
     reserve(L.t0, L.t1, p.x, p.y, w, h);
     L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
-    tl.set(b, { transformOrigin: "0% 100%" }, L.t0);
-    popIn(b, L.t0, 0);
-    tl.to(b, { opacity: 0, y: 8, duration: 0.14 }, L.t1 - 0.14);
+    return p;
   }
 
-  // ------------------------------------------------------------ title panel (cyan halftone)
-  function panel(L) {
-    const b = el("div", "pn");
-    const bd = el("div", "bd", b);
-    const mn = el("div", "mn bang outl", bd, L.main);
-    const st = el("div", "st", b);
-    st.innerHTML = burstSVG(84, 84, "#FFE11A", "htR", { n: 9, inner: 0.62, jit: 0.08, seed: 3 });
-    el("div", "tx bang", st, "!");
-    const fs0 = L.fs || 54;
-    const cfgs = [[L.main, fs0], [L.main, fs0 - 8]].concat(L.main2 ? [[L.main2, fs0 - 6], [L.main2, fs0 - 14]] : []);
-    let pick = null;
-    for (const [txt, f0] of cfgs) {
-      mn.innerHTML = txt; let fs = f0; mn.style.fontSize = fs + "px";
-      while (b.offsetWidth > MAXW && fs > 30) { fs -= 2; mn.style.fontSize = fs + "px"; }
-      const w0 = b.offsetWidth + 8, h0 = b.offsetHeight + 8;
-      const p0 = place(w0, h0, { t0: L.t0, t1: L.t1, heads: L.heads, px: CX, py: L.py, wy: 1.1, wx: 0.5 });
-      if (!pick || p0.c < pick.p.c) pick = { txt, fs, w: w0, h: h0, p: p0 };
-      if (p0.clear) { pick = { txt, fs, w: w0, h: h0, p: p0 }; break; }
+  // ------------------------------------------------------------ hook title: typed, glitch on her word, "?" blinks
+  function title(L) {
+    const b = el("div", "pw ti dl");
+    const pb = el("div", "pb", b);
+    el("div", "tab ps", pb, L.tab);
+    const mn = el("div", "mn ps", pb);
+    const ch = [...L.main].map(c => el("span", "", mn, c));
+    putBox(b, L, 1.3, 0.4);
+    popIn(b, L.t0, "50% 100%");
+    ch.forEach((s, i) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: true }, L.t0 + 0.04 + i * 0.055));
+    // glitch: stepped shake + magenta/green swap on "runsing-runsing"
+    tl.to(mn, { x: 6, duration: 0.24, ease: "steps(1)", yoyo: true, repeat: 3 }, L.glitch);
+    tl.set(mn, { color: "#39FF14" }, L.glitch);
+    tl.set(mn, { color: "#FFE600" }, L.glitch + 0.32);
+    blink(ch[ch.length - 1], L.glitch + 0.5, L.t1 - 0.2, 0.3);
+    popOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ pixel sprites (top band / left strip only)
+  function sprite(L) {
+    const b = el("div", "sp");
+    const body = el("div", "body", b);
+    const map = L.kind === "cicak" ? CICAK : LIPAS, sc = 7;
+    const fa = el("div", "", body, pix(map, sc, false));
+    const fb = el("div", "", body, L.kind === "cicak" ? pix(CICAK, sc, true) : pix(LIPAS_B, sc, false));
+    fb.style.position = "absolute"; fb.style.left = "0"; fb.style.top = "0";
+    let extra = null;
+    if (L.kind === "lipas") {
+      extra = el("div", "stink", body, pix(WAVE, 5) + pix(WAVE, 5) + pix(WAVE, 5));
+      extra.style.top = "-44px";
     }
-    mn.innerHTML = pick.txt; mn.style.fontSize = pick.fs + "px";
-    if (L.needClear && !pick.p.clear) { b.remove(); L.placed = { skipped: true }; return L.placed; }
-    const w = pick.w, h = pick.h, p = pick.p;
-    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    const nm = el("div", "nm ps", b, L.tag);
+    let drops = null, alt = null;
+    if (L.kind === "cicak") drops = el("div", "drops", b, pix(PELLET, 5) + pix(PELLET, 5) + pix(PELLET, 5));
+    else { alt = el("div", "nm ps", b, "BAU!"); alt.style.color = "#FFE600"; alt.style.marginTop = "4px"; alt.style.opacity = "0"; }
+    const w = b.offsetWidth + 8, h = b.offsetHeight + 8 + (extra ? 48 : 0);
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px: S.l + w / 2, py: L.py, wy: 1, wx: 0.3,
+                            edge: true, maxY: HB[1] - 30 });
+    if (!p.clear) { b.remove(); L.placed = { skipped: true }; return; }
+    b.style.left = p.x + "px"; b.style.top = (p.y + (extra ? 48 : 0)) + "px";
     reserve(L.t0, L.t1, p.x, p.y, w, h);
     L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
-    const fromLeft = p.x + w / 2 < CX;
+    // spawn flicker, then crawl (alternating mirrored frames + small stepped moves)
+    blink(b, L.t0, L.t0 + 0.24, 0.06);
+    let k = 0;
+    for (let t = L.t0; t < L.t1 - 0.1; t += 0.16, k++) {
+      tl.set(fa, { opacity: k % 2 ? 0 : 1 }, t);
+      tl.set(fb, { opacity: k % 2 ? 1 : 0 }, t);
+    }
+    tl.fromTo(body, { y: 8 }, { y: -8, duration: L.t1 - L.t0, ease: "steps(8)" }, L.t0);
+    if (drops) {
+      [...drops.children].forEach((d, i) => tl.set(d, { opacity: 1 }, L.beat + i * 0.12));
+    }
+    if (extra) {
+      tl.set(extra, { opacity: 1 }, L.beat);
+      tl.fromTo(extra, { y: 8 }, { y: -10, duration: 0.9, ease: "steps(6)", repeat: 1 }, L.beat);
+      tl.set(nm, { opacity: 0 }, L.beat);
+      tl.set(alt, { opacity: 1 }, L.beat);
+      blink(alt, L.beat, L.beat + 0.5, 0.1);
+    }
+    tl.to(b, { opacity: 0, duration: 0.01 }, L.t1 - 0.12);
+    tl.to(b, { opacity: 1, duration: 0.01 }, L.t1 - 0.08);
+    tl.set(b, { opacity: 0 }, L.t1);
+  }
+
+  // ------------------------------------------------------------ ITEM BARU dialog (pixel trap icon)
+  function item(L) {
+    const b = el("div", "pw dl");
+    const pb = el("div", "pb", b);
+    el("div", "tab ps", pb, L.head);
+    const ic = el("div", "", pb, pix(TRAP, 4));
+    el("div", "mn", pb, L.main);
+    putBox(b, L);
     tl.set(b, { opacity: 1 }, L.t0);
-    tl.fromTo(bd, { x: fromLeft ? -60 : 60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, L.t0);
-    tl.fromTo(st, { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.5)" }, L.t0 + 0.18);
-    tl.to(st, { rotation: 12, duration: 0.25, yoyo: true, repeat: 5, ease: "sine.inOut" }, L.t0 + 0.5);
-    tl.to(b, { opacity: 0, duration: 0.14 }, L.t1 - 0.14);
-    return L.placed;
+    tl.fromTo(b, { x: -40 }, { x: 0, duration: 0.2, ease: "steps(4)" }, L.t0);
+    tl.fromTo(ic, { y: 0 }, { y: -6, duration: 0.2, ease: "steps(1)", yoyo: true, repeat: 7 }, L.t0 + 0.3);
+    popOut(b, L.t1);
   }
 
-  // ------------------------------------------------------------ halftone corner flash (top-left only, on cuts)
+  // ------------------------------------------------------------ x10 counter dialog
+  function count(L) {
+    const b = el("div", "pw dl");
+    const pb = el("div", "pb", b);
+    const big = el("div", "big ps", pb, "x");
+    const nums = el("span", "nums", big);
+    const sp = [];
+    for (let i = 1; i <= L.n; i++) sp.push(el("span", "", nums, String(i)));
+    nums.style.width = sp[sp.length - 1].offsetWidth + "px";
+    nums.style.height = sp[sp.length - 1].offsetHeight + "px";
+    el("div", "sub", pb, L.sub[0] + ' <span style="color:#FF2BD6">/</span> ' + L.sub[1]);
+    putBox(b, L);
+    popIn(b, L.t0);
+    sp.forEach((s, i) => {
+      sp.forEach((o, j) => tl.set(o, { opacity: j === i ? 1 : 0 }, L.t0 + 0.04 + i * 0.045));
+    });
+    tl.fromTo(big, { scale: 1 }, { scale: 1.15, duration: 0.15, ease: "steps(1)", yoyo: true, repeat: 3 }, L.t0 + 0.55);
+    popOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ BONUS inventory: slots fill as she names them
+  function bonus(L) {
+    const b = el("div", "pw dl");
+    const pb = el("div", "pb mag", b);
+    el("div", "tab m ps", pb, L.head);
+    const slots = L.slots.map(s => {
+      const sl = el("div", "slot", pb);
+      const f = el("span", "f", sl, s + " ✓");
+      const q = el("span", "q ps", sl, "?");
+      return { sl, f, q };
+    });
+    putBox(b, L);
+    popIn(b, L.t0);
+    slots.forEach((s, i) => {
+      for (let t = L.t0 + 0.3, on = false; t < L.beats[i] - 0.02; t += 0.3, on = !on) tl.set(s.q, { opacity: on ? 1 : 0.35 }, t);
+      tl.set(s.q, { opacity: 0 }, L.beats[i]);
+      tl.set(s.f, { opacity: 1 }, L.beats[i]);
+      tl.set(s.sl, { backgroundColor: "#39FF14" }, L.beats[i]);
+      tl.set(s.f, { color: "#07070C" }, L.beats[i]);
+      tl.set(s.sl, { backgroundColor: "#15151F" }, L.beats[i] + 0.16);
+      tl.set(s.f, { color: "#FFE600" }, L.beats[i] + 0.16);
+      tl.fromTo(s.sl, { scale: 1.25 }, { scale: 1, duration: 0.2, ease: "steps(3)" }, L.beats[i]);
+    });
+    popOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ LEVEL UP!
+  function levelup(L) {
+    const b = el("div", "pw dl");
+    const pb = el("div", "pb", b);
+    const s1 = el("div", "star", pb, pix(STAR, 5));
+    el("div", "big ps", pb, L.main);
+    el("div", "sub", pb, L.sub);
+    const s2 = el("div", "star", pb, pix(STAR, 5));
+    putBox(b, L);
+    popIn(b, L.t0);
+    [s1, s2].forEach((s, i) => blink(s, L.t0 + 0.2 + i * 0.1, L.t1 - 0.2, 0.2));
+    popOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ HUD flash on cuts
   function mark(M) {
-    const r = el("div", "mk");
-    r.style.left = (S.l + 2) + "px"; r.style.top = (S.t + 6) + "px";
-    tl.fromTo(r, { opacity: 0, scale: 0.4, transformOrigin: "0% 0%" }, { opacity: 1, scale: 1, duration: 0.16, ease: "back.out(2)" }, M.t);
-    tl.to(r, { opacity: 0, duration: 0.25 }, M.t + 0.5);
+    tl.to(hudFlash, { opacity: 1, duration: 0.01 }, M.t);
+    tl.to(hudFlash, { opacity: 0, duration: 0.01 }, M.t + 0.1);
+    tl.to(hudFlash, { opacity: 1, duration: 0.01 }, M.t + 0.18);
+    tl.to(hudFlash, { opacity: 0, duration: 0.01 }, M.t + 0.28);
   }
 
-  // ------------------------------------------------------------ comic progress bar (left strip)
-  function ruler() {
-    const top = KO[1] + 20, bot = KO[3] - 20;
-    const r = el("div", "", fx);
-    r.id = "rule";
-    r.style.left = (S.l + 6) + "px"; r.style.top = top + "px"; r.style.height = (bot - top) + "px";
-    const ax = el("div", "ax", r);
-    const f = el("div", "fill", ax);
-    const pin = el("div", "pin", r);
-    tl.fromTo(r, { opacity: 0 }, { opacity: 0.95, duration: 0.4 }, 0.05);
-    tl.fromTo(f, { scaleY: 0 }, { scaleY: 1, duration: E.total, ease: "none" }, 0);
-    pin.style.top = "-12px";
-    tl.fromTo(pin, { y: 0 }, { y: bot - top, duration: E.total, ease: "none" }, 0);
-  }
-
-  // ------------------------------------------------------------ end card: title panel + yellow CTA button
+  // ------------------------------------------------------------ end card: title dialog + yellow press-start button
   function endcard(N) {
     const box = el("div", "cta");
-    const btn = el("div", "btn bang", box, N.cta);
-    const cw = box.offsetWidth + 8, ch = box.offsetHeight + 8;
-    const pc = place(cw, ch, { t0: N.t0, t1: N.t1, heads: N.heads, px: S.r - cw / 2, py: E.cap_y + 4, wy: 1.2, wx: 0.6 });
+    const btn = el("div", "btn ps", box);
+    const cur = el("span", "cur", btn, pix(ARROW, 4));
+    el("span", "", btn, N.cta);
+    const cw = box.offsetWidth + 8, ch = box.offsetHeight + 14;
+    const pc = place(cw, ch, { t0: N.t0 + 0.08, t1: N.t1, heads: N.heads, px: CX, py: E.cap_y + 4, wy: 1.2, wx: 0.6 });
     box.style.left = pc.x + "px"; box.style.top = pc.y + "px";
     reserve(N.t0, N.t1 + 1, pc.x, pc.y, cw, ch);
-    const t = { t0: N.t0 + 0.3, t1: N.t1 + 1, main: N.main, main2: N.main2, heads: N.heads, py: pc.y + ch / 2, fs: 38,
-                needClear: true };
-    const tp = panel(t);
-    N.placed = { tab: tp, cta: { x: pc.x, y: pc.y, w: cw, h: ch, clear: pc.clear } };
-    popIn(box, N.t0, -1.5);
-    tl.to(btn, { scale: 1.08, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut" }, N.pulse);
-    tl.to(btn, { scale: 1.06, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, N.pulse2);
+    // title dialog above the button (needs a clear spot, else skipped)
+    const T = { t0: N.t0 + 0.2, t1: N.t1 + 1, heads: N.heads, py: pc.y - 50 };
+    const pnl = el("div", "pw dl");
+    const pb = el("div", "pb", pnl);
+    el("div", "", pb, pix(TRAP, 5));
+    const mn = el("div", "mn", pb, N.main);
+    let w0 = pnl.offsetWidth + 8, h0 = pnl.offsetHeight + 8;
+    let pp = place(w0, h0, { t0: T.t0, t1: T.t1, heads: T.heads, px: CX, py: T.py, wy: 1.2, wx: 0.5 });
+    if (!pp.clear && N.main2) {
+      mn.innerHTML = N.main2; w0 = pnl.offsetWidth + 8; h0 = pnl.offsetHeight + 8;
+      pp = place(w0, h0, { t0: T.t0, t1: T.t1, heads: T.heads, px: CX, py: T.py, wy: 1.2, wx: 0.5 });
+    }
+    let tab = { skipped: true };
+    if (pp.clear) {
+      pnl.style.left = pp.x + "px"; pnl.style.top = pp.y + "px";
+      reserve(T.t0, T.t1, pp.x, pp.y, w0, h0);
+      tab = { x: pp.x, y: pp.y, w: w0, h: h0, clear: true };
+      tl.set(pnl, { opacity: 1 }, T.t0);
+      tl.fromTo(pnl, { x: -40 }, { x: 0, duration: 0.2, ease: "steps(4)" }, T.t0);
+    } else pnl.remove();
+    N.placed = { tab, cta: { x: pc.x, y: pc.y, w: cw, h: ch, clear: pc.clear } };
+    popIn(box, N.t0);
+    blink(cur, N.blink, N.t1, 0.25);
+    tl.fromTo(btn, { y: 0 }, { y: -6, duration: 0.25, ease: "steps(1)", yoyo: true, repeat: 5 }, N.blink);
   }
 
   function build() {
-    ruler();
+    hud();
     E.captions.forEach(caption);
-    const by = { shout, burst, bubble, panel };
+    const by = { title, sprite, item, count, bonus, levelup };
     E.labels.forEach(L => by[L.style](L));
     endcard(E.end);
     E.marks.forEach(mark);
@@ -339,7 +479,7 @@
     tl.to({}, { duration: 0 }, E.total);
     window.__timelines["main"] = tl;
   }
-  Promise.all([document.fonts.load('400 30px "Bangers"'), document.fonts.load('700 30px "ComicN"')]).then(build);
+  Promise.all([document.fonts.load('400 20px "PS2P"'), document.fonts.load('400 40px "VT"')]).then(build);
 })();
 </script>
 </body>

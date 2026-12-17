@@ -1,28 +1,22 @@
-# Caption: perangkap cicak & lipas, video 5 (sangat berguna: rumah banyak lipas DAN cicak)
+# Caption: perangkap cicak & lipas, video 8 (RUNSING? cicak + lipas + bau → jawapan dalam 1 kotak)
 
 ```
-Rumah banyak lipas, banyak cicak sekali? Ni memang sangat-sangat berguna 💥🦎
+Runsing tengok tahi cicak atas para, tahi lipas tepi dapur, bau pula tu? 😩🦎🪳
 
-Satu perangkap untuk dua-dua: gam dah ada kat tengah, umpan pun dah siap bagi sekali 🪤
+Jawapan dia simple, semua dalam satu kotak: perangkap rumah kertas + gam + umpan 🎮
 
-Lipas suka sorok kat mana? 👀
-💥 Bawah sinki & dalam kabinet dapur yang lembap
-💥 Belakang peti ais & tepi dapur gas (tempat panas)
-💥 Tepi tong sampah & bawah rak kasut
-Letak perangkap betul-betul kat port ni, bukan tengah lantai
+Rutin 5 minit seminggu (level up rumah 💪)
+🟩 Jenguk semua perangkap, yang dah penuh terus tukar baru
+🟩 Lap tingkap, para & bucu dinding dari tahi lama, senang nampak kalau ada yang baru
+🟩 Tampal celah kecil & retak tepi pintu, tingkap dan paip, kurangkan laluan masuk
+🟩 Tong sampah dapur sentiasa bertutup, sampah basah buang setiap malam
 
-Tip kecil supaya lagi berkesan ✅
-✔️ Tutup makanan & sisa makanan waktu malam, biar umpan dalam perangkap jadi "menu" utama
-✔️ Jenguk perangkap setiap 2–3 hari, tengok port mana paling banyak "tangkapan"
-✔️ Port yang kosong lama? Alih ke sudut lain
-
-Kat rumah korang, lipas ke cicak yang lagi banyak? Komen bawah 👇
+Rumah korang, cicak ke lipas yang buat paling runsing? Komen bawah 👇
 👉 Tekan beg kuning 🛒
 
-#perangkapcicak #perangkaplipas #lipas #cicak #cicakrumah #lipasrumah #tipsrumah #dapurbersih #barangrumah #suriarumah #tiktokshopmalaysia #fypmalaysia
+#perangkapcicak #perangkaplipas #perangkapgam #cicak #lipas #tahicicak #tipsrumah #rumahkemas #suriarumah #barangrumah #tiktokshopmalaysia #fypmalaysia
 ```
 
-Nota: tiada jenama, tiada harga/voucher/promo, tiada dakwaan kesihatan atau "hapus terus". Tip tempat lipas sorok /
-tutup makanan / jenguk setiap 2–3 hari / alih port ialah info umum (bukan salinan skrip) dan tak ulang tip video 1–4
-(baca arahan, tepi dinding/bucu dapur, jauh dari budak & haiwan, tukar bila penuh; umpan di tengah, pegang kertas,
-pasang sebelum tidur; mula 2–3 keping, simpan kering, balut yang dah guna; kenal tahi, lap tahi lama, letak atas laluan).
+Nota: tiada jenama, tiada harga/voucher/promo, tiada dakwaan kesihatan atau "hapus terus". Tip rutin mingguan
+(jenguk & tukar yang penuh, lap para/tingkap), tampal celah/retak dan tong sampah bertutup ialah info umum (bukan
+salinan skrip) dan tak ulang tip video 1–7.

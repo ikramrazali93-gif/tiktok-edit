@@ -1,12 +1,12 @@
-"""Generated SFX + music bed for perangkap-cicak-5 ("Comic pop-art" look). No licensed audio: everything is
-synthesised here with numpy. Usage: python3 sfx.py <sfx_dir>
-  pop    - short bubbly pop (speech bubbles, hook lines)
-  boing  - springy cartoon boing for the hook shout bubble
-  pow    - punchy comic hit (thump + bright crack) for the LIPAS! / CICAK! starbursts and the end card
-  whoosh - quick filtered air swish for the corner flashes on cuts and the title panel
-  ding   - light two-partial chime for the CTA
-  music  - bouncy cartoon bed, 118 bpm: plucked bass (C-F-G-C), xylophone 8th-note arps, soft clap on 2 & 4,
-           light shaker
+"""Generated SFX + music bed for perangkap-cicak-8 ("8-bit arcade" look). No licensed audio: everything is
+synthesised here with numpy (square / pulse / triangle waves + noise, chiptune style). Usage: python3 sfx.py <sfx_dir>
+  blip    - tiny square tick (typed title letters, x10 counter, HUD flash on cuts)
+  coin    - two-note coin pickup (score ticks)
+  hit     - 8-bit noise thud + down-sweep (title box, sprites spawning)
+  power   - rising pulse arpeggio (ITEM BARU, BONUS slots)
+  levelup - short major fanfare (LEVEL UP!)
+  select  - confirm jingle (end card)
+  music   - chiptune bed, 124 bpm: triangle bass (C-Am-F-G), 25% pulse arps on 16ths, noise hats, soft kick
 """
 import numpy as np, wave, sys, os
 
@@ -39,82 +39,100 @@ def hp(x, a):
     return x - lp(x, a)
 
 
-def ding(f0=1568, d=1.0):
-    tt = t(d)
-    x = sum(a * np.sin(2 * np.pi * f0 * m * tt) * np.exp(-tt * k) for a, m, k in [(1, 1, 4), (.5, 2.01, 6), (.3, 3.02, 9)])
-    return x * np.minimum(1, tt * 400)
+def sq(f, tt, duty=0.5):
+    return np.where((f * tt) % 1.0 < duty, 1.0, -1.0)
 
 
-def pop(f0=900):
-    tt = t(0.12)
-    f = f0 * (1 + 1.4 * np.exp(-tt * 60))
-    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 38) * np.minimum(1, tt * 2000)
+def sqf(fv, duty=0.5):                        # square with a time-varying frequency array
+    ph = np.cumsum(fv) / SR
+    return np.where(ph % 1.0 < duty, 1.0, -1.0)
 
 
-def boing():
-    tt = t(0.55)
-    f = 180 + 260 * np.exp(-tt * 5) * (1 + 0.18 * np.sin(2 * np.pi * 14 * tt))
-    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 6) * np.minimum(1, tt * 800)
+def tri(f, tt):
+    return 2 * np.abs(2 * ((f * tt) % 1.0) - 1) - 1
 
 
-def pow_():
-    tt = t(0.32)
-    body = np.sin(2 * np.pi * (70 + 90 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 14)
-    crack = hp(rng.standard_normal(len(tt)), 0.4) * np.exp(-tt * 55) * 0.7
-    return body + crack
+def env(tt, a=0.003, d=0.1):
+    return np.minimum(1, tt / a) * np.exp(-tt / d)
 
 
-def whoosh():
-    d = 0.32; tt = t(d); n = rng.standard_normal(len(tt))
-    env = np.sin(np.pi * tt / d) ** 2
-    y = np.zeros_like(n); s = 0.0
-    for i in range(len(n)):                      # sweeping one-pole low-pass (dark -> bright -> dark)
-        a = 0.04 + 0.5 * np.sin(np.pi * i / len(n)) ** 2
-        s += a * (n[i] - s); y[i] = s
-    return hp(y, 0.02) * env
+def blip():
+    tt = t(0.05)
+    return sq(1760, tt, 0.25) * env(tt, 0.001, 0.025) * 0.6
 
 
-def chime():
-    x = np.zeros(int(0.9 * SR)); a = ding(1175, 0.6) * 0.8; b = ding(1760, 0.7)
-    x[:len(a)] += a; o = int(0.08 * SR); x[o:o + len(b)] += b[:len(x) - o]
-    return x
+def coin():
+    a = t(0.07); b = t(0.32)
+    return np.concatenate([sq(988, a, 0.5) * 0.5, sq(1319, b, 0.5) * 0.5 * np.exp(-b * 9)])
 
 
-def music(d=24.0, bpm=118):
+def hit():
+    tt = t(0.22)
+    n = rng.choice([-1.0, 1.0], len(tt))
+    n = np.repeat(n[::12], 12)[:len(tt)]          # crunchy 8-bit noise (sample-and-hold)
+    sweep = sqf(420 * np.exp(-tt * 14) + 60, 0.5)
+    return (n * 0.5 + sweep * 0.6) * env(tt, 0.002, 0.06)
+
+
+def power():
+    notes = [523.25, 659.25, 783.99, 1046.5, 1318.5]
+    x = []
+    for i, f in enumerate(notes):
+        tt = t(0.05 if i < len(notes) - 1 else 0.22)
+        x.append(sq(f, tt, 0.25) * (0.5 if i < len(notes) - 1 else 0.5 * np.exp(-tt * 10)))
+    return np.concatenate(x)
+
+
+def levelup():
+    seq = [(523.25, 0.08), (659.25, 0.08), (783.99, 0.08), (1046.5, 0.08), (783.99, 0.08), (1046.5, 0.36)]
+    x = []
+    for f, d in seq:
+        tt = t(d)
+        x.append((sq(f, tt, 0.5) * 0.4 + sq(f / 2, tt, 0.25) * 0.25) * np.minimum(1, (d - tt) / 0.01 + 0.0)
+                 * (np.exp(-tt * 5) if d > 0.1 else 1))
+    return np.concatenate(x)
+
+
+def select():
+    a = t(0.09); b = t(0.4)
+    return np.concatenate([sq(784, a, 0.25) * 0.5, (sq(1568, b, 0.25) * 0.4 + tri(392, b) * 0.4) * np.exp(-b * 6)])
+
+
+def music(d=26.0, bpm=124):
     beat = 60 / bpm; bar = 4 * beat; n = int(d * SR); x = np.zeros(n); tt_all = np.arange(n) / SR
-    roots = [130.81, 174.61, 196.00, 130.81]                    # C - F - G - C
-    arps = [[523.25, 659.25, 783.99, 659.25], [523.25, 698.46, 880.00, 698.46],
-            [493.88, 587.33, 783.99, 587.33], [523.25, 659.25, 783.99, 1046.5]]
+    roots = [130.81, 110.00, 87.31, 98.00]                          # C - Am - F - G
+    chords = [[523.25, 659.25, 783.99], [440.00, 523.25, 659.25], [349.23, 440.00, 523.25], [392.00, 493.88, 587.33]]
     nb = int(np.ceil(d / bar))
     for b in range(nb):
-        o = int(b * bar * SR)
-        r = roots[b % 4]
-        for k, f in enumerate([r / 2, r * 0.75, r / 2, r * 0.75]):          # bouncy root-fifth bass
-            bo = o + int(k * beat * SR); bl = min(int(beat * 0.8 * SR), n - bo)
+        o = int(b * bar * SR); r = roots[b % 4]
+        for k in range(8):                                          # triangle bass on 8ths, octave bounce
+            f = r if k % 2 == 0 else r * 2
+            bo = o + int(k * beat / 2 * SR); bl = min(int(beat / 2 * 0.9 * SR), n - bo)
             if bl > 0:
                 bt = np.arange(bl) / SR
-                s = np.sin(2 * np.pi * f * bt) + 0.3 * np.sin(2 * np.pi * 2 * f * bt) * np.exp(-bt * 10)
-                x[bo:bo + bl] += s * np.exp(-bt * 6) * np.minimum(1, bt * 300) * 0.30
-        for k in range(8):                                                   # xylophone arps on 8ths
-            f = arps[b % 4][k % 4] * (2 if k == 7 else 1)
-            mo = o + int(k * beat / 2 * SR); ml = min(int(0.35 * SR), n - mo)
+                x[bo:bo + bl] += tri(f, bt) * np.minimum(1, (bl / SR - bt) / 0.01) * 0.22
+        ch = chords[b % 4]
+        for k in range(16):                                         # 25% pulse arps on 16ths
+            f = ch[k % 3] * (2 if k % 8 == 7 else 1)
+            mo = o + int(k * beat / 4 * SR); ml = min(int(beat / 4 * 0.8 * SR), n - mo)
             if ml > 0:
                 mt = np.arange(ml) / SR
-                s = (np.sin(2 * np.pi * f * mt) + 0.25 * np.sin(2 * np.pi * 3.9 * f * mt) * np.exp(-mt * 30)) * np.exp(-mt * 11)
-                x[mo:mo + ml] += s * np.minimum(1, mt * 900) * (0.075 if k % 2 == 0 else 0.05)
-        for k in (1, 3):                                                     # soft clap on 2 and 4
-            co = o + int(k * beat * SR); cl = min(int(0.12 * SR), n - co)
-            if cl > 0:
-                ct = np.arange(cl) / SR
-                x[co:co + cl] += hp(rng.standard_normal(cl), 0.25) * np.exp(-ct * 38) * 0.07
-        for k in range(16):                                                  # light shaker on 16ths
-            so = o + int(k * beat / 4 * SR); sl = min(int(0.05 * SR), n - so)
+                x[mo:mo + ml] += sq(f, mt, 0.25) * np.exp(-mt * 18) * 0.045
+        for k in range(8):                                          # noise hats on 8ths
+            so = o + int(k * beat / 2 * SR); sl = min(int(0.03 * SR), n - so)
             if sl > 0:
                 st = np.arange(sl) / SR
-                x[so:so + sl] += np.diff(rng.standard_normal(sl + 1)) * np.exp(-st * 70) * (0.02 if k % 2 else 0.03)
+                hn = rng.choice([-1.0, 1.0], sl)
+                x[so:so + sl] += hn * np.exp(-st * 120) * (0.03 if k % 2 else 0.02)
+        for k in (0, 2):                                            # soft kick on 1 and 3
+            ko = o + int(k * beat * SR); kl = min(int(0.12 * SR), n - ko)
+            if kl > 0:
+                kt = np.arange(kl) / SR
+                x[ko:ko + kl] += np.sin(2 * np.pi * np.cumsum(55 + 140 * np.exp(-kt * 40)) / SR) * np.exp(-kt * 22) * 0.28
+    x = lp(x, 0.55)                                                  # take the harsh edge off the squares
     fade = np.minimum(1, tt_all / 0.4) * np.minimum(1, (d - tt_all) / 1.2)
     return x * fade
 
 
-save("pop", pop()); save("boing", boing()); save("pow", pow_()); save("whoosh", whoosh())
-save("ding", chime()); save("music", music())
+save("blip", blip()); save("coin", coin()); save("hit", hit()); save("power", power())
+save("levelup", levelup()); save("select", select()); save("music", music())

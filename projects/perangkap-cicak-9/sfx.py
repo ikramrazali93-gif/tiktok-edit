@@ -1,0 +1,128 @@
+"""Generated SFX + music bed for perangkap-cicak-9 ("Minimal Swiss infographic" look). No licensed audio: everything
+is synthesised here with numpy. Usage: python3 sfx.py <sfx_dir>
+  tick   - crisp short click (cards placing, numeral count-up, legend rows, check box)
+  pop    - short pop (spare)
+  boing / pow - spare (not used in this video)
+  whoosh - quick filtered air swish for the section marks on cuts and the end card
+  ding   - light two-partial chime (hook card, "10" landing, CTA)
+  music  - minimal clean bed, 104 bpm in B-flat: round sine bass on 1 and 3, sparse marimba-like quarter plucks,
+           soft rim click on 4, hi-hat ticks on 8ths
+"""
+import numpy as np, wave, sys, os
+
+SR = 48000
+out = sys.argv[1]
+os.makedirs(out, exist_ok=True)
+rng = np.random.default_rng(44)
+
+
+def save(name, x):
+    x = x / (np.max(np.abs(x)) + 1e-9) * 0.9
+    st = np.stack([x, x], 1)
+    w = wave.open(os.path.join(out, name + ".wav"), "w")
+    w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
+    w.writeframes((st * 32767).astype(np.int16).tobytes()); w.close()
+
+
+def t(d):
+    return np.arange(int(d * SR)) / SR
+
+
+def lp(x, a):
+    y = np.zeros_like(x); s = 0.0
+    for i in range(len(x)):
+        s += a * (x[i] - s); y[i] = s
+    return y
+
+
+def hp(x, a):
+    return x - lp(x, a)
+
+
+def ding(f0=1568, d=1.0):
+    tt = t(d)
+    x = sum(a * np.sin(2 * np.pi * f0 * m * tt) * np.exp(-tt * k) for a, m, k in [(1, 1, 4), (.5, 2.01, 6), (.3, 3.02, 9)])
+    return x * np.minimum(1, tt * 400)
+
+
+def pop(f0=900):
+    tt = t(0.12)
+    f = f0 * (1 + 1.4 * np.exp(-tt * 60))
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 38) * np.minimum(1, tt * 2000)
+
+
+def boing():
+    tt = t(0.55)
+    f = 180 + 260 * np.exp(-tt * 5) * (1 + 0.18 * np.sin(2 * np.pi * 14 * tt))
+    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 6) * np.minimum(1, tt * 800)
+
+
+def pow_():
+    tt = t(0.32)
+    body = np.sin(2 * np.pi * (70 + 90 * np.exp(-tt * 30)) * tt) * np.exp(-tt * 14)
+    crack = hp(rng.standard_normal(len(tt)), 0.4) * np.exp(-tt * 55) * 0.7
+    return body + crack
+
+
+def whoosh():
+    d = 0.32; tt = t(d); n = rng.standard_normal(len(tt))
+    env = np.sin(np.pi * tt / d) ** 2
+    y = np.zeros_like(n); s = 0.0
+    for i in range(len(n)):                      # sweeping one-pole low-pass (dark -> bright -> dark)
+        a = 0.04 + 0.5 * np.sin(np.pi * i / len(n)) ** 2
+        s += a * (n[i] - s); y[i] = s
+    return hp(y, 0.02) * env
+
+
+def chime():
+    x = np.zeros(int(0.9 * SR)); a = ding(1175, 0.6) * 0.8; b = ding(1760, 0.7)
+    x[:len(a)] += a; o = int(0.08 * SR); x[o:o + len(b)] += b[:len(x) - o]
+    return x
+
+
+def tick():
+    tt = t(0.06)
+    x = hp(rng.standard_normal(len(tt)), 0.5) * np.exp(-tt * 160) * 0.6
+    return x + np.sin(2 * np.pi * 2400 * tt) * np.exp(-tt * 90) * 0.8
+
+
+def music(d=26.0, bpm=104):
+    beat = 60 / bpm; bar = 4 * beat; n = int(d * SR); x = np.zeros(n); tt_all = np.arange(n) / SR
+    roots = [130.81, 174.61, 196.00, 130.81]                    # C - F - G - C, transposed to D below
+    arps = [[523.25, 659.25, 783.99, 659.25], [523.25, 698.46, 880.00, 698.46],
+            [493.88, 587.33, 783.99, 587.33], [523.25, 659.25, 783.99, 1046.5]]
+    TR = 0.8909                                                  # video 9: B-flat major, 104 bpm (minimal bed)
+    roots = [r * TR for r in roots]; arps = [[f * TR for f in a] for a in arps]
+    nb = int(np.ceil(d / bar))
+    for b in range(nb):
+        o = int(b * bar * SR)
+        r = roots[b % 4]
+        for k, f in [(0, r / 2), (2, r / 2 * 1.4983)]:                       # round root / fifth on 1 and 3
+            bo = o + int(k * beat * SR); bl = min(int(beat * 1.6 * SR), n - bo)
+            if bl > 0:
+                bt = np.arange(bl) / SR
+                s = np.sin(2 * np.pi * f * bt) + 0.15 * np.sin(2 * np.pi * 2 * f * bt) * np.exp(-bt * 8)
+                x[bo:bo + bl] += s * np.exp(-bt * 2.5) * np.minimum(1, bt * 200) * 0.30
+        for k in range(4):                                                   # sparse marimba plucks on quarters
+            f = arps[b % 4][k] * (0.5 if k % 2 else 1)
+            mo = o + int(k * beat * SR); ml = min(int(0.5 * SR), n - mo)
+            if ml > 0:
+                mt = np.arange(ml) / SR
+                s = (np.sin(2 * np.pi * f * mt) + 0.4 * np.sin(2 * np.pi * 4.0 * f * mt) * np.exp(-mt * 40)) * np.exp(-mt * 7)
+                x[mo:mo + ml] += s * np.minimum(1, mt * 900) * (0.08 if k == 0 else 0.055)
+        for k in (3,):                                                       # soft rim click on 4
+            co = o + int(k * beat * SR); cl = min(int(0.12 * SR), n - co)
+            if cl > 0:
+                ct = np.arange(cl) / SR
+                x[co:co + cl] += (hp(rng.standard_normal(cl), 0.4) * 0.5 + np.sin(2 * np.pi * 1700 * ct)) * np.exp(-ct * 70) * 0.05
+        for k in range(8):                                                   # hi-hat ticks on 8ths
+            so = o + int(k * beat / 2 * SR); sl = min(int(0.05 * SR), n - so)
+            if sl > 0:
+                st = np.arange(sl) / SR
+                x[so:so + sl] += np.diff(rng.standard_normal(sl + 1)) * np.exp(-st * 70) * (0.02 if k % 2 else 0.03)
+    fade = np.minimum(1, tt_all / 0.4) * np.minimum(1, (d - tt_all) / 1.2)
+    return x * fade
+
+
+save("tick", tick()); save("pop", pop()); save("boing", boing()); save("pow", pow_()); save("whoosh", whoosh())
+save("ding", chime()); save("music", music())
