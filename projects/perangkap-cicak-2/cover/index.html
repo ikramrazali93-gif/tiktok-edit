@@ -3,71 +3,100 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1536" />
-<!-- Cover 1080x1536 for kusyen duduk, video 2, "Majalah hiasan rumah" look: an interior-magazine cover. Issue line
-     and Playfair masthead in the sky above her hood, cover lines and a red size tag in the band below the cushions,
-     thin crop marks. Her face (x 310-690, y 226-744 in this layout) and both cushions are left clear; key text sits
-     inside the 3:4 crop (y 48-1488); the 40x40 tag sits in the sky right of her hood.
-     Render: npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap   (see ../EDIT_PLAN.md) -->
+<!-- Cover 1080x1536 for perangkap cicak & lipas, video 2 (IMG_4867), "Blueprint" look: a title block across the top
+     (above her hood), two technical callouts with leader lines (bait strip on the left, glue trap below it on the
+     right) and a big blueprint card in the band over her lap: "Rumah banyak cicak?" + "Gam + umpan = lekat".
+     frame.jpg is the 1080x1920 frame at 21.3s (bait strip in her right hand, the red trap in her left), shifted up
+     192px. Her face (hood x 380-760, y ~150-860 here) and both products (strip x 410-550 y 460-1020, trap x
+     615-885 y 460-920) are left clear; key text sits inside the 3:4 crop (y 48-1488).
+     Render: cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap -->
 <script src="gsap.min.js"></script>
 <style>
-  @font-face { font-family: "Inter Display"; src: url("InterDisplay-Medium.otf") format("opentype"); font-weight: 500; }
-  @font-face { font-family: "Inter Display"; src: url("InterDisplay-SemiBold.otf") format("opentype"); font-weight: 600; }
-  @font-face { font-family: "Inter Display"; src: url("InterDisplay-Bold.otf") format("opentype"); font-weight: 700; }
-  @font-face { font-family: "Playfair Display"; src: url("PlayfairDisplay.ttf") format("truetype"); font-weight: 400 900; font-style: normal; }
-  @font-face { font-family: "Playfair Display"; src: url("PlayfairDisplay-Italic.ttf") format("truetype"); font-weight: 400 900; font-style: italic; }
-  :root { --paper: #F7F3ED; --ink: #1F1C1A; --red: #C21F2C; }
+  @font-face { font-family: "JB Mono"; src: url("jetbrains-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "JB Mono"; src: url("jetbrains-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "JB Mono"; src: url("jetbrains-mono-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  :root { --navy: #0C2552; --line: #EAF4FF; --cyan: #9FE3FF; --red: #E5323B; --yellow: #FFD23F; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--paper); }
-  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
-          font-family: "Inter Display", "Noto Color Emoji", sans-serif; color: var(--ink); }
-  /* frame.jpg is the 1080x1920 frame at 10.2s (beige cushion left, red right, her face upper middle),
-     shifted up 120px */
-  #photo { position: absolute; left: 0; top: -120px; width: 1080px; height: 1920px; }
-  /* soft paper fade at the very top and bottom so the masthead and cover lines read over sky and road */
-  #fadeT { position: absolute; left: 0; right: 0; top: 0; height: 250px;
-           background: linear-gradient(rgba(247, 243, 237, 0.92), rgba(247, 243, 237, 0)); }
-  #fadeB { position: absolute; left: 0; right: 0; bottom: 0; height: 330px;
-           background: linear-gradient(rgba(247, 243, 237, 0), rgba(247, 243, 237, 0.95) 45%); }
-  .crop { position: absolute; width: 40px; height: 40px; border: 0 solid rgba(31, 28, 26, 0.7); }
-  #iss { position: absolute; left: 60px; top: 58px; right: 60px; display: flex; justify-content: space-between;
-         font-weight: 600; font-size: 21px; letter-spacing: 6px; text-transform: uppercase; color: var(--red); }
-  #iss .rule { flex: 1; height: 2px; background: var(--red); margin: 10px 22px 0; }
-  #mast { position: absolute; left: 0; right: 0; top: 88px; text-align: center; font-family: "Playfair Display", serif;
-          font-weight: 800; font-size: 118px; line-height: 1; letter-spacing: -2px; }
-  #mast i { font-style: italic; font-weight: 700; color: var(--red); }
-  #lines { position: absolute; left: 60px; bottom: 74px; }
-  #lines .k { font-weight: 600; font-size: 22px; letter-spacing: 6px; text-transform: uppercase; color: var(--red); }
-  #lines .h { margin-top: 8px; font-family: "Playfair Display", serif; font-weight: 700; font-size: 74px; line-height: 1.0;
-              letter-spacing: -1px; }
-  #lines .h i { font-style: italic; font-weight: 600; color: var(--red); }
-  #lines .s { margin-top: 14px; font-weight: 600; font-size: 28px; letter-spacing: 1px; color: #4A4440; }
-  #tag { position: absolute; right: 60px; top: 262px; background: var(--red); color: var(--paper); padding: 16px 22px 18px;
-         text-align: center; box-shadow: 0 16px 34px rgba(20, 14, 10, 0.3); }
-  #tag .n { font-family: "Playfair Display", serif; font-weight: 800; font-size: 52px; line-height: 1; }
-  #tag .u { margin-top: 4px; font-weight: 600; font-size: 20px; letter-spacing: 4px; text-transform: uppercase; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--navy); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "JB Mono", "Noto Color Emoji", monospace;
+          color: var(--line); }
+  #photo { position: absolute; left: 0; top: -192px; width: 1080px; height: 1920px; }
+  #shadeB { position: absolute; left: 0; right: 0; bottom: 0; height: 520px;
+            background: linear-gradient(rgba(12, 37, 82, 0), rgba(12, 37, 82, 0.55) 45%, rgba(12, 37, 82, 0.8)); }
+  .bp { background-color: rgba(12, 37, 82, 0.94);
+        background-image:
+          linear-gradient(rgba(234, 244, 255, 0.11) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(234, 244, 255, 0.11) 1px, transparent 1px),
+          linear-gradient(rgba(234, 244, 255, 0.05) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(234, 244, 255, 0.05) 1px, transparent 1px);
+        background-size: 48px 48px, 48px 48px, 12px 12px, 12px 12px;
+        box-shadow: 0 16px 40px rgba(4, 14, 36, 0.4); }
+  /* registration crosshairs at the 3:4 corners */
+  .reg { position: absolute; width: 40px; height: 40px; }
+  .reg::before, .reg::after { content: ""; position: absolute; background: var(--line); }
+  .reg::before { left: 19px; top: 0; width: 2px; height: 40px; }
+  .reg::after { top: 19px; left: 0; height: 2px; width: 40px; }
+  .reg i { position: absolute; left: 9px; top: 9px; width: 22px; height: 22px; border: 2px solid var(--line); border-radius: 50%; }
+
+  /* top title block */
+  #tb { position: absolute; left: 60px; top: 52px; display: flex; align-items: stretch; border: 2px solid var(--line); }
+  #tb .in { position: absolute; inset: 4px; border: 1px solid rgba(234, 244, 255, 0.55); }
+  #tb .cell { display: flex; flex-direction: column; justify-content: center; padding: 8px 16px; border-right: 2px solid var(--line);
+              font-weight: 700; font-size: 19px; letter-spacing: 2px; color: var(--cyan); }
+  #tb .cell .sq { width: 15px; height: 15px; background: var(--red); margin-bottom: 6px; }
+  #tb .main { padding: 12px 24px 13px 20px; font-weight: 800; font-size: 40px; letter-spacing: 0.5px; text-transform: uppercase;
+              white-space: nowrap; }
+
+  /* callouts with leader lines */
+  .co { position: absolute; border: 2px solid var(--line); padding: 8px 14px 10px; white-space: nowrap; }
+  .co .n { display: inline-flex; width: 36px; height: 36px; border-radius: 50%; background: var(--red); color: #fff;
+           align-items: center; justify-content: center; font-weight: 800; font-size: 17px; margin-right: 10px; vertical-align: middle; }
+  .co .w { font-weight: 800; font-size: 32px; vertical-align: middle; text-transform: uppercase; }
+  .co .s { display: block; margin-top: 4px; font-weight: 500; font-size: 18px; color: var(--cyan); }
+  svg { position: absolute; left: 0; top: 0; overflow: visible; }
+
+  /* bottom card */
+  #card { position: absolute; left: 60px; right: 60px; bottom: 72px; border: 2px solid var(--line); padding: 22px 30px 26px; }
+  #card .in { position: absolute; inset: 5px; border: 1px solid rgba(234, 244, 255, 0.5); pointer-events: none; }
+  #card .k { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 22px; letter-spacing: 4px; color: var(--cyan);
+             text-transform: uppercase; }
+  #card .k .fig { background: var(--red); color: #fff; padding: 3px 10px; letter-spacing: 2px; }
+  #card .h { margin-top: 12px; font-weight: 800; font-size: 80px; line-height: 1.0; text-transform: uppercase; letter-spacing: -1px; }
+  #card .h b { color: var(--cyan); }
+  #card .f { margin-top: 18px; display: flex; align-items: center; gap: 16px; font-weight: 800; font-size: 40px; text-transform: uppercase; }
+  #card .f .op { color: var(--cyan); }
+  #card .f .ok { background: var(--red); color: #fff; padding: 2px 14px 4px; }
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
   <img id="photo" src="frame.jpg" alt="" />
-  <div id="fadeT"></div>
-  <div id="fadeB"></div>
-  <div class="crop" style="left:24px;top:24px;border-left-width:2px;border-top-width:2px"></div>
-  <div class="crop" style="right:24px;top:24px;border-right-width:2px;border-top-width:2px"></div>
-  <div class="crop" style="left:24px;bottom:24px;border-left-width:2px;border-bottom-width:2px"></div>
-  <div class="crop" style="right:24px;bottom:24px;border-right-width:2px;border-bottom-width:2px"></div>
-  <div id="iss"><span>Edisi 02</span><span class="rule"></span><span>Ruang duduk</span></div>
-  <div id="mast">Kusyen <i>Duduk</i></div>
-  <div id="tag"><div class="n">40×40</div><div class="u">cm · tebal</div></div>
-  <div id="lines">
-    <div class="k">Untuk mak &amp; ibu mengandung</div>
-    <div class="h">Tak boleh <i>duduk lama?</i></div>
-    <div class="s">Selesa dalam kereta · Merah &amp; beige</div>
+  <div id="shadeB"></div>
+  <div class="reg" style="left:22px;top:56px"><i></i></div>
+  <div class="reg" style="right:22px;top:56px"><i></i></div>
+
+  <div id="tb" class="bp"><div class="in"></div><div class="cell"><div class="sq"></div><div>FIG. 02</div></div>
+    <div class="main">Perangkap cicak &amp; lipas</div></div>
+
+  <!-- leader lines: bait callout -> strip (x~470, y~600); glue callout -> trap (x~700, y~880) -->
+  <svg width="1080" height="1536">
+    <polyline points="250,612 330,612 452,560" fill="none" stroke="#EAF4FF" stroke-width="2.5" />
+    <circle cx="452" cy="560" r="7" fill="#E5323B" stroke="#EAF4FF" stroke-width="2" />
+    <polyline points="800,1004 800,960 742,880" fill="none" stroke="#EAF4FF" stroke-width="2.5" />
+    <circle cx="742" cy="880" r="7" fill="#E5323B" stroke="#EAF4FF" stroke-width="2" />
+  </svg>
+  <div class="co bp" style="left:40px;top:562px"><span class="n">02</span><span class="w">Umpan</span><span class="s">letak atas gam</span></div>
+  <div class="co bp" style="left:640px;top:1004px"><span class="n">01</span><span class="w">Gam</span><span class="s">di dalam</span></div>
+
+  <div id="card" class="bp"><div class="in"></div>
+    <div class="k"><span class="fig">FIG. 01</span><span>Cara kerja</span></div>
+    <div class="h">Rumah banyak <b>cicak?</b></div>
+    <div class="f"><span>Gam</span><span class="op">+</span><span>Umpan</span><span class="op">=</span><span class="ok">Lekat ✓</span></div>
   </div>
 </div>
 <script>
-  Promise.all([document.fonts.load('600 30px "Inter Display"'), document.fonts.load('800 100px "Playfair Display"'),
-               document.fonts.load('italic 700 100px "Playfair Display"')]).then(() => {
+  Promise.all([document.fonts.load('700 30px "JB Mono"'), document.fonts.load('800 30px "JB Mono"'),
+               document.fonts.load('500 30px "JB Mono"')]).then(() => {
     const tl = gsap.timeline({ paused: true });
     tl.to({}, { duration: 1 }, 0);
     window.__timelines["cover"] = tl;
