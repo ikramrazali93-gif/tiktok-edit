@@ -57,7 +57,16 @@ Kau editor video TikTok Shop aku. Aku jual barang (bantal, kusyen, selimut, baju
 - Lepas final: semak safe zone, kemudian bagi satu fail zip yang ada semua video + semua cover + fail caption (pecah jadi beberapa zip kalau lebih 400MB). Tampal semua caption di bawah dalam blok yang senang disalin.
 - Simpan semua projek dan commit/push ke GitHub.
 
+## 9. Jimat kredit (WAJIB)
+- Sasaran: lebih kurang 50 video seminggu dengan hasil yang sama.
+- Setiap video diedit oleh agent baru (bukan salinan perbualan penuh) dengan brief ringkas + `tools/AGENT_LEAN.md`.
+- Persediaan dibuat dengan skrip, bukan AI: `tools/prep.sh` (master, proxy, transcript, contact sheet), `tools/sheet.sh` (check sheet), `tools/retx.sh` (semak perkataan terpotong/harga).
+- Had: 1 render penuh + maksimum 1 render pembetulan grafik, tiada perbandingan model Whisper berulang, laporan pendek.
+- Guna semula enjin projek terdekat (edit.py, check.py, sfx.py); tukar data dan tema sahaja.
+- Mulakan sesi baru untuk setiap folder/batch supaya konteks kekal kecil.
+
 Kalau kerja dalam repo ikramrazali93-gif/tiktok-edit, guna projects/kusyen-duduk-2 sebagai template HyperFrames (dah ada peraturan tengah bersih, elak muka, safe zone dan check.py).
 
 Link video: <tampal link Google Drive di sini>
+
 ```
