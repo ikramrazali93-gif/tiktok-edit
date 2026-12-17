@@ -1,50 +1,47 @@
-# Perangkap cicak & lipas, video 7 ("Mak-mak mesti ada", kitchen recipe card): edit plan, preview v2 (HyperFrames)
+# Perangkap cicak & lipas, video 9 ("Rumah siapa je tak ada cicak?", minimal Swiss infographic): edit plan, preview v1 (HyperFrames)
 
-Source: IMG_4873, iPhone HEVC HLG, **40.9s** → Preview v2: **21.6s** (> 15s), 720×1280, 30fps, voice −11.5 LUFS target.
+Source: IMG_4875, iPhone HEVC HLG, **30.9s** → Preview: **18.2s** (> 15s), 720×1280, 30fps, voice −11.5 LUFS target (measured −12.0 integrated with music).
 Cover `cover.jpg` (1080×1536, frame 12.0s) · Caption `CAPTION.md` · Safe zone: right 165, bottom 435, top 165 (1080×1920).
-Angle: **MAK-MAK MESTI ADA**, a kitchen essential (set it under the kitchen cabinet). Engine = perangkap-cicak-5 (data + theme only).
+Angle: **RUMAH SIAPA JE TAK ADA CICAK?** every-home problem, "susah nak hilangkan" → keep a box on hand. Engine = perangkap-cicak-7 (data + theme only).
 
 ## Look
 | Item | Value |
 |---|---|
-| Colours | tomato `#D7392B`, cream `#FFF6E3`, olive `#6B7F2A`, warm ink `#3A2A1F`, red-and-white gingham |
-| Fonts | **Caveat** 700 (handwritten labels) + **Fraunces** 500/700 (captions, headers), OFL, licences in `fonts/`, `comp/`, `cover/` |
-| Labels (7 + end card) | hook recipe card "✿ Resepi dapur kita · Mak-mak ni / mesti kena ada / lah ni!" (bottom band, written in on her words) · jar-lid tags `Lipas` · `Cicak` (top-left) · title card `Perangkap cicak & lipas` with a tomato · steps `1 Umpan ada sekali` · `2 Buka gam, tabur umpan` · `3 Pasang bawah dapur` · end: `Tekan beg kuning 🛒` + small title card |
-| Other | cream caption strip with gingham top edge + tomato chip; gingham corner fold on cuts (top-left); gingham ribbon progress bar (left strip); music 94 bpm in D (`sfx.py`), pop/ding/whoosh |
+| Colours | trap red `#E1251B`, off-white `#F7F5F0`, ink `#111`, grey `#77756F` |
+| Font | **Inter Tight** 500/700/800 (neo-grotesk, OFL; licence in `fonts/`, `comp/`, `cover/`) |
+| Labels (5 + end card) | hook card "01 Setiap rumah · Rumah siapa je tak ada [cicak?→lipas?]" (bottom band, red word slot) · scale `Senang ——■ Susah` (top band) · legend "Untuk 01 Cicak / 02 Lipas" (top-left) · numeral "Dalam 1 kotak" counting 1→**10** on "sepuluh" (top-left) · check box `Sedia sekotak di rumah` (top band) · end: title card "05 Perangkap gam · Perangkap cicak & lipas" + red `TEKAN BEG KUNING 🛒` |
+| Other | off-white captions with ink hairline + red index block, red block on the spoken word, keywords red; numbered section marks 02–04 on cuts (top-left); hairline ruler progress bar (left strip); music 104 bpm in B♭ (`sfx.py`), tick / ding / whoosh |
 
 Centre (160–920 × 480–1340) left clear; head boxes read once from a 1 fps grid (`HEADS`, pad 0.03), 44px margin; no full-screen wipes.
 
 ## Order
 | TL | Source | Line | Graphics |
 |---|---|---|---|
-| 0.00 | 14.96–16.80 | ⭐ HOOK "Mak-mak ni mesti kena ada lah ni." | hook recipe card |
-| 1.84 | 6.76–8.74 / 9.50–10.70 | "Apa dia ni? Tahu tak apa dia? Mesti tak faham kan?" | |
-| 5.02 | 10.92–14.92 | "Ni dia perangkap lipas, perangkap cicak ni sangat berguna lah." | Lipas · Cicak |
-| 9.02 | 28.30–29.90 muted | (she holds trap + box), music only | title card |
-| 10.62 | 17.28–23.40 | "Hat ni sekali dengan umpan dia bagi. Dalam ni ada gam. Lepas dah buka gam, tabur umpan dia." | steps 1, 2 |
-| 16.20 | 23.40–25.60 + 26.80–27.58 | "Pasanglah perangkap duduk kat bawah dapur. Memang sesuai." | step 3 |
-| 19.18 | 34.00–36.20 @0.9x muted | end card (last caption holds 0.5s, then CTA) | title card (top band) + CTA |
+| 0.00 | 14.92–18.40 | ⭐ HOOK "Rumah siapa je tak ada cicak? Rumah siapa je tak ada lipas?" | hook card |
+| 3.48 | 18.40–21.34 | "Kan? Nak hilangkan itu memang susah." | scale |
+| 6.42 | 10.50–14.52 | "Tahu tak ni apa dia ni? Ni perangkap cicak dan perangkap lipas." | legend |
+| 10.44 | 5.46–8.70 | "Ni satu kotak ni banyak, ada sepuluh." | numeral 10 |
+| 13.68 | 21.62–23.52 | "Kita nak banteras dia." | check box |
+| 15.58 | 28.00–30.60 muted | end card (last caption holds 0.5s, then CTA) | title card + CTA |
 
 ## Cut
-0–6.6 "Serbis-serbis, produk-produk, tukar banyak-banyak dah. Ni hat ni kita nak suggest" (unclear) · 25.58–26.74
-"ke, mana-mana ke" (Whisper "kau buat mari kau") · 27.8–33.0 "Apa dia? Gunalah ni untuk kita hapuskan keturunan…"
-(overclaim; picture reused muted) · 33.0–39.1 "ambil laju-laju sekarang. Harga tak masuk akal. Ish promo. Jimat dia harga
-dia" (price/promo; picture reused muted) · 39.4–40.87 "Amik-amik satu kotak ada banyak": cut points 40.22 / 40.02 / 40.05
-all re-transcribed with an extra syllable before "satu", and "banyak" is cut short by the end of the file, so the line was not clean.
-Retx: no price/promo words.
+0–4.8 "Kalau beli satu tak berbaloi, beli sepuluh baru betul-betul berbaloi" (value/price talk) · 9.6–10.48 "Haa. Okey" (filler) ·
+21.36–21.6 "Okey" · 23.62–27.32 "[Aje?] kita banteras dia beramai-ramai, keturunan-keturunan dia" (first word unclear in medium/large-v3,
+cut tests left an extra syllable; repeat of the line before; elimination hyperbole) · 27.32–30.87 "Ambil laju-laju, murah…
+Harga promo…" (price/promo; picture reused muted for the end card). Retx: clean, no price/promo words.
 
-## Fix pass (after review)
-"Tahu dah" → "Tahu tak" (large-v3 + retx) · "dapur" block made contiguous with "tabur" (the "P" of Pasanglah was being
-clipped: retx "Asal lah" → "Pasanglah") · end card shortened before the 37s push-in so the recipe title card fits in the
-top band (it had been skipped and then squeezed beside the CTA) · last caption holds into the end card.
+## Fix pass
+Numeral card made narrower (it did not fit left of her head and fell into the centre) · scale + check note moved to the top band
+(the band above the captions is too short) · CTA start moved after the last caption so it sits in the bottom band · reveal cut
+10.52→10.50 (retx "Dah, ini" → "Tahu tak, ini") · hook word slot baseline fixed · scale marker class clash fixed.
 
 ## Uncertain
-"Tahu **tak** apa dia?" (medium "dah"); "perangkap **duduk kat** bawah dapur" (large-v3 "kat tu tok": dialect "dok"?).
+"**Tahu tak** ni apa dia ni?" (soft, fast; medium/large-v3 in context say "tahu tak") · "**Ni** satu kotak" (medium "Nampak ni"; only a faint mumble before "ni").
 
 ## Render
 ```
 python3 sfx.py <work>/sfx
-python3 edit.py <work>/proxy.mp4 transcript.json <work>/sfx <work>/out            # preview (1m–2m30s per render)
+python3 edit.py <work>/proxy.mp4 transcript.json <work>/sfx <work>/out            # preview (~75s per render)
 python3 edit.py <work>/master1080.mp4 transcript.json <work>/sfx <work>/final --final
 python3 check.py <work>/out <work>/check.jpg
 cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap  # frame-00 -> ../cover.jpg

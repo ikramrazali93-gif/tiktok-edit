@@ -47,7 +47,7 @@ SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
 #   0.00-4.80  "Kalau beli satu, tak berbaloi. Beli sepuluh baru betul-betul berbaloi."  -> CUT (value/price talk)
 #   5.52-8.40  "Ni satu kotak ni banyak, ada sepuluh."  (medium "Nampak ni": only a faint mumble before "ni"; the
 #              cut test re-transcribes as "ni satu kotak")
-#   9.60-10.50 "Haa. Okey,"  -> CUT (filler; dip at 10.50-10.54 before "tahu")
+#   9.60-10.48 "Haa. Okey,"  -> CUT (filler; energy dip 10.46-10.55 before "tahu", cut at 10.50)
 #   10.55-14.40 "Tahu tak ni apa dia ni? Ni perangkap cicak dan perangkap lipas."  ("perangkat" = ASR)
 #   14.98-18.28 "Rumah siapa je tak ada cicak. Rumah siapa je tak ada lipas."  HOOK (moved to the front; onset 14.98
 #              from the envelope, medium says 15.28)
@@ -66,7 +66,7 @@ BLOCKS = [
     # "Kan? | Nak hilangkan itu memang susah."  (contiguous; zoom back out on "Kan?", in again on "Nak")
     dict(name="susah", a="same", v=[(18.40, 19.42, 1, 1.0), (19.42, 21.34, 1, 1.05)]),
     # "Tahu tak ni apa dia ni? | Ni perangkap cicak dan perangkap lipas."
-    dict(name="reveal", a="same", v=[(10.52, 11.44, 1, 1.0), (11.44, 14.52, 1, 1.05)]),
+    dict(name="reveal", a="same", v=[(10.50, 11.44, 1, 1.0), (11.44, 14.52, 1, 1.05)]),
     # "Ni satu kotak ni banyak, | ada sepuluh."  (+0.3s of her holding the box)
     dict(name="kotak", a="same", v=[(5.46, 7.62, 1, 1.0), (7.62, 8.70, 1, 1.07)]),
     # "Kita nak banteras dia."
@@ -112,7 +112,7 @@ _RAW = [
 HP = 0.03
 HEADS = [(t, (b[0] - HP, b[1] - HP, b[2] + HP, b[3] + HP)) for t, b in _RAW]
 HEAD_PAD = 0.75         # samples are ~1s apart: look a little further either side
-# preferred centres (px): legend / numeral cards in the top-left band, notes just above the captions, captions low
+# preferred centres (px): legend / numeral cards in the top-left band, scale / note above her head, captions low
 TOP_Y, LOW_Y, CAP_Y = 290, 1372, 1446
 # centre keep-out (user rule: "kurangkan text dan animation bahagian tengah video")
 KEEP_OUT = (160, 480, 920, 1340)
@@ -225,10 +225,10 @@ def graphics():
     """Few, compact labels (user rule), Swiss infographic language, her words or the generic product name:
       - hook: off-white card "01 / Setiap rumah" in the bottom band (no captions then): "Rumah siapa je tak ada"
         + a red word slot that drops in "cicak?" on her word and flips to "lipas?" on her second line
-      - "Nak hilangkan itu memang susah": a senang-susah scale above the captions, red marker slides to SUSAH
+      - "Nak hilangkan itu memang susah": a senang-susah scale in the top band, red marker slides to SUSAH
       - "perangkap cicak dan perangkap lipas": legend card "Untuk" with rows 01 Cicak / 02 Lipas (top-left band)
       - "satu kotak ni banyak, ada sepuluh": numeral card "Dalam 1 kotak", counts 1-10 and lands on 10 on "sepuluh"
-      - "Kita nak banteras dia": check-box note "Sedia sekotak di rumah" above the captions
+      - "Kita nak banteras dia": check-box note "Sedia sekotak di rumah" in the top band
       - end card: title card "Perangkap cicak & lipas" (top-left) + red "TEKAN BEG KUNING 🛒" button
     Nothing is drawn in the centre KEEP_OUT box; cuts get a small numbered section mark in the top-left corner."""
     labels, marks, sfx = [], [], []
@@ -248,7 +248,7 @@ def graphics():
         words=["cicak?", "lipas?"], beats=beats, py=CAP_Y - 30, sound="ding", vol=0.20)
     sfx += [("tick", beats[1], 0.34), ("tick", beats[3], 0.34)]
     # "Nak hilangkan itu memang susah."  scale, marker slides to SUSAH on the word
-    lab("meter", tl(19.46) - 0.05, bend("susah") - 0.04, lo="Senang", hi="Susah", at=tl(20.70) - 0.05, py=LOW_Y)
+    lab("meter", tl(19.46) - 0.05, bend("susah") - 0.04, lo="Senang", hi="Susah", at=tl(20.70) - 0.05, py=TOP_Y - 75)
     sfx.append(("tick", tl(20.70) - 0.05, 0.30))
     mark(BT["reveal"]["t0"], "02")
     # "Ni perangkap cicak dan perangkap lipas."  legend card, one row per word
@@ -264,10 +264,10 @@ def graphics():
     mark(BT["banteras"]["t0"], "04")
     # "Kita nak banteras dia."  check-box note (keep a box on hand; no elimination claim)
     lab("check", tl(22.04) - 0.05, bend("banteras") - 0.04, main="Sedia sekotak di rumah", tick_at=tl(22.54),
-        py=LOW_Y)
+        py=TOP_Y - 75)
     sfx.append(("tick", tl(22.54), 0.30))
     e0 = BT["cta"]["t0"]
-    c0 = e0 + 0.45      # the last caption ("...dia.") holds into the end card, then the CTA comes in
+    c0 = e0 + 0.55      # the last caption ("...dia.") holds into the end card, then the CTA comes in
     end = dict(t0=c0, t1=TOTAL, main="Perangkap cicak<br>&amp; lipas", head="Perangkap gam", no="05",
                cta="TEKAN BEG KUNING 🛒", heads=heads_for(c0, TOTAL), pulse=c0 + 0.7, pulse2=c0 + 1.3)
     sfx += [("whoosh", e0 - 0.04, 0.18), ("tick", c0 + 0.02, 0.30), ("ding", c0 + 0.3, 0.18)]

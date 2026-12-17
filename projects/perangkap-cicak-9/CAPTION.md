@@ -1,16 +1,14 @@
-# Caption: perangkap cicak & lipas, video 7 ("Mak-mak mesti ada", kitchen recipe card)
+# Caption: perangkap cicak & lipas, video 9 ("Rumah siapa je tak ada cicak?", minimal Swiss infographic)
 
-Mak-mak, satu lagi barang wajib dapur 🍅
-Perangkap cicak & lipas ni datang sekali dengan umpan. Buka kertas gam, tabur umpan kat tengah, pasang, siap ✓
+Rumah siapa je tak ada cicak? 🦎 Lipas pun sama, kan?
+Nak hilangkan memang susah, jadi elok sedia satu kotak perangkap cicak & lipas kat rumah. Satu kotak ada 10 ✓
 
-Tip letak kat dapur:
-✿ bawah kabinet dapur
-✿ belakang dapur gas
-✿ tepi rak pinggan
-Malam-malam sebelum tidur, sapu sisa makanan dan lap sinki sampai kering, baru dapur tak jadi tempat lepak 😅
-Sesuai juga masuk senarai barang untuk yang baru pindah rumah 🏠
+Tip kecil:
+▪ Cicak suka datang cari serangga yang berkumpul dekat lampu. Tutup lampu luar bila tak guna.
+▪ Tutup jaring tingkap waktu senja.
+▪ Satu kotak banyak, boleh kongsi dengan mak ayah atau jiran sebelah 🏠
 
-Dapur korang, sudut mana paling selalu nampak cicak? 👇
+Rumah korang, cicak ke lipas yang lagi banyak? 👇
 👉 Tekan beg kuning 🛒
 
-#perangkapcicak #perangkaplipas #perangkapgam #barangdapur #dapurmakmak #tipsdapur #susunatdapur #pindahrumah #barangrumah #suriarumah #tiktokshopmalaysia #fypmalaysia
+#perangkapcicak #perangkaplipas #perangkapgam #cicak #lipas #cicakrumah #barangrumah #tipsrumah #suriarumah #rumahkita #tiktokshopmalaysia #fypmalaysia
