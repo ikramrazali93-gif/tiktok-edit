@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Deodorant spray, GoSmell series video 5 (IMG_4850 + IMG_4853), "Stopwatch sporty" look: safety yellow + charcoal.
+     Tilted yellow sticker tags in Anton with a hazard-tape strip and a charcoal kicker, charcoal pill chips with a
+     yellow icon (stopwatch that ticks / stops, check mark, a bar gauge that drops), captions in Rubik on a charcoal
+     strip with a slanted yellow block under the spoken word, a stopwatch progress track, hazard-tape edge sweeps
+     between scenes and a compact end card.
+     User rules: nothing in the centre KEEP_OUT box (x 160-920, y 480-1340); never cover a face (two people: the
+     man's selfie and her face + veil); few compact labels; no full-screen wipes.
+     The cut video (base.mp4), timings and head boxes come from edit.py via data.js; this file draws, animates and
+     places every graphic where it keeps clear of both faces and of the centre. -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "Anton"; src: url("anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Rubik"; src: url("rubik-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Rubik"; src: url("rubik-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Rubik"; src: url("rubik-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Rubik"; src: url("rubik-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
+  :root { --yel: #FFD60A; --yel2: #FFE766; --char: #1D1D1F; --char2: #2E2E32; --white: #FFFFFF;
+          --hz: repeating-linear-gradient(-45deg, #FFD60A 0 13px, #1D1D1F 13px 26px); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Rubik", "Noto Color Emoji", sans-serif; color: var(--char); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+  .emo { font-family: "Noto Color Emoji", sans-serif; font-weight: 400; letter-spacing: 0; }
+
+  /* stopwatch icon (CSS): yellow ring, charcoal face, crown, rotating hand */
+  .sw { position: relative; flex: none; }
+  .sw .ring { position: absolute; inset: 0; border-radius: 50%; background: var(--yel); border: 4px solid var(--char); }
+  .sw .face { position: absolute; inset: 22%; border-radius: 50%; background: var(--char); }
+  .sw .crown { position: absolute; left: 50%; top: -14%; width: 26%; height: 18%; margin-left: -13%; background: var(--char);
+               border-radius: 3px; }
+  .sw .hand { position: absolute; left: 50%; top: 50%; width: 9%; height: 36%; margin-left: -4.5%; background: var(--yel);
+              border-radius: 3px; transform-origin: 50% 100%; transform: translateY(-100%); }
+  .sw .pin { position: absolute; left: 50%; top: 50%; width: 16%; height: 16%; margin: -8% 0 0 -8%; border-radius: 50%;
+             background: var(--yel); }
+
+  /* sticker tag: tilted yellow card, hazard strip on top, charcoal kicker pill, big Anton lines */
+  .tag { position: absolute; left: 0; top: 0; opacity: 0; }
+  .tag .card { position: relative; padding: 24px 24px 16px 24px; border-radius: 16px; background: var(--yel);
+               border: 4px solid var(--char); box-shadow: 8px 9px 0 var(--char); overflow: hidden; }
+  .tag .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: var(--hz); }
+  .tag .kick { display: inline-flex; align-items: center; gap: 10px; background: var(--char); color: var(--yel);
+               font-family: "Anton", sans-serif; font-size: 30px; line-height: 1; letter-spacing: 2.5px;
+               text-transform: uppercase; padding: 6px 14px 6px 8px; border-radius: 999px; white-space: nowrap; }
+  .tag .kick .sw { width: 34px; height: 34px; }
+  .tag .kick .sw .ring { border-color: var(--yel); background: var(--char); }
+  .tag .kick .sw .face { background: var(--yel); }
+  .tag .kick .sw .hand, .tag .kick .sw .pin { background: var(--char); }
+  .tag .kick .sw .crown { background: var(--yel); }
+  .tag .big { margin-top: 8px; font-family: "Anton", sans-serif; font-size: 74px; line-height: 0.98; letter-spacing: 1px;
+              text-transform: uppercase; color: var(--char); white-space: nowrap; }
+  .tag .big .ln { display: block; }
+  .tag .big .emo { font-size: 0.66em; margin-left: 8px; vertical-align: 0.08em; }
+
+  /* chip: charcoal pill tag, yellow icon, white Anton caps, hard yellow shadow */
+  .chip { position: absolute; left: 0; top: 0; opacity: 0; }
+  .chip .in { display: flex; align-items: center; gap: 14px; padding: 9px 26px 9px 10px; border-radius: 999px;
+              background: var(--char); border: 3px solid var(--yel); box-shadow: 6px 6px 0 var(--yel);
+              white-space: nowrap; }
+  .chip .ic { width: 52px; height: 52px; flex: none; position: relative; }
+  .chip .ic.dot { border-radius: 50%; background: var(--yel); display: flex; align-items: center; justify-content: center; }
+  .chip .tx { font-family: "Anton", sans-serif; font-size: 44px; line-height: 1.08; letter-spacing: 1.5px;
+              text-transform: uppercase; color: var(--white); }
+  .chip .tx .emo { font-size: 0.72em; margin-left: 8px; vertical-align: 0.06em; }
+  .chip svg { display: block; }
+  .chip .gauge { display: flex; gap: 6px; align-items: flex-end; margin-left: 4px; }
+  .chip .gauge i { display: block; width: 13px; border-radius: 3px; background: var(--yel); }
+  .chip .arrow { font-family: "Anton", sans-serif; font-size: 44px; color: var(--yel); margin-left: 2px; }
+
+  /* captions: charcoal strip, white Rubik, keywords yellow, slanted yellow block under the spoken word */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 14px; align-items: baseline;
+         padding: 7px 20px 10px; border-radius: 14px; background: rgba(29, 29, 31, 0.86);
+         border-left: 8px solid var(--yel);
+         font-weight: 800; font-size: 48px; line-height: 1.1; letter-spacing: 0.2px; white-space: nowrap; color: var(--white); }
+  .cap .word { position: relative; display: inline-block; z-index: 1; }
+  .cap .word.key { color: var(--yel); }
+  .cap .hl { position: absolute; left: 0; top: 0; border-radius: 7px; background: var(--yel); z-index: 0;
+             transform: skewX(-8deg); }
+
+  /* stopwatch progress track */
+  #prog { position: absolute; height: 10px; border-radius: 5px; background: rgba(29, 29, 31, 0.55);
+          border: 2px solid rgba(29, 29, 31, 0.8); overflow: visible; }
+  #prog .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 4px;
+                background: var(--hz); transform-origin: 0 50%; }
+  #prog .sw { position: absolute; top: -13px; width: 32px; height: 32px; margin-left: -16px; }
+
+  /* scene change: hazard tape at the top edge and the left edge + light flash */
+  .tape { position: absolute; height: 14px; border-radius: 3px; background: var(--hz); transform-origin: 0 50%;
+          box-shadow: 0 3px 0 rgba(29, 29, 31, 0.5); }
+  .vtape { position: absolute; width: 14px; border-radius: 3px; background: var(--hz); transform-origin: 50% 0; }
+  .flash { position: absolute; inset: 0; background: #FFFBE6; opacity: 0; }
+
+  /* end card: kicker pill + big yellow CTA */
+  .endc { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+  .endc .k { display: flex; align-items: center; gap: 10px; background: var(--char); color: var(--yel); border-radius: 999px;
+             padding: 6px 18px 6px 8px; font-family: "Anton", sans-serif; font-size: 32px; letter-spacing: 2px;
+             text-transform: uppercase; white-space: nowrap; border: 3px solid var(--yel); }
+  .endc .k .sw { width: 36px; height: 36px; }
+  .endc .cta { position: relative; background: var(--yel); color: var(--char); border-radius: 18px; border: 4px solid var(--char);
+               padding: 14px 26px 10px; font-family: "Anton", sans-serif; font-size: 60px; letter-spacing: 1.5px;
+               text-transform: uppercase; white-space: nowrap; box-shadow: 8px 9px 0 var(--char); overflow: hidden; }
+  .endc .cta::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--hz); }
+  .endc .cta .emo { font-size: 0.6em; margin-left: 12px; vertical-align: 0.1em; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="24.900" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="24.900" muted playsinline></video>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 40;
+  const KO = E.keep_out;                                  // centre keep-out box [x0, y0, x1, y1]
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+  const emo = s => s ? `<span class="emo">${s}</span>` : "";
+  const SW = '<span class="ring"></span><span class="face"></span><span class="crown"></span><span class="hand"></span><span class="pin"></span>';
+  const stopwatch = (parent, cls) => el("div", "sw" + (cls ? " " + cls : ""), parent, SW);
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  // Every graphic gets the union of the head boxes over its time window (px, from edit.py). place() scans the
+  // safe area for the spot closest to the preferred position whose box keeps MARGIN px clear of every head, stays
+  // out of the centre keep-out box (all but captions) and never collides with another graphic on screen.
+  // Tilted graphics are placed with their rotated bounding box (+ the hard shadow).
+  const MARGIN = 44;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = o.xmin !== undefined ? o.xmin : S.l, x1 = Math.max(x0, (o.xmax !== undefined ? o.xmax : S.r) - w);
+    const y0 = S.t + 22, y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 4) {
+      for (let x = x0; x <= x1; x += 6) {
+        const r = [x, y, x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        if (!o.isCaption) { const a = ovl(r, KO); if (a > 0) c += 1e7 + a * 10; }
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+  // bounding box of a w x h box rotated by deg (around its centre), plus the hard shadow offset
+  function rotBox(w, h, deg, sh) {
+    const r = Math.abs(deg) * Math.PI / 180, c = Math.cos(r), s = Math.sin(r);
+    const W = w * c + h * s, H = w * s + h * c;
+    return { W: Math.ceil(W + sh), H: Math.ceil(H + sh), dx: (W - w) / 2, dy: (H - h) / 2 };
+  }
+
+  // ------------------------------------------------------------ captions
+  function caption(C) {
+    const cap = el("div", "cap");
+    const hl = el("div", "hl", cap);
+    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
+    let fs = 48;
+    while (cap.offsetWidth > MAXW && fs > 34) { fs -= 2; cap.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+    cap.style.left = p.x + "px";
+    placed.push({ t0: C.t0 - 0.05, t1: C.t1 + 0.05, r: [p.x - 6, p.y - 6, p.x + cw + 6, p.y + ch + 6] });
+    C.placed = { x: p.x, y: p.y, w: cw, h: ch, clear: p.clear };
+    tl.fromTo(cap, { opacity: 0, y: p.y + 16 }, { opacity: 1, y: p.y, duration: 0.2, ease: "power3.out" }, C.t0);
+    const first = spans[0];
+    tl.set(hl, { x: first.offsetLeft - 6, y: first.offsetTop + 4, width: first.offsetWidth + 12,
+                 height: first.offsetHeight - 6, opacity: 1 }, C.t0);
+    C.words.forEach((w, i) => {
+      const s = spans[i], base = w.key ? "#FFD60A" : "#FFFFFF";
+      tl.to(hl, { x: s.offsetLeft - 6, width: s.offsetWidth + 12, duration: 0.12, ease: "power2.out" }, w.s);
+      tl.set(s, { color: "#1D1D1F" }, w.s);
+      const nxt = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
+      tl.set(s, { color: base }, nxt);
+      tl.fromTo(s, { scale: 1 }, { scale: 1.08, duration: 0.09, yoyo: true, repeat: 1, ease: "sine.out" }, w.s);
+    });
+    tl.to(cap, { opacity: 0, duration: 0.12 }, C.t1 - 0.12);
+  }
+
+  // ------------------------------------------------------------ icons
+  function icon(L, parent) {
+    if (L.icon === "watch" || L.icon === "stop") {
+      const ic = el("div", "ic", parent);
+      const sw = stopwatch(ic);
+      sw.style.width = "52px"; sw.style.height = "52px";
+      return { ic, sw, hand: sw.querySelector(".hand") };
+    }
+    if (L.icon === "check") {
+      const ic = el("div", "ic dot", parent,
+        '<svg width="34" height="34" viewBox="0 0 34 34"><path d="M6 18 L14 26 L28 9" fill="none" stroke="#1D1D1F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="40" stroke-dashoffset="40"/></svg>');
+      return { ic, path: ic.querySelector("path") };
+    }
+    return null;
+  }
+
+  // ------------------------------------------------------------ sticker tag (hook / stop)
+  function tag(L) {
+    const box = el("div", "tag");
+    const c = el("div", "card", box);
+    const kick = el("div", "kick", c);
+    let sw = null;
+    if (L.icon === "stop") sw = stopwatch(kick);
+    el("span", "", kick, L.kick);
+    const lines = L.html.split("<br>");
+    const big = el("div", "big", c);
+    const ls = lines.map((t, i) => el("span", "ln", big, t + (i === lines.length - 1 ? emo(L.emoji) : "")));
+    let pick = null;
+    for (const fs of [84, 76, 68, 62, 56, 50, 44]) {
+      big.style.fontSize = fs + "px";
+      const w = c.offsetWidth, h = c.offsetHeight, rb = rotBox(w, h, L.tilt, 9);
+      const p = place(rb.W + 6, rb.H + 6, { t0: L.t0, t1: L.t1, heads: L.heads, px: L.px, py: L.py, wy: 1, wx: 0.7 });
+      const cand = { fs, w, h, rb, p };
+      if (p.clear) { pick = cand; break; }
+      if (!pick || p.c < pick.p.c) pick = cand;
+    }
+    big.style.fontSize = pick.fs + "px";
+    const { w, h, rb, p } = pick;
+    const x = p.x + 3 + rb.dx, y = p.y + 3 + rb.dy;
+    placed.push({ t0: L.t0, t1: L.t1, r: [p.x, p.y, p.x + rb.W + 6, p.y + rb.H + 6] });
+    L.placed = { x: p.x, y: p.y, w: rb.W + 6, h: rb.H + 6, clear: p.clear, fs: pick.fs };
+    box.style.left = x + "px"; box.style.top = y + "px";
+    tl.set(box, { opacity: 1 }, L.t0);
+    // slapped on: drops in from slightly bigger, overshoots, settles at its tilt
+    tl.fromTo(c, { scale: 1.35, rotation: L.tilt * 3, opacity: 0, transformOrigin: "50% 50%" },
+              { scale: 1, rotation: L.tilt, opacity: 1, duration: 0.32, ease: "back.out(2.6)" }, L.t0);
+    tl.fromTo(kick, { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out" }, L.t0 + 0.12);
+    tl.fromTo(ls, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.08, ease: "power3.out" }, L.t0 + 0.14);
+    if (sw) {
+      const hand = sw.querySelector(".hand");
+      // hand spins fast, then STOPS at 12 with a little shake of the card
+      tl.fromTo(hand, { rotation: 0 }, { rotation: 1080 + 0, duration: 0.6, ease: "power2.out" }, L.t0 + 0.05);
+      tl.fromTo(c, { x: 0 }, { x: 5, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, L.t0 + 0.66);
+    }
+    tl.to(c, { y: -6, duration: 0.8, yoyo: true, repeat: Math.max(0, Math.floor((L.t1 - L.t0 - 0.9) / 0.8)), ease: "sine.inOut" }, L.t0 + 0.6);
+    tl.to(box, { opacity: 0, scale: 0.9, duration: 0.18, ease: "power2.in" }, L.t1 - 0.18);
+  }
+
+  // ------------------------------------------------------------ chip
+  function chip(L) {
+    const b = el("div", "chip");
+    const inn = el("div", "in", b);
+    const ic = icon(L, inn);
+    const tx = el("div", "tx", inn, L.html + emo(L.emoji));
+    let bars = null;
+    if (L.icon === "meter") {
+      const g = el("div", "gauge", inn);
+      bars = [0, 1, 2, 3, 4].map(i => { const n = el("i", "", g); n.style.height = (18 + i * 7) + "px"; return n; });
+      el("div", "arrow", inn, "↓");
+    }
+    let fs = 44;
+    while (inn.offsetWidth > MAXW && fs > 28) { fs -= 1; tx.style.fontSize = fs + "px"; }
+    const w = inn.offsetWidth, h = inn.offsetHeight, rb = rotBox(w, h, L.tilt, 6);
+    const p = place(rb.W + 4, rb.H + 4, { t0: L.t0, t1: L.t1, heads: L.heads, px: L.px, py: L.py, wy: 1, wx: 0.3 });
+    const x = p.x + 2 + rb.dx, y = p.y + 2 + rb.dy;
+    placed.push({ t0: L.t0, t1: L.t1, r: [p.x, p.y, p.x + rb.W + 4, p.y + rb.H + 4] });
+    L.placed = { x: p.x, y: p.y, w: rb.W + 4, h: rb.H + 4, clear: p.clear, fs };
+    b.style.left = x + "px"; b.style.top = y + "px";
+    tl.set(b, { opacity: 1 }, L.t0);
+    tl.fromTo(inn, { scale: 0.4, rotation: 0, opacity: 0, transformOrigin: "20% 50%" },
+              { scale: 1, rotation: L.tilt, opacity: 1, duration: 0.34, ease: "back.out(2.4)" }, L.t0);
+    if (ic && ic.hand) {
+      // ticking stopwatch: hand jumps 30 degrees per tick for the whole time the chip is up
+      const n = Math.max(1, Math.floor((L.t1 - L.t0) / 0.16));
+      for (let k = 0; k < n; k++) tl.set(ic.hand, { rotation: 30 * (k + 1) }, L.t0 + 0.05 + k * 0.16);
+    }
+    if (ic && ic.path) tl.to(ic.path, { strokeDashoffset: 0, duration: 0.3, ease: "power2.out" }, L.t0 + 0.15);
+    if (bars) {
+      // gauge drops from 5 bars to 1 (bau badan turun)
+      tl.set(bars, { opacity: 1 }, L.t0);
+      [4, 3, 2, 1].forEach((i, k) => tl.to(bars[i], { opacity: 0.18, duration: 0.08 }, L.t0 + 0.45 + k * 0.12));
+      tl.fromTo(inn.querySelector(".arrow"), { y: -8 }, { y: 6, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, L.t0 + 0.5);
+    }
+    tl.to(b, { opacity: 0, x: "-=12", duration: 0.18 }, L.t1 - 0.18);
+  }
+
+  // ------------------------------------------------------------ scene change: hazard tape at the edges + flash
+  function turn(T) {
+    const fl = el("div", "flash");
+    tl.fromTo(fl, { opacity: 0 }, { opacity: 0.22, duration: 0.05, ease: "none" }, T.t - 0.03);
+    tl.to(fl, { opacity: 0, duration: 0.2, ease: "power2.out" }, T.t + 0.02);
+    const tp = el("div", "tape");
+    tp.style.left = S.l + "px"; tp.style.top = (S.t + 26) + "px"; tp.style.width = (S.r - S.l) + "px";
+    tl.fromTo(tp, { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.36, ease: "power3.inOut" }, T.t - 0.12);
+    tl.to(tp, { opacity: 0, duration: 0.22 }, T.t + 0.34);
+    const vt = el("div", "vtape");
+    vt.style.left = "22px"; vt.style.top = (S.t + 40) + "px"; vt.style.height = (S.b - S.t - 80) + "px";
+    tl.fromTo(vt, { scaleY: 0, opacity: 1 }, { scaleY: 1, duration: 0.4, ease: "power3.inOut" }, T.t - 0.1);
+    tl.to(vt, { opacity: 0, duration: 0.22 }, T.t + 0.38);
+  }
+
+  // ------------------------------------------------------------ stopwatch progress track
+  function chrome() {
+    const v = el("div", "", fx);
+    v.id = "prog";
+    const w = S.r - S.l - 40;
+    v.style.left = (S.l + 20) + "px"; v.style.top = (S.t + 6) + "px"; v.style.width = w + "px";
+    const f = el("div", "fill", v);
+    const sw = stopwatch(v);
+    const hand = sw.querySelector(".hand");
+    tl.fromTo(f, { scaleX: 0 }, { scaleX: 1, duration: E.total, ease: "none" }, 0);
+    sw.style.left = "0px";
+    tl.fromTo(sw, { x: 0 }, { x: w, duration: E.total, ease: "none" }, 0);
+    tl.fromTo(hand, { rotation: 0 }, { rotation: 360 * E.total / 2, duration: E.total, ease: "none" }, 0);
+  }
+
+  // ------------------------------------------------------------ end card
+  function endcard(N) {
+    const cv = el("div", "endc");
+    const k = el("div", "k", cv);
+    const sw = stopwatch(k);
+    el("span", "", k, N.kick);
+    const cta = el("div", "cta", cv, N.cta.replace(/(\p{Extended_Pictographic})/u, '<span class="emo">$1</span>'));
+    const w = cv.offsetWidth + 10, h = cv.offsetHeight + 10;
+    const p = place(w, h, { t0: N.t0 + 0.2, t1: N.t1, heads: N.heads, px: S.l + w / 2, py: N.py || (S.b - h / 2), wy: 1, wx: 0.3 });
+    cv.style.left = p.x + "px"; cv.style.top = p.y + "px";
+    N.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    tl.set(cv, { opacity: 1 }, N.t0 + 0.05);
+    tl.fromTo(k, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, N.t0 + 0.05);
+    tl.fromTo(sw.querySelector(".hand"), { rotation: 0 }, { rotation: 720, duration: 0.7, ease: "power2.out" }, N.t0 + 0.05);
+    tl.fromTo(cta, { opacity: 0, scale: 1.3, rotation: -6, transformOrigin: "20% 50%" },
+              { opacity: 1, scale: 1, rotation: -2, duration: 0.36, ease: "back.out(2.4)" }, N.t0 + 0.25);
+    tl.to(cta, { scale: 1.05, duration: 0.42, yoyo: true, repeat: 3, ease: "sine.inOut", transformOrigin: "20% 50%" }, N.t0 + 0.9);
+  }
+
+  function build() {
+    chrome();
+    E.captions.forEach(caption);                 // captions first: labels then steer around them
+    E.labels.forEach(L => (L.style === "tag" ? tag : chip)(L));
+    endcard(E.end);
+    E.turns.forEach(turn);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed), end: E.end.placed };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('400 60px "Anton"'), document.fonts.load('800 48px "Rubik"'),
+               document.fonts.load('700 40px "Rubik"')]).then(build);
+})();
+</script>
+</body>
+</html>

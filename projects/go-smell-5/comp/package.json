@@ -1,0 +1,8 @@
+{
+  "name": "go-smell-5-comp",
+  "private": true,
+  "description": "HyperFrames graphics layer for the deodorant spray (go-smell-5) TikTok edit (rendered by ../edit.py)",
+  "devDependencies": {
+    "hyperframes": "0.8.181"
+  }
+}

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1536" />
+<!-- Cover 1080x1536 for the deodorant spray, GoSmell series video 3, "Cool mist" look. frame.jpg is the 1080x1920
+     frame at 39.3s of the master (both bottles held up, her face upper middle), shifted up 275px. Her face (hood
+     x 320-780, y 150-620 here) and both bottles + hands (y 580-1175) are left clear: a small "CARA GUNA" chip in the
+     sky above her hood, a round "TAHAN LAMA" droplet badge in the trees right of her head, and the headline stack
+     in the band below her hands. Key text sits inside the 3:4 crop (y 48-1488). No brand name in the text.
+     Render: npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap   (see ../EDIT_PLAN.md) -->
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Barlow Condensed"; src: url("barlow-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Barlow Condensed"; src: url("barlow-condensed-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Barlow Condensed"; src: url("barlow-condensed-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
+  :root { --ice: #DDF4FF; --ice2: #A9E4FF; --sky: #4CC3F5; --mint: #3EE0A8; --mint2: #B6F7DE; --navy: #0B2C44; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--ice); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Barlow Condensed", "Noto Color Emoji", sans-serif; color: var(--navy); }
+  .emo { font-family: "Noto Color Emoji", sans-serif; font-weight: 400; }
+  #photo { position: absolute; left: 0; top: -275px; width: 1080px; height: 1920px; }
+  /* cool ice wash: light at the top, a deeper frosted band at the bottom for the headline */
+  #washT { position: absolute; left: 0; right: 0; top: 0; height: 200px;
+           background: linear-gradient(rgba(221, 244, 255, 0.70), rgba(221, 244, 255, 0)); }
+  #washB { position: absolute; left: 0; right: 0; bottom: 0; height: 420px;
+           background: linear-gradient(rgba(221, 244, 255, 0), rgba(221, 244, 255, 0.78) 38%, rgba(221, 244, 255, 0.92)); }
+  .mp { position: absolute; border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(221, 244, 255, 0.65) 40%, rgba(169, 228, 255, 0) 72%); }
+  #kick { position: absolute; left: 50%; top: 50px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px;
+          background: rgba(255, 255, 255, 0.95); border: 2px solid var(--ice2); border-radius: 999px; padding: 8px 24px 8px 16px;
+          font-weight: 800; font-size: 34px; letter-spacing: 5px; text-transform: uppercase; white-space: nowrap;
+          box-shadow: 0 10px 26px rgba(11, 44, 68, 0.22); }
+  .drop { width: 22px; height: 28px; background: linear-gradient(170deg, var(--mint2), var(--mint) 60%, #14B884);
+          border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; transform: rotate(180deg); flex: none; }
+  #badge { position: absolute; left: 838px; top: 225px; width: 196px; height: 196px; border-radius: 50%;
+           background: radial-gradient(circle at 35% 30%, #FFFFFF, var(--ice) 55%, var(--ice2));
+           border: 3px solid #FFFFFF; box-shadow: 0 16px 34px rgba(11, 44, 68, 0.28);
+           display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(8deg); }
+  #badge .a { font-weight: 900; font-size: 50px; line-height: 0.95; text-transform: uppercase; text-align: center; }
+  #badge .b { margin-top: 6px; font-weight: 800; font-size: 22px; letter-spacing: 2px; color: #0E9E6E; text-transform: uppercase; }
+  #stack { position: absolute; left: 60px; right: 60px; bottom: 62px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  #q { background: var(--navy); color: #FFFFFF; border-radius: 999px; padding: 4px 32px 8px; font-weight: 800; font-size: 72px;
+       line-height: 1.05; letter-spacing: 1px; text-transform: uppercase; box-shadow: 0 12px 28px rgba(11, 44, 68, 0.3); }
+  #big { font-weight: 900; font-size: 150px; line-height: 0.92; letter-spacing: 1px; text-transform: uppercase; color: var(--mint);
+         -webkit-text-stroke: 7px var(--navy); paint-order: stroke fill; text-shadow: 0 10px 0 rgba(11, 44, 68, 0.35); white-space: nowrap; }
+  #big .emo { -webkit-text-stroke: 0; font-size: 0.6em; vertical-align: 0.25em; margin-left: 8px; text-shadow: none; }
+  #sub { display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.95); border: 2px solid var(--ice2);
+         border-radius: 999px; padding: 6px 22px 6px 14px; font-weight: 800; font-size: 34px; letter-spacing: 2px; text-transform: uppercase;
+         white-space: nowrap; box-shadow: 0 10px 24px rgba(11, 44, 68, 0.2); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
+  <img id="photo" src="frame.jpg" alt="" />
+  <div id="washT"></div>
+  <div id="washB"></div>
+  <div class="mp" style="left:-30px;top:1020px;width:150px;height:150px;opacity:0.7"></div>
+  <div class="mp" style="left:40px;top:960px;width:80px;height:80px;opacity:0.6"></div>
+  <div class="mp" style="left:10px;top:1110px;width:60px;height:60px;opacity:0.5"></div>
+  <div class="mp" style="left:930px;top:470px;width:110px;height:110px;opacity:0.6"></div>
+  <div class="mp" style="left:980px;top:200px;width:70px;height:70px;opacity:0.55"></div>
+  <div id="kick"><span class="drop"></span><span>Cara guna</span></div>
+  <div id="badge"><div class="a">Tahan<br>lama</div><div class="b">✓ Pakai lama</div></div>
+  <div id="stack">
+    <div id="q">Berpeluh?</div>
+    <div id="big">Spray je!<span class="emo">💦</span></div>
+    <div id="sub"><span class="drop"></span><span>Deodoran spray natural</span></div>
+  </div>
+</div>
+<script>
+  Promise.all([document.fonts.load('800 30px "Barlow Condensed"'), document.fonts.load('900 100px "Barlow Condensed"')]).then(() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 1 }, 0);
+    window.__timelines["cover"] = tl;
+  });
+</script>
+</body>
+</html>
