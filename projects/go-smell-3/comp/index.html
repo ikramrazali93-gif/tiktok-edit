@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Deodorant spray, GoSmell series video 3 (IMG_4843 + IMG_4849), "Cool mist" look: ice blue + mint on white.
+     Frosted ice chips in Barlow Condensed with a mint droplet, a frosted "stack" card for the hook and the product
+     reveal, captions on a deep-navy frosted strip with a mint highlighter sliding under the spoken word, a mint
+     droplet progress bar, airy mist puffs that drift only at the frame edges, edge-only mist sweeps between scenes
+     with a light flash, and a compact end card in the lower band.
+     User rules: nothing in the centre KEEP_OUT box (x 160-920, y 480-1340); never cover a face (two people: the
+     man's selfie and her face + veil); few compact labels; no full-screen wipes.
+     The cut video (base.mp4), timings and head boxes come from edit.py via data.js; this file draws, animates and
+     places every graphic where it keeps clear of both faces and of the centre. -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "Barlow Condensed"; src: url("barlow-condensed-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Barlow Condensed"; src: url("barlow-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Barlow Condensed"; src: url("barlow-condensed-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Barlow Condensed"; src: url("barlow-condensed-latin-800-italic.woff2") format("woff2"); font-weight: 800; font-style: italic; }
+  @font-face { font-family: "Barlow Condensed"; src: url("barlow-condensed-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
+  :root { --ice: #DDF4FF; --ice2: #A9E4FF; --sky: #4CC3F5; --mint: #3EE0A8; --mint2: #B6F7DE; --navy: #0B2C44;
+          --white: #FFFFFF; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Barlow Condensed", "Noto Color Emoji", sans-serif; color: var(--navy); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+  .emo { font-family: "Noto Color Emoji", sans-serif; font-weight: 400; letter-spacing: 0; }
+
+  /* stack card: frosted ice, mint kicker, two big condensed lines */
+  .stk { position: absolute; left: 0; top: 0; opacity: 0; }
+  .stk .card { position: relative; padding: 12px 22px 14px 22px; border-radius: 26px;
+               background: linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(221, 244, 255, 0.94) 70%);
+               border: 2px solid rgba(169, 228, 255, 0.95);
+               box-shadow: 0 16px 36px rgba(11, 44, 68, 0.26), inset 0 -6px 0 rgba(76, 195, 245, 0.18); }
+  .stk .kick { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 26px; line-height: 1;
+               letter-spacing: 3px; text-transform: uppercase; color: #0E9E6E; white-space: nowrap; }
+  .stk .kick .dot { width: 12px; height: 15px; background: var(--mint); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+                    transform: rotate(180deg); }
+  .stk .big { margin-top: 4px; font-weight: 900; font-size: 64px; line-height: 0.92; letter-spacing: 0.5px;
+              text-transform: uppercase; color: var(--navy); white-space: nowrap; }
+  .stk .big .ln { display: block; }
+  .stk .big .emo { font-size: 0.72em; margin-left: 6px; }
+
+  /* chip: frosted pill, mint droplet, condensed caps */
+  .chip { position: absolute; left: 0; top: 0; opacity: 0; display: flex; align-items: center; gap: 12px;
+          padding: 8px 22px 8px 14px; border-radius: 999px; white-space: nowrap;
+          background: rgba(255, 255, 255, 0.94); border: 2px solid rgba(169, 228, 255, 0.95);
+          box-shadow: 0 12px 28px rgba(11, 44, 68, 0.24); }
+  .chip .drop { width: 26px; height: 32px; flex: none; position: relative; }
+  .chip .drop::before { content: ""; position: absolute; inset: 0; background: linear-gradient(170deg, var(--mint2), var(--mint) 60%, #14B884);
+                        border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; transform: rotate(180deg); }
+  .chip .drop::after { content: ""; position: absolute; left: 7px; top: 15px; width: 6px; height: 9px; border-radius: 50%;
+                       background: rgba(255, 255, 255, 0.85); }
+  .chip .tx { font-weight: 800; font-size: 36px; line-height: 1.05; letter-spacing: 1.2px; text-transform: uppercase; }
+  .chip .tx .emo { font-size: 0.8em; margin-left: 6px; }
+
+  /* captions: deep-navy frosted strip, white words, keywords ice blue, mint highlighter under the spoken word */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 13px; align-items: baseline;
+         padding: 6px 20px 9px; border-radius: 18px; background: rgba(11, 44, 68, 0.80);
+         border: 1.5px solid rgba(169, 228, 255, 0.35);
+         font-weight: 700; font-size: 50px; line-height: 1.08; letter-spacing: 0.3px; white-space: nowrap; color: var(--white); }
+  .cap .word { position: relative; display: inline-block; z-index: 1; }
+  .cap .word.key { color: var(--ice2); font-weight: 800; }
+  .cap .hl { position: absolute; left: 0; top: 0; height: 10px; border-radius: 6px; background: var(--mint); width: 10px; z-index: 0; }
+
+  /* progress: thin ice track with a mint fill and a droplet head */
+  #prog { position: absolute; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.40); }
+  #prog .fill { position: absolute; left: 0; top: 0; bottom: 0; width: 100%; border-radius: 2px;
+                background: linear-gradient(90deg, var(--sky), var(--mint)); transform-origin: 0 50%; }
+  #prog .head { position: absolute; top: -7px; width: 14px; height: 18px; margin-left: -7px; background: var(--mint);
+                border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; transform: rotate(180deg);
+                box-shadow: 0 0 10px rgba(62, 224, 168, 0.8); }
+
+  /* mist particles + edge sweep + flash */
+  .mp { position: absolute; border-radius: 50%; opacity: 0;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(221, 244, 255, 0.65) 40%, rgba(169, 228, 255, 0) 72%); }
+  .sweep { position: absolute; height: 6px; border-radius: 3px; transform-origin: 0 50%;
+           background: linear-gradient(90deg, rgba(255, 255, 255, 0), var(--ice2) 30%, var(--mint) 70%, rgba(255, 255, 255, 0)); }
+  .vsweep { position: absolute; width: 6px; border-radius: 3px; transform-origin: 50% 0;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0), var(--ice2) 30%, var(--mint) 70%, rgba(255, 255, 255, 0)); }
+  .flash { position: absolute; inset: 0; background: #F2FBFF; opacity: 0; }
+
+  /* end card: kicker chip + mint CTA pill (lower band) */
+  .endc { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .endc .k { display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.95); border: 2px solid var(--ice2);
+             border-radius: 999px; padding: 6px 18px 6px 12px; font-weight: 800; font-size: 28px; letter-spacing: 2px;
+             text-transform: uppercase; white-space: nowrap; box-shadow: 0 10px 24px rgba(11, 44, 68, 0.22); }
+  .endc .k .drop { width: 18px; height: 22px; background: var(--mint); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+                   transform: rotate(180deg); flex: none; }
+  .endc .cta { background: linear-gradient(90deg, var(--mint), #2BD3C4); color: var(--navy); border-radius: 999px;
+               padding: 8px 30px 10px; font-weight: 900; font-size: 50px; letter-spacing: 1px; text-transform: uppercase;
+               white-space: nowrap; box-shadow: 0 14px 30px rgba(11, 44, 68, 0.3), inset 0 -5px 0 rgba(11, 44, 68, 0.12); }
+  .endc .cta .emo { font-size: 0.62em; margin-left: 10px; }
+  .endc .cta .cart { display: inline-flex; align-items: center; justify-content: center; width: 1.45em; height: 1.45em;
+                     border-radius: 50%; background: #FFFFFF; vertical-align: 0.12em; box-shadow: 0 3px 8px rgba(11, 44, 68, 0.25); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="25.270" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="25.270" muted playsinline></video>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 40;
+  const KO = E.keep_out;                                  // centre keep-out box [x0, y0, x1, y1]
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+  // deterministic pseudo-random (renders must be repeatable frame to frame)
+  let seed = 1234567;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+  const emo = s => s ? `<span class="emo">${s}</span>` : "";
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  // Every graphic gets the union of the head boxes over its time window (px, from edit.py). place() scans the
+  // safe area for the spot closest to the preferred position whose box keeps MARGIN px clear of every head, stays
+  // out of the centre keep-out box (all but captions) and never collides with another graphic on screen.
+  const MARGIN = 44;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = o.xmin !== undefined ? o.xmin : S.l, x1 = Math.max(x0, (o.xmax !== undefined ? o.xmax : S.r) - w);
+    const y0 = S.t + 14, y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 4) {
+      for (let x = x0; x <= x1; x += 6) {
+        const r = [x, y, x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        if (!o.isCaption) { const a = ovl(r, KO); if (a > 0) c += 1e7 + a * 10; }
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+
+  // ------------------------------------------------------------ mist puff (edge only)
+  // Soft particles bloom from a point at the left edge (x < 160) or in the top band and drift outwards/upwards,
+  // staying inside a small region that place() keeps clear of the heads and of the centre box.
+  function puff(P) {
+    const side = P.side, rw = side === "left" ? 150 : 300, rh = side === "left" ? 300 : 150;
+    const p = place(rw, rh, { t0: P.t, t1: P.t + P.dur, heads: P.heads, px: side === "left" ? S.l + 20 : CX,
+                              py: P.py, wy: 1, wx: side === "left" ? 2 : 0.4, xmin: side === "left" ? 0 : S.l });
+    P.placed = { x: p.x, y: p.y, w: rw, h: rh, clear: p.clear };
+    if (!p.clear) return;                     // no clear edge spot: skip rather than touch a face or the centre
+    const ox = p.x + (side === "left" ? 18 : rw / 2), oy = p.y + rh / 2;
+    for (let i = 0; i < P.n; i++) {
+      const d = 26 + rnd() * 70, m = el("div", "mp");
+      m.style.width = d + "px"; m.style.height = d + "px";
+      const tx = side === "left" ? p.x + rnd() * (rw - d) : p.x + rnd() * (rw - d);
+      const ty = side === "left" ? p.y + rnd() * (rh - d) : p.y + rnd() * (rh - d);
+      const t0 = P.t + rnd() * 0.25, life = P.dur * (0.6 + rnd() * 0.4);
+      m.style.left = (ox - d / 2) + "px"; m.style.top = (oy - d / 2) + "px";
+      const dx = tx - (ox - d / 2), dy = ty - (oy - d / 2);
+      tl.fromTo(m, { x: 0, y: 0, scale: 0.3, opacity: 0 },
+                { x: dx, y: dy, scale: 1, opacity: 0.55 + rnd() * 0.35, duration: life * 0.45, ease: "power2.out" }, t0);
+      tl.to(m, { y: dy - 30 - rnd() * 40, scale: 1.3, opacity: 0, duration: life * 0.55, ease: "sine.in" }, t0 + life * 0.45);
+    }
+  }
+
+  // ------------------------------------------------------------ captions
+  function caption(C) {
+    const cap = el("div", "cap");
+    const hl = el("div", "hl", cap);
+    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
+    let fs = 50;
+    while (cap.offsetWidth > MAXW && fs > 34) { fs -= 2; cap.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+    cap.style.left = p.x + "px";
+    placed.push({ t0: C.t0 - 0.05, t1: C.t1 + 0.05, r: [p.x - 6, p.y - 6, p.x + cw + 6, p.y + ch + 6] });
+    C.placed = { x: p.x, y: p.y, w: cw, h: ch, clear: p.clear };
+    tl.fromTo(cap, { opacity: 0, y: p.y + 14 }, { opacity: 1, y: p.y, duration: 0.22, ease: "power3.out" }, C.t0);
+    const first = spans[0];
+    const hy = s => s.offsetTop + s.offsetHeight - 16;
+    tl.set(hl, { x: first.offsetLeft - 4, y: hy(first), width: first.offsetWidth + 8, opacity: 0.95 }, C.t0);
+    C.words.forEach((w, i) => {
+      const s = spans[i];
+      tl.to(hl, { x: s.offsetLeft - 4, width: s.offsetWidth + 8, duration: 0.15, ease: "power2.out" }, w.s);
+      tl.fromTo(s, { y: 0 }, { y: -4, duration: 0.1, yoyo: true, repeat: 1, ease: "sine.out" }, w.s);
+    });
+    tl.to(cap, { opacity: 0, duration: 0.12 }, C.t1 - 0.12);
+  }
+
+  // ------------------------------------------------------------ stack card (hook / product reveal)
+  function stack(L) {
+    const box = el("div", "stk");
+    const c = el("div", "card", box);
+    const kick = el("div", "kick", c, `<span class="dot"></span><span>${L.kick}</span>`);
+    const lines = L.html.split("<br>");
+    const big = el("div", "big", c);
+    const ls = lines.map((t, i) => el("span", "ln", big, t + (i === lines.length - 1 ? emo(L.emoji) : "")));
+    let pick = null;
+    for (const fs of [86, 78, 70, 62, 54, 46]) {
+      big.style.fontSize = fs + "px";
+      const w = c.offsetWidth, h = c.offsetHeight;
+      const p = place(w + 4, h + 4, { t0: L.t0, t1: L.t1, heads: L.heads, px: L.px, py: L.py, wy: 1, wx: 0.7 });
+      const cand = { fs, w, h, p };
+      if (p.clear) { pick = cand; break; }
+      if (!pick || p.c < pick.p.c) pick = cand;
+    }
+    big.style.fontSize = pick.fs + "px";
+    const { w, h, p } = pick;
+    const x = p.x + 2, y = p.y + 2;
+    placed.push({ t0: L.t0, t1: L.t1, r: [x, y, x + w, y + h] });
+    L.placed = { x, y, w, h, clear: p.clear, fs: pick.fs };
+    box.style.left = x + "px"; box.style.top = y + "px";
+    tl.set(box, { opacity: 1 }, L.t0);
+    tl.fromTo(c, { scale: 0.6, opacity: 0, transformOrigin: "50% 100%" }, { scale: 1, opacity: 1, duration: 0.42, ease: "back.out(2.2)" }, L.t0);
+    tl.fromTo(kick, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "power2.out" }, L.t0 + 0.12);
+    tl.fromTo(ls, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.09, ease: "power3.out" }, L.t0 + 0.16);
+    tl.to(c, { y: -5, duration: 0.9, yoyo: true, repeat: Math.max(0, Math.floor((L.t1 - L.t0 - 0.9) / 0.9)), ease: "sine.inOut" }, L.t0 + 0.5);
+    tl.to(box, { opacity: 0, scale: 0.92, duration: 0.2, ease: "power2.in" }, L.t1 - 0.2);
+  }
+
+  // ------------------------------------------------------------ chip (lower band)
+  function chip(L) {
+    const b = el("div", "chip");
+    const dr = el("div", "drop", b);
+    const tx = el("div", "tx", b, L.html + emo(L.emoji));
+    let fs = 36;
+    while (b.offsetWidth > MAXW && fs > 24) { fs -= 1; tx.style.fontSize = fs + "px"; }
+    const w = b.offsetWidth, h = b.offsetHeight;
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px: L.px, py: L.py, wy: 1, wx: 0.3 });
+    const x = p.x, y = p.y;
+    placed.push({ t0: L.t0, t1: L.t1, r: [x - 4, y - 4, x + w + 4, y + h + 4] });
+    L.placed = { x, y, w, h, clear: p.clear, fs };
+    b.style.left = x + "px"; b.style.top = y + "px";
+    tl.set(b, { opacity: 1 }, L.t0);
+    tl.fromTo(b, { clipPath: "inset(0% 100% 0% 0% round 999px)" }, { clipPath: "inset(0% 0% 0% 0% round 999px)", duration: 0.4, ease: "power3.out" }, L.t0);
+    tl.set(b, { clipPath: "none" }, L.t0 + 0.41);
+    tl.fromTo(dr, { y: -26, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "bounce.out" }, L.t0 + 0.05);
+    tl.to(b, { opacity: 0, x: "-=10", duration: 0.2 }, L.t1 - 0.2);
+  }
+
+  // ------------------------------------------------------------ scene change: edge sweeps + light flash
+  function turn(T) {
+    const fl = el("div", "flash");
+    tl.fromTo(fl, { opacity: 0 }, { opacity: 0.26, duration: 0.05, ease: "none" }, T.t - 0.03);
+    tl.to(fl, { opacity: 0, duration: 0.22, ease: "power2.out" }, T.t + 0.02);
+    const sw = el("div", "sweep");
+    sw.style.left = S.l + "px"; sw.style.top = (S.t + 18) + "px"; sw.style.width = (S.r - S.l) + "px";
+    tl.fromTo(sw, { scaleX: 0, opacity: 1 }, { scaleX: 1, duration: 0.4, ease: "power3.inOut" }, T.t - 0.12);
+    tl.to(sw, { opacity: 0, duration: 0.25 }, T.t + 0.35);
+    const vs = el("div", "vsweep");
+    vs.style.left = "26px"; vs.style.top = (S.t + 30) + "px"; vs.style.height = (S.b - S.t - 60) + "px";
+    tl.fromTo(vs, { scaleY: 0, opacity: 1 }, { scaleY: 1, duration: 0.45, ease: "power3.inOut" }, T.t - 0.1);
+    tl.to(vs, { opacity: 0, duration: 0.25 }, T.t + 0.4);
+  }
+
+  // ------------------------------------------------------------ droplet progress
+  function chrome() {
+    const v = el("div", "", fx);
+    v.id = "prog";
+    const w = S.r - S.l;
+    v.style.left = S.l + "px"; v.style.top = (S.t + 6) + "px"; v.style.width = w + "px";
+    const f = el("div", "fill", v);
+    const hd = el("div", "head", v);
+    tl.fromTo(f, { scaleX: 0 }, { scaleX: 1, duration: E.total, ease: "none" }, 0);
+    hd.style.left = "0px";
+    tl.fromTo(hd, { x: 0 }, { x: w, duration: E.total, ease: "none" }, 0);
+  }
+
+  // ------------------------------------------------------------ end card (lower band)
+  function endcard(N) {
+    const cv = el("div", "endc");
+    const k = el("div", "k", cv, `<span class="drop"></span><span>${N.kick}</span>`);
+    const cta = el("div", "cta", cv, N.cta.replace(/(\p{Extended_Pictographic})/u, '<span class="emo cart">$1</span>'));
+    const w = cv.offsetWidth, h = cv.offsetHeight;
+    const p = place(w, h, { t0: N.t0 + 0.2, t1: N.t1, heads: N.heads, px: S.l + w / 2, py: S.b - h / 2, wy: 1, wx: 0.3 });
+    cv.style.left = p.x + "px"; cv.style.top = p.y + "px";
+    N.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    tl.set(cv, { opacity: 1 }, N.t0 + 0.05);
+    tl.fromTo(k, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, N.t0 + 0.05);
+    tl.fromTo(cta, { opacity: 0, scale: 0.7, transformOrigin: "0% 50%" }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2)" }, N.t0 + 0.25);
+    tl.to(cta, { scale: 1.05, duration: 0.45, yoyo: true, repeat: 3, ease: "sine.inOut", transformOrigin: "0% 50%" }, N.t0 + 0.9);
+  }
+
+  function build() {
+    chrome();
+    E.captions.forEach(caption);                 // captions first: labels then steer around them
+    E.labels.forEach(L => (L.style === "stack" ? stack : chip)(L));
+    endcard(E.end);
+    E.puffs.forEach(puff);
+    E.turns.forEach(turn);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed),
+                           puffs: E.puffs.map(p => p.placed), end: E.end.placed };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('700 50px "Barlow Condensed"'), document.fonts.load('800 50px "Barlow Condensed"'),
+               document.fonts.load('900 60px "Barlow Condensed"'), document.fonts.load('600 30px "Barlow Condensed"')]).then(build);
+})();
+</script>
+</body>
+</html>

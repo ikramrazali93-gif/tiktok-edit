@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1536" />
+<!-- Cover 1080x1536 for the deodorant spray, GoSmell series video 2, "Scent palette" look. Kicker + rounded headline
+     in the sky above her hijab, the three scent chips (colours from the bottle stripes) and a first-time tip in the
+     band below the bottles. Her face (x ~440-880, y ~262-781 in this layout) and the three bottles (y ~700-1240) are
+     left clear; key text sits inside the 3:4 crop (y 48-1488). No brand name, no price.
+     Render: npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap   (see ../EDIT_PLAN.md) -->
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Quicksand"; src: url("quicksand-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Quicksand"; src: url("quicksand-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  :root { --cream: #FFF8EC; --ink: #4A2E24; --v: #8A5534; --b: #E0307F; --m: #1FB8C9; --yel: #FFD43B; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--cream); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Quicksand", "Noto Color Emoji", sans-serif; color: var(--ink); }
+  /* frame.jpg is the 1080x1920 frame at master 25.6s (three bottles held up, her face upper middle), shifted up 160px */
+  #photo { position: absolute; left: 0; top: -160px; width: 1080px; height: 1920px; }
+  #fadeT { position: absolute; left: 0; right: 0; top: 0; height: 300px;
+           background: linear-gradient(rgba(255, 248, 236, 0.9), rgba(255, 248, 236, 0.55) 55%, rgba(255, 248, 236, 0)); }
+  #fadeB { position: absolute; left: 0; right: 0; bottom: 0; height: 320px;
+           background: linear-gradient(rgba(255, 248, 236, 0), rgba(255, 248, 236, 0.92) 42%); }
+  #top { position: absolute; left: 0; right: 0; top: 62px; text-align: center; }
+  #top .k { display: inline-flex; align-items: center; gap: 12px; font-weight: 700; font-size: 26px; letter-spacing: 4px;
+            text-transform: uppercase; color: var(--b); }
+  #top .k .d { width: 16px; height: 16px; border-radius: 50%; }
+  #top .h { margin-top: 6px; font-weight: 700; font-size: 92px; line-height: 1.0; letter-spacing: -1.5px; }
+  #top .h span { color: var(--b); }
+  #bot { position: absolute; left: 60px; right: 60px; bottom: 70px; display: flex; flex-direction: column; gap: 16px;
+         align-items: center; }
+  #chips { display: flex; gap: 14px; }
+  .chip { display: flex; align-items: center; gap: 12px; background: var(--cream); border-radius: 999px;
+          padding: 12px 26px 14px 14px; box-shadow: 0 12px 28px rgba(74, 46, 36, 0.25); }
+  .chip .c { width: 32px; height: 32px; border-radius: 50%; box-shadow: inset 0 -5px 0 rgba(0, 0, 0, 0.18); }
+  .chip .n { font-weight: 700; font-size: 42px; line-height: 1; }
+  #tip { font-weight: 700; font-size: 40px; line-height: 1; }
+  #tip span { display: inline-block; background: var(--v); color: var(--cream); border-radius: 999px; padding: 6px 20px 9px;
+              margin-left: 6px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
+  <img id="photo" src="frame.jpg" alt="" />
+  <div id="fadeT"></div>
+  <div id="fadeB"></div>
+  <div id="top">
+    <div class="k"><span class="d" style="background:#8A5534"></span><span class="d" style="background:#E0307F"></span><span class="d" style="background:#1FB8C9"></span>Panduan pilih bau</div>
+    <div class="h">Bau mana <span>nak cuba?</span></div>
+  </div>
+  <div id="bot">
+    <div id="chips">
+      <div class="chip"><div class="c" style="background:#8A5534"></div><div class="n">Vanilla</div></div>
+      <div class="chip"><div class="c" style="background:#E0307F"></div><div class="n">Berry</div></div>
+      <div class="chip"><div class="c" style="background:#1FB8C9"></div><div class="n">Moon Melon</div></div>
+    </div>
+    <div id="tip">First time? Mula dengan <span>Vanilla</span></div>
+  </div>
+</div>
+<script>
+  Promise.all([document.fonts.load('600 30px "Quicksand"'), document.fonts.load('700 90px "Quicksand"')]).then(() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 1 }, 0);
+    window.__timelines["cover"] = tl;
+  });
+</script>
+</body>
+</html>
