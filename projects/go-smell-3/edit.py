@@ -51,7 +51,7 @@ BLOCKS = [
     # "Haa, ada macam-macam jenis bau."
     dict(name="bau", a="same", v=[(20.86, 22.90, 1, 1.0)]),
     # man (selfie, 2nd clip): "Dia yang terbaik. | Pakai sebulan pun tak habis lagi."
-    dict(name="lama", a="same", v=[(28.50, 29.62, 1, 1.0), (31.63, 33.22, 1, 1.0)]),
+    dict(name="lama", a="same", v=[(28.50, 29.62, 1, 1.0), (31.43, 33.22, 1, 1.0)]),
     # her close-up: "Tahan lama tau, banyak ni."
     dict(name="tahan", a="same", v=[(45.20, 46.40, 1, 1.0)]),
     # CTA: "Jangan simpan kat troli dah. Check out sekarang."
@@ -84,7 +84,7 @@ OVERRIDE = {
     20.86: _w(("Haa,", 20.88, 21.44), ("ada", 21.50, 21.70), ("macam-macam", 21.70, 22.08), ("jenis", 22.08, 22.42),
               ("bau.", 22.44, 22.86)),
     28.50: _w(("Dia", 28.52, 28.70), ("yang", 28.76, 29.04), ("terbaik.", 29.14, 29.58)),
-    31.63: _w(("Pakai", 31.66, 31.84), ("sebulan", 31.84, 32.36), ("pun", 32.36, 32.50), ("tak", 32.50, 32.66),
+    31.43: _w(("Pakai", 31.45, 31.76), ("sebulan", 31.84, 32.36), ("pun", 32.36, 32.50), ("tak", 32.50, 32.66),
               ("habis", 32.66, 32.90), ("lagi.", 32.90, 33.18)),
     45.20: _w(("Tahan", 45.22, 45.48), ("lama", 45.48, 45.68), ("tau,", 45.68, 45.88), ("banyak", 45.88, 46.20),
               ("ni.", 46.20, 46.36)),
@@ -304,8 +304,10 @@ def graphics():
         sfx.append((sound, t - 0.18, vol))
 
     hk = BT["hook"]
-    # HOOK card: "CARA GUNA / Spray je! 💨" in the free top-right strip beside her head
-    lab(0.06, hk["dur"] - 0.06, "Spray<br>je!", "Cara guna", style="stack", emoji="✨", sound="drop", vol=0.3)
+    # HOOK card: "CARA GUNA / Spray je! ✨"
+    # (one line, centred in the band above her head: her head is low and to the left in this shot)
+    lab(0.06, hk["dur"] - 0.06, "Spray je!", "Cara guna", style="stack", emoji="✨", sound="drop", vol=0.3,
+        px=(SAFE_L + CW - SAFE_R) / 2, py=258)
     # the real spray (hiss at 20.10 on the master): mist puff on the left edge + soft spray layer
     t_spray = tl(20.10)
     puff(t_spray - 0.02, "left", py=1080, n=16, sound="mist", vol=0.16, dur=hk["dur"] - t_spray - 0.02)
