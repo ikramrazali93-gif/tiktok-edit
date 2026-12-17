@@ -1,0 +1,8 @@
+{
+  "name": "perangkap-cicak-1-comp",
+  "private": true,
+  "description": "HyperFrames graphics layer for the gecko & cockroach glue trap (surprise gift box) TikTok edit (rendered by ../edit.py)",
+  "devDependencies": {
+    "hyperframes": "0.8.181"
+  }
+}
