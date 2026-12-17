@@ -37,7 +37,7 @@
 
   /* hook breaking banner: [AMARAN][● LANGSUNG] over a white bar with a red edge */
   .bk { font-size: 56px; }
-  .bk .r1 { display: flex; align-items: stretch; font-size: 0.42em; }
+  .bk .r1 { display: flex; align-items: stretch; font-size: 0.48em; }
   .bk .live { display: inline-flex; align-items: center; gap: 0.45em; background: var(--navy); color: #fff; font-weight: 800;
               letter-spacing: 0.14em; text-transform: uppercase; padding: 0.2em 0.8em 0.22em 0.9em; margin-left: -0.55em;
               clip-path: polygon(0.55em 0, 100% 0, 100% 100%, 0 100%); }
@@ -207,10 +207,10 @@
     tl.set(hl, { x: s0.offsetLeft - 7, width: s0.offsetWidth + 14, opacity: 1 }, C.t0);
     C.words.forEach((w, i) => {
       const s = spans[i];
-      tl.to(hl, { x: s.offsetLeft - 7, width: s.offsetWidth + 14, duration: 0.06, ease: "power2.out" }, w.s);
+      tl.set(hl, { x: s.offsetLeft - 7, width: s.offsetWidth + 14 }, w.s);   // block jumps with the word: no frame where text and block disagree
       tl.set(s, { color: WHITE }, w.s);
       const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
-      tl.set(s, { color: w.key ? RED : NAVY }, off + (w.key ? 0.07 : 0));   // red keyword only once the block has left it
+      tl.set(s, { color: w.key ? RED : NAVY }, off);
     });
     tl.to(cap, { opacity: 0, duration: 0.1 }, C.t1 - 0.1);
   }
@@ -309,9 +309,9 @@
     const p = fit(b, L); put(b, L, p);
     slideIn(b, p, L.t0);
     tl.set(a, { opacity: 0 }, L.sw);
-    tl.fromTo(c, { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.in" }, L.sw);
-    tl.to(bar, { backgroundColor: WHITE, duration: 0.05 }, L.sw + 0.16);
-    tl.to(bar, { backgroundColor: RED, duration: 0.3 }, L.sw + 0.24);
+    tl.fromTo(c, { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.16, ease: "back.out(2)" }, L.sw);
+    tl.to(bar, { backgroundColor: WHITE, duration: 0.04 }, L.sw + 0.1);
+    tl.to(bar, { backgroundColor: RED, duration: 0.12 }, L.sw + 0.16);
     tl.to(b, { x: 7, duration: 0.05, yoyo: true, repeat: 3 }, L.sw + 0.18);
     slideOut(b, p, L.t1);
   }

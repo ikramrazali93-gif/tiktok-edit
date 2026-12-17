@@ -47,8 +47,8 @@ SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
 #   8.88-9.68  "Lepas tu kita"  | 9.92-10.22 "dia..." hesitation + breaths -> CUT (9.70-10.53)
 #   10.56-14.74 "pasang tu, dia ada gam kat dalam dia. Tarik gam dia tu, tabur dia punya umpan."  ("tabung" in
 #              Whisper = tabur)
-#   15.26-17.58 "Nanti cicak dengan lipas main, dia lekat kat sini lah."  ("kat sini" uncertain: Whisper medium
-#              "tangan ni", large-v3 "tak ni")
+#   15.26-17.58 "Nanti cicak dengan lipas main, dia lekat kat sini lah."  (dialect "tang ni" = kat sini: Whisper
+#              medium "tangan ni", large-v3 "tahun ni" / prompted "kat ni")
 #   18.00-27.42 "Okey. Jadi apa yang mana nak apa tu kurangkan hapuskan apa tu keturunan-keturunan dia pun." -> CUT
 #              (rambling + "hapuskan keturunan" claim)
 #   27.76-28.24 "Beli yang ni."                         -> closing CTA line (end card starts here)
@@ -76,7 +76,7 @@ BLOCKS = [
 # hand-checked words (source times); standard spelling for dialect words (she says "cicok", "lipah")
 WORDS = [
     ("Banyak", 0.32, 0.70), ("tak", 0.70, 0.90), ("cicak?", 0.90, 1.50),
-    ("Tu", 1.62, 2.22), ("dia,", 2.30, 2.74), ("cicak", 2.86, 3.30), ("banyak,", 3.32, 3.80),
+    ("Tu", 1.86, 2.24), ("dia,", 2.30, 2.74), ("cicak", 2.86, 3.30), ("banyak,", 3.32, 3.80),
     ("lipas", 3.84, 4.18), ("banyak", 4.20, 4.54), ("ni", 4.54, 4.64), ("dia.", 4.64, 4.78),
     ("Perangkap", 5.18, 5.58), ("cicak,", 5.58, 5.94), ("perangkap", 6.00, 6.30), ("lipas.", 6.30, 6.90),
     ("Satu", 7.10, 7.38), ("kotak", 7.38, 7.68), ("ni", 7.68, 7.80), ("ada", 7.80, 7.96), ("banyak", 7.96, 8.28),
@@ -87,11 +87,11 @@ WORDS = [
     ("Tarik", 12.36, 12.64), ("gam", 12.64, 12.84), ("dia", 12.84, 13.02), ("tu,", 13.02, 13.22),
     ("tabur", 13.36, 13.68), ("dia", 13.68, 13.86), ("punya", 13.86, 14.18), ("umpan.", 14.32, 14.74),
     ("Nanti", 15.28, 15.66), ("cicak", 15.66, 16.00), ("dengan", 16.00, 16.14), ("lipas", 16.14, 16.54),
-    ("main,", 16.54, 16.72), ("dia", 16.72, 16.96), ("lekat", 16.96, 17.18), ("kat", 17.18, 17.32), ("sini", 17.32, 17.48),
-    ("lah.", 17.48, 17.60),
+    ("main,", 16.48, 16.70), ("dia", 16.70, 16.90), ("lekat", 16.90, 17.16), ("kat", 17.16, 17.28), ("sini", 17.28, 17.44),
+    ("lah.", 17.44, 17.60),
     ("Beli", 27.78, 28.08), ("yang", 28.08, 28.20), ("ni.", 28.20, 28.30),
 ]
-BREAK_BEFORE = {3.84, 11.06, 13.36, 16.72}   # forced caption chunk starts (source times)
+BREAK_BEFORE = {3.84, 6.00, 11.06, 13.36, 16.70}   # forced caption chunk starts (source times)
 KEYWORDS = {"CICAK", "LIPAS", "PERANGKAP", "PASANG", "TARIK", "TABUR", "GAM", "UMPAN", "LEKAT", "KOTAK"}
 
 # ---------------------------------------------------------------- her head (face avoidance)
@@ -260,7 +260,7 @@ def graphics():
     sfx += [("blip", t, 0.30) for t in at]
     mark(tl(10.53))
     mark(BT["lekat"]["t0"])
-    sw = tl(16.96) - 0.04
+    sw = tl(16.90) - 0.04
     lab("flash", tl(15.30) - 0.05, bend("lekat") - 0.04, kicker="Terkini", main="Cicak &amp; lipas<br>main…",
         main_b="Lekat!", sw=sw, py=TOP_Y)
     sfx.append(("sting", sw, 0.16))

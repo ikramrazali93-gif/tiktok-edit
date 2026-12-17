@@ -32,8 +32,11 @@ strap `JAWAPAN | Perangkap cicak & lipas` · strap putih `FAKTA | 1 kotak, banya
 | 15.5 | 27.72–28.40 | "Beli yang ni." (CTA, end card mula) |
 | 16.2 | 28.40–30.60 bisu | end card |
 
-Belum pasti: "kat sini" (Whisper: "tangan ni" / "tak ni"); "Eh" mungkin melekat pada "Banyak" (tak boleh dipotong).
-Selepas preview: warna keyword dalam caption ditunda 0.07s (blok merah sempat beralih), masuk pada render final.
+Belum pasti: "kat sini" = dialek "tang ni" (Whisper medium "tangan ni", large-v3 "tahun ni"/"kat ni"); "Eh" mungkin
+melekat pada "Banyak" (tiada jeda untuk dipotong, tak ditulis dalam caption).
+Semakan v1 → v1b: masa "Tu dia" & "lekat kat sini" dibetulkan (large-v3 + envelope), blok merah caption kini lompat
+serentak dengan perkataan (tiada frame teks hilang), caption "Perangkap cicak, | perangkap lipas." dipecah betul,
+"LEKAT!" muncul serta-merta, tag LANGSUNG/AMARAN dibesarkan.
 
 ## Render
 ```
@@ -44,4 +47,4 @@ python3 edit.py <work>/master1080.mp4 transcript.json <work>/sfx <work>/final --
 python3 check.py <work>/out <work>/check.jpg
 cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap   # -> ../cover.jpg (frame.jpg = 8.2s)
 ```
-Work dir: scratchpad `work119/`. Render: penuh 76s + 1 pembetulan grafik 102s.
+Work dir: scratchpad `work119/`. Render: penuh 76s + 170s, grafik sahaja 102s + 90s + 82s.
