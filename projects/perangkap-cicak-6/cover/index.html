@@ -3,119 +3,93 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1536" />
-<!-- Cover 1080x1536 for perangkap cicak & lipas, video 4 (IMG_4869), "Detective case file" look: a pinned evidence
-     photo (droppings on the wall ledge, 2.2s of the clip) top-left with a red-pen circle, a manila folder tab
-     top-right above her hood, and a case-file card over her lap: "Nampak tahi cicak?" + "Letak perangkap kat situ".
-     Caution-tape strips only at the very top and bottom edges (outside the 3:4 crop).
-     frame.jpg is the 1080x1920 frame at 30.2s (green box + red trap held up), shifted up 150px. Her face (hood
-     x ~560-940, y ~240-700 here) and both products (green box x ~290-610, red trap x ~560-810, y ~390-1060) are left
-     clear; key text sits inside the 3:4 crop (y 48-1488).
-     Render: cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap -->
+<!-- Cover 1080x1536 for perangkap cicak & lipas, video 6 (IMG_4872), "Breaking news TV" look: breaking banner
+     "AMARAN | ● LANGSUNG | Cicak banyak" top-left (left of her head), a lower-third poll "UNDIAN | Banyak tak
+     cicak?" with [✓ Ya, banyak] [Tak], a navy strap with the 3 moves and a ticker at the bottom.
+     frame.jpg is the 1080x1920 frame at 8.2s (trap + green box held up on the left), shifted up 150px. Her face
+     (hood + veil + glasses, upper right) and both products stay clear; all text inside the 3:4 area (y 48-1488). -->
 <script src="gsap.min.js"></script>
 <style>
-  @font-face { font-family: "Oswald"; src: url("oswald-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
-  @font-face { font-family: "Oswald"; src: url("oswald-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
-  @font-face { font-family: "ArchN"; src: url("archivo-narrow-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
-  @font-face { font-family: "ArchN"; src: url("archivo-narrow-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
-  @font-face { font-family: "ArchN"; src: url("archivo-narrow-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "FiraC"; src: url("fira-sans-condensed-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "FiraC"; src: url("fira-sans-condensed-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "FiraC"; src: url("fira-sans-condensed-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  @font-face { font-family: "FiraC"; src: url("fira-sans-condensed-latin-800-italic.woff2") format("woff2"); font-weight: 800; font-style: italic; }
   @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
-  :root { --manila: #EBD7A6; --manila2: #F5E8C6; --tab: #D9BE80; --ink: #17130F; --red: #C8202A; --yellow: #F5C400; }
+  :root { --navy: #0B1D45; --navy2: #1A3A80; --red: #D6111C; --gold: #FFC72C; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--ink); }
-  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "ArchN", "Noto Color Emoji", sans-serif;
-          color: var(--ink); }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--navy); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "FiraC", "Noto Color Emoji", sans-serif;
+          color: var(--navy); }
   #photo { position: absolute; left: 0; top: -150px; width: 1080px; height: 1920px; }
-  #shadeB { position: absolute; left: 0; right: 0; bottom: 0; height: 520px;
-            background: linear-gradient(rgba(23, 19, 15, 0), rgba(23, 19, 15, 0.35) 50%, rgba(23, 19, 15, 0.6)); }
-  .paper { background-color: var(--manila2);
-           background-image: radial-gradient(rgba(120, 90, 30, 0.07) 1px, transparent 1.5px),
-                             linear-gradient(170deg, rgba(255, 255, 255, 0.35), rgba(196, 160, 90, 0.18));
-           background-size: 9px 9px, 100% 100%;
-           box-shadow: 0 14px 34px rgba(20, 14, 6, 0.45), 0 1px 0 rgba(255, 255, 255, 0.6) inset; }
-  .tape { position: absolute; left: 0; right: 0; height: 30px;
-          background: repeating-linear-gradient(-45deg, var(--yellow) 0 18px, var(--ink) 18px 36px);
-          box-shadow: 0 0 0 2px rgba(23, 19, 15, 0.6); }
-  .mag { width: 1em; height: 1em; vertical-align: -0.12em; }
-
-  /* evidence photo pinned top-left */
-  #ev { position: absolute; left: 34px; top: 74px; width: 282px; padding: 14px 14px 0; background: #FBF7EE;
-        box-shadow: 0 16px 34px rgba(0, 0, 0, 0.45); transform: rotate(-4deg); transform-origin: 50% 0; }
-  #ev .img { position: relative; width: 254px; height: 310px; overflow: hidden; }
-  #ev .img img { width: 100%; height: 100%; display: block; }
-  #ev .img svg { position: absolute; left: 0; top: 0; }
-  #ev .lab { display: flex; align-items: center; justify-content: space-between; padding: 10px 2px 12px; }
-  #ev .lab .t { font-family: "Oswald"; font-weight: 700; font-size: 30px; letter-spacing: 1px; text-transform: uppercase; }
-  #ev .lab .n { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%;
-                border: 3px solid var(--red); color: var(--red); font-family: "Oswald"; font-weight: 700; font-size: 20px;
-                transform: rotate(8deg); }
-  #ev .pin { position: absolute; left: 50%; top: -14px; width: 30px; height: 30px; margin-left: -15px; border-radius: 50%;
-             background: radial-gradient(circle at 35% 35%, #F0646B, var(--red) 55%, #7A1016);
-             box-shadow: 0 6px 10px rgba(0, 0, 0, 0.45); }
-  #ev .stampx { position: absolute; right: -26px; top: 216px; padding: 4px 12px 5px; border: 4px solid var(--red); color: var(--red);
-                font-family: "Oswald"; font-weight: 700; font-size: 26px; letter-spacing: 3px; transform: rotate(-12deg);
-                background: rgba(251, 247, 238, 0.82); }
-
-  /* folder tab top-right */
-  #fd { position: absolute; right: 44px; top: 58px; }
-  #fd .tabk { display: inline-flex; align-items: center; gap: 10px; padding: 7px 20px 6px 16px; border-radius: 12px 12px 0 0;
-              background: var(--tab); font-family: "Oswald"; font-weight: 700; font-size: 20px; letter-spacing: 3px;
-              text-transform: uppercase; }
-  #fd .tabk .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--red); }
-  #fd .body { padding: 12px 24px 14px; border-radius: 0 10px 10px 10px; }
-  #fd .body .m { font-family: "Oswald"; font-weight: 700; font-size: 40px; line-height: 1.0; text-transform: uppercase; white-space: nowrap; }
-  #fd .body .u { height: 4px; margin-top: 8px; background: var(--red); border-radius: 2px; width: 62%; }
-
-  /* case-file card over her lap */
-  #card { position: absolute; left: 48px; right: 48px; bottom: 74px; padding: 22px 32px 28px; border-radius: 6px; }
-  #card .k { display: flex; align-items: center; gap: 14px; font-family: "Oswald"; font-weight: 700; font-size: 24px;
-             letter-spacing: 3px; text-transform: uppercase; }
-  #card .k .ev { display: inline-flex; align-items: center; gap: 8px; background: var(--ink); color: var(--yellow); padding: 4px 14px 5px; }
-  #card .k .s { color: rgba(23, 19, 15, 0.7); }
-  #card .h { margin-top: 10px; font-family: "Oswald"; font-weight: 700; font-size: 104px; line-height: 1.0; text-transform: uppercase;
-             letter-spacing: -0.5px; white-space: nowrap; }
-  #card .h b { color: var(--red); }
-  #card .f { margin-top: 14px; display: flex; align-items: center; gap: 16px; font-weight: 700; font-size: 48px; }
-  #card .f .arr { display: inline-flex; align-items: center; justify-content: center; width: 54px; height: 54px; border-radius: 50%;
-                  background: var(--red); color: #fff; font-family: "Oswald"; font-size: 34px; }
-  #card .f .txt { position: relative; }
-  #card .f .txt::after { content: ""; position: absolute; left: 0; right: 0; bottom: -6px; height: 6px; border-radius: 3px;
-                         background: var(--red); transform: rotate(-0.6deg); }
+  #shadeB { position: absolute; left: 0; right: 0; bottom: 0; height: 560px;
+            background: linear-gradient(rgba(11, 29, 69, 0), rgba(11, 29, 69, 0.45) 45%, rgba(11, 29, 69, 0.8)); }
+  .sh { filter: drop-shadow(0 10px 18px rgba(0, 10, 35, 0.5)); }
+  .chip { display: inline-flex; align-items: center; gap: 0.35em; background: var(--red); color: #fff; font-weight: 800;
+          font-style: italic; letter-spacing: 0.07em; text-transform: uppercase; padding: 0.2em 1.0em 0.22em 0.55em;
+          clip-path: polygon(0 0, 100% 0, calc(100% - 0.55em) 100%, 0 100%); }
+  .dot { display: inline-block; width: 0.52em; height: 0.52em; border-radius: 50%; background: var(--red); }
+  .dot.w { background: #fff; }
+  /* breaking banner top-left */
+  #bug { position: absolute; left: 44px; top: 72px; font-size: 66px; }
+  #bug .r1 { display: flex; font-size: 0.42em; }
+  #bug .live { display: inline-flex; align-items: center; gap: 0.45em; background: var(--navy); color: #fff; font-weight: 800;
+               letter-spacing: 0.14em; text-transform: uppercase; padding: 0.2em 0.8em 0.22em 0.9em; margin-left: -0.55em;
+               clip-path: polygon(0.55em 0, 100% 0, 100% 100%, 0 100%); }
+  #bug .bar { background: #fff; border-left: 0.2em solid var(--red); padding: 0.04em 0.45em 0.1em 0.3em; font-weight: 900;
+              line-height: 1.05; text-transform: uppercase; white-space: nowrap; }
+  /* lower-third poll */
+  #lt { position: absolute; left: 40px; right: 40px; bottom: 136px; }
+  #lt .k { display: flex; align-items: stretch; font-size: 30px; }
+  #lt .k .s { background: var(--navy); color: #fff; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+              padding: 0.2em 0.7em 0.22em 0.9em; margin-left: -0.55em; clip-path: polygon(0.55em 0, 100% 0, 100% 100%, 0 100%); }
+  #lt .h { display: inline-block; background: #fff; border-left: 18px solid var(--red); padding: 4px 30px 10px 24px; font-weight: 900; font-size: 128px;
+           line-height: 1.0; text-transform: uppercase; white-space: nowrap; letter-spacing: -0.5px; }
+  #lt .h b { color: var(--red); font-weight: 900; }
+  #lt .ops { display: flex; align-items: stretch; gap: 14px; margin-top: 12px; font-size: 42px; }
+  #lt .op { display: inline-flex; align-items: center; gap: 14px; padding: 6px 26px 8px 14px; background: #fff; color: var(--navy);
+            font-weight: 900; text-transform: uppercase; border: 4px solid #fff; }
+  #lt .op .bx { position: relative; width: 38px; height: 38px; border: 4px solid var(--navy2); background: #fff; color: var(--red); }
+  #lt .op .bx svg { position: absolute; left: -6px; top: -10px; width: 50px; height: 50px; }
+  #lt .op.y { background: var(--red); border-color: var(--red); color: #fff; }
+  #lt .op.y .bx { border-color: #fff; }
+  #lt .sub { display: flex; align-items: center; padding: 0 20px; background: var(--navy); color: #fff; font-weight: 800; font-size: 30px;
+             text-transform: uppercase; letter-spacing: 0.03em; white-space: nowrap; flex: 1; }
+  #lt .sub b { color: var(--gold); margin: 0 0.4em; }
+  /* ticker */
+  #tk { position: absolute; left: 40px; right: 40px; bottom: 62px; height: 54px; display: flex; align-items: stretch; }
+  #tk .chip { position: relative; z-index: 2; font-size: 26px; }
+  #tk .band { flex: 1; margin-left: -16px; padding-left: 30px; display: flex; align-items: center; background: var(--navy); color: #fff;
+              font-weight: 600; font-size: 27px; letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; overflow: hidden;
+              border-bottom: 5px solid var(--red); }
+  #tk .band b { color: var(--gold); margin: 0 0.6em; font-weight: 900; }
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
   <img id="photo" src="frame.jpg" alt="" />
   <div id="shadeB"></div>
-  <div class="tape" style="top:0"></div>
-  <div class="tape" style="bottom:0"></div>
-
-  <div id="ev">
-    <div class="pin"></div>
-    <div class="img"><img src="evidence.jpg" alt="" />
-      <!-- red-pen loop around the droppings on the ledge -->
-      <svg width="254" height="310" viewBox="0 0 262 320">
-        <ellipse cx="128" cy="150" rx="88" ry="122" fill="none" stroke="#C8202A" stroke-width="5" transform="rotate(28 128 150)"
-                 stroke-dasharray="560 40" stroke-linecap="round" />
-      </svg>
+  <div id="bug" class="sh">
+    <div class="r1"><span class="chip">Amaran</span><span class="live"><i class="dot"></i>Langsung</span></div>
+    <div class="bar">Cicak banyak</div>
+  </div>
+  <div id="lt" class="sh">
+    <div class="k"><span class="chip">Undian</span><span class="s">Soalan untuk anda</span></div>
+    <div class="h" id="hl">Banyak tak <b>cicak?</b></div>
+    <div class="ops">
+      <span class="op y"><b class="bx"><svg viewBox="0 0 24 24"><path d="M3.5 12.5l5.5 5.5L21 5" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/></svg></b>Ya, banyak</span>
+      <span class="op"><b class="bx"></b>Tak</span>
+      <span class="sub">Perangkap cicak &amp; lipas</span>
     </div>
-    <div class="lab"><span class="t">Tahi cicak</span><span class="n">#1</span></div>
-    <div class="stampx">BUKTI</div>
   </div>
-
-  <div id="fd">
-    <div class="tabk"><span class="dot"></span>Fail kes 04</div>
-    <div class="body paper"><div class="m">Perangkap cicak &amp; lipas</div><div class="u"></div></div>
-  </div>
-
-  <div id="card" class="paper">
-    <div class="k"><span class="ev"><svg class="mag" viewBox="0 0 30 30"><circle cx="12" cy="12" r="8.5" fill="rgba(255,255,255,0.25)" stroke="currentColor" stroke-width="3.6"/><line x1="18.4" y1="18.4" x2="27" y2="27" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>Tip siasatan</span><span class="s">Cari tanda dulu</span></div>
-    <div class="h">Nampak <b>tahi cicak?</b></div>
-    <div class="f"><span class="arr"><svg width="30" height="30" viewBox="0 0 30 30"><path d="M4 15h19M15 6l9 9-9 9" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="txt">Letak perangkap kat situ 📍</span></div>
-  </div>
+  <div id="tk" class="sh"><span class="chip"><i class="dot w"></i>Terkini</span>
+    <div class="band">3 langkah: pasang<b>•</b>tarik gam<b>•</b>tabur umpan<b>•</b>dapur, bilik air, tepi tingkap</div></div>
 </div>
 <script>
-  Promise.all([document.fonts.load('700 30px "Oswald"'), document.fonts.load('700 30px "ArchN"'),
-               document.fonts.load('500 30px "ArchN"')]).then(() => {
+  Promise.all([document.fonts.load('900 30px "FiraC"'), document.fonts.load('800 30px "FiraC"'),
+               document.fonts.load('600 30px "FiraC"'), document.fonts.load('italic 800 30px "FiraC"')]).then(() => {
+    const h = document.getElementById("hl"), maxW = 1000;
+    let fs = 128;
+    while (h.offsetWidth > maxW && fs > 80) { fs -= 2; h.style.fontSize = fs + "px"; }
     const tl = gsap.timeline({ paused: true });
     tl.to({}, { duration: 1 }, 0);
     window.__timelines["cover"] = tl;

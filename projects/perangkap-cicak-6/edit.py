@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Edit for the glue trap for geckos and cockroaches ("perangkap cicak & lipas"), series video 4 (IMG_4869),
-"Detective case file" look. Angle: SPOT THE SIGNS: the clip opens on gecko droppings along a wall ledge ("Ni tahi
-cicak, tu tahi cicak"), then "what can we do?" -> the trap, bait included, it goes in to eat and gets stuck, one box
-has many, "rumah kita memang tak lari daripada cicak dengan lipas". The graphics layer is a HyperFrames (HTML +
-GSAP) composition: manila case-file tabs and evidence tags, black ink type (Oswald + Archivo Narrow), red-pen
-accents (underline under the spoken word, ink stamps), a small magnifier icon, caution-tape trim on the caption
-strip / hook tag / CTA, evidence-photo corner brackets in the top corners on cuts, a red-pen case timeline
-(progress) in the left strip.
+"""Edit for the glue trap for geckos and cockroaches ("perangkap cicak & lipas"), series video 6 (IMG_4872),
+"Breaking news TV" look. Angle: VIEWER POLL -> 3 MOVES: she opens with "Banyak tak cicak?" (a question to the
+viewers), "cicak banyak, lipas banyak", the trap, one box has many, then sets it up in three moves (pasang, tarik
+gam, tabur umpan), "cicak dengan lipas main, dia lekat kat sini", "beli yang ni". The graphics layer is a
+HyperFrames (HTML + GSAP) composition: red + navy + white lower-third bars (Fira Sans Condensed), a
+"AMARAN | LANGSUNG" breaking banner, a poll card, a 3-step tracker, a red flash strap, and a thin news ticker with
+the progress line docked just above the caption plate.
 User rules: ONE clip = ONE video and MORE than 15s; keep the CENTRE (x 160-920, y 480-1340) free of text and
 animation; never cover her face (white hijab + face veil + glasses); no price / promo / "ambil laju" lines; generic
 product name only; no claims beyond what she says (no "hapus terus", nothing about health/hygiene); few compact
@@ -39,111 +38,81 @@ VOICE_LUFS = -11.5
 SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
 
 # ---------------------------------------------------------------- EDL
-# One 34.3s take. 0.0-3.4: handheld close-up of a white wall ledge with gecko droppings; 3.4-4.2: the camera swings
-# away (past a car); 4.2-7.0: wide shot walking in on her seated on a chair on the grass; 7.0-34.3: medium shots of
-# her with the red paper-house trap, the strip of bait sachets and the green box. Her lav mic carries all speech.
-# Speech (checked with Whisper medium + large-v3 per chunk, prompted and unprompted, + the loudness envelope):
-#   0.00-3.10  "(Ni) tahi cicak. Ni tahi cicak. Tu tahi cicak."   (dialect "tai cicok"; the first "Ni" is cut off
-#              by the start of the recording)
-#   3.43-4.70  "Lepas tu kita nak buat apa sekarang ni?"            (Whisper: "dah buat pok/pot": dialect "gapo")
-#   4.90-5.02  "Ha?"                                               -> CUT
-#   5.58-6.88  "Apa kita boleh buat?"
-#   7.00-8.36  "Ada ni... (held sound)"                            -> CUT (the held vowel runs to 8.36)
-#   8.41-10.34 "Perangkap cicak dengan perangkap lipas ni."
-#   10.36-11.30 "Ya Allah."                                        -> CUT
-#   12.13-14.84 "Yang ni dah dapat sekali dengan umpan dia."
-#   15.17-18.20 "Letak ni, buka gam, dia akan masuk dekat dalam sini."
-#   19.08-21.30 "Dia nak makan. Lepas tu tiba-tiba dia lekat."
-#   21.70-24.15 "Okey. Oh. Jadi tekan dekat beg kuning."           -> CUT (fillers; the CTA is said again below)
-#   24.17-25.30 "Tekan tu dekat beg kuning."                       -> used as the closing CTA (the "T" burst starts at 24.20)
-#   25.41-26.84 "Satu kotak ni ada banyak tau."
-#   27.94-28.20 "Ha"                                               -> CUT
-#   28.21-29.03 "Boleh guna kat rumah."
-#   29.12-29.40 "apa"                                              -> CUT (particle)
-#   29.69-32.30 "Rumah kita memang tak lari daripada cicak dengan lipas ni."
-#   32.41-32.62 "kita kan"                                         -> CUT
-#   33.55-34.11 "Ambil laju-laju."                                 -> CUT (urgency line); its picture is reused
-#              muted under the end card
-# Her face is behind the veil, so moving an audio line onto nearby picture shows no lip mismatch.
+# One 30.7s take, standing by a white wall/pillar outdoors, handheld selfie-ish framing: her head is always in the
+# upper right (x 0.42-1.0, y 0-0.5), the red paper-house trap + green box in her hands on the left/middle.
+# Speech (Whisper medium + one targeted large-v3 pass on 0-5.3 / 8.7-11.2 / 16.3-18.0 + the loudness envelope):
+#   0.30-4.78  "Banyak tak cicak? Tu dia, cicak banyak, lipas banyak ni dia."   (dialect "cicok", "lipah";
+#              large-v3 hears an "Eh," fused onto "Banyak": no gap to cut, kept)
+#   5.18-8.46  "Perangkap cicak, perangkap lipas. Satu kotak ni ada banyak tau."
+#   8.88-9.68  "Lepas tu kita"  | 9.92-10.22 "dia..." hesitation + breaths -> CUT (9.70-10.53)
+#   10.56-14.74 "pasang tu, dia ada gam kat dalam dia. Tarik gam dia tu, tabur dia punya umpan."  ("tabung" in
+#              Whisper = tabur)
+#   15.26-17.58 "Nanti cicak dengan lipas main, dia lekat kat sini lah."  ("kat sini" uncertain: Whisper medium
+#              "tangan ni", large-v3 "tak ni")
+#   18.00-27.42 "Okey. Jadi apa yang mana nak apa tu kurangkan hapuskan apa tu keturunan-keturunan dia pun." -> CUT
+#              (rambling + "hapuskan keturunan" claim)
+#   27.76-28.24 "Beli yang ni."                         -> closing CTA line (end card starts here)
+#   28.58-30.12 "Nah ambiklah jual-jual. Okey." ("ambil laju-laju")  -> CUT (urgency line); picture reused muted
+#              under the end card
 # v: list of (src_in, src_out, speed, zoom); a: 'same' (follow v at 1x), None (silence) or list of (src_in, src_out)
 BLOCKS = [
-    # HOOK: the droppings. Punch in a little on each "ni" / "tu" as she points the camera along the ledge.
-    dict(name="hook", a="same", v=[(0.00, 0.95, 1, 1.0), (0.95, 1.90, 1, 1.07), (1.90, 3.40, 1, 1.14)]),
-    # "Lepas tu kita nak buat apa sekarang ni? | Apa kita boleh buat?" over the wide shot walking in on her
-    # (the swing past the car is dropped; picture starts at 4.29 once the wide shot has settled)
-    dict(name="bridge", a=[(3.43, 4.72), (5.58, 6.88)], v=[(4.29, 6.88, 1, 1.0)]),
-    # "Perangkap cicak dengan perangkap lipas ni."
-    dict(name="reveal", a="same", v=[(8.41, 10.34, 1, 1.12)]),
-    # "Yang ni dah dapat sekali dengan umpan dia. | Letak ni, buka gam, dia akan masuk dekat dalam sini."
-    dict(name="umpan", a="same", v=[(12.13, 15.10, 1, 1.0), (15.10, 18.20, 1, 1.06)]),
-    # "Dia nak makan. Lepas tu tiba-tiba dia lekat."
-    dict(name="lekat", a="same", v=[(19.08, 21.30, 1, 1.0)]),
-    # "Satu kotak ni ada banyak tau."
-    dict(name="kotak", a="same", v=[(25.41, 26.84, 1, 1.05)]),
-    # "Boleh guna kat rumah."
-    dict(name="guna", a="same", v=[(28.21, 29.03, 1, 1.0)]),
-    # "Rumah kita memang tak lari daripada cicak dengan lipas ni."
-    dict(name="rumah", a="same", v=[(29.69, 32.30, 1, 1.0)]),
-    # CTA "Tekan tu dekat beg kuning." (said at 24.20) over the picture that follows "rumah" (she lowers the trap)
-    dict(name="cta", a=[(24.17, 25.30)], v=[(32.30, 33.43, 1, 1.0)]),
-    # end card: her putting the box down, slowed a little, "ambil laju-laju" muted
-    dict(name="end", a=None, v=[(33.43, 34.30, 0.62, 1.0)]),
+    # HOOK "Banyak tak cicak? | Tu dia, cicak banyak, lipas banyak ni dia." (punch in on "dia, cicak banyak")
+    dict(name="hook", a="same", v=[(0.24, 2.27, 1, 1.0), (2.27, 4.84, 1, 1.06)]),
+    # "Perangkap cicak, perangkap lipas. | Satu kotak ni ada banyak tau." (punch in on "Satu kotak")
+    dict(name="reveal", a="same", v=[(5.12, 7.04, 1, 1.0), (7.04, 8.50, 1, 1.07)]),
+    # "Lepas tu kita | pasang tu, dia ada gam kat dalam dia. | Tarik gam dia tu, | tabur dia punya umpan."
+    # (the "dia..." hesitation is cut; a punch-in hides the jump, then the zoom changes on each step)
+    dict(name="steps", a="same", v=[(8.86, 9.70, 1, 1.0), (10.53, 12.32, 1, 1.07), (12.32, 13.30, 1, 1.0),
+                                    (13.30, 14.80, 1, 1.06)]),
+    # "Nanti cicak dengan lipas main, | dia lekat kat sini lah." (punch in on "lekat")
+    dict(name="lekat", a="same", v=[(15.22, 16.92, 1, 1.0), (16.92, 17.66, 1, 1.1)]),
+    # CTA "Beli yang ni."
+    dict(name="cta", a="same", v=[(27.72, 28.40, 1, 1.04)]),
+    # end card: she lifts the trap and box, "nah ambiklah jual-jual. Okey." muted
+    dict(name="end", a=None, v=[(28.40, 30.60, 1, 1.0)]),
 ]
 
 
-# hand-checked words (source times); standard spelling for dialect words (she says "tai cicok", "lipah", "gapo")
+# hand-checked words (source times); standard spelling for dialect words (she says "cicok", "lipah")
 WORDS = [
-    ("Tahi", 0.02, 0.10), ("cicak.", 0.10, 0.54), ("Ni", 0.56, 1.04), ("tahi", 1.04, 1.36), ("cicak.", 1.36, 1.84),
-    ("Tu", 1.90, 2.38), ("tahi", 2.38, 2.68), ("cicak.", 2.68, 3.10),
-    ("Lepas", 3.45, 3.54), ("tu", 3.54, 3.58), ("kita", 3.58, 3.76), ("nak", 3.76, 3.92), ("buat", 3.92, 4.04),
-    ("apa", 4.04, 4.18), ("sekarang", 4.18, 4.42), ("ni?", 4.42, 4.64),
-    ("Apa", 5.62, 6.06), ("kita", 6.06, 6.20), ("boleh", 6.20, 6.50), ("buat?", 6.50, 6.74),
-    ("Perangkap", 8.44, 8.78), ("cicak", 8.78, 9.14), ("dengan", 9.14, 9.22), ("perangkap", 9.22, 9.66),
-    ("lipas", 9.66, 10.14), ("ni.", 10.14, 10.30),
-    ("Yang", 12.16, 12.26), ("ni", 12.26, 12.44), ("dah", 12.44, 12.76), ("dapat", 12.76, 13.22),
-    ("sekali", 13.22, 13.52), ("dengan", 13.52, 13.80), ("umpan", 13.80, 14.52), ("dia.", 14.52, 14.74),
-    ("Letak", 15.20, 15.48), ("ni,", 15.48, 15.58), ("buka", 15.58, 15.96), ("gam,", 15.96, 16.16),
-    ("dia", 16.16, 16.36), ("akan", 16.36, 16.50), ("masuk", 16.50, 16.82), ("dekat", 16.82, 17.06),
-    ("dalam", 17.06, 17.30), ("sini.", 17.30, 17.90),
-    ("Dia", 19.13, 19.22), ("nak", 19.22, 19.30), ("makan.", 19.30, 19.60), ("Lepas", 19.63, 19.87),
-    ("tu", 19.87, 19.95), ("tiba-tiba", 19.95, 20.25), ("dia", 20.25, 20.48), ("lekat.", 20.74, 21.24),
-    ("Tekan", 24.20, 24.48), ("tu", 24.48, 24.55), ("dekat", 24.55, 24.73), ("beg", 24.73, 24.87),
-    ("kuning.", 24.87, 25.17),
-    ("Satu", 25.44, 25.64), ("kotak", 25.64, 25.88), ("ni", 25.88, 25.96), ("ada", 25.96, 26.24),
-    ("banyak", 26.24, 26.58), ("tau.", 26.58, 26.76),
-    ("Boleh", 28.22, 28.34), ("guna", 28.34, 28.52), ("kat", 28.52, 28.60), ("rumah.", 28.60, 28.96),
-    ("Rumah", 29.72, 29.86), ("kita", 29.86, 30.00), ("memang", 30.00, 30.18), ("tak", 30.18, 30.38),
-    ("lari", 30.38, 30.72), ("daripada", 30.72, 31.08), ("cicak", 31.08, 31.48), ("dengan", 31.48, 31.60),
-    ("lipas", 31.60, 32.06), ("ni.", 32.06, 32.22),
+    ("Banyak", 0.32, 0.70), ("tak", 0.70, 0.90), ("cicak?", 0.90, 1.50),
+    ("Tu", 1.62, 2.22), ("dia,", 2.30, 2.74), ("cicak", 2.86, 3.30), ("banyak,", 3.32, 3.80),
+    ("lipas", 3.84, 4.18), ("banyak", 4.20, 4.54), ("ni", 4.54, 4.64), ("dia.", 4.64, 4.78),
+    ("Perangkap", 5.18, 5.58), ("cicak,", 5.58, 5.94), ("perangkap", 6.00, 6.30), ("lipas.", 6.30, 6.90),
+    ("Satu", 7.10, 7.38), ("kotak", 7.38, 7.68), ("ni", 7.68, 7.80), ("ada", 7.80, 7.96), ("banyak", 7.96, 8.28),
+    ("tau.", 8.28, 8.46),
+    ("Lepas", 8.88, 9.08), ("tu", 9.08, 9.24), ("kita", 9.30, 9.68), ("pasang", 10.56, 10.94), ("tu,", 10.94, 11.06),
+    ("dia", 11.06, 11.18), ("ada", 11.18, 11.44), ("gam", 11.44, 11.68), ("kat", 11.68, 11.90), ("dalam", 11.90, 12.06),
+    ("dia.", 12.06, 12.28),
+    ("Tarik", 12.36, 12.64), ("gam", 12.64, 12.84), ("dia", 12.84, 13.02), ("tu,", 13.02, 13.22),
+    ("tabur", 13.36, 13.68), ("dia", 13.68, 13.86), ("punya", 13.86, 14.18), ("umpan.", 14.32, 14.74),
+    ("Nanti", 15.28, 15.66), ("cicak", 15.66, 16.00), ("dengan", 16.00, 16.14), ("lipas", 16.14, 16.54),
+    ("main,", 16.54, 16.72), ("dia", 16.72, 16.96), ("lekat", 16.96, 17.18), ("kat", 17.18, 17.32), ("sini", 17.32, 17.48),
+    ("lah.", 17.48, 17.60),
+    ("Beli", 27.78, 28.08), ("yang", 28.08, 28.20), ("ni.", 28.20, 28.30),
 ]
-BREAK_BEFORE = {0.56, 1.90, 4.04, 5.62, 9.14, 15.20, 16.16, 16.82, 19.63, 30.72}   # forced caption chunk starts (source times)
-KEYWORDS = {"TAHI", "CICAK", "LIPAS", "PERANGKAP", "UMPAN", "GAM", "LEKAT", "KOTAK", "BANYAK", "RUMAH"}
+BREAK_BEFORE = {3.84, 11.06, 13.36, 16.72}   # forced caption chunk starts (source times)
+KEYWORDS = {"CICAK", "LIPAS", "PERANGKAP", "PASANG", "TARIK", "TABUR", "GAM", "UMPAN", "LEKAT", "KOTAK"}
 
 # ---------------------------------------------------------------- her head (face avoidance)
-# Head + hood box (incl. the face veil and glasses) read from gridded proxy frames (fractions of the frame: x0, y0,
-# x1, y1), padded ~0.04 each side. 0-3.4s is the wall close-up (nobody in frame), so no boxes there. Checked by
-# drawing them on the frames (work dir headcheck.jpg). The composition keeps every graphic HEAD_MARGIN px clear.
+# Head + hood box (incl. the face veil and glasses) read from a 1 fps gridded proxy sheet (work dir heads.jpg;
+# fractions of the frame: x0, y0, x1, y1, already padded). The composition keeps every graphic HEAD_MARGIN px clear.
 HEADS = [
-    (4.2, (0.27, 0.15, 0.50, 0.33)), (4.4, (0.38, 0.27, 0.60, 0.44)), (4.5, (0.38, 0.30, 0.62, 0.48)),
-    (5.0, (0.45, 0.33, 0.67, 0.48)), (5.5, (0.31, 0.28, 0.64, 0.48)), (6.0, (0.25, 0.25, 0.63, 0.49)),
-    (6.5, (0.27, 0.27, 0.71, 0.53)), (7.0, (0.29, 0.36, 0.67, 0.63)), (7.5, (0.38, 0.43, 0.66, 0.62)),
-    (8.0, (0.39, 0.42, 0.67, 0.61)), (8.5, (0.40, 0.40, 0.68, 0.60)), (9.0, (0.40, 0.37, 0.70, 0.58)),
-    (9.5, (0.44, 0.30, 0.76, 0.53)), (10.0, (0.42, 0.26, 0.79, 0.51)), (10.5, (0.40, 0.21, 0.79, 0.48)),
-    (11.0, (0.42, 0.19, 0.80, 0.46)), (11.5, (0.45, 0.18, 0.84, 0.48)), (12.0, (0.50, 0.15, 0.87, 0.42)),
-    (12.5, (0.40, 0.12, 0.79, 0.42)), (13.5, (0.29, 0.13, 0.67, 0.42)), (14.5, (0.38, 0.14, 0.75, 0.43)),
-    (15.5, (0.38, 0.14, 0.73, 0.43)), (16.5, (0.25, 0.12, 0.64, 0.42)), (17.5, (0.31, 0.09, 0.75, 0.40)),
-    (18.5, (0.34, 0.07, 0.75, 0.40)), (19.5, (0.25, 0.12, 0.64, 0.41)), (20.5, (0.29, 0.13, 0.67, 0.41)),
-    (21.5, (0.27, 0.13, 0.67, 0.41)), (22.5, (0.21, 0.14, 0.58, 0.44)), (23.5, (0.23, 0.15, 0.60, 0.44)),
-    (24.5, (0.27, 0.15, 0.67, 0.45)), (25.5, (0.34, 0.15, 0.71, 0.46)), (26.5, (0.29, 0.14, 0.71, 0.44)),
-    (27.0, (0.39, 0.13, 0.79, 0.45)), (27.5, (0.36, 0.17, 0.75, 0.46)), (28.0, (0.42, 0.18, 0.84, 0.46)),
-    (28.5, (0.31, 0.20, 0.73, 0.50)), (29.0, (0.36, 0.21, 0.77, 0.50)), (29.5, (0.40, 0.20, 0.83, 0.50)),
-    (30.0, (0.42, 0.20, 0.83, 0.49)), (30.5, (0.44, 0.18, 0.87, 0.47)), (31.0, (0.48, 0.15, 0.89, 0.46)),
-    (31.5, (0.44, 0.13, 0.85, 0.44)), (32.0, (0.42, 0.11, 0.84, 0.41)), (32.5, (0.38, 0.09, 0.81, 0.40)),
-    (33.0, (0.40, 0.08, 0.85, 0.40)), (33.5, (0.34, 0.06, 0.79, 0.41)), (34.0, (0.25, 0.08, 0.71, 0.41)),
+    (0, (0.45, 0.00, 1.00, 0.36)), (1, (0.50, 0.00, 1.00, 0.36)), (2, (0.55, 0.00, 1.00, 0.30)),
+    (3, (0.55, 0.00, 1.00, 0.30)), (4, (0.50, 0.00, 1.00, 0.33)), (5, (0.48, 0.06, 0.92, 0.40)),
+    (6, (0.50, 0.10, 0.98, 0.42)), (7, (0.48, 0.10, 0.98, 0.42)), (8, (0.48, 0.08, 0.98, 0.44)),
+    (9, (0.42, 0.10, 0.95, 0.44)), (10, (0.42, 0.14, 0.95, 0.47)), (11, (0.42, 0.17, 0.95, 0.50)),
+    (12, (0.42, 0.18, 0.95, 0.50)), (13, (0.45, 0.15, 0.95, 0.48)), (14, (0.42, 0.18, 0.95, 0.50)),
+    (15, (0.45, 0.15, 0.98, 0.48)), (16, (0.45, 0.15, 0.92, 0.48)), (17, (0.50, 0.13, 0.98, 0.45)),
+    (18, (0.45, 0.10, 0.95, 0.43)), (19, (0.45, 0.10, 0.97, 0.45)), (20, (0.45, 0.10, 0.95, 0.45)),
+    (21, (0.43, 0.12, 0.95, 0.45)), (22, (0.43, 0.12, 0.95, 0.47)), (23, (0.50, 0.10, 1.00, 0.45)),
+    (24, (0.50, 0.08, 0.98, 0.43)), (25, (0.45, 0.03, 0.95, 0.38)), (26, (0.45, 0.05, 0.95, 0.40)),
+    (27, (0.50, 0.10, 1.00, 0.43)), (28, (0.45, 0.08, 0.97, 0.43)), (29, (0.45, 0.06, 0.90, 0.40)),
+    (30, (0.50, 0.06, 0.95, 0.40)),
 ]
-HEAD_PAD = 0.75         # samples are 0.5-1s apart: look a little further either side
-# preferred centres (px): tabs in the top band, slim tags just above the captions, captions low
-TOP_Y, LOW_Y, CAP_Y = 250, 1366, 1440
+HEAD_PAD = 0.75         # samples are 1s apart: look a little further either side
+# preferred centres (px): bars in the top band (left of her head), ticker + captions in the low band
+TOP_Y, TICKER_Y, CAP_Y = 250, 1344, 1434
 # centre keep-out (user rule: "kurangkan text dan animation bahagian tengah video")
 KEEP_OUT = (160, 480, 920, 1340)
 MUSIC_VOL, MUSIC_DUCK = 0.32, 0.07   # music.wav gain alone / under her voice
@@ -251,58 +220,58 @@ def caption_chunks(words):
 
 # ---------------------------------------------------------------- graphics (data for comp/index.html)
 def graphics():
-    """Few, compact labels (user rule), case-file language:
-      - hook: an evidence tag "BUKTI #1 -> #2 -> #3 | Tahi cicak" (top band; the wall shot has nobody in it), the
-        number ticking up on each "tahi cicak"
-      - reveal: a manila folder tab "TINDAKAN | Perangkap cicak & lipas" (top band)
-      - "umpan": a red ink stamp "Umpan ✓ ada sekali"
-      - "lekat": a small red ink stamp "LEKAT!"
-      - "Satu kotak ni ada banyak": an evidence tag "1 kotak | banyak keping"
-      - "Rumah kita memang tak lari...": a case note with a magnifier "Nampak tahi? Letak perangkap situ"
-      - end card: folder tab (top band) + yellow caution-tape CTA plate
-    Nothing is drawn in the centre KEEP_OUT box; cuts get evidence-photo corner brackets in the top corners."""
+    """Few, compact labels (user rule), breaking-news language:
+      - hook: breaking banner "AMARAN | ● LANGSUNG | Cicak banyak" (top band, left of her head)
+      - "Tu dia, cicak banyak...": poll card "UNDIAN | Rumah anda? [Ya, banyak] [Tak]", "Ya" ticks on "banyak"
+      - "Perangkap cicak, perangkap lipas": navy strap "JAWAPAN | Perangkap cicak & lipas"
+      - "Satu kotak ni ada banyak": white strap "FAKTA | 1 kotak, banyak isi"
+      - the set-up: tracker "3 LANGKAH | 1 Pasang 2 Tarik gam 3 Tabur umpan", each row lights on its verb
+      - "...main, dia lekat": red flash strap "TERKINI | Cicak & lipas main..." -> "LEKAT!"
+      - end card ("Beli yang ni"): strap (top band) + "SEKARANG | Tekan beg kuning" in the caption spot
+    A news ticker with the progress line sits just above the captions the whole time; cuts get a glint along it.
+    Nothing is drawn in the centre KEEP_OUT box."""
     labels, marks, sfx = [], [], []
 
-    def lab(style, t0, t1, sound="paper", vol=0.30, **kw):
+    def lab(style, t0, t1, sound="swoosh", vol=0.22, **kw):
         labels.append(dict(style=style, t0=t0, t1=t1, heads=heads_for(t0, t1), **kw))
         if sound:
             sfx.append((sound, t0 - 0.03, vol))
 
-    def mark(t, sound="shutter", vol=0.22):
+    def mark(t, sound="swoosh", vol=0.14):
         marks.append(dict(t=t))
-        sfx.append((sound, t - 0.02, vol))
+        sfx.append((sound, t - 0.04, vol))
 
-    # HOOK  "(Ni) tahi cicak. Ni tahi cicak. Tu tahi cicak."  number ticks on each "tahi"
-    ticks = [tl(1.04) - 0.03, tl(2.38) - 0.03]
-    lab("evid", 0.12, bend("hook") - 0.05, no=["#1", "#2", "#3"], ticks=ticks, kicker="Bukti",
-        main="Tahi cicak", py=TOP_Y, sound="paper", vol=0.32)
-    sfx += [("pen", t, 0.26) for t in ticks]
-    mark(BT["bridge"]["t0"])
-    # "Perangkap cicak dengan perangkap lipas ni."
-    lab("tab", tl(8.44) - 0.05, bend("reveal") + 0.05, tabtx="Tindakan", main="Perangkap cicak & lipas",
-        main2="Perangkap cicak<br>&amp; lipas",
-        py=TOP_Y, sound="paper", vol=0.30)
+    hk_end = bend("hook") - 0.05
+    sfx.append(("sting", 0.0, 0.26))
+    lab("brk", 0.08, hk_end, kicker="Amaran", live="Langsung", main="Cicak banyak", py=TOP_Y, sound=None)
+    tick = tl(3.32) - 0.03
+    lab("poll", tl(2.30) - 0.05, hk_end, kicker="Undian", q="Rumah anda?", opts=["Ya, banyak", "Tak"], tick=tick,
+        py=TOP_Y + 150, sound="blip", vol=0.22)
+    sfx.append(("blip", tick, 0.30))
     mark(BT["reveal"]["t0"])
-    # "... dapat sekali dengan umpan dia."
-    lab("stamp", tl(13.80) - 0.04, tl(15.20) - 0.05, main="Umpan ✓", sub="ada sekali", rot=-5, py=LOW_Y,
-        sound="stamp", vol=0.34)
-    # "... tiba-tiba dia lekat."
-    lab("stamp", tl(20.74) - 0.04, bend("lekat") - 0.04, main="Lekat!", sub=None, rot=4, py=LOW_Y,
-        sound="stamp", vol=0.34)
+    lab("strap", tl(5.18) - 0.05, tl(7.10) - 0.10, kicker="Jawapan", main="Perangkap cicak &amp; lipas",
+        main2="Perangkap cicak<br>&amp; lipas", py=TOP_Y)
+    lab("strap", tl(7.38) - 0.05, bend("reveal") + 0.40, variant="w", kicker="Fakta", main="1 kotak, banyak isi",
+        main2="1 kotak,<br>banyak isi", py=TOP_Y)
+    mark(BT["steps"]["t0"])
+    at = [tl(10.56) - 0.04, tl(12.36) - 0.04, tl(13.36) - 0.04]
+    lab("steps", at[0] - 0.14, bend("steps") - 0.05, kicker="3 langkah", rows=["Pasang", "Tarik gam", "Tabur umpan"],
+        at=at, py=TOP_Y + 40)
+    sfx += [("blip", t, 0.30) for t in at]
+    mark(tl(10.53))
     mark(BT["lekat"]["t0"])
-    # "Satu kotak ni ada banyak tau."
-    lab("tag", tl(25.64) - 0.05, bend("guna") - 0.05, kicker="1 kotak", main="Banyak keping", py=LOW_Y,
-        sound="paper", vol=0.30)
-    mark(BT["kotak"]["t0"])
-    # "Rumah kita memang tak lari daripada cicak dengan lipas ni."  -> the angle tip (case note)
-    lab("note", tl(29.86), bend("rumah") - 0.05, kicker="Tip siasatan", main="Nampak tahi?",
-        sub="Letak perangkap situ 📍", py=TOP_Y, sound="pen", vol=0.30)
-    mark(BT["rumah"]["t0"])
+    sw = tl(16.96) - 0.04
+    lab("flash", tl(15.30) - 0.05, bend("lekat") - 0.04, kicker="Terkini", main="Cicak &amp; lipas<br>main…",
+        main_b="Lekat!", sw=sw, py=TOP_Y)
+    sfx.append(("sting", sw, 0.16))
     e0 = BT["cta"]["t0"]
-    end = dict(t0=e0, t1=TOTAL, tabtx="Fail kes", main="Perangkap cicak & lipas",
-               main2="Perangkap cicak<br>&amp; lipas", cta="Tekan beg kuning 🛒", heads=heads_for(e0, TOTAL),
-               pulse=tl(24.22) - 0.04, pulse2=tl(24.87) - 0.04)
-    sfx += [("paper", e0 - 0.02, 0.26), ("stamp", e0 + 0.45, 0.20), ("ding", tl(24.87), 0.16)]
+    end = dict(t0=e0, t1=TOTAL, kicker="Beli yang ni", main="Perangkap cicak &amp; lipas",
+               main2="Perangkap cicak<br>&amp; lipas", cta_k="Sekarang", cta="Tekan beg kuning 🛒",
+               heads=heads_for(e0, TOTAL), pulse=tl(27.78) - 0.04, pulse2=tl(28.20) - 0.04,
+               ticker_y=TICKER_Y, top_y=TOP_Y, ticker_tag="Terkini",
+               ticker=["Banyak tak cicak kat rumah?", "Perangkap cicak &amp; lipas", "Pasang", "Tarik gam",
+                       "Tabur umpan", "Letak beberapa keping sekali: dapur, bilik air, tepi tingkap"])
+    sfx += [("swoosh", e0 - 0.02, 0.22), ("ding", tl(28.20), 0.16)]
     return labels, marks, end, sfx
 
 
