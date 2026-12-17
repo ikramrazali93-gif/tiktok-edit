@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<!-- Perangkap cicak & lipas, video 4 (IMG_4869), "Detective case file" look: manila evidence tags and folder tabs,
+     black ink type (Oswald for labels, Archivo Narrow for captions), red-pen accents (underline under the spoken
+     word, ink stamps, a pen tick on the hook counter), a small magnifier icon, caution-tape trim on the caption
+     strip / hook tag / CTA, evidence-photo corner brackets in the top corners on cuts and a red-pen case timeline
+     (progress) in the left strip.
+     Pieces: hook evidence tag "BUKTI #1 -> #2 -> #3 | Tahi cicak", a folder tab "TINDAKAN | Perangkap cicak &
+     lipas", two ink stamps ("Umpan ✓ ada sekali", "Lekat!"), an evidence tag "1 kotak | Banyak keping", a case note
+     "Tip siasatan | Nampak tahi? Letak perangkap situ", end card = folder tab + caution-tape CTA plate.
+     User rules: nothing in the centre KEEP_OUT box (x 160-920, y 480-1340), never over her face (head boxes from
+     edit.py via data.js, 44px margin), few compact labels, no full-screen wipes. -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "Oswald"; src: url("oswald-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Oswald"; src: url("oswald-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "ArchN"; src: url("archivo-narrow-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "ArchN"; src: url("archivo-narrow-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "ArchN"; src: url("archivo-narrow-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
+  :root { --manila: #EBD7A6; --manila2: #F5E8C6; --tab: #D9BE80; --ink: #17130F; --red: #C8202A; --yellow: #F5C400; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "ArchN", "Noto Color Emoji", sans-serif; color: var(--ink); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+
+  /* manila card stock: warm paper with faint fibres */
+  .paper { background-color: var(--manila2);
+           background-image: radial-gradient(rgba(120, 90, 30, 0.07) 1px, transparent 1.5px),
+                             linear-gradient(170deg, rgba(255, 255, 255, 0.35), rgba(196, 160, 90, 0.18));
+           background-size: 9px 9px, 100% 100%;
+           box-shadow: 0 10px 26px rgba(20, 14, 6, 0.35), 0 1px 0 rgba(255, 255, 255, 0.6) inset; }
+  .tape { background: repeating-linear-gradient(-45deg, var(--yellow) 0 14px, var(--ink) 14px 28px); }
+  .mag { display: inline-block; width: 30px; height: 30px; flex: none; }
+
+  /* hook evidence tag: notched tag with a punched hole + string, red counter disc, caution-tape foot */
+  .ev { position: absolute; left: 0; top: 0; opacity: 0; display: flex; align-items: center; gap: 16px;
+        padding: 14px 26px 20px 58px; border-radius: 6px 14px 14px 6px; white-space: nowrap;
+        clip-path: polygon(26px 0, 100% 0, 100% 100%, 26px 100%, 0 50%); }
+  .ev .hole { position: absolute; left: 22px; top: 50%; width: 16px; height: 16px; margin-top: -11px; border-radius: 50%;
+              background: rgba(23, 19, 15, 0.75); box-shadow: 0 0 0 3px rgba(200, 160, 80, 0.6); }
+  .ev .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 9px; }
+  .ev .k { font-family: "Oswald"; font-weight: 700; font-size: 24px; letter-spacing: 4px; text-transform: uppercase; }
+  .ev .no { position: relative; width: 66px; height: 66px; border-radius: 50%; border: 4px solid var(--red); color: var(--red);
+            display: flex; align-items: center; justify-content: center; font-family: "Oswald"; font-weight: 700;
+            font-size: 30px; transform: rotate(-8deg); }
+  .ev .no span { position: absolute; }
+  .ev .mn { display: flex; align-items: center; gap: 10px; font-family: "Oswald"; font-weight: 700; font-size: 46px;
+            line-height: 1; text-transform: uppercase; }
+
+  /* folder tab: darker tab on top-left, card body */
+  .fd { position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap; padding-top: 34px; }
+  .fd .tb { position: absolute; left: 0; top: 0; height: 40px; padding: 6px 22px 0 18px; border-radius: 10px 18px 0 0;
+            background: var(--tab); font-family: "Oswald"; font-weight: 700; font-size: 21px; letter-spacing: 4px;
+            text-transform: uppercase; color: var(--ink); display: flex; align-items: center; gap: 8px; }
+  .fd .tb i { width: 10px; height: 10px; border-radius: 50%; background: var(--red); }
+  .fd .bd { position: relative; padding: 14px 26px 16px 22px; border-radius: 0 10px 10px 10px; }
+  .fd .mn { font-family: "Oswald"; font-weight: 700; font-size: 44px; line-height: 1.0; text-transform: uppercase; }
+  .fd .ul { position: absolute; left: 20px; bottom: 9px; height: 5px; background: var(--red); border-radius: 3px;
+            transform-origin: 0 50%; }
+
+  /* ink stamp on a paper slip */
+  .st { position: absolute; left: 0; top: 0; opacity: 0; padding: 10px 12px; border-radius: 4px; }
+  .st .ink { border: 4px solid var(--red); outline: 2px solid var(--red); outline-offset: 3px; padding: 6px 18px 8px;
+             color: var(--red); text-align: center; white-space: nowrap; }
+  .st .mn { font-family: "Oswald"; font-weight: 700; font-size: 44px; line-height: 1.0; text-transform: uppercase; letter-spacing: 1px; }
+  .st .sb { margin-top: 2px; font-family: "Oswald"; font-weight: 500; font-size: 20px; letter-spacing: 3px; text-transform: uppercase; }
+
+  /* evidence tag (kotak): black kicker chip + manila body */
+  .tg { position: absolute; left: 0; top: 0; opacity: 0; display: flex; align-items: stretch; white-space: nowrap; border-radius: 6px;
+        overflow: hidden; }
+  .tg .k { background: var(--ink); color: var(--manila2); font-family: "Oswald"; font-weight: 700; font-size: 26px;
+           letter-spacing: 2px; text-transform: uppercase; display: flex; align-items: center; padding: 0 16px; }
+  .tg .mn { padding: 10px 22px 12px 16px; font-family: "Oswald"; font-weight: 700; font-size: 40px; line-height: 1;
+            text-transform: uppercase; }
+
+  /* case note: lined card with magnifier, red-pen underline */
+  .nt { position: absolute; left: 0; top: 0; opacity: 0; padding: 14px 24px 18px 20px; border-radius: 6px; white-space: nowrap;
+        background-image: repeating-linear-gradient(transparent 0 37px, rgba(60, 90, 140, 0.22) 37px 39px),
+                          radial-gradient(rgba(120, 90, 30, 0.07) 1px, transparent 1.5px);
+        background-size: 100% 100%, 9px 9px; }
+  .nt .k { display: flex; align-items: center; gap: 10px; font-family: "Oswald"; font-weight: 700; font-size: 21px;
+           letter-spacing: 3.5px; text-transform: uppercase; color: var(--red); }
+  .nt .mn { margin-top: 6px; font-family: "Oswald"; font-weight: 700; font-size: 46px; line-height: 1.0; text-transform: uppercase; }
+  .nt .sb { position: relative; display: inline-block; margin-top: 6px; font-weight: 700; font-size: 30px; }
+  .nt .sb .ul { position: absolute; left: -4px; right: -4px; bottom: -4px; height: 5px; background: var(--red); border-radius: 3px;
+                transform-origin: 0 50%; }
+
+  /* captions: manila strip with a caution-tape top trim, black ink words, red-pen underline on the spoken word */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 14px; align-items: baseline;
+         padding: 18px 24px 16px; font-weight: 700; font-size: 48px; line-height: 1.1; white-space: nowrap; border-radius: 4px; }
+  .cap .trim { position: absolute; left: 0; right: 0; top: 0; height: 8px; border-radius: 4px 4px 0 0; }
+  .cap .word { position: relative; display: inline-block; z-index: 1; }
+  .cap .word.key { font-weight: 700; }
+  .cap .hl { position: absolute; left: 0; height: 6px; background: var(--red); width: 10px; z-index: 0; border-radius: 3px; }
+
+  /* evidence-photo corner brackets (top corners, on cuts) */
+  .br { position: absolute; width: 46px; height: 46px; opacity: 0; }
+  .br::before, .br::after { content: ""; position: absolute; background: #fff; box-shadow: 0 0 6px rgba(0, 0, 0, 0.45); }
+  .br.l::before { left: 0; top: 0; width: 6px; height: 46px; } .br.l::after { left: 0; top: 0; width: 46px; height: 6px; }
+  .br.r::before { right: 0; top: 0; width: 6px; height: 46px; } .br.r::after { right: 0; top: 0; width: 46px; height: 6px; }
+
+  /* red-pen case timeline (progress) in the left strip */
+  #rule { position: absolute; width: 20px; }
+  #rule .ax { position: absolute; left: 8px; top: 0; bottom: 0; width: 3px;
+              background: repeating-linear-gradient(rgba(245, 232, 198, 0.85) 0 10px, transparent 10px 16px); }
+  #rule .fill { position: absolute; left: 7px; top: 0; width: 5px; bottom: 0; background: var(--red); transform-origin: 50% 0;
+                border-radius: 3px; box-shadow: 0 0 4px rgba(0, 0, 0, 0.35); }
+  #rule .pin { position: absolute; left: 1px; width: 18px; height: 18px; border-radius: 50%; background: var(--red);
+               border: 3px solid var(--manila2); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4); }
+
+  /* end card CTA plate: caution-tape border, yellow-on-ink button */
+  .cta { position: absolute; left: 0; top: 0; opacity: 0; padding: 8px; border-radius: 8px; }
+  .cta .btn { background: var(--ink); color: var(--yellow); padding: 10px 26px 12px; font-family: "Oswald"; font-weight: 700;
+              font-size: 40px; white-space: nowrap; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="23.603" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="23.603" muted playsinline></video>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 30;
+  const KO = E.keep_out;
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+  const MAG = '<svg class="mag" viewBox="0 0 30 30"><circle cx="12" cy="12" r="8.5" fill="rgba(255,255,255,0.35)" stroke="currentColor" stroke-width="3.6"/><line x1="18.4" y1="18.4" x2="27" y2="27" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>';
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  const MARGIN = 44;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = S.l, x1 = Math.max(S.l, S.r - w), y0 = S.t + 4, y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 2) {
+      for (let x = x0; x <= x1; x += 4) {
+        const r = [x, y, x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        if (!o.isCaption) { const a = ovl(r, KO); if (a > 0) c += 1e7 + a * 10; }
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+  const reserve = (t0, t1, x, y, w, h) => placed.push({ t0, t1, r: [x - 6, y - 6, x + w + 6, y + h + 6] });
+  // paper slides in from the nearer side edge with a small tilt settle (edge-only motion, no wipes)
+  const slideIn = (n, p, w, t, rot = 0) => {
+    const fromLeft = p.x + w / 2 < CX;
+    tl.set(n, { opacity: 1 }, t);
+    tl.fromTo(n, { x: fromLeft ? -70 : 70, rotation: rot + (fromLeft ? -6 : 6), opacity: 0 },
+              { x: 0, rotation: rot, opacity: 1, duration: 0.42, ease: "back.out(1.6)" }, t);
+  };
+
+  // ------------------------------------------------------------ captions
+  function caption(C) {
+    const cap = el("div", "cap paper");
+    el("div", "trim tape", cap);
+    const hl = el("div", "hl", cap);
+    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
+    let fs = 48;
+    while (cap.offsetWidth > MAXW && fs > 32) { fs -= 2; cap.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+    cap.style.left = p.x + "px";
+    reserve(C.t0 - 0.05, C.t1 + 0.05, p.x, p.y, cw, ch);
+    C.placed = { x: p.x, y: p.y, w: cw, h: ch, clear: p.clear };
+    tl.fromTo(cap, { opacity: 0, y: p.y + 10 }, { opacity: 1, y: p.y, duration: 0.2, ease: "power3.out" }, C.t0);
+    const ulY = spans[0].offsetTop + spans[0].offsetHeight - 4;
+    hl.style.top = ulY + "px";
+    tl.set(hl, { x: spans[0].offsetLeft - 2, width: spans[0].offsetWidth + 4, opacity: 1 }, C.t0);
+    C.words.forEach((w, i) => {
+      const s = spans[i];
+      tl.to(hl, { x: s.offsetLeft - 2, width: s.offsetWidth + 4, duration: 0.12, ease: "power2.out" }, w.s);
+      tl.set(s, { color: "#C8202A" }, w.s);
+      const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
+      if (!w.key) tl.set(s, { color: "#17130F" }, off);
+    });
+    tl.to(cap, { opacity: 0, duration: 0.12 }, C.t1 - 0.12);
+  }
+
+  // ------------------------------------------------------------ hook evidence tag with a ticking counter
+  function evid(L) {
+    const b = el("div", "ev paper");
+    el("div", "hole", b);
+    el("div", "foot tape", b);
+    el("div", "k", b, L.kicker);
+    const no = el("div", "no", b);
+    const nums = L.no.map((t, i) => el("span", "", no, t));
+    const mn = el("div", "mn", b, `<span>${L.main}</span>${MAG}`);
+    const w = b.offsetWidth, h = b.offsetHeight;
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px: S.l + w / 2 + 10, py: L.py, wy: 1, wx: 0.5 });
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    slideIn(b, p, w, L.t0, -1.5);
+    nums.forEach((n, i) => tl.set(n, { opacity: i === 0 ? 1 : 0 }, L.t0));
+    L.ticks.forEach((t, i) => {
+      tl.set(nums[i], { opacity: 0 }, t);
+      tl.fromTo(nums[i + 1], { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, t);
+      tl.fromTo(no, { rotation: -8 }, { rotation: -14, duration: 0.12, yoyo: true, repeat: 1 }, t);
+    });
+    tl.fromTo(mn.querySelector(".mag"), { rotation: 0 }, { rotation: -16, duration: 0.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, L.t0 + 0.5);
+    tl.to(b, { opacity: 0, x: -40, duration: 0.2 }, L.t1 - 0.2);
+  }
+
+  // ------------------------------------------------------------ folder tab
+  function tab(L) {
+    const b = el("div", "fd");
+    el("div", "tb", b, `<i></i><span>${L.tabtx}</span>`);
+    const bd = el("div", "bd paper", b);
+    const mn = el("div", "mn", bd, L.main);
+    const ul = el("div", "ul", bd);
+    const cfgs = [[L.main, 44], [L.main, 38]].concat(L.main2 ? [[L.main2, 40], [L.main2, 34]] : []);
+    let pick = null;
+    for (const [txt, fs0] of cfgs) {
+      mn.innerHTML = txt; let fs = fs0; mn.style.fontSize = fs + "px";
+      while (b.offsetWidth > MAXW && fs > 30) { fs -= 2; mn.style.fontSize = fs + "px"; }
+      const w0 = b.offsetWidth, h0 = b.offsetHeight;
+      const p0 = place(w0, h0, { t0: L.t0, t1: L.t1, heads: L.heads, px: S.l + w0 / 2, py: L.py, wy: 1.1, wx: 0.5 });
+      if (!pick || p0.c < pick.p.c) pick = { txt, fs, w: w0, h: h0, p: p0 };
+      if (p0.clear) { pick = { txt, fs, w: w0, h: h0, p: p0 }; break; }
+    }
+    mn.innerHTML = pick.txt; mn.style.fontSize = pick.fs + "px";
+    if (L.needClear && !pick.p.clear) { b.remove(); L.placed = { skipped: true }; return L.placed; }
+    ul.style.width = (mn.offsetWidth * 0.55) + "px";
+    const w = pick.w, h = pick.h, p = pick.p;
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    slideIn(b, p, w, L.t0, 0);
+    tl.fromTo(ul, { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, L.t0 + 0.45);
+    tl.to(b, { opacity: 0, duration: 0.2 }, L.t1 - 0.2);
+    return L.placed;
+  }
+
+  // ------------------------------------------------------------ ink stamp
+  function stamp(L) {
+    const b = el("div", "st paper");
+    const ink = el("div", "ink", b);
+    el("div", "mn", ink, L.main);
+    if (L.sub) el("div", "sb", ink, L.sub);
+    const w = b.offsetWidth, h = b.offsetHeight;
+    const p = place(w + 20, h + 20, { t0: L.t0, t1: L.t1, heads: L.heads, px: S.l + w / 2 + 30, py: L.py, wy: 1, wx: 0.5 });
+    b.style.left = (p.x + 10) + "px"; b.style.top = (p.y + 10) + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w + 20, h + 20);
+    L.placed = { x: p.x, y: p.y, w: w + 20, h: h + 20, clear: p.clear };
+    tl.set(b, { opacity: 1, rotation: L.rot }, L.t0);
+    tl.fromTo(b, { scale: 1.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.18, ease: "power4.in" }, L.t0);
+    tl.fromTo(ink, { opacity: 0.55 }, { opacity: 1, duration: 0.25 }, L.t0 + 0.18);
+    tl.to(b, { opacity: 0, duration: 0.18 }, L.t1 - 0.18);
+  }
+
+  // ------------------------------------------------------------ evidence tag
+  function tag(L) {
+    const b = el("div", "tg paper");
+    el("div", "k", b, L.kicker);
+    el("div", "mn", b, L.main);
+    const w = b.offsetWidth, h = b.offsetHeight;
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px: S.l + w / 2 + 10, py: L.py, wy: 1, wx: 0.5 });
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    slideIn(b, p, w, L.t0, -2);
+    tl.to(b, { opacity: 0, duration: 0.18 }, L.t1 - 0.18);
+  }
+
+  // ------------------------------------------------------------ case note
+  function note(L) {
+    const b = el("div", "nt paper");
+    el("div", "k", b, `${MAG.replace('class="mag"', 'class="mag" style="width:24px;height:24px"')}<span>${L.kicker}</span>`);
+    el("div", "mn", b, L.main);
+    const sb = el("div", "sb", b, L.sub);
+    const ul = el("div", "ul", sb);
+    const w = b.offsetWidth, h = b.offsetHeight;
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px: S.l + w / 2, py: L.py, wy: 1, wx: 0.5 });
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    slideIn(b, p, w, L.t0, 1.5);
+    tl.fromTo(ul, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, L.t0 + 0.7);
+    tl.to(b, { opacity: 0, duration: 0.2 }, L.t1 - 0.2);
+  }
+
+  // ------------------------------------------------------------ evidence-photo corner brackets (top corners, on cuts)
+  function mark(M) {
+    [["l", S.l + 2], ["r", S.r - 48]].forEach(([side, x], i) => {
+      const r = el("div", "br " + side);
+      r.style.left = x + "px"; r.style.top = (S.t + 6) + "px";
+      tl.fromTo(r, { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power3.out" }, M.t + i * 0.03);
+      tl.to(r, { opacity: 0, duration: 0.3 }, M.t + 0.7);
+    });
+  }
+
+  // ------------------------------------------------------------ red-pen case timeline (progress)
+  function ruler() {
+    const top = KO[1] + 20, bot = KO[3] - 20;
+    const r = el("div", "", fx);
+    r.id = "rule";
+    r.style.left = (S.l + 6) + "px"; r.style.top = top + "px"; r.style.height = (bot - top) + "px";
+    el("div", "ax", r);
+    const f = el("div", "fill", r);
+    const pin = el("div", "pin", r);
+    tl.fromTo(r, { opacity: 0 }, { opacity: 0.95, duration: 0.4 }, 0.05);
+    tl.fromTo(f, { scaleY: 0 }, { scaleY: 1, duration: E.total, ease: "none" }, 0);
+    pin.style.top = "-9px";
+    tl.fromTo(pin, { y: 0 }, { y: bot - top, duration: E.total, ease: "none" }, 0);
+  }
+
+  // ------------------------------------------------------------ end card: folder tab (top band) + CTA plate
+  function endcard(N) {
+    const box = el("div", "cta tape");
+    const btn = el("div", "btn", box, N.cta);
+    const cw = box.offsetWidth, ch = box.offsetHeight;
+    const pc = place(cw, ch, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: E.cap_y, wy: 1.2, wx: 0.6 });
+    box.style.left = pc.x + "px"; box.style.top = pc.y + "px";
+    reserve(N.t0, N.t1 + 1, pc.x, pc.y, cw, ch);
+    const t = { t0: N.t0 + 0.25, t1: N.t1 + 1, tabtx: N.tabtx, main: N.main, main2: N.main2, heads: N.heads, py: 250,
+                needClear: true };
+    const tp = tab(t);
+    N.placed = { tab: tp, cta: { x: pc.x, y: pc.y, w: cw, h: ch, clear: pc.clear } };
+    tl.set(box, { opacity: 1 }, N.t0);
+    tl.fromTo(box, { y: 30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, N.t0);
+    tl.to(btn, { scale: 1.07, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut" }, N.pulse);
+    tl.to(btn, { scale: 1.07, duration: 0.15, yoyo: true, repeat: 1, ease: "sine.inOut" }, N.pulse2);
+    tl.to(btn, { scale: 1.05, duration: 0.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, N.pulse2 + 0.6);
+  }
+
+  function build() {
+    ruler();
+    E.captions.forEach(caption);
+    const by = { evid, tab, stamp, tag, note };
+    E.labels.forEach(L => by[L.style](L));
+    endcard(E.end);
+    E.marks.forEach(mark);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed), end: E.end.placed };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('500 30px "Oswald"'), document.fonts.load('700 30px "Oswald"'),
+               document.fonts.load('500 30px "ArchN"'), document.fonts.load('600 30px "ArchN"'),
+               document.fonts.load('700 30px "ArchN"')]).then(build);
+})();
+</script>
+</body>
+</html>
