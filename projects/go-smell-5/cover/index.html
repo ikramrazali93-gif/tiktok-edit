@@ -3,75 +3,66 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1536" />
-<!-- Cover 1080x1536 for the deodorant spray, GoSmell series video 3, "Cool mist" look. frame.jpg is the 1080x1920
-     frame at 39.3s of the master (both bottles held up, her face upper middle), shifted up 275px. Her face (hood
-     x 320-780, y 150-620 here) and both bottles + hands (y 580-1175) are left clear: a small "CARA GUNA" chip in the
-     sky above her hood, a round "TAHAN LAMA" droplet badge in the trees right of her head, and the headline stack
-     in the band below her hands. Key text sits inside the 3:4 crop (y 48-1488). No brand name in the text.
+<!-- Cover 1080x1536 for the deodorant spray, GoSmell series video 5, "Stopwatch sporty" look (safety yellow +
+     charcoal). frame.jpg is the 1080x1920 frame at 20.3s of the master (the man rubbing his face: "fikir panjang,
+     survey lama-lama"), shifted up 330px; his face + hand (y 0-1100 here, chin at y~1100); headline sticker (with the kicker inside) starts at y 1158 are left clear. inset.jpg is the bottle
+     close-up at 46.9s of the master (the product), shown as a tilted photo sticker in the bottom-right corner over
+     his shirt. Headline sticker in the bottom-left band. Key text sits inside the 3:4 crop (y 48-1488). No brand
+     name in the text (the brand printed on the bottles is the product itself).
      Render: npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap   (see ../EDIT_PLAN.md) -->
 <script src="gsap.min.js"></script>
 <style>
-  @font-face { font-family: "Barlow Condensed"; src: url("barlow-condensed-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
-  @font-face { font-family: "Barlow Condensed"; src: url("barlow-condensed-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
-  @font-face { font-family: "Barlow Condensed"; src: url("barlow-condensed-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  @font-face { font-family: "Anton"; src: url("anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Rubik"; src: url("rubik-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
   @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
-  :root { --ice: #DDF4FF; --ice2: #A9E4FF; --sky: #4CC3F5; --mint: #3EE0A8; --mint2: #B6F7DE; --navy: #0B2C44; }
+  :root { --yel: #FFD60A; --char: #1D1D1F; --hz: repeating-linear-gradient(-45deg, #FFD60A 0 16px, #1D1D1F 16px 32px); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--ice); }
-  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
-          font-family: "Barlow Condensed", "Noto Color Emoji", sans-serif; color: var(--navy); }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--char); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Anton", "Noto Color Emoji", sans-serif; color: var(--char); }
   .emo { font-family: "Noto Color Emoji", sans-serif; font-weight: 400; }
-  #photo { position: absolute; left: 0; top: -275px; width: 1080px; height: 1920px; }
-  /* cool ice wash: light at the top, a deeper frosted band at the bottom for the headline */
-  #washT { position: absolute; left: 0; right: 0; top: 0; height: 200px;
-           background: linear-gradient(rgba(221, 244, 255, 0.70), rgba(221, 244, 255, 0)); }
-  #washB { position: absolute; left: 0; right: 0; bottom: 0; height: 420px;
-           background: linear-gradient(rgba(221, 244, 255, 0), rgba(221, 244, 255, 0.78) 38%, rgba(221, 244, 255, 0.92)); }
-  .mp { position: absolute; border-radius: 50%;
-        background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(221, 244, 255, 0.65) 40%, rgba(169, 228, 255, 0) 72%); }
-  #kick { position: absolute; left: 50%; top: 50px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px;
-          background: rgba(255, 255, 255, 0.95); border: 2px solid var(--ice2); border-radius: 999px; padding: 8px 24px 8px 16px;
-          font-weight: 800; font-size: 34px; letter-spacing: 5px; text-transform: uppercase; white-space: nowrap;
-          box-shadow: 0 10px 26px rgba(11, 44, 68, 0.22); }
-  .drop { width: 22px; height: 28px; background: linear-gradient(170deg, var(--mint2), var(--mint) 60%, #14B884);
-          border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; transform: rotate(180deg); flex: none; }
-  #badge { position: absolute; left: 838px; top: 225px; width: 196px; height: 196px; border-radius: 50%;
-           background: radial-gradient(circle at 35% 30%, #FFFFFF, var(--ice) 55%, var(--ice2));
-           border: 3px solid #FFFFFF; box-shadow: 0 16px 34px rgba(11, 44, 68, 0.28);
-           display: flex; flex-direction: column; align-items: center; justify-content: center; transform: rotate(8deg); }
-  #badge .a { font-weight: 900; font-size: 50px; line-height: 0.95; text-transform: uppercase; text-align: center; }
-  #badge .b { margin-top: 6px; font-weight: 800; font-size: 22px; letter-spacing: 2px; color: #0E9E6E; text-transform: uppercase; }
-  #stack { position: absolute; left: 60px; right: 60px; bottom: 62px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  #q { background: var(--navy); color: #FFFFFF; border-radius: 999px; padding: 4px 32px 8px; font-weight: 800; font-size: 72px;
-       line-height: 1.05; letter-spacing: 1px; text-transform: uppercase; box-shadow: 0 12px 28px rgba(11, 44, 68, 0.3); }
-  #big { font-weight: 900; font-size: 150px; line-height: 0.92; letter-spacing: 1px; text-transform: uppercase; color: var(--mint);
-         -webkit-text-stroke: 7px var(--navy); paint-order: stroke fill; text-shadow: 0 10px 0 rgba(11, 44, 68, 0.35); white-space: nowrap; }
-  #big .emo { -webkit-text-stroke: 0; font-size: 0.6em; vertical-align: 0.25em; margin-left: 8px; text-shadow: none; }
-  #sub { display: flex; align-items: center; gap: 10px; background: rgba(255, 255, 255, 0.95); border: 2px solid var(--ice2);
-         border-radius: 999px; padding: 6px 22px 6px 14px; font-weight: 800; font-size: 34px; letter-spacing: 2px; text-transform: uppercase;
-         white-space: nowrap; box-shadow: 0 10px 24px rgba(11, 44, 68, 0.2); }
+  #photo { position: absolute; left: 0; top: -330px; width: 1080px; height: 1920px; }
+  #washB { position: absolute; left: 0; right: 0; bottom: 0; height: 520px;
+           background: linear-gradient(rgba(29, 29, 31, 0), rgba(29, 29, 31, 0.55) 45%, rgba(29, 29, 31, 0.8)); }
+  #tapeT { position: absolute; left: 0; right: 0; top: 0; height: 22px; background: var(--hz); }
+  #tapeB { position: absolute; left: 0; right: 0; bottom: 0; height: 22px; background: var(--hz); }
+  /* stopwatch badge (top left, in the sky/cap corner is his head, so it sits low-left over his shirt instead) */
+  .sw { position: relative; flex: none; }
+  .sw .ring { position: absolute; inset: 0; border-radius: 50%; background: var(--yel); border: 5px solid var(--char); }
+  .sw .face { position: absolute; inset: 22%; border-radius: 50%; background: var(--char); }
+  .sw .crown { position: absolute; left: 50%; top: -14%; width: 26%; height: 18%; margin-left: -13%; background: var(--char); border-radius: 3px; }
+  .sw .hand { position: absolute; left: 50%; top: 50%; width: 9%; height: 36%; margin-left: -4.5%; background: var(--yel);
+              border-radius: 3px; transform-origin: 50% 100%; transform: translateY(-100%) rotate(0deg); }
+  .sw .pin { position: absolute; left: 50%; top: 50%; width: 16%; height: 16%; margin: -8% 0 0 -8%; border-radius: 50%; background: var(--yel); }
+  #kick { display: inline-flex; align-items: center; gap: 12px; background: var(--char);
+          color: var(--yel); border-radius: 999px; padding: 6px 24px 6px 8px; font-size: 38px;
+          letter-spacing: 2.5px; text-transform: uppercase; white-space: nowrap; }
+  #kick .sw { width: 46px; height: 46px; }
+  #kick .sw .ring { border-color: var(--yel); background: var(--char); }
+  #kick .sw .face { background: var(--yel); }
+  #kick .sw .hand, #kick .sw .pin { background: var(--char); }
+  #kick .sw .crown { background: var(--yel); }
+  #tag { position: absolute; left: 40px; top: 1158px; padding: 28px 28px 14px 26px; border-radius: 20px; background: var(--yel);
+         border: 5px solid var(--char); box-shadow: 10px 12px 0 var(--char); transform: rotate(-3deg); overflow: hidden; }
+  #tag::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 15px; background: var(--hz); }
+  #tag .big { margin-top: 6px; font-size: 96px; line-height: 0.96; letter-spacing: 1.5px; text-transform: uppercase; white-space: nowrap; }
+  #tag .big span { display: block; }
+  #ins { position: absolute; left: 722px; top: 1110px; width: 318px; padding: 12px 12px 0 12px; background: #FFFFFF;
+         border: 4px solid var(--char); border-radius: 14px; box-shadow: 10px 12px 0 var(--char); transform: rotate(5deg); }
+  #ins img { display: block; width: 100%; height: 300px; object-fit: cover; object-position: 50% 30%; border-radius: 6px; }
+  #ins .cap { font-size: 28px; letter-spacing: 1.5px; text-transform: uppercase; text-align: center; padding: 8px 0 10px; white-space: nowrap; }
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
   <img id="photo" src="frame.jpg" alt="" />
-  <div id="washT"></div>
   <div id="washB"></div>
-  <div class="mp" style="left:-30px;top:1020px;width:150px;height:150px;opacity:0.7"></div>
-  <div class="mp" style="left:40px;top:960px;width:80px;height:80px;opacity:0.6"></div>
-  <div class="mp" style="left:10px;top:1110px;width:60px;height:60px;opacity:0.5"></div>
-  <div class="mp" style="left:930px;top:470px;width:110px;height:110px;opacity:0.6"></div>
-  <div class="mp" style="left:980px;top:200px;width:70px;height:70px;opacity:0.55"></div>
-  <div id="kick"><span class="drop"></span><span>Cara guna</span></div>
-  <div id="badge"><div class="a">Tahan<br>lama</div><div class="b">✓ Pakai lama</div></div>
-  <div id="stack">
-    <div id="q">Berpeluh?</div>
-    <div id="big">Spray je!<span class="emo">💦</span></div>
-    <div id="sub"><span class="drop"></span><span>Deodoran spray natural</span></div>
-  </div>
+  <div id="tapeT"></div>
+  <div id="tapeB"></div>
+  <div id="ins"><img src="inset.jpg" alt="" /><div class="cap">Spray deodoran</div></div>
+  <div id="tag"><div id="kick"><span class="sw"><span class="ring"></span><span class="face"></span><span class="crown"></span><span class="hand" style="transform: translateY(-100%) rotate(40deg)"></span><span class="pin"></span></span><span>Survey lama-lama?</span></div><div class="big"><span>Tak payah</span><span>fikir panjang!</span></div></div>
 </div>
 <script>
-  Promise.all([document.fonts.load('800 30px "Barlow Condensed"'), document.fonts.load('900 100px "Barlow Condensed"')]).then(() => {
+  Promise.all([document.fonts.load('400 100px "Anton"'), document.fonts.load('800 30px "Rubik"')]).then(() => {
     const tl = gsap.timeline({ paused: true });
     tl.to({}, { duration: 1 }, 0);
     window.__timelines["cover"] = tl;

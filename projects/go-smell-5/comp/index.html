@@ -69,6 +69,8 @@
   .chip .ic.dot { border-radius: 50%; background: var(--yel); display: flex; align-items: center; justify-content: center; }
   .chip .tx { font-family: "Anton", sans-serif; font-size: 44px; line-height: 1.08; letter-spacing: 1.5px;
               text-transform: uppercase; color: var(--white); }
+  .chip.s .in { gap: 10px; padding: 5px 18px 5px 6px; border-width: 2px; box-shadow: 4px 4px 0 var(--yel); }
+  .chip.s .ic { width: 38px; height: 38px; }
   .chip .tx .emo { font-size: 0.72em; margin-left: 8px; vertical-align: 0.06em; }
   .chip svg { display: block; }
   .chip .gauge { display: flex; gap: 6px; align-items: flex-end; margin-left: 4px; }
@@ -186,10 +188,11 @@
                  height: first.offsetHeight - 6, opacity: 1 }, C.t0);
     C.words.forEach((w, i) => {
       const s = spans[i], base = w.key ? "#FFD60A" : "#FFFFFF";
-      tl.to(hl, { x: s.offsetLeft - 6, width: s.offsetWidth + 12, duration: 0.12, ease: "power2.out" }, w.s);
-      tl.set(s, { color: "#1D1D1F" }, w.s);
-      const nxt = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
-      tl.set(s, { color: base }, nxt);
+      // the block arrives first, then the word turns charcoal on it (never charcoal on the dark strip)
+      tl.to(hl, { x: s.offsetLeft - 6, width: s.offsetWidth + 12, duration: 0.06, ease: "power2.out" }, Math.max(C.t0, w.s - 0.04));
+      tl.set(s, { color: "#1D1D1F" }, w.s + 0.02);
+      const nxt = i + 1 < C.words.length ? C.words[i + 1].s - 0.04 : C.t1;
+      tl.set(s, { color: base }, Math.max(w.s + 0.05, nxt));
       tl.fromTo(s, { scale: 1 }, { scale: 1.08, duration: 0.09, yoyo: true, repeat: 1, ease: "sine.out" }, w.s);
     });
     tl.to(cap, { opacity: 0, duration: 0.12 }, C.t1 - 0.12);
@@ -200,7 +203,8 @@
     if (L.icon === "watch" || L.icon === "stop") {
       const ic = el("div", "ic", parent);
       const sw = stopwatch(ic);
-      sw.style.width = "52px"; sw.style.height = "52px";
+      const d = L.size === "s" ? "38px" : "52px";
+      sw.style.width = d; sw.style.height = d;
       return { ic, sw, hand: sw.querySelector(".hand") };
     }
     if (L.icon === "check") {
@@ -255,7 +259,7 @@
 
   // ------------------------------------------------------------ chip
   function chip(L) {
-    const b = el("div", "chip");
+    const b = el("div", "chip" + (L.size === "s" ? " s" : ""));
     const inn = el("div", "in", b);
     const ic = icon(L, inn);
     const tx = el("div", "tx", inn, L.html + emo(L.emoji));
@@ -265,9 +269,10 @@
       bars = [0, 1, 2, 3, 4].map(i => { const n = el("i", "", g); n.style.height = (18 + i * 7) + "px"; return n; });
       el("div", "arrow", inn, "↓");
     }
-    let fs = 44;
-    while (inn.offsetWidth > MAXW && fs > 28) { fs -= 1; tx.style.fontSize = fs + "px"; }
-    const w = inn.offsetWidth, h = inn.offsetHeight, rb = rotBox(w, h, L.tilt, 6);
+    let fs = L.size === "s" ? 32 : 44;
+    tx.style.fontSize = fs + "px";
+    while (inn.offsetWidth > MAXW && fs > 26) { fs -= 1; tx.style.fontSize = fs + "px"; }
+    const w = inn.offsetWidth, h = inn.offsetHeight, rb = rotBox(w, h, L.tilt, L.size === "s" ? 4 : 6);
     const p = place(rb.W + 4, rb.H + 4, { t0: L.t0, t1: L.t1, heads: L.heads, px: L.px, py: L.py, wy: 1, wx: 0.3 });
     const x = p.x + 2 + rb.dx, y = p.y + 2 + rb.dy;
     placed.push({ t0: L.t0, t1: L.t1, r: [p.x, p.y, p.x + rb.W + 4, p.y + rb.H + 4] });

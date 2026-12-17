@@ -126,11 +126,11 @@ HEADS = [
     (41.5, (0.60, 0.25, 1.00, 0.56)), (42.0, (0.64, 0.27, 1.00, 0.58)), (42.5, (0.55, 0.29, 1.00, 0.57)),
     (43.0, (0.48, 0.31, 0.96, 0.58)), (43.5, (0.48, 0.31, 0.96, 0.58)), (44.0, (0.15, 0.31, 0.66, 0.58)),
     (44.5, (0.20, 0.32, 0.70, 0.58)), (45.0, (0.40, 0.30, 0.90, 0.58)), (45.5, (0.45, 0.30, 0.95, 0.58)),
-    (46.0, (0.28, 0.08, 0.92, 0.42)),
+    (45.9, (0.45, 0.28, 0.95, 0.58)),
 ]
 FACES = []
 HEAD_PAD = 0.55         # samples are ~0.5 s apart
-TOP_Y, LOW_Y, CAP_Y = 300, 1368, 1442
+TOP_Y, LOW_Y, CAP_Y = 300, 1368, 1446
 KEEP_OUT = (160, 480, 920, 1340)
 MUSIC_VOL, MUSIC_DUCK = 0.30, 0.06
 
@@ -283,8 +283,8 @@ def graphics():
     labels, turns, sfx = [], [], []
 
     def lab(t0, t1, text, kick="", style="chip", icon="", emoji="", sound="slap", vol=0.26, px=None, py=None,
-            tilt=-3):
-        labels.append(dict(t0=t0, t1=t1, html=text, kick=kick, emoji=emoji, style=style, icon=icon, tilt=tilt,
+            tilt=-3, size=""):
+        labels.append(dict(t0=t0, t1=t1, html=text, kick=kick, emoji=emoji, style=style, icon=icon, tilt=tilt, size=size,
                            px=px if px is not None else (CW - SAFE_R - 150 if style == "tag" else SAFE_L + 260),
                            py=py if py is not None else (TOP_Y if style == "tag" else LOW_Y),
                            heads=heads_for(t0, t1), faces=faces_for(t0, t1)))
@@ -302,7 +302,9 @@ def graphics():
         px=CW - SAFE_R - 120, py=TOP_Y + 20, tilt=-4)
     turn("fikir")
     # "Fikir panjang sahaja, survey lama-lama." -> stopwatch ticking; "Hampa try sahaja produk ni." -> TRY JE!
-    lab(tl(21.08) - 0.05, tl(22.12), "Survey lama-lama?", style="chip", icon="watch", sound="tick", vol=0.22)
+    # (his head fills the top band here: compact untilted chip in the thin strip between the centre box and captions)
+    lab(tl(21.08) - 0.05, tl(22.12), "Survey lama-lama?", style="chip", icon="watch", sound="tick", vol=0.22,
+        tilt=0, size="s", px=CW / 2, py=1372)
     lab(tl(22.42) - 0.05, BT["vanilla"]["t0"] + 0.6, "Try je!", style="chip", icon="check", sound="pop", vol=0.24,
         tilt=2)
     # "Tak payah fikir panjang, terus ambil je." -> STOP! sticker in the top band (free once his head moves left)
