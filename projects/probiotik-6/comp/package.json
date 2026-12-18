@@ -1,0 +1,8 @@
+{
+  "name": "probiotik-6-comp",
+  "private": true,
+  "description": "HyperFrames graphics layer for probiotik video 6 TikTok edit (rendered by ../edit.py)",
+  "devDependencies": {
+    "hyperframes": "0.8.181"
+  }
+}
