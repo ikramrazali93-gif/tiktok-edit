@@ -1,13 +1,14 @@
-"""Generated SFX + music bed for probiotik-3 ("calm trust seal" look). No licensed audio: everything is
+"""Generated SFX + music bed for probiotik-5 ("polaroid scrapbook" look). No licensed audio: everything is
 synthesised here with numpy. Usage: python3 sfx.py <sfx_dir>
-  tick   - crisp short click (hook line flips, checklist row)
-  pop    - short pop (product card, CTA)
-  stamp  - soft rubber-stamp thud + paper tap (seal check on "halal", checklist ticks)
+  shutter - instant-camera shutter: two dry clicks + a short motor whirr (hook note, product polaroid, cut stickers)
+  tick   - crisp short click (hook line flips, tick-box row)
+  pop    - short pop (marker underline, CTA)
+  stamp  - soft rubber-stamp thud + paper tap (tick boxes)
   boing / pow - spare (not used in this video)
-  whoosh - quick filtered air swish for the seal marks on cuts and the end card
-  ding   - light two-partial chime (hook badge, CTA)
-  music  - calm bed, 84 bpm in D: I-vi-IV-V, warm sine pad, round bass on 1 and 3, soft glassy plucks on
-           quarters, quiet shaker on 8ths
+  whoosh - quick filtered air swish (end card)
+  ding   - light two-partial chime (CTA)
+  music  - warm scrapbook bed, 96 bpm in E-flat: I-V-vi-IV, sine pad, round bass on 1 and 3, soft plucks on
+           quarters, light shaker on 8ths
 """
 import numpy as np, wave, sys, os
 
@@ -94,13 +95,22 @@ def stamp():
     return (body + tap) * np.minimum(1, tt * 1500)
 
 
-def music(d=26.0, bpm=84):
+def shutter():
+    tt = t(0.30)
+    click = lambda o, g: np.where(tt >= o, hp(rng.standard_normal(len(tt)), 0.45) * np.exp(-np.maximum(tt - o, 0) * 260), 0) * g
+    body = np.sin(2 * np.pi * 1900 * tt) * np.exp(-tt * 120) * 0.25
+    w0 = 0.09; wt = np.maximum(tt - w0, 0)
+    whirr = np.where(tt >= w0, np.sin(2 * np.pi * (180 + 40 * np.sin(2 * np.pi * 34 * wt)) * wt) * np.sin(np.pi * np.minimum(wt / 0.18, 1)) * 0.22, 0)
+    return (click(0.0, 0.9) + click(0.055, 0.55) + body + whirr) * np.minimum(1, tt * 3000)
+
+
+def music(d=26.0, bpm=96):
     beat = 60 / bpm; bar = 4 * beat; n = int(d * SR); x = np.zeros(n); tt_all = np.arange(n) / SR
-    roots = [130.81, 110.00, 174.61, 196.00]                     # C - Am - F - G, transposed to D below
-    chords = [[261.63, 329.63, 392.00], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [196.00, 246.94, 293.66]]
-    arps = [[523.25, 659.25, 783.99, 659.25], [440.00, 523.25, 659.25, 523.25],
-            [523.25, 698.46, 880.00, 698.46], [493.88, 587.33, 783.99, 587.33]]
-    TR = 1.1225                                                  # probiotik-3: D major, 84 bpm (calm trust bed)
+    roots = [130.81, 196.00, 110.00, 174.61]                     # C - G - Am - F, transposed to E-flat below
+    chords = [[261.63, 329.63, 392.00], [196.00, 246.94, 293.66], [220.00, 261.63, 329.63], [174.61, 220.00, 261.63]]
+    arps = [[523.25, 659.25, 783.99, 659.25], [493.88, 587.33, 783.99, 587.33],
+            [440.00, 523.25, 659.25, 523.25], [523.25, 698.46, 880.00, 698.46]]
+    TR = 1.1892                                                  # probiotik-5: E-flat major, 96 bpm (warm scrapbook bed)
     roots = [r * TR for r in roots]; arps = [[f * TR for f in a] for a in arps]
     chords = [[f * TR for f in c] for c in chords]
     nb = int(np.ceil(d / bar))
@@ -136,4 +146,4 @@ def music(d=26.0, bpm=84):
 
 
 save("tick", tick()); save("pop", pop()); save("boing", boing()); save("pow", pow_()); save("whoosh", whoosh())
-save("ding", chime()); save("stamp", stamp()); save("music", music())
+save("ding", chime()); save("stamp", stamp()); save("shutter", shutter()); save("music", music())

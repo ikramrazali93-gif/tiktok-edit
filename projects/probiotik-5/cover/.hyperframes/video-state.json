@@ -1,44 +1,40 @@
 {
   "version": 1,
-  "historyId": "f14927c7-2642-42fc-8055-60b09ca2e10d",
+  "historyId": "ea3d9021-9576-4b3e-a426-22031c935f2b",
   "currentRevision": null,
   "pendingChanges": false,
   "files": {
-    "LEXEND-OFL.txt": {
-      "hash": "cdfed8f91b0660b004befb744757918b7c7d40dc2201b6c6d0a86b2fab9408f8",
-      "content": "/root/.cache/hyperframes/history/f14927c7-2642-42fc-8055-60b09ca2e10d/blobs/cd/cdfed8f91b0660b004befb744757918b7c7d40dc2201b6c6d0a86b2fab9408f8"
+    "KALAM-OFL.txt": {
+      "hash": "b2028be7f17101212ece61b1204058e720514dadfec4d271c54503619a51fcf3",
+      "content": "/root/.cache/hyperframes/history/ea3d9021-9576-4b3e-a426-22031c935f2b/blobs/b2/b2028be7f17101212ece61b1204058e720514dadfec4d271c54503619a51fcf3"
     },
-    "YOUNG-SERIF-OFL.txt": {
-      "hash": "ea3081eef60700a513afba76c1b7130facee06be5d221b19a20b75aa52665e06",
-      "content": "/root/.cache/hyperframes/history/f14927c7-2642-42fc-8055-60b09ca2e10d/blobs/ea/ea3081eef60700a513afba76c1b7130facee06be5d221b19a20b75aa52665e06"
+    "NUNITO-OFL.txt": {
+      "hash": "40991bfa02ac620aae16dc527f3c47765a25e43f270d4c301ee6ab663a8d9015",
+      "content": "/root/.cache/hyperframes/history/ea3d9021-9576-4b3e-a426-22031c935f2b/blobs/40/40991bfa02ac620aae16dc527f3c47765a25e43f270d4c301ee6ab663a8d9015"
     },
     "frame.jpg": {
-      "hash": "ca16ce268d3918566efbf8a482653f0bac8a690aeaf3ffde2a114b82fb58c0ad",
-      "content": "/root/.cache/hyperframes/history/f14927c7-2642-42fc-8055-60b09ca2e10d/blobs/ca/ca16ce268d3918566efbf8a482653f0bac8a690aeaf3ffde2a114b82fb58c0ad"
+      "hash": "36e2e8d5ecffcfd3bf2e029a42c8ece29335ac2110db35c7c8ff3bbaa473fa40",
+      "content": "/root/.cache/hyperframes/history/ea3d9021-9576-4b3e-a426-22031c935f2b/blobs/36/36e2e8d5ecffcfd3bf2e029a42c8ece29335ac2110db35c7c8ff3bbaa473fa40"
     },
     "gsap.min.js": {
       "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
-      "content": "/root/.cache/hyperframes/history/f14927c7-2642-42fc-8055-60b09ca2e10d/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+      "content": "/root/.cache/hyperframes/history/ea3d9021-9576-4b3e-a426-22031c935f2b/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
     },
     "index.html": {
-      "hash": "cf12fb8dc2008cc3539e9f351e0fae4e26585feb66311d84bb6c2f266eef202e",
-      "content": "/root/.cache/hyperframes/history/f14927c7-2642-42fc-8055-60b09ca2e10d/blobs/cf/cf12fb8dc2008cc3539e9f351e0fae4e26585feb66311d84bb6c2f266eef202e"
+      "hash": "2eda59b5ec7c079b8f8cbf2f3989672dd03b6f969e0588d7d2761dc3f59e3898",
+      "content": "/root/.cache/hyperframes/history/ea3d9021-9576-4b3e-a426-22031c935f2b/blobs/2e/2eda59b5ec7c079b8f8cbf2f3989672dd03b6f969e0588d7d2761dc3f59e3898"
     },
-    "lexend-latin-500-normal.woff2": {
-      "hash": "27cf5288dd5129fb2f93d230e4e9df7684222d732767284b142801c274ce95b0",
-      "content": "/root/.cache/hyperframes/history/f14927c7-2642-42fc-8055-60b09ca2e10d/blobs/27/27cf5288dd5129fb2f93d230e4e9df7684222d732767284b142801c274ce95b0"
+    "kalam-latin-400-normal.woff2": {
+      "hash": "954410601a823f37e219f7930b7446f86afa15621326a7078d56fb9c910135cb",
+      "content": "/root/.cache/hyperframes/history/ea3d9021-9576-4b3e-a426-22031c935f2b/blobs/95/954410601a823f37e219f7930b7446f86afa15621326a7078d56fb9c910135cb"
     },
-    "lexend-latin-600-normal.woff2": {
-      "hash": "c3c291158a48c5172383ec8febb21ca64075b7c9d8413553683b254a247efdda",
-      "content": "/root/.cache/hyperframes/history/f14927c7-2642-42fc-8055-60b09ca2e10d/blobs/c3/c3c291158a48c5172383ec8febb21ca64075b7c9d8413553683b254a247efdda"
+    "kalam-latin-700-normal.woff2": {
+      "hash": "252063af6ade8b9a744cde4ddad0fc21ea53b8ba711eed121a0c2e8610ea9c93",
+      "content": "/root/.cache/hyperframes/history/ea3d9021-9576-4b3e-a426-22031c935f2b/blobs/25/252063af6ade8b9a744cde4ddad0fc21ea53b8ba711eed121a0c2e8610ea9c93"
     },
-    "lexend-latin-700-normal.woff2": {
-      "hash": "52dcdaa127bac4a5ea4c39ee17a3f454ceacc18d9f2a45cc453eeab68d378588",
-      "content": "/root/.cache/hyperframes/history/f14927c7-2642-42fc-8055-60b09ca2e10d/blobs/52/52dcdaa127bac4a5ea4c39ee17a3f454ceacc18d9f2a45cc453eeab68d378588"
-    },
-    "young-serif-latin-400-normal.woff2": {
-      "hash": "6ba68b9927ad2a640d32cbea050ffc2b5d0ae6cbaa785afe470da9d6bf0ef39f",
-      "content": "/root/.cache/hyperframes/history/f14927c7-2642-42fc-8055-60b09ca2e10d/blobs/6b/6ba68b9927ad2a640d32cbea050ffc2b5d0ae6cbaa785afe470da9d6bf0ef39f"
+    "nunito-latin-900-normal.woff2": {
+      "hash": "9ca32f5d8334579387361096944286df451272a557bb09bd906254a623aba99e",
+      "content": "/root/.cache/hyperframes/history/ea3d9021-9576-4b3e-a426-22031c935f2b/blobs/9c/9ca32f5d8334579387361096944286df451272a557bb09bd906254a623aba99e"
     }
   },
   "revisions": {},
@@ -50,14 +46,14 @@
   "snapshots": {
     "latest": {
       "revision": null,
-      "id": "c2dc3557-3275-4527-a72e-7cc264a43d29-0"
+      "id": "a41f64c9-20f6-4e65-a412-8b56f5434216-0"
     },
     "revisions": {},
     "unversioned": [
       {
         "scope": "full",
-        "id": "c2dc3557-3275-4527-a72e-7cc264a43d29-0",
-        "image": "/home/user/tiktok-edit/projects/probiotik-3/cover/snap/frame-00-at-0.5s.png",
+        "id": "a41f64c9-20f6-4e65-a412-8b56f5434216-0",
+        "image": "/home/user/tiktok-edit/projects/probiotik-5/cover/snap/frame-00-at-0.5s.png",
         "time": 0.5,
         "metadata": {
           "width": 1080,
@@ -67,10 +63,10 @@
           "warnings": [],
           "partial": false
         },
-        "createdAt": 1797567130437,
-        "contentHash": "f406a84553e0647c416759c271475c4d8cdecb8ddbcd89485200fe071b85eff8",
+        "createdAt": 1797593018142,
+        "contentHash": "876b4303894a48d1f55dbed8ee0a659587dc2edca1d815fab455ac261966d7c1",
         "revision": null,
-        "inputFingerprint": "fd45d950e856798f2eb1df4dde46d95022ed9b909d2865a6399d300229e66468",
+        "inputFingerprint": "04a15182886a01e2c8fed191665af00ac532a16c39c667fb9739c677a8cd257e",
         "inputScope": "local-project-files",
         "attribution": "inputs-changed"
       }

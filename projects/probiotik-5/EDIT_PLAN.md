@@ -1,47 +1,51 @@
-# Probiotik, video 3 ("Halal, yakin", calm trust seal): edit plan, preview v1 (HyperFrames)
+# Probiotik, video 5 ("Ramai dah repeat", polaroid scrapbook): edit plan, preview v1 (HyperFrames)
 
-Sources: IMG_4864 + IMG_4858 + IMG_4862 + IMG_4855 (work123/124/127/131/132), combined by `build_comb.py` into one
-21.45s master (hard cuts, same outfit and day) → Preview: **16.26s** (> 15s), 720×1280, 30fps, voice −11.5 LUFS target
-(−12.5 integrated with music). Cover `cover.jpg` (1080×1536, IMG_4855 0.10s) · Caption `CAPTION.md` · Safe zone: right 165,
-bottom 435, top 165 (1080×1920). Engine = probiotik-2 (data + theme only; product card + seal badge are new label styles).
+Sources: IMG_4857 + IMG_4858 + IMG_4862 (work126/127/131), combined by `build_comb.py` into one 18.74s master (hard cuts,
+same outfit and day) → Preview: **16.30s** (> 15s), 720×1280, 30fps, −11.9 LUFS integrated (voice −11.5 target + music).
+Cover `cover.jpg` (1080×1536, IMG_4857 14.35s) · Caption `CAPTION.md` · Safe zone: right 165, bottom 435, top 165 (1080×1920).
+Engine = probiotik-3 (data + theme only; `note`/`polaroid` label styles, compact one-row end title, shutter SFX are new).
 
 ## Look
 | Item | Value |
 |---|---|
-| Colours | white `#FFFFFF`, sage `#A9C6A1`, pale sage `#E6F0E1` / `#D3E5CB`, deep sage `#4B7A55`, ink `#22352A` |
-| Fonts | **Lexend** 500/600/700 (captions, headers, checklist, CTA) + **Young Serif** (hook line, "Probiotik"); OFL, licences in `fonts/`, `comp/`, `cover/` |
-| Labels (2 + end card) | hook seal badge "Yang bestnya…" → "yang kita yakin…" → "dia ada halal" (rosette seal stamps its check on "halal"; bottom band, no captions then) · product card "Inilah dia / Probiotik" with thin-line capsule icon on the jar shot, flips to checklist "◯ Ada halal ◯ Yakin" that ticks on her words (bottom band; it is the caption for those two words) · end: title card "Ada halal · yakin / Probiotik" (top band) + deep-sage pill `TEKAN BEG KUNING 🛒` |
-| Other | white pill captions with deep-sage hairline + inner sage ring, pale-sage pill on the spoken word, keywords deep sage; rosette seal marks on cuts (placed off her head); thin sage progress line (left strip); calm music 84 bpm in D, I–vi–IV–V pad (`sfx.py`), soft stamp / tick / pop / ding / whoosh |
+| Colours | cream paper `#FFF8EF`, peach `#F8BC9C` / pale `#FCE4D3`, marker peach `#E8845A`, brown `#6B4226`, ink `#3B2416`, kraft tape |
+| Fonts | **Kalam** 400/700 (marker: labels, end title) + **Nunito** 800/900 (captions, CTA); OFL, licences in `fonts/`, `comp/`, `cover/` |
+| Labels (2 + end card) | hook polaroid note "Ramai dah…" → "repeat order!" (marker circle on "repeat", repeat arrows draw round a doodled jar) → "tak pernah try lagi?" (peach underline on "try") · product polaroid "Ini dia / Probiotik" (doodled capsule) on the jar close-up, flips to tick boxes "Banyak kali" / "Check out" ticking on her words (it is the caption for that line) · end: one-row title polaroid "↻ Ramai dah repeat · Probiotik" (top band) + brown stitched pill `TEKAN BEG KUNING 🛒` |
+| Other | cream paper-strip captions with two kraft-tape corners, alternating ±1.1° tilt, peach marker swipe on the spoken word, keywords brown; mini polaroid stickers (heart, star) with a shutter flash on cuts; kraft-tape progress strip + heart pin (left margin); warm music 96 bpm in E♭, I–V–vi–IV (`sfx.py`); shutter / tick / pop / stamp / ding / whoosh |
 
-Centre (160–920 × 480–1340) left clear; head boxes read once from a 0.4–0.8s gridded combined-proxy sheet (`_RAW`, pad 0.03,
-separate boxes for her blurred head and the jar in the crew-hand shot), 44px margin; no full-screen wipes.
+Centre (160–920 × 480–1340) left clear; head boxes read once from a 0.4s gridded combined-proxy sheet (`_RAW`, pad 0.03; the
+jar is its own box in the close-up and crew-hand shots), 44px margin; no full-screen wipes. Check sheet: all graphics clear.
 
 ## Order (combined-master times; source in [])
 | TL | Comb | Line | Graphics |
 |---|---|---|---|
-| 0.00 | 0.32–3.44 [4864 37.32–40.44] | ⭐ HOOK "Yang bestnya, yang kita yakin ni, dia ada halal." ("Dan" cut) | seal badge, punch-in 1.06 |
-| 3.12 | 4.18–6.48 [4858 28.98–31.28] | "Inilah, yakin lah, kita yakin kan." (jar pushed to the lens) | captions, seal mark |
-| 5.42 | 7.26–9.66 [4862 21.56–23.96] muted | crew hand holds the jar to the lens | product card "Inilah dia / Probiotik" |
-| 7.82 | 9.66–11.84 [4862 23.96–26.14] | "Ada halal, yakin, insyaAllah." | checklist ticks, then caption "insyaAllah." |
-| 10.00 | 12.64–15.90 [4855 12.94–16.20] | "Ada halal pula. Memang bagus sangat produk ni." | captions, seal mark |
-| 13.26 | 18.35–21.35 [4855 0.10–3.10] muted | end card (last caption holds 0.55s, then CTA) | title card + CTA |
+| 0.00 | 0.06–2.77 [4857 4.50–7.21] | ⭐ HOOK "Ramai dah repeat order, hampa takkan, hampa tak pernah try lagi?" ("Ya" cut) | polaroid note, punch-in 1.06 |
+| 2.71 | 2.79–5.21 [4858 12.60–15.02] | "Ini dia probiotik, ni dia." | captions, heart sticker |
+| 5.13 | 5.25–6.65 [4858 33.04–34.44] muted | jar close-up | product polaroid "Ini dia / Probiotik" |
+| 6.53 | video 6.65–8.91 [4858 34.44–36.70] + audio 8.91–11.17 [4857 0.00–2.26] | "Banyak kali dah, kan, tekan check out kan." (laid over the close-up; its own picture is shaky) | tick boxes tick on "kali", "out" |
+| 8.79 | 11.21–14.30 [4862 2.24–5.33] | "Korang yang memang dah pernah guna," | captions, star sticker |
+| 11.88 | 14.30–16.14 [4862 19.82–21.66] | "Buat stok, boleh makan." | captions |
+| 13.72 | 16.16–18.72 [4857 13.47–16.03] muted | end card (last caption holds 0.55s, then CTA) | title polaroid + CTA |
 
 ## Cut
-4864: "berkesan." (claim) · "Dan" · "Okey yang ni" · everything after (farmasi line = video 7; price/promo). 4858: "…sangat-sangat
-berkesan dan dia ada halal" (claim; "dia ada halal" = video 6) · "Dan yang bestnya dekat sini harga lagi murah tau" (price).
-4862: "InsyaAllah memang berkesan," (claim; its picture kept muted) · stok/promo/harga lines. 4855: "Tiba-tiba harga… promo…
-laju-laju… last batch… naik harga… tau" (price/urgency; picture of 0.10–3.10 reused muted for the end card).
-Retx (medium, preview): "Yang best ni yang kita yakin ni dia ada halal, ni lah yakin lah kita yakin kan / Ada halal, yakin
-insyaAllah, ada halal pula memang bagus sangat produk ni": no price/promo words, no clipped words.
+4857: "Ya" · "Ambil lagi laju-laju yang ni insyaAllah memang berkesan" (urgency + claim) · "Sangat-sangat berbaloi. Grab sekarang…
+harga diskaun" (price; picture reused muted for the end card) · "Nampak voucher tu buat apa?" (promo). 4858: "…terbukti, keberkesanan,
+apa kesan dia…", "membantu usus…", "usus… kulit… elok" (claims) · "haa" tail · "Jadi ni ramai dah repeat order" (repeats the hook
+word for word) · "insyaAllah sangat-sangat berkesan" (claim) · "Inilah, yakin…" (video 3) · "harga lagi murah", "harga diskaun"
+(price; close-up picture kept muted). 4862: "Promo ni tamat…" · "yang memang guna berkesan, korang memang kena buat stok laju-laju"
+(claim + urgency) · "harga promo habis, harga… naik", "grab laju-laju" · "InsyaAllah memang berkesan, ada halal, yakin" (claim; rest = video 3).
+Retx (medium, preview): "Ramai daripada pesan, hampat takkan, hampat tak pernah cuba lagi. Ini dia pro biotik. Ini dia. Banyak kali
+dah kan tekan checkout kan? Orang yang memang dah pernah guna buat stock boleh makan.": no price/promo/claim words, no clipped words.
 
 ## Uncertain
-"**Inilah**" (soft first vowel; medium "ni lah", large-v3 cut test "Inilah") · "**bestnya**" (medium "best ni") · "**pula**" (large-v3 "pulak").
+"**repeat**" (medium "dari pi / daripada pesan", large-v3 "repeat" ×2) · "**try**" (medium "cuba", large-v3 "try" 0.99) ·
+"**hampa**" (medium "hampat") · "**Korang**" (large-v3 in context "Korang", cut alone "Orang") · "**kan,**" after "dah" (large-v3 only).
 
 ## Render
 ```
 python3 build_comb.py <scratchpad> <work>                                 # combined master + proxy + transcript
 python3 sfx.py <work>/sfx
-python3 edit.py <work>/proxy.mp4 transcript.json <work>/sfx <work>/out            # preview (~60s per render)
+python3 edit.py <work>/proxy.mp4 transcript.json <work>/sfx <work>/out            # preview (~65s per render)
 python3 edit.py <work>/master1080.mp4 transcript.json <work>/sfx <work>/final --final
 python3 check.py <work>/out <work>/check.jpg
 cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap  # frame-00 -> ../cover.jpg
