@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>probiotik-1</title>
+<!-- Probiotik, video 1 (IMG_4861 + IMG_4864), "Persiapan raya" look: emerald + gold songket borders (a woven gold
+     lattice band), ketupat weave icons, pelita glow, cream cards. Hook card "Persiapan raya" (her question writes in
+     word by word, then "Raya lagi [2-3 bulan]" with a gold slot); hanging ketupat tag "probiotik"; three pelita lamps
+     that light up ("Nak raya dah ni"); raya list card "Bersiap raya" ("Apa patut kita buat?" -> "01 Jaga dalaman" +
+     gold tick); narrow "Ramai / Repeat" card with a turning repeat arrow; ketupat section marks on cuts (top-left);
+     songket-strip progress bar in the left strip; end card title card "Probiotik" + gold "TEKAN BEG KUNING" button.
+     El Messiri 500/600/700 + Figtree 600/800 (OFL, licences next to the fonts). Nothing is drawn in the centre
+     keep-out box and every graphic keeps 44px clear of her head boxes (placement below). -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "El Messiri"; src: url("el-messiri-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "El Messiri"; src: url("el-messiri-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "El Messiri"; src: url("el-messiri-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Figtree"; src: url("figtree-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Figtree"; src: url("figtree-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
+  :root { --em: #0E6B4D; --em2: #0A5840; --emd: #06402E; --gold: #D9A83C; --goldl: #F6D68C; --goldd: #8C6418;
+          --cream: #FFF7E4; --ink: #22301F; --maroon: #7C2232; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Figtree", "Noto Color Emoji", sans-serif; color: var(--cream); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+  .ser { font-family: "El Messiri", "Noto Color Emoji", serif; }
+  /* songket band: woven gold lattice on deep emerald */
+  .sg { background:
+          repeating-linear-gradient(45deg, var(--gold) 0 2px, transparent 2px 8px),
+          repeating-linear-gradient(-45deg, var(--gold) 0 2px, transparent 2px 8px), var(--emd); }
+  /* emerald card with a gold frame and songket bands top + bottom */
+  .card { position: absolute; left: 0; top: 0; opacity: 0; border-radius: 14px; }
+  .emc { background: linear-gradient(180deg, var(--em) 0%, var(--em2) 100%); border: 3px solid var(--gold);
+         box-shadow: 0 0 0 2px rgba(6, 64, 46, 0.55), 0 12px 28px rgba(0, 0, 0, 0.30); color: var(--cream); }
+  .crc { background: var(--cream); border: 3px solid var(--gold); color: var(--emd);
+         box-shadow: 0 0 0 2px rgba(140, 100, 24, 0.35), 0 12px 28px rgba(0, 0, 0, 0.26); }
+  .band { position: absolute; left: 10px; right: 10px; height: 7px; border-radius: 2px; }
+  .band.t { top: 6px; } .band.b { bottom: 6px; }
+  .kick { font-family: "El Messiri", serif; font-weight: 600; font-size: 21px; letter-spacing: 4px;
+          text-transform: uppercase; color: var(--goldl); white-space: nowrap; line-height: 1; }
+  .hdr { display: flex; align-items: center; gap: 10px; }
+  .hdr .ln { flex: 1; height: 2px; min-width: 24px; transform-origin: 0 50%;
+             background: linear-gradient(90deg, var(--gold), rgba(217, 168, 60, 0)); }
+  .ktp { display: block; flex: none; }
+
+  /* hook card: her question, then "Raya lagi [2-3 bulan]" */
+  .hk { padding: 20px 28px 20px; }
+  .hk .lines { position: relative; margin-top: 8px; }
+  .hk .tx { font-family: "El Messiri", serif; font-weight: 700; line-height: 1.12; white-space: nowrap; letter-spacing: 0.2px; }
+  .hk .l2 { position: absolute; left: 0; top: 0; }
+  .hk .w { display: inline-block; }
+  .hk .slot { position: relative; display: inline-block; margin-left: 0.2em; }
+  .hk .slot .sz { visibility: hidden; }
+  .hk .slot .v { position: absolute; left: 0; top: 0; color: var(--goldl); }
+  .hk .slot .ul { position: absolute; left: 0; right: 0; bottom: 0.02em; height: 5px; border-radius: 3px;
+                  background: var(--gold); transform-origin: 0 50%; }
+
+  /* hanging ketupat tag */
+  .tg { display: flex; flex-direction: column; align-items: center; }
+  .tg .str { width: 2px; height: 14px; background: var(--goldd); }
+  .tg .lbl { margin-top: -4px; padding: 10px 16px 7px; font-family: "El Messiri", serif; font-weight: 700;
+             font-size: 30px; line-height: 1; white-space: nowrap; border-radius: 12px; position: relative; }
+  .tg .lbl::before { content: ""; position: absolute; left: 50%; top: -7px; width: 10px; height: 10px; margin-left: -5px;
+                     border-radius: 50%; background: var(--cream); border: 2px solid var(--goldd); }
+
+  /* pelita card */
+  .pl { padding: 22px 20px 18px; display: flex; flex-direction: column; align-items: center; }
+  .pl .row { display: flex; gap: 8px; }
+  .pl .lamp { width: 56px; height: 66px; display: block; overflow: visible; }
+  .pl .mn { margin-top: 8px; font-family: "El Messiri", serif; font-weight: 700; font-size: 38px; line-height: 1.04;
+            text-align: center; white-space: nowrap; color: var(--emd); }
+  .pl .mn .u { display: block; height: 4px; margin: 6px auto 0; width: 70%; border-radius: 2px; background: var(--gold);
+               transform-origin: 50% 50%; }
+
+  /* raya list card */
+  .sn { padding: 0 0 16px; overflow: hidden; }
+  .sn .rib { background: linear-gradient(180deg, var(--goldl), var(--gold)); color: var(--emd); padding: 10px 16px 7px;
+             font-family: "El Messiri", serif; font-weight: 700; font-size: 21px; letter-spacing: 3px; text-transform: uppercase;
+             white-space: nowrap; line-height: 1; text-align: center; border-bottom: 2px solid var(--goldd); }
+  .sn .body { position: relative; padding: 14px 18px 0; }
+  .sn .q, .sn .it { font-family: "El Messiri", serif; font-weight: 700; font-size: 34px; line-height: 1.08; white-space: nowrap; }
+  .sn .q { color: var(--cream); }
+  .sn .st2 { position: absolute; left: 18px; top: 14px; }
+  .sn .nr { display: flex; align-items: center; gap: 10px; }
+  .sn .no { font-family: "El Messiri", serif; font-weight: 700; font-size: 48px; line-height: 0.9; color: var(--goldl); }
+  .sn .tick { width: 40px; height: 40px; display: block; }
+  .sn .it { margin-top: 4px; color: var(--cream); font-size: 37px; }
+
+  /* ramai / repeat card (narrow) */
+  .ul2 { padding: 20px 18px 16px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .ul2 .arr { width: 50px; height: 50px; display: block; }
+  .ul2 .rw { margin-top: 6px; }
+  .ul2 .big { font-family: "El Messiri", serif; font-weight: 700; font-size: 48px; line-height: 1; color: var(--emd); white-space: nowrap; }
+  .ul2 .sm { margin-top: 3px; font-weight: 800; font-size: 23px; letter-spacing: 1.5px; text-transform: uppercase;
+             color: var(--maroon); white-space: nowrap; line-height: 1.1; }
+  .ul2 .dv { width: 100%; height: 6px; margin: 10px 0 4px; border-radius: 2px; transform-origin: 50% 50%; }
+
+  /* end-card title card */
+  .pn { padding: 20px 28px 22px; }
+  .pn .mn { margin-top: 8px; font-family: "El Messiri", serif; font-weight: 700; line-height: 1.0; white-space: nowrap; color: var(--cream); }
+
+  /* captions: emerald strip, gold frame + songket band, gold pill on the spoken word */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 12px; align-items: baseline;
+         padding: 14px 22px 18px; font-weight: 800; font-size: 42px; line-height: 1.12; white-space: nowrap;
+         letter-spacing: -0.2px; background: linear-gradient(180deg, var(--em) 0%, var(--em2) 100%);
+         border: 2px solid var(--gold); border-radius: 14px; color: var(--cream);
+         box-shadow: 0 0 0 2px rgba(6, 64, 46, 0.5), 0 8px 20px rgba(0, 0, 0, 0.26); }
+  .cap::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 5px; height: 5px; border-radius: 2px;
+                background: repeating-linear-gradient(45deg, var(--gold) 0 2px, transparent 2px 7px),
+                            repeating-linear-gradient(-45deg, var(--gold) 0 2px, transparent 2px 7px); opacity: 0.85; }
+  .cap .word { position: relative; display: inline-block; z-index: 1; }
+  .cap .hl { position: absolute; left: 0; top: 0; border-radius: 10px; width: 10px; z-index: 0;
+             background: linear-gradient(180deg, var(--goldl), var(--gold)); box-shadow: 0 2px 0 var(--goldd); }
+
+  /* section mark on cuts (top-left only): ketupat + number */
+  .mk { position: absolute; opacity: 0; display: flex; align-items: center; gap: 8px; padding: 6px 14px 5px 8px;
+        border-radius: 22px; background: var(--em); border: 2px solid var(--gold); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); }
+  .mk .no { font-family: "El Messiri", serif; font-weight: 700; font-size: 26px; line-height: 1; color: var(--goldl); }
+  .mk .bar { width: 46px; height: 5px; border-radius: 2px; transform-origin: 0 50%; }
+
+  /* songket-strip progress bar in the left strip */
+  #rule { position: absolute; width: 26px; }
+  #rule .ax { position: absolute; left: 8px; top: 0; bottom: 0; width: 10px; border-radius: 5px; overflow: hidden;
+              background: rgba(6, 64, 46, 0.85); border: 1.5px solid var(--gold); box-shadow: 0 0 6px rgba(0, 0, 0, 0.35); }
+  #rule .fill { position: absolute; inset: 0; transform-origin: 50% 0;
+                background: repeating-linear-gradient(45deg, var(--goldl) 0 2px, transparent 2px 6px),
+                            repeating-linear-gradient(-45deg, var(--goldl) 0 2px, transparent 2px 6px), var(--gold); }
+  #rule .pin { position: absolute; left: 3px; width: 20px; height: 20px; }
+
+  /* end card CTA: gold button */
+  .cta { position: absolute; left: 0; top: 0; opacity: 0; }
+  .cta .btn { background: linear-gradient(180deg, var(--goldl), var(--gold)); color: var(--emd); padding: 14px 30px 12px;
+              font-weight: 800; font-size: 46px; letter-spacing: 0.5px; border-radius: 16px; white-space: nowrap; line-height: 1;
+              border: 3px solid var(--cream); box-shadow: 0 6px 0 var(--goldd), 0 12px 24px rgba(0, 0, 0, 0.28); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFE27A" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#FFB534" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#FF9A1F" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+</svg>
+<div id="root" data-composition-id="main" data-start="0" data-duration="20.540" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="20.540" muted playsinline></video>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 30;
+  const KO = E.keep_out;
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  const MARGIN = 44;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = S.l, x1 = Math.max(S.l, S.r - w), y0 = S.t + 4, y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 2) {
+      for (let x = x0; x <= x1; x += 4) {
+        const r = [x, y, x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        if (!o.isCaption) { const a = ovl(r, KO); if (a > 0) c += 1e7 + a * 10; }
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+  const reserve = (t0, t1, x, y, w, h) => placed.push({ t0, t1, r: [x - 6, y - 6, x + w + 6, y + h + 6] });
+  function put(b, L, px, py, wy, wx) {
+    const w = b.offsetWidth + 8, h = b.offsetHeight + 8;
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px, py, wy, wx });
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    return p;
+  }
+  // festive entrance: soft rise + fade with a little settle; exit is a quick fade
+  const popIn = (n, t, dx = 0, dy = 18) => {
+    tl.set(n, { opacity: 1 }, t);
+    tl.fromTo(n, { x: dx, y: dy, opacity: 0, scale: 0.94 },
+              { x: 0, y: 0, opacity: 1, scale: 1, duration: 0.32, ease: "back.out(1.6)" }, t);
+  };
+  const fadeOut = (n, t1) => tl.to(n, { opacity: 0, duration: 0.16, ease: "power1.in" }, t1 - 0.16);
+  const drawRule = (n, t, d = 0.4) => tl.fromTo(n, { scaleX: 0 }, { scaleX: 1, duration: d, ease: "power2.inOut" }, t);
+  const bands = b => { el("div", "band t sg", b); el("div", "band b sg", b); };
+
+  // woven ketupat (palm-leaf diamond with two ribbon tails)
+  const KTP = (s) => `<svg class="ktp" width="${s}" height="${s * 1.3}" viewBox="0 0 60 78">
+    <path d="M30 0 V8" stroke="#8C6418" stroke-width="2"/>
+    <g transform="translate(30 32) rotate(45)">
+      <rect x="-17" y="-17" width="34" height="34" rx="3" fill="#D8E48A" stroke="#2E6B2A" stroke-width="2.5"/>
+      <path d="M-17 -6 H17 M-17 6 H17" stroke="#4E9A3A" stroke-width="5"/>
+      <path d="M-6 -17 V-9 M-6 -3 V3 M-6 9 V17 M6 -14 V-8 M6 -4 V4 M6 9 V17" stroke="#4E9A3A" stroke-width="5"/>
+      <rect x="-17" y="-17" width="34" height="34" rx="3" fill="none" stroke="#2E6B2A" stroke-width="2.5"/>
+    </g>
+    <path d="M30 56 Q26 66 18 76 M30 56 Q34 66 42 76" stroke="#2E6B2A" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </svg>`;
+  // pelita (oil lamp) with flame + glow (lit later)
+  const LAMP = `<svg class="lamp" viewBox="0 0 60 70">
+    <circle class="glow" cx="30" cy="20" r="26" fill="url(#glow)"/>
+    <path class="flame" d="M30 4 C37 15 38 22 30 29 C22 22 23 15 30 4 Z" fill="#FFB534"/>
+    <path class="core" d="M30 13 C33.5 18 33.5 23 30 26.5 C26.5 23 26.5 18 30 13 Z" fill="#FFF3B0"/>
+    <rect x="29" y="28" width="2.4" height="6" fill="#3A2A10"/>
+    <path class="bowl" d="M8 34 H52 C52 47 43 54 30 54 C17 54 8 47 8 34 Z" fill="#D9A83C" stroke="#8C6418" stroke-width="2"/>
+    <path d="M14 39 H46" stroke="#8C6418" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <rect x="24" y="54" width="12" height="6" fill="#B98A28"/>
+    <rect x="16" y="60" width="28" height="6" rx="3" fill="#D9A83C" stroke="#8C6418" stroke-width="1.5"/>
+  </svg>`;
+
+  // ------------------------------------------------------------ captions
+  function caption(C) {
+    const cap = el("div", "cap");
+    const hl = el("div", "hl", cap);
+    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
+    spans.forEach((s, i) => { if (C.words[i].key) s.style.color = "#F6D68C"; });
+    let fs = 42;
+    while (cap.offsetWidth > MAXW && fs > 30) { fs -= 2; cap.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+    cap.style.left = p.x + "px";
+    reserve(C.t0 - 0.05, C.t1 + 0.05, p.x, p.y, cw, ch);
+    C.placed = { x: p.x, y: p.y, w: cw, h: ch, clear: p.clear };
+    tl.fromTo(cap, { opacity: 0, y: p.y + 8 }, { opacity: 1, y: p.y, duration: 0.16, ease: "power3.out" }, C.t0);
+    hl.style.top = (spans[0].offsetTop + 1) + "px";
+    hl.style.height = (spans[0].offsetHeight - 2) + "px";
+    tl.set(hl, { x: spans[0].offsetLeft - 7, width: spans[0].offsetWidth + 14, opacity: 1 }, C.t0);
+    C.words.forEach((w, i) => {
+      const s = spans[i];
+      tl.to(hl, { x: s.offsetLeft - 7, width: s.offsetWidth + 14, duration: 0.09, ease: "power2.out" }, w.s);
+      tl.set(s, { color: "#06402E" }, w.s);
+      const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
+      tl.set(s, { color: w.key ? "#F6D68C" : "#FFF7E4" }, off);
+    });
+    tl.to(cap, { opacity: 0, duration: 0.1 }, C.t1 - 0.1);
+  }
+
+  // ------------------------------------------------------------ hook card: question word by word, then "Raya lagi [2-3 bulan]"
+  function hook(L) {
+    const b = el("div", "card emc hk");
+    bands(b);
+    const hd = el("div", "hdr", b);
+    hd.insertAdjacentHTML("beforeend", KTP(22));
+    el("span", "kick", hd, L.head); const ln = el("span", "ln", hd);
+    const lines = el("div", "lines", b);
+    const l1 = el("div", "tx l1", lines);
+    const ws = L.words.map((w, i) => el("span", "w", l1, (i ? "&nbsp;" : "") + w.w));
+    const l2 = el("div", "tx l2", lines);
+    el("span", "w", l2, L.pre);
+    const slot = el("span", "slot", l2);
+    el("span", "sz", slot, L.slot);
+    const v = el("span", "v", slot, L.slot);
+    const ul = el("span", "ul", slot);
+    let fs = 56; lines.style.fontSize = fs + "px";
+    while (b.offsetWidth > MAXW && fs > 36) { fs -= 2; lines.style.fontSize = fs + "px"; }
+    put(b, L, CX, L.py, 1, 0.6);
+    popIn(b, L.t0, 0, 20);
+    drawRule(ln, L.t0 + 0.1, 0.5);
+    ws.forEach(s => tl.set(s, { opacity: 0.0 }, L.t0));
+    L.words.forEach((w, i) => tl.fromTo(ws[i], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.16, ease: "power2.out" }, w.t));
+    tl.set(l2, { opacity: 0 }, L.t0);
+    tl.to(l1, { opacity: 0, y: -16, duration: 0.16, ease: "power2.in" }, L.beats[0] - 0.06);
+    tl.fromTo(l2, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power3.out" }, L.beats[0]);
+    tl.set(v, { opacity: 0, yPercent: 40 }, L.t0);
+    tl.set(ul, { scaleX: 0 }, L.t0);
+    tl.to(v, { opacity: 1, yPercent: 0, duration: 0.2, ease: "back.out(2)" }, L.beats[1]);
+    drawRule(ul, L.beats[1] + 0.04, 0.3);
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ hanging ketupat tag with the generic name
+  function tag(L) {
+    const b = el("div", "card tg");
+    b.style.borderRadius = "0";
+    b.insertAdjacentHTML("beforeend", KTP(50));
+    el("div", "str", b);
+    el("div", "lbl crc", b, L.main);
+    put(b, L, S.l + b.offsetWidth / 2 + 16, L.py, 1, 0.5);
+    tl.set(b, { opacity: 1, transformOrigin: "50% 0%" }, L.t0);
+    tl.fromTo(b, { y: -40, opacity: 0, rotation: -12 }, { y: 0, opacity: 1, rotation: 0, duration: 0.5, ease: "back.out(2.2)" }, L.t0);
+    tl.to(b, { rotation: 3, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, L.t0 + 0.5);
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ three pelita light up, "Nak raya dah ni"
+  function pelita(L) {
+    const b = el("div", "card crc pl");
+    el("div", "band t sg", b);
+    const row = el("div", "row", b);
+    L.lamps.forEach(() => row.insertAdjacentHTML("beforeend", LAMP));
+    const mn = el("div", "mn", b, L.main);
+    const u = el("span", "u", mn);
+    put(b, L, S.l + b.offsetWidth / 2 + 16, L.py, 1, 0.5);
+    popIn(b, L.t0, -16, 10);
+    tl.set(u, { scaleX: 0 }, L.t0);
+    [...row.querySelectorAll(".lamp")].forEach((lp, i) => {
+      const fl = lp.querySelectorAll(".flame, .core"), gl = lp.querySelector(".glow");
+      tl.set(fl, { opacity: 0, scale: 0.2, transformOrigin: "50% 100%" }, L.t0);
+      tl.set(gl, { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, L.t0);
+      const t = Math.max(L.t0 + 0.2, L.lamps[i]);
+      tl.to(fl, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, t);
+      tl.to(gl, { opacity: 1, scale: 1, duration: 0.35, ease: "power2.out" }, t);
+      for (let k = 0, tt = t + 0.35; tt < L.t1 - 0.2; k++, tt += 0.32) {
+        tl.to(fl, { scaleY: k % 2 ? 1.0 : 1.12, scaleX: k % 2 ? 1.0 : 0.92, duration: 0.3, ease: "sine.inOut" }, tt);
+        tl.to(gl, { opacity: k % 2 ? 1 : 0.75, duration: 0.3, ease: "sine.inOut" }, tt);
+      }
+    });
+    drawRule(u, L.lamps[1], 0.4);
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ raya list card: question -> "01 Jaga dalaman" + tick
+  function senarai(L) {
+    const b = el("div", "card emc sn");
+    el("div", "rib", b, L.head);
+    const body = el("div", "body", b);
+    const q = el("div", "q", body, L.q);
+    const st2 = el("div", "st2", body);
+    const nr = el("div", "nr", st2);
+    const no = el("span", "no", nr, L.no);
+    nr.insertAdjacentHTML("beforeend", '<svg class="tick" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="#D9A83C" stroke-width="3"/><path d="M11 21 L18 28 L30 13" fill="none" stroke="#F6D68C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    const it = el("div", "it", st2, L.item);
+    // body big enough for both states
+    body.style.minHeight = Math.max(q.offsetHeight, st2.offsetHeight) + "px";
+    body.style.minWidth = Math.max(q.offsetWidth, st2.offsetWidth) + "px";
+    put(b, L, S.l + b.offsetWidth / 2 + 16, L.py, 1, 0.5);
+    popIn(b, L.t0, -16, 10);
+    const tk = nr.querySelector(".tick"), path = tk.querySelector("path"), ring = tk.querySelector("circle");
+    tl.set(st2, { opacity: 0 }, L.t0);
+    tl.set(it, { clipPath: "inset(0% 100% 0% 0%)" }, L.t0);
+    tl.set(path, { strokeDasharray: 40, strokeDashoffset: 40 }, L.t0);
+    tl.set(ring, { opacity: 0.35 }, L.t0);
+    tl.to(q, { opacity: 0, x: -20, duration: 0.18, ease: "power2.in" }, L.no_at - 0.12);
+    tl.fromTo(st2, { opacity: 0, x: 20 }, { opacity: 1, x: 0, duration: 0.24, ease: "power3.out" }, L.no_at);
+    tl.fromTo(no, { scale: 1.3, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, L.no_at);
+    tl.to(it, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.55, ease: "power1.inOut" }, L.item_at);
+    tl.to(ring, { opacity: 1, duration: 0.1 }, L.tick_at);
+    tl.to(path, { strokeDashoffset: 0, duration: 0.24, ease: "power2.out" }, L.tick_at);
+    tl.fromTo(tk, { scale: 1.25, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, L.tick_at);
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ ramai / repeat card, rows on her words
+  function ulang(L) {
+    const b = el("div", "card crc ul2");
+    b.insertAdjacentHTML("beforeend", '<svg class="arr" viewBox="0 0 44 44"><path d="M35 15 A15 15 0 1 0 37 26" fill="none" stroke="#D9A83C" stroke-width="4.5" stroke-linecap="round"/><path d="M28 13 L36 15 L37 6" fill="none" stroke="#D9A83C" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+    const arr = b.querySelector(".arr");
+    const rows = L.rows.map((r, i) => {
+      if (i) el("div", "dv sg", b);
+      const rw = el("div", "rw", b);
+      el("div", "big", rw, r[0]); el("div", "sm", rw, r[1]);
+      return rw;
+    });
+    const dv = b.querySelector(".dv");
+    put(b, L, S.l + b.offsetWidth / 2 + 16, L.py, 1, 0.5);
+    popIn(b, L.t0, -16, 10);
+    tl.set(rows[1], { opacity: 0 }, L.t0);
+    tl.set(dv, { scaleX: 0 }, L.t0);
+    tl.fromTo(rows[0], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, L.beats[0] + 0.06);
+    drawRule(dv, L.beats[1] - 0.1, 0.3);
+    tl.fromTo(rows[1], { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out" }, L.beats[1]);
+    tl.fromTo(arr, { rotation: 0, transformOrigin: "50% 50%" }, { rotation: 360, duration: 0.6, ease: "power2.inOut" }, L.beats[1]);
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ end-card title card (top band, must be clear)
+  function panel(L) {
+    const b = el("div", "card emc pn");
+    bands(b);
+    const hd = el("div", "hdr", b);
+    hd.insertAdjacentHTML("beforeend", KTP(22));
+    el("span", "kick", hd, L.head); const ln = el("span", "ln", hd);
+    const mn = el("div", "mn", b, L.main);
+    let pick = null;
+    for (const fs of [66, 58, 50, 44, 38]) {
+      mn.style.fontSize = fs + "px";
+      const w0 = b.offsetWidth + 8, h0 = b.offsetHeight + 8;
+      const p0 = place(w0, h0, { t0: L.t0, t1: L.t1, heads: L.heads, px: S.l + w0 / 2 + 10, py: L.py, wy: 1.1, wx: 0.5 });
+      if (!pick || p0.c < pick.p.c) pick = { fs, w: w0, h: h0, p: p0 };
+      if (p0.clear) { pick = { fs, w: w0, h: h0, p: p0 }; break; }
+    }
+    mn.style.fontSize = pick.fs + "px";
+    if (!pick.p.clear) { b.remove(); L.placed = { skipped: true }; return L.placed; }
+    const p = pick.p;
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, pick.w, pick.h);
+    L.placed = { x: p.x, y: p.y, w: pick.w, h: pick.h, clear: p.clear };
+    popIn(b, L.t0, -24, 0);
+    drawRule(ln, L.t0 + 0.12, 0.5);
+    tl.to(b, { opacity: 0, duration: 0.14 }, L.t1 - 0.14);
+    return L.placed;
+  }
+
+  // ------------------------------------------------------------ ketupat section mark (top-left only, on cuts)
+  function mark(M) {
+    const r = el("div", "mk");
+    r.insertAdjacentHTML("beforeend", KTP(24));
+    el("span", "no", r, M.n);
+    const bar = el("span", "bar sg", r);
+    r.style.left = (S.l + 2) + "px"; r.style.top = (S.t + 8) + "px";
+    tl.fromTo(r, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.16, ease: "power3.out" }, M.t);
+    drawRule(bar, M.t + 0.04, 0.22);
+    tl.to(r, { opacity: 0, duration: 0.2 }, M.t + 0.55);
+  }
+
+  // ------------------------------------------------------------ songket-strip progress bar (left strip)
+  function ruler() {
+    const top = KO[1] + 20, bot = KO[3] - 20;
+    const r = el("div", "", fx);
+    r.id = "rule";
+    r.style.left = (S.l + 4) + "px"; r.style.top = top + "px"; r.style.height = (bot - top) + "px";
+    const ax = el("div", "ax", r);
+    const f = el("div", "fill", ax);
+    const pin = el("div", "pin", r,
+      '<svg viewBox="0 0 20 20" width="20" height="20"><rect x="4" y="4" width="12" height="12" transform="rotate(45 10 10)" fill="#D8E48A" stroke="#2E6B2A" stroke-width="2"/><path d="M10 3 V17 M3 10 H17" stroke="#4E9A3A" stroke-width="2.2"/></svg>');
+    tl.fromTo(r, { opacity: 0 }, { opacity: 0.95, duration: 0.4 }, 0.05);
+    tl.fromTo(f, { scaleY: 0 }, { scaleY: 1, duration: E.total, ease: "none" }, 0);
+    pin.style.top = "-10px";
+    tl.fromTo(pin, { y: 0 }, { y: bot - top, duration: E.total, ease: "none" }, 0);
+  }
+
+  // ------------------------------------------------------------ end card: title card + gold CTA button
+  function endcard(N) {
+    const box = el("div", "cta");
+    const btn = el("div", "btn", box, N.cta);
+    const cw = box.offsetWidth + 8, ch = box.offsetHeight + 8;
+    const pc = place(cw, ch, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: E.cap_y + 4, wy: 1.2, wx: 0.6 });
+    box.style.left = pc.x + "px"; box.style.top = pc.y + "px";
+    reserve(N.t0, N.t1 + 1, pc.x, pc.y, cw, ch);
+    const t = { t0: N.t0 + 0.2, t1: N.t1 + 1, main: N.main, head: N.head, heads: N.heads, py: S.t + 130 };
+    const tp = panel(t);
+    N.placed = { tab: tp, cta: { x: pc.x, y: pc.y, w: cw, h: ch, clear: pc.clear } };
+    tl.set(box, { opacity: 1 }, N.t0);
+    tl.fromTo(box, { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "back.out(1.8)" }, N.t0);
+    tl.to(btn, { scale: 1.06, duration: 0.14, yoyo: true, repeat: 1, ease: "sine.inOut" }, N.pulse);
+    tl.to(btn, { scale: 1.04, duration: 0.32, yoyo: true, repeat: 3, ease: "sine.inOut" }, N.pulse2);
+  }
+
+  function build() {
+    ruler();
+    E.captions.forEach(caption);
+    const by = { hook, tag, pelita, senarai, ulang };
+    E.labels.forEach(L => by[L.style](L));
+    endcard(E.end);
+    E.marks.forEach(mark);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed), end: E.end.placed };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('700 30px "El Messiri"'), document.fonts.load('600 30px "El Messiri"'),
+               document.fonts.load('500 30px "El Messiri"'), document.fonts.load('800 30px "Figtree"'),
+               document.fonts.load('600 30px "Figtree"')]).then(build);
+})();
+</script>
+</body>
+</html>

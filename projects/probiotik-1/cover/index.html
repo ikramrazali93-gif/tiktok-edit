@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1536" />
+<title>perangkap-cicak-9 cover</title>
+<!-- Cover 1080x1536 for perangkap cicak & lipas, video 9 (IMG_4875), "Minimal Swiss infographic" look: frame 12.0s
+     (she holds the red paper-house trap + the green box), an off-white headline card above her head ("01 Setiap
+     rumah": "Rumah siapa je / tak ada cicak?", red word with a red rule), a numeral card bottom-left ("10" in trap
+     red, "Dalam 1 kotak", "Perangkap cicak & lipas"), thin ink rules, small caps. Main text inside the 3:4 area;
+     face and product left clear. Inter Tight (OFL, licence in this folder).
+     Render: cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap -->
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Inter Tight"; src: url("inter-tight-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Inter Tight"; src: url("inter-tight-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Inter Tight"; src: url("inter-tight-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  :root { --red: #E1251B; --paper: #F7F5F0; --ink: #111111; --grey: #77756F; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--paper); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Inter Tight", sans-serif; color: var(--ink); }
+  #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1536px; object-fit: cover; object-position: 50% 38%; }
+  .card { position: absolute; background: var(--paper); border-radius: 4px; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28); }
+  .card::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--ink); }
+  .card::after { content: ""; position: absolute; left: 0; top: 0; width: 70px; height: 10px; background: var(--red); }
+  .hdr { display: flex; align-items: center; gap: 16px; }
+  .hdr .ln { flex: 1; height: 3px; background: var(--ink); }
+  .sc { font-weight: 700; font-size: 26px; letter-spacing: 5px; text-transform: uppercase; color: var(--grey); white-space: nowrap; }
+  .no { font-weight: 800; font-size: 26px; letter-spacing: 1px; color: var(--red); }
+  #top { left: 56px; right: 56px; top: 62px; padding: 30px 38px 26px; }
+  #top .h1 { margin-top: 12px; font-weight: 800; font-size: 92px; letter-spacing: -3.5px; line-height: 0.98; white-space: nowrap; }
+  #top .h1 .r { color: var(--red); border-bottom: 8px solid var(--red); }
+  #num { left: 56px; bottom: 74px; padding: 26px 34px 24px; display: flex; align-items: flex-end; gap: 26px; }
+  #num .big { font-weight: 800; font-size: 190px; letter-spacing: -10px; line-height: 0.8; color: var(--red); }
+  #num .side { padding-bottom: 4px; }
+  #num .side .sc { display: block; }
+  #num .side .rl { height: 3px; background: var(--ink); margin: 12px 0 12px; }
+  #num .side .mn { font-weight: 800; font-size: 42px; letter-spacing: -1px; line-height: 1.0; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
+  <img id="photo" src="frame.jpg" alt="" />
+  <div class="card" id="top">
+    <div class="hdr"><span class="no">01</span><span class="sc">Setiap rumah</span><span class="ln"></span></div>
+    <div class="h1">Rumah siapa je<br>tak ada <span class="r">cicak?</span></div>
+  </div>
+  <div class="card" id="num">
+    <div class="big">10</div>
+    <div class="side"><span class="sc">Dalam 1 kotak</span><div class="rl"></div><div class="mn">Perangkap cicak<br>&amp; lipas</div></div>
+  </div>
+</div>
+<script>
+  Promise.all([document.fonts.load('800 30px "Inter Tight"'), document.fonts.load('700 30px "Inter Tight"')]).then(() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 1 }, 0);
+    window.__timelines["cover"] = tl;
+  });
+</script>
+</body>
+</html>

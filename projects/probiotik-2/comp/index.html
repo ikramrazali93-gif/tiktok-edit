@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>probiotik-2</title>
+<!-- Probiotik, video 2 (IMG_4865), "doodle thought-bubbles" look: cream doodle cards with a wobbly plum outline
+     (SVG turbulence filter) and a hard pastel offset (lilac or mint), hand-lettered headers. Hook thought bubble
+     "Hai, duk fikir apa tu?" with a tangled scribble in a little cloud that gets crossed out as the line flips to
+     "Jangan duk fikir banyak-banyak!"; a doodle meter "Fikir: Banyak -> Sikit"; a "Ni dia! Probiotik" sticker with
+     twinkling sparkles; a definition card "Probiotik =" / "bakteria yang baik" with three smiley microbe doodles;
+     thought-dot marks on cuts (top-left only); a dotted pencil progress line in the left strip; end card cloud
+     title card + mint "TEKAN BEG KUNING 🛒" button.
+     Mali 500/600/700 + Gochi Hand (OFL, licences next to the fonts). Nothing is drawn in the centre keep-out box
+     and every graphic keeps 44px clear of her head boxes (placement below). -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "Mali"; src: url("mali-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Mali"; src: url("mali-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Mali"; src: url("mali-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Gochi Hand"; src: url("gochi-hand-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
+  :root { --lilac: #CDB8F5; --lilac2: #EEE5FF; --lilacd: #7C5BD3; --mint: #A8EFD2; --mintd: #2FAE82;
+          --cream: #FFFCF5; --ink: #3B2B5E; --wob: 30px 24px 32px 22px / 24px 32px 22px 30px; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Mali", "Noto Color Emoji", sans-serif; color: var(--ink); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+  .hand { font-family: "Gochi Hand", "Noto Color Emoji", sans-serif; font-weight: 400; }
+
+  /* doodle card: cream fill + wobbly plum outline (::before) over a wobbly pastel offset (::after) */
+  .card { position: absolute; left: 0; top: 0; opacity: 0; z-index: 0; isolation: isolate; }
+  .card::before { content: ""; position: absolute; inset: 0; background: var(--cream); border: 3.5px solid var(--ink);
+                  border-radius: var(--wob); filter: url(#wob); z-index: -1; }
+  .card::after { content: ""; position: absolute; inset: 0; transform: translate(7px, 8px); background: var(--lilac);
+                 border: 3px solid var(--ink); border-radius: var(--wob); z-index: -2;
+                 filter: url(#wob) drop-shadow(0 8px 14px rgba(40, 20, 70, 0.22)); }
+  .card.mt::after { background: var(--mint); }
+  .hd { font-family: "Gochi Hand", "Noto Color Emoji", sans-serif; font-size: 40px; line-height: 1; color: var(--lilacd); white-space: nowrap; }
+
+  /* hook thought bubble: cloud-scribble icon + flipping hand-lettered line */
+  .th { display: flex; align-items: center; gap: 16px; padding: 14px 30px 12px 20px; --wob: 46px 40px 48px 38px / 40px 48px 38px 46px; }
+  .th .ic { width: 92px; height: 66px; flex: none; }
+  .th .tx { position: relative; font-family: "Gochi Hand", sans-serif; line-height: 1.12; white-space: nowrap; }
+  .th .tx .sz { visibility: hidden; }
+  .th .tx .w { position: absolute; left: 0; top: 0; }
+  .th .tx .mk { position: relative; display: inline-block; z-index: 0; }
+  .th .tx .mk i { position: absolute; left: -4px; right: -4px; bottom: 2px; height: 42%; background: var(--mint);
+                  border-radius: 8px 12px 9px 13px; z-index: -1; transform-origin: 0 50%; transform: rotate(-1.5deg); }
+
+  /* doodle meter: Fikir: Banyak ~~~o Sikit */
+  .me { display: flex; align-items: center; gap: 14px; padding: 12px 26px 10px 22px; }
+  .me .hd { font-size: 40px; }
+  .me .lo, .me .hi { position: relative; font-weight: 700; font-size: 38px; line-height: 1; white-space: nowrap; }
+  .me .lo .st { position: absolute; left: -4px; top: 50%; width: calc(100% + 8px); height: 22px; margin-top: -11px; }
+  .me .hi { color: var(--ink); }
+  .me .trk { position: relative; width: 230px; height: 34px; flex: none; }
+  .me .trk svg { position: absolute; left: 0; top: 0; width: 230px; height: 34px; overflow: visible; }
+  .me .trk .dot { position: absolute; top: 3px; left: 0; width: 28px; height: 28px; border-radius: 50%;
+                  background: var(--lilac); border: 3.5px solid var(--ink); }
+
+  /* sticker: Ni dia! Probiotik + sparkles */
+  .tg { display: flex; align-items: center; gap: 14px; padding: 12px 30px 10px 24px; }
+  .tg .hd { font-size: 46px; transform: rotate(-6deg); }
+  .tg .mn { font-weight: 700; font-size: 60px; line-height: 1.02; letter-spacing: -0.5px; white-space: nowrap; }
+  .tg .sp { width: 40px; height: 40px; flex: none; }
+
+  /* definition card: Probiotik = / bakteria yang baik + microbes */
+  .df { padding: 14px 26px 12px 24px; }
+  .df .rw { display: flex; align-items: center; gap: 10px; margin-top: 4px; }
+  .df .mn { position: relative; font-weight: 700; font-size: 50px; line-height: 1.05; letter-spacing: -0.4px; white-space: nowrap; }
+  .df .mn i { position: absolute; left: -4px; right: -4px; bottom: 4px; height: 38%; background: var(--mint);
+              border-radius: 8px 12px 9px 13px; z-index: -1; transform-origin: 0 50%; }
+  .df .bug { width: 50px; height: 50px; flex: none; }
+
+  /* end-card title card */
+  .pn { padding: 14px 30px 12px 26px; }
+  .pn .mn { margin-top: 2px; font-weight: 700; letter-spacing: -0.8px; line-height: 1.0; white-space: nowrap; }
+  .pn .wv { display: block; height: 12px; margin-top: 4px; }
+
+  /* captions: cream doodle strip, wobbly outline + lilac offset, mint marker behind the spoken word */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 12px; align-items: baseline; z-index: 0;
+         isolation: isolate; padding: 13px 22px 11px; font-weight: 700; font-size: 42px; line-height: 1.12;
+         white-space: nowrap; letter-spacing: -0.2px; color: var(--ink); --wob: 26px 20px 28px 18px / 20px 28px 18px 26px; }
+  .cap::before { content: ""; position: absolute; inset: 0; background: var(--cream); border: 3px solid var(--ink);
+                 border-radius: var(--wob); filter: url(#wob); z-index: -1; }
+  .cap::after { content: ""; position: absolute; inset: 0; transform: translate(5px, 6px); background: var(--lilac);
+                border: 2.5px solid var(--ink); border-radius: var(--wob); z-index: -2;
+                filter: url(#wob) drop-shadow(0 6px 12px rgba(40, 20, 70, 0.22)); }
+  .cap .word { position: relative; display: inline-block; z-index: 1; }
+  .cap .hl { position: absolute; left: 0; top: 0; background: var(--mint); border-radius: 10px 14px 11px 15px;
+             width: 10px; z-index: 0; transform: rotate(-1.2deg); }
+
+  /* thought-dot mark on cuts (top-left only) */
+  .mk3 { position: absolute; opacity: 0; display: flex; align-items: flex-end; gap: 7px; padding: 10px 14px;
+         z-index: 0; isolation: isolate; --wob: 22px 18px 24px 16px / 18px 24px 16px 22px; }
+  .mk3::before { content: ""; position: absolute; inset: 0; background: var(--cream); border: 3px solid var(--ink);
+                 border-radius: var(--wob); filter: url(#wob); z-index: -1; }
+  .mk3 span { display: block; border-radius: 50%; border: 3px solid var(--ink); background: var(--lilac); }
+
+  /* dotted pencil progress line in the left strip */
+  #rule { position: absolute; width: 26px; }
+  #rule .ax { position: absolute; left: 10px; top: 0; bottom: 0; width: 6px; border-radius: 3px;
+              background: repeating-linear-gradient(to bottom, rgba(255, 252, 245, 0.95) 0 10px, transparent 10px 18px);
+              filter: drop-shadow(0 0 3px rgba(40, 20, 70, 0.45)); }
+  #rule .fill { position: absolute; left: 10px; top: 0; bottom: 0; width: 6px; border-radius: 3px; transform-origin: 50% 0;
+                background: repeating-linear-gradient(to bottom, var(--mint) 0 10px, transparent 10px 18px); }
+  #rule .pin { position: absolute; left: 1px; width: 24px; height: 24px; border-radius: 50%; background: var(--lilac);
+               border: 3px solid var(--ink); }
+
+  /* end card CTA: mint doodle button */
+  .cta { position: absolute; left: 0; top: 0; opacity: 0; }
+  .cta .btn { position: relative; z-index: 0; isolation: isolate; color: var(--ink); padding: 14px 32px 12px;
+              font-weight: 700; font-size: 48px; letter-spacing: 0.3px; white-space: nowrap; line-height: 1;
+              --wob: 30px 24px 32px 22px / 24px 32px 22px 30px; }
+  .cta .btn::before { content: ""; position: absolute; inset: 0; background: var(--mint); border: 3.5px solid var(--ink);
+                      border-radius: var(--wob); filter: url(#wob); z-index: -1; }
+  .cta .btn::after { content: ""; position: absolute; inset: 0; transform: translate(0, 8px); background: var(--lilacd);
+                     border: 3px solid var(--ink); border-radius: var(--wob); z-index: -2;
+                     filter: url(#wob) drop-shadow(0 8px 14px rgba(40, 20, 70, 0.25)); }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="wob" x="-6%" y="-10%" width="112%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7" />
+    <feDisplacementMap in="SourceGraphic" scale="5" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+</svg>
+<div id="root" data-composition-id="main" data-start="0" data-duration="16.160" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="16.160" muted playsinline></video>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 30;
+  const KO = E.keep_out;
+  const INK = "#3B2B5E", LILACD = "#7C5BD3", MINTD = "#2FAE82";
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  const MARGIN = 44;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = S.l, x1 = Math.max(S.l, S.r - w), y0 = S.t + 4, y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 2) {
+      for (let x = x0; x <= x1; x += 4) {
+        const r = [x, y, x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        if (!o.isCaption) { const a = ovl(r, KO); if (a > 0) c += 1e7 + a * 10; }
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+  const reserve = (t0, t1, x, y, w, h) => placed.push({ t0, t1, r: [x - 6, y - 6, x + w + 6, y + h + 6] });
+  function put(b, L, px, py, wy, wx) {
+    const w = b.offsetWidth + 8, h = b.offsetHeight + 8;
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px, py, wy, wx });
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    return p;
+  }
+  // doodle entrance: small pop with a little wobble; exit is a quick shrink-fade
+  const popIn = (n, t, rot = -2) => {
+    tl.set(n, { opacity: 1 }, t);
+    tl.fromTo(n, { scale: 0.82, rotation: rot * 2, opacity: 0 },
+              { scale: 1, rotation: 0, opacity: 1, duration: 0.32, ease: "back.out(2.2)" }, t);
+  };
+  const fadeOut = (n, t1) => tl.to(n, { opacity: 0, scale: 0.94, duration: 0.14, ease: "power1.in" }, t1 - 0.14);
+  const drawPath = (p, t, d = 0.35, ease = "power1.inOut") => {
+    const len = p.getTotalLength();
+    p.style.strokeDasharray = len + " " + len;
+    tl.set(p, { strokeDashoffset: len }, 0);
+    tl.to(p, { strokeDashoffset: 0, duration: d, ease }, t);
+  };
+  const SPARK = c => '<svg viewBox="0 0 40 40"><path d="M20 3 C22 15 25 18 37 20 C25 22 22 25 20 37 C18 25 15 22 3 20 C15 18 18 15 20 3 Z" ' +
+                     'fill="' + c + '" stroke="#3B2B5E" stroke-width="2.6" stroke-linejoin="round"/></svg>';
+
+  // ------------------------------------------------------------ captions
+  function caption(C) {
+    const cap = el("div", "cap");
+    const hl = el("div", "hl", cap);
+    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
+    spans.forEach((s, i) => { if (C.words[i].key) s.style.color = LILACD; });
+    let fs = 42;
+    while (cap.offsetWidth > MAXW && fs > 30) { fs -= 2; cap.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+    cap.style.left = p.x + "px";
+    reserve(C.t0 - 0.05, C.t1 + 0.05, p.x, p.y, cw + 6, ch + 6);
+    C.placed = { x: p.x, y: p.y, w: cw + 6, h: ch + 6, clear: p.clear };
+    tl.fromTo(cap, { opacity: 0, y: p.y + 10, scale: 0.96 }, { opacity: 1, y: p.y, scale: 1, duration: 0.18, ease: "back.out(2)" }, C.t0);
+    hl.style.top = (spans[0].offsetTop + 4) + "px";
+    hl.style.height = (spans[0].offsetHeight - 6) + "px";
+    tl.set(hl, { x: spans[0].offsetLeft - 7, width: spans[0].offsetWidth + 14, opacity: 1 }, C.t0);
+    C.words.forEach((w, i) => {
+      const s = spans[i];
+      tl.to(hl, { x: s.offsetLeft - 7, width: s.offsetWidth + 14, duration: 0.1, ease: "power2.out" }, w.s);
+      tl.set(s, { color: INK }, w.s);
+      tl.fromTo(s, { y: -3 }, { y: 0, duration: 0.16, ease: "back.out(3)" }, w.s);
+      const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
+      tl.set(s, { color: w.key ? LILACD : INK }, off);
+    });
+    tl.to(cap, { opacity: 0, duration: 0.1 }, C.t1 - 0.1);
+  }
+
+  // ------------------------------------------------------------ hook thought bubble: scribble cloud + flipping line
+  function thought(L) {
+    const b = el("div", "card th");
+    const ic = el("div", "ic", b,
+      '<svg viewBox="0 0 92 66" width="92" height="66">' +
+      '<path class="cl" d="M24 58 C9 58 5 45 15 39 C9 27 23 17 33 23 C37 10 57 8 63 21 C73 12 91 21 86 35 C97 41 91 58 78 58 Z" ' +
+      'fill="#EEE5FF" stroke="#3B2B5E" stroke-width="3.5" stroke-linejoin="round"/>' +
+      '<path class="sc" d="M28 42 C31 31 44 30 43 40 C42 50 29 47 35 37 C41 27 57 30 54 42 C51 52 39 45 47 36 C55 27 70 33 66 44 C63 51 55 46 59 38" ' +
+      'fill="none" stroke="#3B2B5E" stroke-width="3.2" stroke-linecap="round"/>' +
+      '<path class="x1" d="M26 26 L68 54" fill="none" stroke="#7C5BD3" stroke-width="6.5" stroke-linecap="round"/>' +
+      '<path class="x2" d="M68 26 L26 54" fill="none" stroke="#7C5BD3" stroke-width="6.5" stroke-linecap="round"/></svg>');
+    const tx = el("div", "tx", b);
+    const longest = L.words.reduce((a, c) => (c.length > a.length ? c : a), "");
+    el("span", "sz", tx, longest);
+    const ws = L.words.map((w, i) => {
+      if (i === L.words.length - 1) {
+        const k = w.lastIndexOf(" ");
+        return el("span", "w", tx, w.slice(0, k + 1) + '<span class="mk"><i></i>' + w.slice(k + 1) + "</span>");
+      }
+      return el("span", "w", tx, w);
+    });
+    let fs = 54; tx.style.fontSize = fs + "px";
+    while (b.offsetWidth > MAXW && fs > 36) { fs -= 2; tx.style.fontSize = fs + "px"; }
+    put(b, L, CX, L.py, 1, 0.6);
+    popIn(b, L.t0, -2);
+    drawPath(ic.querySelector(".sc"), L.scrib[0], L.scrib[1] - L.scrib[0], "none");
+    tl.set([ic.querySelector(".x1"), ic.querySelector(".x2")], { opacity: 0 }, 0);
+    ["x1", "x2"].forEach((c, i) => {
+      const p = ic.querySelector("." + c);
+      tl.set(p, { opacity: 1 }, L.beats[2] + i * 0.12);
+      drawPath(p, L.beats[2] + i * 0.12, 0.12, "power2.out");
+    });
+    tl.fromTo(ic, { rotation: 0 }, { rotation: -6, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut" }, L.beats[2]);
+    ws.forEach(w => tl.set(w, { yPercent: 40, opacity: 0 }, L.t0));
+    tl.to(ws[0], { yPercent: 0, opacity: 1, duration: 0.2, ease: "back.out(2.5)" }, L.beats[1]);
+    tl.to(ws[0], { yPercent: -40, opacity: 0, duration: 0.14, ease: "power2.in" }, L.beats[2]);
+    tl.to(ws[1], { yPercent: 0, opacity: 1, duration: 0.2, ease: "back.out(2.5)" }, L.beats[2] + 0.06);
+    const mk = ws[1].querySelector(".mk i");
+    tl.fromTo(mk, { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, L.beats[2] + 0.55);
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ doodle meter: marker dragged from Banyak to Sikit
+  function meter(L) {
+    const b = el("div", "card me mt");
+    el("span", "hd", b, L.head);
+    const lo = el("span", "lo", b, L.lo +
+      '<svg class="st" viewBox="0 0 100 22" preserveAspectRatio="none"><path d="M2 14 C20 6 32 18 50 10 C66 4 80 16 98 8" ' +
+      'fill="none" stroke="#7C5BD3" stroke-width="4" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>');
+    const trk = el("div", "trk", b,
+      '<svg viewBox="0 0 230 34"><path d="M2 18 C30 12 50 23 80 17 C110 11 130 22 160 16 C185 12 205 21 228 16" fill="none" ' +
+      'stroke="#3B2B5E" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="2 9"/>' +
+      '<path class="fl" d="M2 18 C30 12 50 23 80 17 C110 11 130 22 160 16 C185 12 205 21 228 16" fill="none" ' +
+      'stroke="#2FAE82" stroke-width="5" stroke-linecap="round"/></svg>');
+    const mk = el("div", "dot", trk);
+    const hi = el("span", "hi", b, L.hi);
+    put(b, L, CX, L.py, 1.2, 0.4);
+    popIn(b, L.t0, 2);
+    const st = lo.querySelector(".st path"), fl = trk.querySelector(".fl");
+    tl.set(lo, { color: LILACD }, L.t0);
+    tl.set(st.parentNode, { opacity: 0 }, 0);
+    tl.set(st.parentNode, { opacity: 1 }, L.at);
+    drawPath(st, L.at, 0.2, "power2.out");
+    tl.set(mk, { x: 0 }, L.t0);
+    tl.to(mk, { x: 202, duration: 0.45, ease: "back.out(1.4)" }, L.at + 0.08);
+    drawPath(fl, L.at + 0.08, 0.45, "power2.out");
+    tl.set(lo, { color: INK }, L.at + 0.1);
+    tl.set(mk, { backgroundColor: "#A8EFD2" }, L.at + 0.5);
+    tl.set(hi, { color: MINTD }, L.at + 0.5);
+    tl.fromTo(hi, { scale: 1.25 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, L.at + 0.5);
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ sticker: Ni dia! Probiotik + twinkles
+  function tag(L) {
+    const b = el("div", "card tg mt");
+    const s1 = el("div", "sp", b, SPARK("#A8EFD2"));
+    el("span", "hd", b, L.head);
+    el("span", "mn", b, L.main);
+    const s2 = el("div", "sp", b, SPARK("#CDB8F5"));
+    put(b, L, CX, L.py, 1, 0.6);
+    popIn(b, L.t0, 3);
+    [s1, s2].forEach((s, i) => {
+      tl.fromTo(s, { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)" }, L.t0 + 0.15 + i * 0.12);
+      tl.to(s, { scale: 0.78, rotation: 20, duration: 0.3, yoyo: true, repeat: 3, ease: "sine.inOut" }, L.t0 + 0.5 + i * 0.15);
+    });
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ definition card + smiley microbes
+  const BUG = [
+    '<svg viewBox="0 0 50 50"><g transform="rotate(-24 25 25)"><path d="M4 25 L0 20 M4 25 L0 30 M46 25 L50 21" stroke="#3B2B5E" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<rect x="5" y="14" width="40" height="22" rx="11" fill="#A8EFD2" stroke="#3B2B5E" stroke-width="3"/>' +
+    '<circle cx="20" cy="23" r="2.4" fill="#3B2B5E"/><circle cx="30" cy="23" r="2.4" fill="#3B2B5E"/>' +
+    '<path d="M20 28 Q25 32 30 28" fill="none" stroke="#3B2B5E" stroke-width="2.4" stroke-linecap="round"/></g></svg>',
+    '<svg viewBox="0 0 50 50"><circle cx="25" cy="26" r="17" fill="#CDB8F5" stroke="#3B2B5E" stroke-width="3"/>' +
+    '<path d="M14 10 L11 5 M36 10 L39 5" stroke="#3B2B5E" stroke-width="2.4" stroke-linecap="round"/>' +
+    '<circle cx="19" cy="24" r="2.4" fill="#3B2B5E"/><circle cx="31" cy="24" r="2.4" fill="#3B2B5E"/>' +
+    '<path d="M19 30 Q25 35 31 30" fill="none" stroke="#3B2B5E" stroke-width="2.4" stroke-linecap="round"/></svg>',
+    '<svg viewBox="0 0 50 50"><g transform="rotate(20 25 25)"><rect x="9" y="8" width="32" height="34" rx="14" fill="#FFF1B8" stroke="#3B2B5E" stroke-width="3"/>' +
+    '<circle cx="20" cy="22" r="2.4" fill="#3B2B5E"/><circle cx="30" cy="22" r="2.4" fill="#3B2B5E"/>' +
+    '<path d="M20 28 Q25 32 30 28" fill="none" stroke="#3B2B5E" stroke-width="2.4" stroke-linecap="round"/></g></svg>'];
+  function define(L) {
+    const b = el("div", "card df");
+    const hd = el("div", "hd", b, L.head);
+    const rw = el("div", "rw", b);
+    const mn = el("span", "mn", rw, "<i></i>" + L.main);
+    const bugs = BUG.map(s => el("div", "bug", rw, s));
+    let fs = 50;
+    while (b.offsetWidth > MAXW && fs > 34) { fs -= 2; mn.style.fontSize = fs + "px"; }
+    put(b, L, CX, L.py, 1, 0.5);
+    popIn(b, L.t0, -2);
+    tl.set(mn, { opacity: 0 }, L.t0);
+    tl.fromTo(mn, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.22, ease: "back.out(2)" }, L.main_at);
+    tl.fromTo(mn.querySelector("i"), { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power2.out" }, L.main_at + 0.2);
+    bugs.forEach((g, i) => {
+      tl.set(g, { opacity: 0 }, L.t0);
+      tl.fromTo(g, { opacity: 0, scale: 0.2, y: 10 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(3)" }, L.bugs_at[i]);
+      tl.to(g, { y: -5, rotation: i % 2 ? 8 : -8, duration: 0.4, yoyo: true, repeat: 3, ease: "sine.inOut" }, L.bugs_at[i] + 0.3);
+    });
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ end-card title card (top band, must be clear)
+  function panel(L) {
+    const b = el("div", "card pn mt");
+    el("div", "hd", b, L.head);
+    const mn = el("div", "mn", b, L.main);
+    const wv = el("div", "wv", b,
+      '<svg viewBox="0 0 200 12" width="100%" height="12" preserveAspectRatio="none"><path d="M3 7 C25 1 40 12 62 6 C84 0 100 12 122 6 C144 0 160 12 182 6 L197 5" ' +
+      'fill="none" stroke="#7C5BD3" stroke-width="3.5" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>');
+    let pick = null;
+    for (const fs of [58, 52, 46, 40, 36]) {
+      mn.style.fontSize = fs + "px";
+      const w0 = b.offsetWidth + 8, h0 = b.offsetHeight + 8;
+      const p0 = place(w0, h0, { t0: L.t0, t1: L.t1, heads: L.heads, px: S.l + w0 / 2 + 10, py: L.py, wy: 1.1, wx: 0.5 });
+      if (!pick || p0.c < pick.p.c) pick = { fs, w: w0, h: h0, p: p0 };
+      if (p0.clear) { pick = { fs, w: w0, h: h0, p: p0 }; break; }
+    }
+    mn.style.fontSize = pick.fs + "px";
+    if (!pick.p.clear) { b.remove(); L.placed = { skipped: true }; return L.placed; }
+    const p = pick.p;
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, pick.w, pick.h);
+    L.placed = { x: p.x, y: p.y, w: pick.w, h: pick.h, clear: p.clear };
+    popIn(b, L.t0, -3);
+    drawPath(wv.querySelector("path"), L.t0 + 0.15, 0.45);
+    tl.to(b, { opacity: 0, duration: 0.14 }, L.t1 - 0.14);
+    return L.placed;
+  }
+
+  // ------------------------------------------------------------ thought-dot mark (top-left only, on cuts)
+  function mark(M) {
+    const r = el("div", "mk3");
+    const ds = [12, 17, 24].map((d, i) => {
+      const s = el("span", "", r); s.style.width = d + "px"; s.style.height = d + "px";
+      if (i === 2) s.style.background = "#A8EFD2";
+      return s;
+    });
+    r.style.left = (S.l + 2) + "px"; r.style.top = (S.t + 8) + "px";
+    tl.fromTo(r, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.16, ease: "back.out(2.5)" }, M.t);
+    ds.forEach((d, i) => tl.fromTo(d, { scale: 0 }, { scale: 1, duration: 0.16, ease: "back.out(3)" }, M.t + 0.04 + i * 0.07));
+    tl.to(r, { opacity: 0, duration: 0.2 }, M.t + 0.6);
+  }
+
+  // ------------------------------------------------------------ dotted pencil progress line (left strip)
+  function ruler() {
+    const top = KO[1] + 20, bot = KO[3] - 20;
+    const r = el("div", "", fx);
+    r.id = "rule";
+    r.style.left = (S.l + 4) + "px"; r.style.top = top + "px"; r.style.height = (bot - top) + "px";
+    el("div", "ax", r);
+    const f = el("div", "fill", r);
+    const pin = el("div", "pin", r);
+    tl.fromTo(r, { opacity: 0 }, { opacity: 0.95, duration: 0.4 }, 0.05);
+    tl.fromTo(f, { scaleY: 0 }, { scaleY: 1, duration: E.total, ease: "none" }, 0);
+    pin.style.top = "-12px";
+    tl.fromTo(pin, { y: 0 }, { y: bot - top, duration: E.total, ease: "none" }, 0);
+  }
+
+  // ------------------------------------------------------------ end card: cloud title card + mint CTA button
+  function endcard(N) {
+    const box = el("div", "cta");
+    const btn = el("div", "btn", box, N.cta);
+    const cw = box.offsetWidth + 8, ch = box.offsetHeight + 14;
+    const pc = place(cw, ch, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: E.cap_y + 4, wy: 1.2, wx: 0.6 });
+    box.style.left = pc.x + "px"; box.style.top = pc.y + "px";
+    reserve(N.t0, N.t1 + 1, pc.x, pc.y, cw, ch);
+    const t = { t0: N.t0 + 0.2, t1: N.t1 + 1, main: N.main, head: N.head, no: N.no, heads: N.heads, py: S.t + 100 };
+    const tp = panel(t);
+    N.placed = { tab: tp, cta: { x: pc.x, y: pc.y, w: cw, h: ch, clear: pc.clear } };
+    tl.set(box, { opacity: 1 }, N.t0);
+    tl.fromTo(box, { y: 24, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.2)" }, N.t0);
+    tl.to(btn, { scale: 1.07, rotation: -1.5, duration: 0.14, yoyo: true, repeat: 1, ease: "sine.inOut" }, N.pulse);
+    tl.to(btn, { scale: 1.04, rotation: 1, duration: 0.32, yoyo: true, repeat: 3, ease: "sine.inOut" }, N.pulse2);
+  }
+
+  function build() {
+    ruler();
+    E.captions.forEach(caption);
+    const by = { thought, meter, tag, define };
+    E.labels.forEach(L => by[L.style](L));
+    endcard(E.end);
+    E.marks.forEach(mark);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed), end: E.end.placed };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('700 30px "Mali"'), document.fonts.load('600 30px "Mali"'),
+               document.fonts.load('400 30px "Gochi Hand"')]).then(build);
+})();
+</script>
+</body>
+</html>
