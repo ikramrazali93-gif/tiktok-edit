@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>probiotik-4</title>
+<!-- Probiotik, video 4 (IMG_4859), "magazine spotlight" look: cream paper cards with black hairline rules and hard
+     print offsets, coral accents. Hook pull-quote (HER words only) "Kualiti produk ni memang tak dinafikan lah."
+     typed in word by word under giant coral quote marks; black "PACKAGING / lagi lah!" section tab; "SOROTAN /
+     Probiotik" cover line on the jar spotlight beat; index chips "01 Ada halal" / "02 Banyak sangat feedback";
+     "RAMAI PENGGUNA" chip with monoline people; "Baca review -> BEG KUNING" chip; folio numbers on cuts (top-left
+     only); hairline column-rule progress bar in the left strip; end card masthead "PROBIOTIK" / "Kualiti tak
+     dinafikan" + coral "TEKAN BEG KUNING 🛒" button. No fake reviews: quote marks only wrap her own words.
+     DM Serif Display (regular + italic) + Manrope 500/700/800 (OFL, licences next to the fonts). Nothing is drawn
+     in the centre keep-out box and every graphic keeps 44px clear of her head (and jar) boxes (placement below). -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "DM Serif Display"; src: url("dm-serif-display-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+  @font-face { font-family: "DM Serif Display"; src: url("dm-serif-display-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+  @font-face { font-family: "Manrope"; src: url("manrope-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Manrope"; src: url("manrope-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Manrope"; src: url("manrope-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
+  :root { --ink: #151311; --paper: #F7F0E4; --paper2: #EEE2CE; --coral: #FF6B55; --corald: #DE4A33; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Manrope", "Noto Color Emoji", sans-serif; color: var(--ink); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+  .serif { font-family: "DM Serif Display", "Noto Color Emoji", serif; font-weight: 400; }
+  .it { font-style: italic; }
+  .kick { font-family: "Manrope", sans-serif; font-weight: 800; font-size: 24px; letter-spacing: 5px; line-height: 1;
+          text-transform: uppercase; white-space: nowrap; color: var(--corald); }
+
+  /* paper card: cream stock, heavy black top rule, hairline bottom rule, hard print offset */
+  .card { position: absolute; left: 0; top: 0; opacity: 0; background: var(--paper); border-top: 6px solid var(--ink);
+          border-bottom: 2px solid var(--ink); box-shadow: 8px 9px 0 rgba(21, 19, 17, 0.88), 0 14px 30px rgba(0, 0, 0, 0.25); }
+
+  /* hook pull-quote */
+  .pq { padding: 20px 38px 26px 34px; }
+  .pq .kr { display: flex; align-items: center; gap: 14px; }
+  .pq .kr .ln { flex: 1; height: 2px; background: var(--ink); transform-origin: 0 50%; }
+  .pq .kick { font-size: 26px; }
+  .pq .qm { display: inline-block; color: var(--coral); font-style: normal; font-size: 1.5em; line-height: 0.5;
+            vertical-align: -0.28em; margin-right: 0.06em; }
+  .pq .qc { display: inline-block; color: var(--coral); font-style: normal; font-size: 1.25em; line-height: 0.6;
+            vertical-align: -0.12em; margin-left: -0.08em; }
+  .pq .tx { position: relative; margin-top: 16px; font-family: "DM Serif Display", serif; font-style: italic; font-size: 72px; line-height: 1.08;
+            letter-spacing: -0.5px; white-space: nowrap; }
+  .pq .tx .w { position: relative; display: inline-block; margin-right: 0.22em; opacity: 0.14; }
+  .pq .ul { position: absolute; left: 0; top: 0; height: 6px; background: var(--coral); }
+
+  /* section tab: black block + italic coral words */
+  .tb { display: flex; align-items: stretch; padding: 0; border-top-width: 0; }
+  .tb .bk { background: var(--ink); color: var(--paper); font-weight: 800; font-size: 36px; letter-spacing: 6px;
+            padding: 20px 24px 18px 28px; display: flex; align-items: center; white-space: nowrap; }
+  .tb .mn { font-family: "DM Serif Display", serif; font-style: italic; font-size: 64px; line-height: 1; color: var(--corald);
+            padding: 10px 28px 12px 22px; white-space: nowrap; display: flex; align-items: center; }
+
+  /* cover line: coral kicker block + serif title + double rule */
+  .cv { display: flex; align-items: center; gap: 22px; padding: 12px 34px 14px 16px; }
+  .cv .bk { background: var(--coral); color: var(--ink); font-weight: 800; font-size: 30px; letter-spacing: 6px;
+            padding: 12px 16px 10px 20px; white-space: nowrap; }
+  .cv .mn { position: relative; font-family: "DM Serif Display", serif; font-size: 92px; line-height: 1; letter-spacing: -1px;
+            white-space: nowrap; padding-bottom: 8px; }
+  .cv .mn i { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; border-top: 2px solid var(--ink);
+              border-bottom: 2px solid var(--ink); transform-origin: 0 50%; }
+
+  /* index chip: coral numeral | text */
+  .ch { display: flex; align-items: center; gap: 14px; padding: 6px 24px 7px 16px; border-top-width: 3px; border-bottom-width: 0;
+        box-shadow: 6px 7px 0 rgba(21, 19, 17, 0.88), 0 10px 22px rgba(0, 0, 0, 0.22); }
+  .ch .nm { font-family: "DM Serif Display", serif; font-style: italic; font-size: 44px; line-height: 1; color: var(--corald); }
+  .ch .dv { width: 2px; height: 32px; background: var(--ink); }
+  .ch .mn { font-weight: 800; font-size: 34px; line-height: 1.15; white-space: nowrap; letter-spacing: -0.2px; }
+
+  /* crowd chip: RAMAI PENGGUNA + monoline people */
+  .cr { display: flex; align-items: center; gap: 18px; padding: 10px 26px 10px 24px; }
+  .cr .mn { font-weight: 800; font-size: 40px; letter-spacing: 5px; white-space: nowrap; }
+  .cr .pp { display: flex; gap: 7px; }
+  .cr .pp svg { width: 40px; height: 49px; display: block; }
+
+  /* read chip: Baca review -> BEG KUNING */
+  .rd { display: flex; align-items: center; gap: 16px; padding: 6px 14px 8px 24px; }
+  .rd .mn { font-family: "DM Serif Display", serif; font-style: italic; font-size: 46px; line-height: 1; white-space: nowrap; }
+  .rd .ar { font-family: "DM Serif Display", serif; font-size: 44px; line-height: 1; color: var(--corald); }
+  .rd .bt { background: var(--coral); border: 2.5px solid var(--ink); font-weight: 800; font-size: 30px; letter-spacing: 2px;
+            padding: 8px 16px 7px; white-space: nowrap; }
+
+  /* end-card masthead */
+  .pn { display: flex; align-items: center; gap: 20px; padding: 8px 34px 10px 26px; }
+  .pn .kick { font-size: 26px; }
+  .pn .dv { width: 2.5px; align-self: stretch; margin: 6px 0; background: var(--ink); }
+  .pn .mn { font-family: "DM Serif Display", serif; font-style: italic; letter-spacing: -0.5px; line-height: 1.0; white-space: nowrap; }
+  .pn .mn b { font-weight: 400; color: var(--coral); }
+
+  /* captions: cream paper strip with a hard black print offset, coral block behind the spoken word */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 12px; align-items: baseline; z-index: 0;
+         isolation: isolate; padding: 12px 22px 12px; font-weight: 800; font-size: 41px; line-height: 1.12;
+         white-space: nowrap; letter-spacing: -0.3px; color: var(--ink); background: var(--paper);
+         border: 2.5px solid var(--ink); border-radius: 3px; box-shadow: 6px 7px 0 rgba(21, 19, 17, 0.9), 0 10px 22px rgba(0, 0, 0, 0.22); }
+  .cap .word { position: relative; display: inline-block; z-index: 1; }
+  .cap .hl { position: absolute; left: 0; top: 0; background: var(--coral); border-radius: 2px; width: 10px; z-index: 0; }
+
+  /* folio number on cuts (top-left only) */
+  .fo { position: absolute; opacity: 0; width: 58px; height: 58px; background: var(--paper); border: 2.5px solid var(--ink);
+        display: flex; align-items: center; justify-content: center; font-family: "DM Serif Display", serif; font-style: italic;
+        font-size: 30px; line-height: 1; box-shadow: 4px 5px 0 rgba(21, 19, 17, 0.88); }
+  .fo i { position: absolute; left: 12px; right: 12px; bottom: 9px; height: 4px; background: var(--coral); transform-origin: 0 50%; }
+
+  /* hairline column-rule progress bar in the left strip */
+  #rule { position: absolute; width: 26px; }
+  #rule .ax { position: absolute; left: 11px; top: 0; bottom: 0; width: 4px; background: rgba(247, 240, 228, 0.92);
+              box-shadow: 0 0 0 1.5px rgba(21, 19, 17, 0.75); }
+  #rule .fill { position: absolute; left: 11px; top: 0; bottom: 0; width: 4px; background: var(--coral); transform-origin: 50% 0; }
+  #rule .pin { position: absolute; left: 4px; width: 18px; height: 18px; background: var(--coral); border: 2.5px solid var(--ink);
+               transform: rotate(45deg); }
+
+  /* end card CTA: coral button, hard ink offset */
+  .cta { position: absolute; left: 0; top: 0; opacity: 0; }
+  .cta .btn { position: relative; color: var(--ink); background: var(--coral); border: 3px solid var(--ink); padding: 16px 34px 14px;
+              font-weight: 800; font-size: 46px; letter-spacing: 1.5px; white-space: nowrap; line-height: 1;
+              box-shadow: 0 9px 0 var(--ink), 0 16px 28px rgba(0, 0, 0, 0.3); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="17.861" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="17.861" muted playsinline></video>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 30;
+  const KO = E.keep_out;
+  const INK = "#151311", CORALD = "#DE4A33", CORAL = "#FF6B55";
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  const MARGIN = 44;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = S.l, x1 = Math.max(S.l, S.r - w), y0 = S.t + 4, y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 2) {
+      for (let x = x0; x <= x1; x += 4) {
+        const r = [x, y, x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        if (!o.isCaption) { const a = ovl(r, KO); if (a > 0) c += 1e7 + a * 10; }
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+  const reserve = (t0, t1, x, y, w, h) => placed.push({ t0, t1, r: [x - 6, y - 6, x + w + 6, y + h + 6] });
+  function put(b, L, px, py, wy, wx) {
+    const w = b.offsetWidth + 8, h = b.offsetHeight + 8;
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px, py, wy, wx });
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    return p;
+  }
+  // editorial entrance: card slides in a few px and settles (no bounce); exit is a quick fade
+  const popIn = (n, t, dx = -26) => {
+    tl.set(n, { opacity: 1 }, t);
+    tl.fromTo(n, { x: dx, opacity: 0, clipPath: "inset(-40px 100% -60px -40px)" },
+              { x: 0, opacity: 1, clipPath: "inset(-40px -60px -60px -40px)", duration: 0.34, ease: "power3.out" }, t);
+  };
+  const fadeOut = (n, t1) => tl.to(n, { opacity: 0, y: -6, duration: 0.16, ease: "power1.in" }, t1 - 0.16);
+  const drawPath = (p, t, d = 0.35, ease = "power1.inOut") => {
+    const len = p.getTotalLength();
+    p.style.strokeDasharray = len + " " + len;
+    tl.set(p, { strokeDashoffset: len }, 0);
+    tl.to(p, { strokeDashoffset: 0, duration: d, ease }, t);
+  };
+
+  // ------------------------------------------------------------ captions
+  function caption(C) {
+    const cap = el("div", "cap");
+    const hl = el("div", "hl", cap);
+    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
+    spans.forEach((s, i) => { if (C.words[i].key) s.style.color = CORALD; });
+    let fs = 41;
+    while (cap.offsetWidth > MAXW && fs > 30) { fs -= 2; cap.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+    cap.style.left = p.x + "px";
+    reserve(C.t0 - 0.05, C.t1 + 0.05, p.x, p.y, cw + 8, ch + 9);
+    C.placed = { x: p.x, y: p.y, w: cw + 8, h: ch + 9, clear: p.clear };
+    tl.fromTo(cap, { opacity: 0, y: p.y + 8 }, { opacity: 1, y: p.y, duration: 0.16, ease: "power2.out" }, C.t0);
+    hl.style.top = (spans[0].offsetTop + 3) + "px";
+    hl.style.height = (spans[0].offsetHeight - 4) + "px";
+    tl.set(hl, { x: spans[0].offsetLeft - 7, width: spans[0].offsetWidth + 14, opacity: 1 }, C.t0);
+    C.words.forEach((w, i) => {
+      const s = spans[i];
+      tl.to(hl, { x: s.offsetLeft - 7, width: s.offsetWidth + 14, duration: 0.09, ease: "power2.out" }, w.s);
+      tl.set(s, { color: INK }, w.s);
+      tl.fromTo(s, { y: -2 }, { y: 0, duration: 0.14, ease: "power2.out" }, w.s);
+      const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
+      tl.set(s, { color: w.key ? CORALD : INK }, off);
+    });
+    tl.to(cap, { opacity: 0, duration: 0.1 }, C.t1 - 0.1);
+  }
+
+  // ------------------------------------------------------------ hook pull-quote (her words), typed in word by word
+  function quote(L) {
+    const b = el("div", "card pq");
+    const kr = el("div", "kr", b);
+    el("span", "kick", kr, L.kick);
+    const ln = el("span", "ln", kr);
+    const tx = el("div", "tx", b);
+    const qo = el("span", "qm", tx, "\u201C");
+    const ws = L.words.map((w, i) => {
+      if (i === L.brk) el("br", "", tx);
+      return el("span", "w", tx, i === L.words.length - 1 ? w.w + '<span class="qc">\u201D</span>' : w.w);
+    });
+    const qc = tx.querySelector(".qc");
+    const ul = el("i", "ul", tx);
+    let fs = 72;
+    while (b.offsetWidth > MAXW && fs > 44) { fs -= 2; tx.style.fontSize = fs + "px"; }
+    put(b, L, CX, L.py, 1, 0.5);
+    popIn(b, L.t0, -30);
+    tl.fromTo(ln, { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, L.t0 + 0.15);
+    tl.fromTo(qo, { opacity: 0, y: 20, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.8)" }, L.t0 + 0.05);
+    tl.set(ul, { opacity: 0 }, 0);
+    L.words.forEach((w, i) => {
+      const s = ws[i];
+      tl.to(s, { opacity: 1, duration: 0.12, ease: "power1.out" }, w.s - 0.02);
+      tl.fromTo(s, { y: 6 }, { y: 0, duration: 0.18, ease: "power2.out" }, w.s - 0.02);
+      tl.set(ul, { opacity: 1 }, w.s - 0.02);
+      tl.to(ul, { x: s.offsetLeft, y: s.offsetTop + s.offsetHeight - 6, width: s.offsetWidth, duration: i ? 0.1 : 0,
+                  ease: "power2.out" }, w.s - 0.02);
+    });
+    const last = L.words[L.words.length - 1];
+    tl.to(ul, { opacity: 0, duration: 0.15 }, last.e + 0.05);
+    tl.fromTo(qc, { opacity: 0, y: -24, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(1.8)" }, last.e - 0.1);
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ section tab: PACKAGING | lagi lah!
+  function tab(L) {
+    const b = el("div", "card tb");
+    const bk = el("span", "bk", b, L.kick);
+    const mn = el("span", "mn", b, L.main);
+    put(b, L, CX, L.py, 1, 0.6);
+    popIn(b, L.t0, -30);
+    tl.fromTo(mn, { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.24, ease: "power2.out" }, L.t0 + 0.22);
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ cover line: SOROTAN | Probiotik
+  function cover(L) {
+    const b = el("div", "card cv");
+    const bk = el("span", "bk", b, L.kick);
+    const mn = el("span", "mn", b, L.main + "<i></i>");
+    put(b, L, CX, L.py, 1, 0.6);
+    popIn(b, L.t0, -30);
+    tl.fromTo(bk, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, L.t0 + 0.12);
+    tl.fromTo(mn.querySelector("i"), { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: "power2.inOut" }, L.t0 + 0.25);
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ index chip: 01 | Ada halal
+  function chip(L) {
+    const b = el("div", "card ch");
+    el("span", "nm", b, L.num);
+    el("span", "dv", b);
+    const mn = el("span", "mn", b, L.main);
+    let fs = 34;
+    while (b.offsetWidth > MAXW && fs > 24) { fs -= 1; mn.style.fontSize = fs + "px"; }
+    put(b, L, CX, L.py, 1.2, 0.6);
+    tl.set(b, { opacity: 1 }, L.t0);
+    tl.fromTo(b, { y: 16, opacity: 0 }, { y: 0, opacity: 1, duration: 0.22, ease: "power2.out" }, L.t0);
+    tl.to(b, { opacity: 0, duration: 0.12 }, L.t1 - 0.12);
+  }
+
+  // ------------------------------------------------------------ crowd chip: RAMAI PENGGUNA + monoline people
+  const PERSON = '<svg viewBox="0 0 36 44"><circle cx="18" cy="11" r="7.5" fill="none" stroke="#151311" stroke-width="3"/>' +
+                 '<path d="M5 41 C5 29 10 23 18 23 C26 23 31 29 31 41" fill="none" stroke="#151311" stroke-width="3" stroke-linecap="round"/></svg>';
+  function crowd(L) {
+    const b = el("div", "card cr");
+    el("span", "mn", b, L.main);
+    const pp = el("div", "pp", b);
+    const ps = [];
+    for (let i = 0; i < L.n; i++) {
+      const p = el("div", "", pp, PERSON);
+      if (i % 2 === 0) p.querySelectorAll("circle, path").forEach(e => e.setAttribute("stroke", CORALD));
+      ps.push(p);
+    }
+    put(b, L, CX, L.py, 1, 0.6);
+    popIn(b, L.t0, -30);
+    ps.forEach((p, i) => {
+      tl.set(p, { opacity: 0 }, L.t0);
+      tl.fromTo(p, { opacity: 0, y: 12, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: "back.out(2.2)" }, L.beats[i]);
+    });
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ read chip: Baca review -> BEG KUNING
+  function read(L) {
+    const b = el("div", "card rd");
+    el("span", "mn", b, L.main);
+    const ar = el("span", "ar", b, "\u2192");
+    const bt = el("span", "bt", b, L.cta);
+    put(b, L, CX, L.py, 1, 0.6);
+    popIn(b, L.t0, -30);
+    tl.set([ar, bt], { opacity: 0 }, L.t0);
+    tl.fromTo(ar, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.2, ease: "power2.out" }, L.cta_at - 0.08);
+    tl.fromTo(bt, { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.26, ease: "back.out(2)" }, L.cta_at);
+    tl.to(bt, { scale: 1.06, duration: 0.18, yoyo: true, repeat: 1, ease: "sine.inOut" }, L.cta_at + 0.5);
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ end-card masthead (top band, must be clear)
+  function panel(L) {
+    const b = el("div", "card pn");
+    el("span", "kick", b, L.head);
+    el("span", "dv", b);
+    const mn = el("div", "mn", b, "<b>\u201C</b>" + L.main + "<b>\u201D</b>");
+    let pick = null;
+    for (const fs of [64, 58, 52, 46, 40]) {
+      mn.style.fontSize = fs + "px";
+      const w0 = b.offsetWidth + 12, h0 = b.offsetHeight + 12;
+      const p0 = place(w0, h0, { t0: L.t0, t1: L.t1, heads: L.heads, px: CX, py: L.py, wy: 1.1, wx: 0.5 });
+      if (!pick || p0.c < pick.p.c) pick = { fs, w: w0, h: h0, p: p0 };
+      if (p0.clear) { pick = { fs, w: w0, h: h0, p: p0 }; break; }
+    }
+    mn.style.fontSize = pick.fs + "px";
+    if (!pick.p.clear) { b.remove(); L.placed = { skipped: true }; return L.placed; }
+    const p = pick.p;
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, pick.w, pick.h);
+    L.placed = { x: p.x, y: p.y, w: pick.w, h: pick.h, clear: p.clear };
+    popIn(b, L.t0, -30);
+    tl.fromTo(mn, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, L.t0 + 0.2);
+    tl.to(b, { opacity: 0, duration: 0.14 }, L.t1 - 0.14);
+    return L.placed;
+  }
+
+  // ------------------------------------------------------------ folio number (top-left only, on cuts)
+  function mark(M) {
+    const r = el("div", "fo", fx, M.n + "<i></i>");
+    const x = S.l + 2, y = S.t + 8;
+    r.style.left = x + "px"; r.style.top = y + "px";
+    reserve(M.t, M.t + 0.75, x, y, 66, 66);
+    M.placed = { x, y, w: 66, h: 66 };
+    tl.fromTo(r, { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, M.t);
+    tl.fromTo(r.querySelector("i"), { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, M.t + 0.1);
+    tl.to(r, { opacity: 0, duration: 0.2 }, M.t + 0.6);
+  }
+
+  // ------------------------------------------------------------ hairline column-rule progress bar (left strip)
+  function ruler() {
+    const top = KO[1] + 20, bot = KO[3] - 20;
+    const r = el("div", "", fx);
+    r.id = "rule";
+    r.style.left = (S.l + 4) + "px"; r.style.top = top + "px"; r.style.height = (bot - top) + "px";
+    el("div", "ax", r);
+    const f = el("div", "fill", r);
+    const pin = el("div", "pin", r);
+    tl.fromTo(r, { opacity: 0 }, { opacity: 0.95, duration: 0.4 }, 0.05);
+    tl.fromTo(f, { scaleY: 0 }, { scaleY: 1, duration: E.total, ease: "none" }, 0);
+    pin.style.top = "-9px";
+    tl.fromTo(pin, { y: 0 }, { y: bot - top, duration: E.total, ease: "none" }, 0);
+  }
+
+  // ------------------------------------------------------------ end card: masthead + coral CTA button
+  function endcard(N) {
+    const box = el("div", "cta");
+    const btn = el("div", "btn", box, N.cta);
+    const cw = box.offsetWidth + 8, ch = box.offsetHeight + 18;
+    const pc = place(cw, ch, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: E.cap_y + 4, wy: 1.2, wx: 0.6 });
+    box.style.left = pc.x + "px"; box.style.top = pc.y + "px";
+    reserve(N.t0, N.t1 + 1, pc.x, pc.y, cw, ch);
+    const t = { t0: N.t0 + 0.2, t1: N.t1 + 1, main: N.main, head: N.head, no: N.no, heads: N.heads, py: S.t + 80 };
+    const tp = panel(t);
+    N.placed = { tab: tp, cta: { x: pc.x, y: pc.y, w: cw, h: ch, clear: pc.clear } };
+    tl.set(box, { opacity: 1 }, N.t0);
+    tl.fromTo(box, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, N.t0);
+    tl.to(btn, { scale: 1.06, duration: 0.14, yoyo: true, repeat: 1, ease: "sine.inOut" }, N.pulse);
+    tl.to(btn, { scale: 1.035, duration: 0.32, yoyo: true, repeat: 3, ease: "sine.inOut" }, N.pulse2);
+  }
+
+  function build() {
+    ruler();
+    E.captions.forEach(caption);
+    E.marks.forEach(mark);
+    const by = { quote, tab, cover, chip, crowd, read };
+    E.labels.forEach(L => by[L.style](L));
+    endcard(E.end);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed), end: E.end.placed,
+                           marks: E.marks.map(m => m.placed) };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('800 30px "Manrope"'), document.fonts.load('700 30px "Manrope"'),
+               document.fonts.load('400 30px "DM Serif Display"'), document.fonts.load('italic 400 30px "DM Serif Display"')]).then(build);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1536" />
+<title>probiotik-2 cover</title>
+<!-- Cover 1080x1536 for probiotik, video 2 (IMG_4865), "doodle thought-bubbles" look: frame 29.8s (she points at the
+     jar held beside her face), a cream thought-bubble card above her head ("Hai! duk fikir apa tu?" /
+     "Jangan duk fikir / banyak-banyak!" with a mint marker stroke and a crossed-out scribble cloud), a definition
+     sticker bottom-left ("Probiotik =" / "bakteria yang baik" + smiley microbes). Wobbly plum outlines, lilac / mint
+     offsets. Main text inside the 3:4 area; face and product left clear. Mali + Gochi Hand (OFL, licences here).
+     Render: cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap -->
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Mali"; src: url("mali-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Gochi Hand"; src: url("gochi-hand-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  :root { --lilac: #CDB8F5; --lilacd: #7C5BD3; --mint: #A8EFD2; --cream: #FFFCF5; --ink: #3B2B5E;
+          --wob: 46px 38px 50px 34px / 38px 50px 34px 46px; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--cream); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Mali", sans-serif; color: var(--ink); }
+  #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1536px; object-fit: cover; object-position: 50% 38%; }
+  .card { position: absolute; z-index: 0; isolation: isolate; }
+  .card::before { content: ""; position: absolute; inset: 0; background: var(--cream); border: 5px solid var(--ink);
+                  border-radius: var(--wob); filter: url(#wob); z-index: -1; }
+  .card::after { content: ""; position: absolute; inset: 0; transform: translate(11px, 13px); background: var(--lilac);
+                 border: 4px solid var(--ink); border-radius: var(--wob); z-index: -2;
+                 filter: url(#wob) drop-shadow(0 14px 26px rgba(40, 20, 70, 0.3)); }
+  .card.mt::after { background: var(--mint); }
+  .hd { font-family: "Gochi Hand", "Noto Color Emoji", sans-serif; font-size: 50px; line-height: 1; color: var(--lilacd); white-space: nowrap; }
+  #top { left: 50px; right: 62px; top: 52px; padding: 24px 40px 26px 34px; display: flex; gap: 26px; align-items: center; }
+  #top .ic { width: 150px; height: 108px; flex: none; }
+  #top .h1 { margin-top: 6px; font-weight: 700; font-size: 80px; letter-spacing: -1.5px; line-height: 1.02; white-space: nowrap; }
+  #top .mk { position: relative; display: inline-block; z-index: 0; }
+  #top .mk i { position: absolute; left: -6px; right: -6px; bottom: 6px; height: 40%; background: var(--mint);
+               border-radius: 10px 16px 12px 18px; transform: rotate(-1.5deg); z-index: -1; }
+  #def { left: 50px; bottom: 96px; padding: 22px 34px 22px 30px; --wob: 34px 28px 36px 26px / 28px 36px 26px 34px; }
+  #def .rw { display: flex; align-items: center; gap: 12px; margin-top: 6px; }
+  #def .mn { font-weight: 700; font-size: 58px; letter-spacing: -0.8px; line-height: 1.0; white-space: nowrap; }
+  #def .bug { width: 70px; height: 70px; flex: none; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="wob" x="-6%" y="-10%" width="112%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7" />
+    <feDisplacementMap in="SourceGraphic" scale="7" xChannelSelector="R" yChannelSelector="G" />
+  </filter>
+</svg>
+<div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
+  <img id="photo" src="frame.jpg" alt="" />
+  <div class="card" id="top">
+    <svg class="ic" viewBox="0 0 92 66">
+      <path d="M24 58 C9 58 5 45 15 39 C9 27 23 17 33 23 C37 10 57 8 63 21 C73 12 91 21 86 35 C97 41 91 58 78 58 Z"
+            fill="#EEE5FF" stroke="#3B2B5E" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M28 42 C31 31 44 30 43 40 C42 50 29 47 35 37 C41 27 57 30 54 42 C51 52 39 45 47 36 C55 27 70 33 66 44 C63 51 55 46 59 38"
+            fill="none" stroke="#3B2B5E" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M26 26 L68 54 M68 26 L26 54" fill="none" stroke="#7C5BD3" stroke-width="6.5" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <div class="hd">Hai! duk fikir apa tu? 💭</div>
+      <div class="h1">Jangan duk fikir<br><span class="mk"><i></i>banyak-banyak!</span></div>
+    </div>
+  </div>
+  <div class="card mt" id="def">
+    <div class="hd">Probiotik =</div>
+    <div class="rw">
+      <span class="mn">bakteria yang baik</span>
+      <svg class="bug" viewBox="0 0 50 50"><g transform="rotate(-24 25 25)"><path d="M4 25 L0 20 M4 25 L0 30 M46 25 L50 21" stroke="#3B2B5E" stroke-width="2.4" stroke-linecap="round"/>
+        <rect x="5" y="14" width="40" height="22" rx="11" fill="#A8EFD2" stroke="#3B2B5E" stroke-width="3"/>
+        <circle cx="20" cy="23" r="2.4" fill="#3B2B5E"/><circle cx="30" cy="23" r="2.4" fill="#3B2B5E"/>
+        <path d="M20 28 Q25 32 30 28" fill="none" stroke="#3B2B5E" stroke-width="2.4" stroke-linecap="round"/></g></svg>
+      <svg class="bug" viewBox="0 0 50 50"><circle cx="25" cy="26" r="17" fill="#CDB8F5" stroke="#3B2B5E" stroke-width="3"/>
+        <path d="M14 10 L11 5 M36 10 L39 5" stroke="#3B2B5E" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="19" cy="24" r="2.4" fill="#3B2B5E"/><circle cx="31" cy="24" r="2.4" fill="#3B2B5E"/>
+        <path d="M19 30 Q25 35 31 30" fill="none" stroke="#3B2B5E" stroke-width="2.4" stroke-linecap="round"/></svg>
+    </div>
+  </div>
+</div>
+<script>
+  Promise.all([document.fonts.load('700 30px "Mali"'), document.fonts.load('400 30px "Gochi Hand"')]).then(() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 1 }, 0);
+    window.__timelines["cover"] = tl;
+  });
+</script>
+</body>
+</html>
