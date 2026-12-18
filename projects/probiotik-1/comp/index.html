@@ -64,16 +64,17 @@
   /* hanging ketupat tag */
   .tg { display: flex; flex-direction: column; align-items: center; }
   .tg .str { width: 2px; height: 14px; background: var(--goldd); }
+  .tg .ktp { filter: drop-shadow(0 0 3px rgba(255, 247, 228, 0.95)) drop-shadow(0 3px 6px rgba(0, 0, 0, 0.35)); }
   .tg .lbl { margin-top: -4px; padding: 10px 16px 7px; font-family: "El Messiri", serif; font-weight: 700;
-             font-size: 30px; line-height: 1; white-space: nowrap; border-radius: 12px; position: relative; }
+             font-size: 32px; line-height: 1; white-space: nowrap; border-radius: 12px; position: relative; }
   .tg .lbl::before { content: ""; position: absolute; left: 50%; top: -7px; width: 10px; height: 10px; margin-left: -5px;
                      border-radius: 50%; background: var(--cream); border: 2px solid var(--goldd); }
 
   /* pelita card */
   .pl { padding: 22px 20px 18px; display: flex; flex-direction: column; align-items: center; }
   .pl .row { display: flex; gap: 8px; }
-  .pl .lamp { width: 56px; height: 66px; display: block; overflow: visible; }
-  .pl .mn { margin-top: 8px; font-family: "El Messiri", serif; font-weight: 700; font-size: 38px; line-height: 1.04;
+  .pl .lamp { width: 60px; height: 70px; display: block; overflow: visible; }
+  .pl .mn { margin-top: 8px; font-family: "El Messiri", serif; font-weight: 700; font-size: 40px; line-height: 1.04;
             text-align: center; white-space: nowrap; color: var(--emd); }
   .pl .mn .u { display: block; height: 4px; margin: 6px auto 0; width: 70%; border-radius: 2px; background: var(--gold);
                transform-origin: 50% 50%; }
@@ -214,10 +215,10 @@
   const KTP = (s) => `<svg class="ktp" width="${s}" height="${s * 1.3}" viewBox="0 0 60 78">
     <path d="M30 0 V8" stroke="#8C6418" stroke-width="2"/>
     <g transform="translate(30 32) rotate(45)">
-      <rect x="-17" y="-17" width="34" height="34" rx="3" fill="#D8E48A" stroke="#2E6B2A" stroke-width="2.5"/>
+      <rect x="-17" y="-17" width="34" height="34" rx="3" fill="#E8F09C" stroke="#1F5A22" stroke-width="3"/>
       <path d="M-17 -6 H17 M-17 6 H17" stroke="#4E9A3A" stroke-width="5"/>
       <path d="M-6 -17 V-9 M-6 -3 V3 M-6 9 V17 M6 -14 V-8 M6 -4 V4 M6 9 V17" stroke="#4E9A3A" stroke-width="5"/>
-      <rect x="-17" y="-17" width="34" height="34" rx="3" fill="none" stroke="#2E6B2A" stroke-width="2.5"/>
+      <rect x="-17" y="-17" width="34" height="34" rx="3" fill="none" stroke="#1F5A22" stroke-width="3"/>
     </g>
     <path d="M30 56 Q26 66 18 76 M30 56 Q34 66 42 76" stroke="#2E6B2A" stroke-width="4" fill="none" stroke-linecap="round"/>
   </svg>`;
@@ -297,7 +298,7 @@
   function tag(L) {
     const b = el("div", "card tg");
     b.style.borderRadius = "0";
-    b.insertAdjacentHTML("beforeend", KTP(50));
+    b.insertAdjacentHTML("beforeend", KTP(64));
     el("div", "str", b);
     el("div", "lbl crc", b, L.main);
     put(b, L, S.l + b.offsetWidth / 2 + 16, L.py, 1, 0.5);

@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "historyId": "78250c77-fbe2-415e-9f3b-6f9cbce29b2f",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "EL-MESSIRI-OFL.txt": {
+      "hash": "629addc96c58661f8edf8301500ed947a1c7867784ce76d2f0b0134c97408fce",
+      "content": "/root/.cache/hyperframes/history/78250c77-fbe2-415e-9f3b-6f9cbce29b2f/blobs/62/629addc96c58661f8edf8301500ed947a1c7867784ce76d2f0b0134c97408fce"
+    },
+    "FIGTREE-OFL.txt": {
+      "hash": "ee23e6c84000126692e112ff067b456470493349f993ceaa8b4d3766dd6fad5d",
+      "content": "/root/.cache/hyperframes/history/78250c77-fbe2-415e-9f3b-6f9cbce29b2f/blobs/ee/ee23e6c84000126692e112ff067b456470493349f993ceaa8b4d3766dd6fad5d"
+    },
+    "el-messiri-latin-500-normal.woff2": {
+      "hash": "15df1e091b2bff0d1d481b02240734308df16635133d4f7558eb876ffd401542",
+      "content": "/root/.cache/hyperframes/history/78250c77-fbe2-415e-9f3b-6f9cbce29b2f/blobs/15/15df1e091b2bff0d1d481b02240734308df16635133d4f7558eb876ffd401542"
+    },
+    "el-messiri-latin-600-normal.woff2": {
+      "hash": "db21563d08d1780b3b6bbfb79c8118cc1b52814c678ee2d45979aa354eca9a9b",
+      "content": "/root/.cache/hyperframes/history/78250c77-fbe2-415e-9f3b-6f9cbce29b2f/blobs/db/db21563d08d1780b3b6bbfb79c8118cc1b52814c678ee2d45979aa354eca9a9b"
+    },
+    "el-messiri-latin-700-normal.woff2": {
+      "hash": "81db2a64f20f5065f9a684e63de1e55ed140274837b38c8ce4e7c166746e8b59",
+      "content": "/root/.cache/hyperframes/history/78250c77-fbe2-415e-9f3b-6f9cbce29b2f/blobs/81/81db2a64f20f5065f9a684e63de1e55ed140274837b38c8ce4e7c166746e8b59"
+    },
+    "figtree-latin-600-normal.woff2": {
+      "hash": "367d713287918784702563518f59239989da815c80d3c7337686b9816635a08b",
+      "content": "/root/.cache/hyperframes/history/78250c77-fbe2-415e-9f3b-6f9cbce29b2f/blobs/36/367d713287918784702563518f59239989da815c80d3c7337686b9816635a08b"
+    },
+    "figtree-latin-800-normal.woff2": {
+      "hash": "90f6908a05e4dc417647be6d0637eb8ecb7977cab9e577ab284d02c2092111e3",
+      "content": "/root/.cache/hyperframes/history/78250c77-fbe2-415e-9f3b-6f9cbce29b2f/blobs/90/90f6908a05e4dc417647be6d0637eb8ecb7977cab9e577ab284d02c2092111e3"
+    },
+    "frame.jpg": {
+      "hash": "ba5c4ffafc7b24dae05bffe45766a5eddc7e7b3a0a522b7724f4d73ecf82733a",
+      "content": "/root/.cache/hyperframes/history/78250c77-fbe2-415e-9f3b-6f9cbce29b2f/blobs/ba/ba5c4ffafc7b24dae05bffe45766a5eddc7e7b3a0a522b7724f4d73ecf82733a"
+    },
+    "gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "/root/.cache/hyperframes/history/78250c77-fbe2-415e-9f3b-6f9cbce29b2f/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "index.html": {
+      "hash": "86b320a38474a4dc9a55a61f65294a9a62d3289816e8c608794069dad4345bb7",
+      "content": "/root/.cache/hyperframes/history/78250c77-fbe2-415e-9f3b-6f9cbce29b2f/blobs/86/86b320a38474a4dc9a55a61f65294a9a62d3289816e8c608794069dad4345bb7"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "c4275e3f-b5de-45b9-9569-eb3227bee19a-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "c4275e3f-b5de-45b9-9569-eb3227bee19a-0",
+        "image": "/home/user/tiktok-edit/projects/probiotik-1/cover/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1536,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797565698070,
+        "contentHash": "99a962d7157b95c4c47fba54f085657c0efd9bcb59cffde3ac9e445251e4d034",
+        "revision": null,
+        "inputFingerprint": "7efcdfb5069ca031ba3bc04e394c21d1f3f29c7475d11cdf4c05a8d4a0ffb1aa",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}

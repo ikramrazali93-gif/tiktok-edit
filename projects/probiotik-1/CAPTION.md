@@ -1,14 +1,15 @@
-# Caption: perangkap cicak & lipas, video 9 ("Rumah siapa je tak ada cicak?", minimal Swiss infographic)
+# Caption: probiotik, video 1 ("Persiapan raya", raya festive: ketupat, pelita, emerald + gold songket)
 
-Rumah siapa je tak ada cicak? 🦎 Lipas pun sama, kan?
-Nak hilangkan memang susah, jadi elok sedia satu kotak perangkap cicak & lipas kat rumah. Satu kotak ada 10 ✓
+Raya lagi 2–3 bulan je! 🌙 Dah mula bersiap? ✨
+Baju, kuih, langsir… jangan lupa senarai persiapan untuk diri sendiri juga. Probiotik ni ramai yang dah guna dan repeat berkali-kali 🫙
 
 Tip kecil:
-▪ Cicak suka datang cari serangga yang berkumpul dekat lampu. Tutup lampu luar bila tak guna.
-▪ Tutup jaring tingkap waktu senja.
-▪ Satu kotak banyak, boleh kongsi dengan mak ayah atau jiran sebelah 🏠
+▪ Simpan botol di tempat sejuk dan kering, jauh dari cahaya matahari. Tutup penutup rapat-rapat lepas ambil.
+▪ Baca label pada botol untuk cara pengambilan.
+▪ Ada logo halal pada pek ✓
+▪ Kalau mengandung, menyusu atau sedang makan ubat, elok tanya ahli farmasi dulu.
 
-Rumah korang, cicak ke lipas yang lagi banyak? 👇
+Persiapan raya korang dah sampai tahap mana? 👇
 👉 Tekan beg kuning 🛒
 
-#perangkapcicak #perangkaplipas #perangkapgam #cicak #lipas #cicakrumah #barangrumah #tipsrumah #suriarumah #rumahkita #tiktokshopmalaysia #fypmalaysia
+#probiotik #probiotikhalal #persiapanraya #bersiapraya #hariraya #rayadekat #suplemen #suplemenhalal #kapsul #barangraya #tiktokshopmalaysia #fypmalaysia

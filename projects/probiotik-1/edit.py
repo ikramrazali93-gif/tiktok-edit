@@ -252,8 +252,8 @@ def graphics():
         words=[dict(w=w, t=round(max(0.10, tl(s) - 0.02), 3)) for w, s in line1],
         pre="Raya lagi", slot="2–3 bulan", beats=beats, py=CAP_Y - 34, sound="ding", vol=0.20)
     sfx += [("whoosh", beats[0] - 0.04, 0.10), ("tick", beats[1], 0.34)]
-    # "Dan ke kalau kita nak ambil produk ni?"  hanging ketupat tag with the generic name
-    lab("tag", tl(5.62) - 0.06, bend("dan") - 0.04, main="probiotik", py=TOP_Y - 20)
+    # "Dan ke kalau kita nak ambil produk ni?"  hanging ketupat tag with the generic name (from "nak ambil")
+    lab("tag", tl(5.12) - 0.06, bend("dan") - 0.04, main="probiotik", py=TOP_Y - 20)
     mark(BT["waktu"]["t0"], "02")
     # "Sementara ada waktu ni, kita nak raya dah ni."  three pelita light up one by one
     lamps = [tl(7.42) - 0.03, tl(8.40) - 0.03, tl(8.86) - 0.03]
