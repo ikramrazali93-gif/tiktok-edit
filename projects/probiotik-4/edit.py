@@ -7,8 +7,8 @@ Boleh baca dekat beg kuning dia, review-review dia semua." + end card. The graph
 pull-quote for the hook (her own words, typed in word by word, giant coral quote marks), a black "PACKAGING /
 lagi lah!" section tab, a "SOROTAN / Probiotik" cover line on the jar spotlight beat, slim index chips "Ada halal" /
 "Banyak sangat feedback", a "RAMAI PENGGUNA" chip with little monoline people, a "Baca review / BEG KUNING" chip,
-folio numbers on cuts, a hairline column-rule progress bar in the left strip, and an end card (pull-quote masthead
-"Kualiti tak dinafikan" + coral "TEKAN BEG KUNING 🛒" button). Quote marks only ever wrap HER words (no fake reviews).
+folio numbers on cuts, a hairline column-rule progress bar in the left strip, and an end card (masthead "KUALITI" +
+pull-quote "Memang tak dinafikan" + coral "TEKAN BEG KUNING 🛒" button). Quote marks only ever wrap HER words (no fake reviews).
 DM Serif Display (regular + italic) + Manrope 500/700/800 (OFL, bundled); black + cream + coral.
 User rules: MORE than 15s; keep the CENTRE (x 160-920, y 480-1340) free of text and animation; never cover her face
 (white hijab + face veil + glasses); no price / promo / stock lines; generic product name only; NO health claims
@@ -47,15 +47,17 @@ SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
 # re-transcribed with large-v3):
 #   0.00-1.24   "Untuk kesan dan"      -> CUT ("kesan" = efficacy word)
 #   1.30-1.60   "kualiti"              (start in the k onset; 1.24-1.28 starts still re-transcribe "dan")
-#   1.72-2.12   "harga"                -> CUT (price word; 1.60-1.70 is the gap before it)
-#   2.15-4.84   "produk ni memang tak dinafikan lah."   => HOOK "Kualiti produk ni memang tak dinafikan lah."
-#               (spliced audio laid over continuous jar close-up 0.05-3.05: no face, no lip sync)
+#   1.72-2.21   "harga"                -> CUT (price word; 1.60-1.70 is the gap before it; starts at 2.15 kept a
+#               "ga" remnant, large-v3 on the mix heard "Kuali kau produk"; 2.22 re-transcribes "Kualiti produk")
+#   2.22-4.84   "produk ni memang tak dinafikan lah."   => HOOK "Kualiti produk ni memang tak dinafikan lah."
+#               (spliced audio laid over continuous jar close-up 0.05-2.98: no face, no lip sync)
 #   5.12-7.72   "Kalau dia punya packaging tu lagi lah,"  (clean gap 7.72-8.32)
 #   8.34-10.12  "dah produk pun berkesan kan."  -> CUT (efficacy claim)
 #   11.27-15.02 "Yang bagusnya dia ada halal dan banyak sangat feedback."  (medium "Ya, yang": one long "Yang")
-#   15.45-15.54 "Apa/Atau/Hampa" unclear       -> CUT
-#   15.54-18.07 "Boleh baca dekat beg kuning dia, review-review dia semua."
-#   18.08-20.38 "insyaAllah banyak yang berkesan lah."  -> CUT (claim)
+#   15.40-15.62 "Apa/Atau/Hampa" unclear       -> CUT (a 15.54 start re-transcribed as "Aku boleh" in the mix)
+#   15.64-18.02 "Boleh baca dekat beg kuning dia, review-review dia semua."  (end before "insyaAllah", which
+#               runs on from "semua" without a dip; an 18.07 end re-transcribed "semua ni")
+#   18.02-20.38 "insyaAllah banyak yang berkesan lah."  -> CUT (claim)
 #   20.54-22.04 "Okay, teri cakap dekat beg kuning" -> CUT: the CTA verb is unclear (medium "teri cakap", large-v3
 #               "terus cakap", "Terima kasih kerana menonton" in isolation); the end card carries the CTA instead
 #   22.22-26.40 "sementara masih ada lagi stok. Stok dia laju tahu hampa, sebab" -> CUT (stock scarcity)
@@ -64,17 +66,17 @@ SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
 # v: list of (src_in, src_out, speed, zoom); a: 'same' (follow v at 1x), None (silence) or list of (src_in, src_out)
 BLOCKS = [
     # HOOK "Kualiti | produk ni memang tak dinafikan lah."  (spliced voice over the continuous jar close-up)
-    dict(name="hook", a=[(1.30, 1.61), (2.15, 4.84)], v=[(0.05, 1.55, 1, 1.0), (1.55, 3.05, 1, 1.06)]),
+    dict(name="hook", a=[(1.30, 1.61), (2.22, 4.84)], v=[(0.05, 1.55, 1, 1.0), (1.55, 2.98, 1, 1.06)]),
     # "Kalau dia punya packaging tu lagi lah,"  (punch-in on "packaging")
     dict(name="pack", a="same", v=[(5.12, 6.24, 1, 1.0), (6.24, 7.72, 1, 1.06)]),
-    # jar spotlight beat, music only (close-up right after the hook picture)
+    # jar spotlight beat, music only (close-up just after the hook picture)
     dict(name="spot", a=None, v=[(3.05, 4.20, 1, 1.04)]),
     # "Yang bagusnya dia ada halal | dan banyak sangat feedback."
     dict(name="halal", a="same", v=[(11.27, 13.32, 1, 1.0), (13.32, 15.02, 1, 1.05)]),
     # "Memang pengguna dia sangat-sangat ramai."
     dict(name="ramai", a="same", v=[(26.71, 28.57, 1, 1.0)]),
     # "Boleh baca dekat beg kuning dia, | review-review dia semua."
-    dict(name="review", a="same", v=[(15.54, 18.07, 1, 1.0)]),
+    dict(name="review", a="same", v=[(15.64, 18.02, 1, 1.0)]),
     # end card: she holds the jar beside her face (picture of the cut "Kekat sekarang"), 0.7x, music only
     dict(name="cta", a=None, v=[(28.62, 30.70, 0.7, 1.0)]),
 ]
@@ -82,7 +84,7 @@ BLOCKS = [
 
 # hand-checked words (source times) from the energy envelope + large-v3 (medium runs ~0.2s late here)
 WORDS = [
-    ("Kualiti", 1.30, 1.60), ("produk", 2.15, 2.34), ("ni", 2.36, 2.62), ("memang", 2.66, 2.88), ("tak", 2.90, 3.20),
+    ("Kualiti", 1.30, 1.60), ("produk", 2.22, 2.34), ("ni", 2.36, 2.62), ("memang", 2.66, 2.88), ("tak", 2.90, 3.20),
     ("dinafikan", 3.24, 4.28), ("lah.", 4.34, 4.80),
     ("Kalau", 5.14, 5.42), ("dia", 5.44, 5.66), ("punya", 5.74, 6.22), ("packaging", 6.26, 6.94), ("tu", 6.98, 7.10),
     ("lagi", 7.12, 7.44), ("lah,", 7.46, 7.70),
@@ -91,9 +93,9 @@ WORDS = [
     ("feedback.", 14.18, 15.00),
     ("Memang", 26.72, 26.90), ("pengguna", 26.92, 27.40), ("dia", 27.42, 27.54), ("sangat-sangat", 27.56, 28.14),
     ("ramai.", 28.16, 28.56),
-    ("Boleh", 15.56, 15.74), ("baca", 15.75, 15.96), ("dekat", 15.98, 16.22), ("beg", 16.24, 16.44),
+    ("Boleh", 15.66, 15.84), ("baca", 15.90, 16.02), ("dekat", 16.10, 16.28), ("beg", 16.30, 16.44),
     ("kuning", 16.46, 16.64), ("dia,", 16.66, 16.80), ("review-review", 16.82, 17.40), ("dia", 17.42, 17.60),
-    ("semua.", 17.74, 18.06),
+    ("semua.", 17.74, 18.00),
 ]
 BREAK_BEFORE = {6.98, 13.34, 16.82}   # forced caption chunk starts (source times)
 KEYWORDS = {"PACKAGING", "HALAL", "FEEDBACK", "RAMAI", "REVIEW-REVIEW", "BEG", "KUNING"}
@@ -237,7 +239,7 @@ def graphics():
       - "halal" / "feedback": slim index chips "01 Ada halal" -> "02 Banyak sangat feedback" (bottom band)
       - "pengguna ... ramai": chip "RAMAI PENGGUNA" + little monoline people popping in (top band)
       - "beg kuning ... review": chip "Baca review" + "BEG KUNING 🛒" (top band)
-      - end card: masthead "PROBIOTIK" / pull-quote "Kualiti tak dinafikan" (her words) + coral CTA button
+      - end card: masthead "KUALITI" / pull-quote "Memang tak dinafikan" (her exact words) + coral CTA button
     Nothing is drawn in the centre KEEP_OUT box; cuts get small folio numbers in the top-left corner."""
     labels, marks, sfx = [], [], []
 
@@ -271,12 +273,12 @@ def graphics():
         beats=[tl(27.56) + 0.1 * i for i in range(5)], py=TOP_Y)
     sfx += [("tick", tl(27.56) + 0.1 * i, 0.16) for i in range(5)]
     mark(BT["review"]["t0"], "05")
-    lab("read", tl(16.24) - 0.05, bend("review") - 0.05, main="Baca review", cta="BEG KUNING 🛒",
+    lab("read", tl(16.30) - 0.05, bend("review") - 0.05, main="Baca review", cta="BEG KUNING 🛒",
         cta_at=tl(16.82) - 0.05, py=TOP_Y)
     sfx.append(("tick", tl(16.82) - 0.05, 0.22))
     e0 = BT["cta"]["t0"]
     c0 = e0 + 0.55      # the last caption ("...semua.") holds into the end card, then the CTA comes in
-    end = dict(t0=c0, t1=TOTAL, main="Kualiti tak dinafikan", head="PROBIOTIK", no="",
+    end = dict(t0=c0, t1=TOTAL, main="Memang tak dinafikan", head="KUALITI", no="",
                cta="TEKAN BEG KUNING 🛒", heads=heads_for(c0, TOTAL), pulse=c0 + 0.7, pulse2=c0 + 1.3)
     sfx += [("whoosh", e0 - 0.04, 0.18), ("pop", c0 + 0.02, 0.30), ("ding", c0 + 0.3, 0.18)]
     return labels, marks, end, sfx

@@ -1,15 +1,12 @@
-# Caption: probiotik, video 2 ("Jangan duk fikir banyak", doodle thought-bubbles)
+# Caption: probiotik-4 ("Kualiti & review", magazine spotlight)
 
-Duk fikir apa tu? 💭 Jangan fikir banyak-banyak 😆
-Probiotik ni bakteria yang baik, dalam bentuk kapsul dalam botol kecil ✨
+```
+Kualiti dengan packaging dia memang tak dinafikan ✨ Yang best, ada logo halal pada pek, dan feedback pun dah banyak. Nak tahu pengalaman orang lain? Baca sendiri review-review dia kat beg kuning.
 
-Tip kecil:
-▪ Simpan botol di tempat sejuk dan kering, jauh dari cahaya matahari. Tutup penutup rapat-rapat lepas ambil.
-▪ Baca label pada botol untuk cara ambil yang betul.
-▪ Logo halal ada pada pek, boleh semak sendiri ✓
-▪ Kalau mengandung atau tengah makan ubat, elok tanya ahli farmasi dulu.
+Tip simpan: letak di tempat sejuk dan kering, jauh dari cahaya matahari terus, dan tutup penutup botol rapat-rapat lepas ambil kapsul. Cara ambil, ikut panduan pada label ya. Kalau tengah mengandung, menyusu atau ada ambil ubat lain, elok tanya ahli farmasi dulu.
 
-Korang selalu "overthinking" pasal apa? 👇
+Korang jenis baca review dulu sebelum beli, atau terus check out? 👇
 👉 Tekan beg kuning 🛒
 
-#probiotik #probiotic #suplemen #suplemenhalal #kapsul #produkhalal #jangandukfikirbanyak #persiapanraya #rutinharian #tiktokshopmalaysia #tiktokmademebuyit #fypmalaysia
+#probiotik #suplemen #suplemenhalal #produkhalal #kapsulprobiotik #halalmalaysia #tiktokshopmalaysia #begkuning #tiktokmalaysia #shopmalaysia #fyp #fypmalaysia
+```

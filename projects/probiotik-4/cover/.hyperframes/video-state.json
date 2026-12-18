@@ -1,44 +1,48 @@
 {
   "version": 1,
-  "historyId": "59fd4c06-4eb3-40a4-a527-72125979490a",
+  "historyId": "254fc89e-5483-4c78-9d5d-606e0db6a122",
   "currentRevision": null,
   "pendingChanges": false,
   "files": {
-    "GOCHI-HAND-OFL.txt": {
-      "hash": "9f11d6fbbdd628f8d27e94b53f6bf3e7087f66fc4c020925997bbef208bc3edf",
-      "content": "/root/.cache/hyperframes/history/59fd4c06-4eb3-40a4-a527-72125979490a/blobs/9f/9f11d6fbbdd628f8d27e94b53f6bf3e7087f66fc4c020925997bbef208bc3edf"
+    "DM-SERIF-DISPLAY-OFL.txt": {
+      "hash": "e9d4ced9825bf03a6b634c37fe8ae974f6d1b80fbb0bd3ae9b089987e4dc541b",
+      "content": "/root/.cache/hyperframes/history/254fc89e-5483-4c78-9d5d-606e0db6a122/blobs/e9/e9d4ced9825bf03a6b634c37fe8ae974f6d1b80fbb0bd3ae9b089987e4dc541b"
     },
-    "MALI-OFL.txt": {
-      "hash": "60145643c5699ef9b83a8779e668c0024ec87d4cb7d06eecd58df94f9141dd91",
-      "content": "/root/.cache/hyperframes/history/59fd4c06-4eb3-40a4-a527-72125979490a/blobs/60/60145643c5699ef9b83a8779e668c0024ec87d4cb7d06eecd58df94f9141dd91"
+    "MANROPE-OFL.txt": {
+      "hash": "638bcd49dc65d44e9b7c427147ace7929dce7f1b51ea36c841c00c1fd500df21",
+      "content": "/root/.cache/hyperframes/history/254fc89e-5483-4c78-9d5d-606e0db6a122/blobs/63/638bcd49dc65d44e9b7c427147ace7929dce7f1b51ea36c841c00c1fd500df21"
+    },
+    "dm-serif-display-latin-400-italic.woff2": {
+      "hash": "ed8b291611e32fa2d2900488dd48fc95faf0957b2ef7ddf1527e8d21dd9cf2df",
+      "content": "/root/.cache/hyperframes/history/254fc89e-5483-4c78-9d5d-606e0db6a122/blobs/ed/ed8b291611e32fa2d2900488dd48fc95faf0957b2ef7ddf1527e8d21dd9cf2df"
+    },
+    "dm-serif-display-latin-400-normal.woff2": {
+      "hash": "fdf61e20fd2c0108e0ea28da4daca0035205b4b7fc031a3974b865b704de160a",
+      "content": "/root/.cache/hyperframes/history/254fc89e-5483-4c78-9d5d-606e0db6a122/blobs/fd/fdf61e20fd2c0108e0ea28da4daca0035205b4b7fc031a3974b865b704de160a"
     },
     "frame.jpg": {
-      "hash": "a32b8e714796ad08dfd9ae0f4c9ab1e6942c55e44e36eb9bc35c339f17ad2568",
-      "content": "/root/.cache/hyperframes/history/59fd4c06-4eb3-40a4-a527-72125979490a/blobs/a3/a32b8e714796ad08dfd9ae0f4c9ab1e6942c55e44e36eb9bc35c339f17ad2568"
-    },
-    "gochi-hand-latin-400-normal.woff2": {
-      "hash": "8851738d8167bd0384db9dee1df6e5b5e2f9221e613e3466cdea19587a81d7b6",
-      "content": "/root/.cache/hyperframes/history/59fd4c06-4eb3-40a4-a527-72125979490a/blobs/88/8851738d8167bd0384db9dee1df6e5b5e2f9221e613e3466cdea19587a81d7b6"
+      "hash": "c0fb1442f3a86862925c040c618e34ca70c0e0716e03b97c9d3f1637a5429afc",
+      "content": "/root/.cache/hyperframes/history/254fc89e-5483-4c78-9d5d-606e0db6a122/blobs/c0/c0fb1442f3a86862925c040c618e34ca70c0e0716e03b97c9d3f1637a5429afc"
     },
     "gsap.min.js": {
       "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
-      "content": "/root/.cache/hyperframes/history/59fd4c06-4eb3-40a4-a527-72125979490a/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+      "content": "/root/.cache/hyperframes/history/254fc89e-5483-4c78-9d5d-606e0db6a122/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
     },
     "index.html": {
-      "hash": "8afee6f15aa01e0860d1af75c3186de43b5e4057cd44f155f23b28367edc4019",
-      "content": "/root/.cache/hyperframes/history/59fd4c06-4eb3-40a4-a527-72125979490a/blobs/8a/8afee6f15aa01e0860d1af75c3186de43b5e4057cd44f155f23b28367edc4019"
+      "hash": "96229b4c45d7ce25004774a686f3c1a1633ca2ffb041519905e1218e8614f73a",
+      "content": "/root/.cache/hyperframes/history/254fc89e-5483-4c78-9d5d-606e0db6a122/blobs/96/96229b4c45d7ce25004774a686f3c1a1633ca2ffb041519905e1218e8614f73a"
     },
-    "mali-latin-500-normal.woff2": {
-      "hash": "74ae6de371023f9220341117c789cb359f88715ec7bc6ad86dde893874c5d162",
-      "content": "/root/.cache/hyperframes/history/59fd4c06-4eb3-40a4-a527-72125979490a/blobs/74/74ae6de371023f9220341117c789cb359f88715ec7bc6ad86dde893874c5d162"
+    "manrope-latin-500-normal.woff2": {
+      "hash": "cd98ce1a554099df550ee3dc19f2919b405c3257c378b9787fd8fd99829f2ab5",
+      "content": "/root/.cache/hyperframes/history/254fc89e-5483-4c78-9d5d-606e0db6a122/blobs/cd/cd98ce1a554099df550ee3dc19f2919b405c3257c378b9787fd8fd99829f2ab5"
     },
-    "mali-latin-600-normal.woff2": {
-      "hash": "577bddaf44fbcd2e274cba6d1c30997cff49e82ab15520c875ca5d846626f693",
-      "content": "/root/.cache/hyperframes/history/59fd4c06-4eb3-40a4-a527-72125979490a/blobs/57/577bddaf44fbcd2e274cba6d1c30997cff49e82ab15520c875ca5d846626f693"
+    "manrope-latin-700-normal.woff2": {
+      "hash": "37385e2895792faf23d0554ef420b2cd06dd043cb455bf63462e292bcd2eac54",
+      "content": "/root/.cache/hyperframes/history/254fc89e-5483-4c78-9d5d-606e0db6a122/blobs/37/37385e2895792faf23d0554ef420b2cd06dd043cb455bf63462e292bcd2eac54"
     },
-    "mali-latin-700-normal.woff2": {
-      "hash": "dd64ef687a2b4b05a5d62563bb6c62656563ad443e9d25d51a0440d3714a7eb3",
-      "content": "/root/.cache/hyperframes/history/59fd4c06-4eb3-40a4-a527-72125979490a/blobs/dd/dd64ef687a2b4b05a5d62563bb6c62656563ad443e9d25d51a0440d3714a7eb3"
+    "manrope-latin-800-normal.woff2": {
+      "hash": "b5ec27ebf81113e73b9909e7c7f6740c70419c73cc0294dfd8c95c713d684ef6",
+      "content": "/root/.cache/hyperframes/history/254fc89e-5483-4c78-9d5d-606e0db6a122/blobs/b5/b5ec27ebf81113e73b9909e7c7f6740c70419c73cc0294dfd8c95c713d684ef6"
     }
   },
   "revisions": {},
@@ -50,14 +54,14 @@
   "snapshots": {
     "latest": {
       "revision": null,
-      "id": "017b4a74-5e78-4352-a092-ac3e93bf3713-0"
+      "id": "77b07674-3f74-4522-9536-a957d1d15df1-0"
     },
     "revisions": {},
     "unversioned": [
       {
         "scope": "full",
-        "id": "017b4a74-5e78-4352-a092-ac3e93bf3713-0",
-        "image": "/home/user/tiktok-edit/projects/probiotik-2/cover/snap/frame-00-at-0.5s.png",
+        "id": "77b07674-3f74-4522-9536-a957d1d15df1-0",
+        "image": "/home/user/tiktok-edit/projects/probiotik-4/cover/snap/frame-00-at-0.5s.png",
         "time": 0.5,
         "metadata": {
           "width": 1080,
@@ -67,10 +71,10 @@
           "warnings": [],
           "partial": false
         },
-        "createdAt": 1797565526465,
-        "contentHash": "e328d3c4f15ebca69d6a7127ed6f10ac1fe90a52e0803587e72053cbd3258590",
+        "createdAt": 1797567307764,
+        "contentHash": "a8af8d56fd2143d92ac17ba2788c1253761da4381b7bc86e9c62bb62deb5b762",
         "revision": null,
-        "inputFingerprint": "4bad717b04769531275e63e08d4189d8b0fcb86c085b8063906cf0a354acda10",
+        "inputFingerprint": "57962463c5161b4e83f247818ec24e23e6747212eec38aa2f1c9173cb869ea17",
         "inputScope": "local-project-files",
         "attribution": "inputs-changed"
       }
