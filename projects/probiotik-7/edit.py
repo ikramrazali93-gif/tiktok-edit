@@ -114,7 +114,7 @@ HEAD_PAD = 0.4          # samples are 0.4-0.8s apart: look a little further eith
 TOP_Y, LOW_Y, CAP_Y = 250, 1410, 1446
 # centre keep-out (user rule: "kurangkan text dan animation bahagian tengah video")
 KEEP_OUT = (160, 480, 920, 1340)
-MUSIC_VOL, MUSIC_DUCK = 0.30, 0.07   # music.wav gain alone / under her voice
+MUSIC_VOL, MUSIC_DUCK = 0.62, 0.08   # music.wav gain alone / under her voice (music carries ~60% of this video)
 
 
 # ---------------------------------------------------------------- timeline

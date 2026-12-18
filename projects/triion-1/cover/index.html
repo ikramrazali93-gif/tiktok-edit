@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1536" />
+<title>probiotik-6 cover</title>
+<!-- Cover 1080x1536 for probiotik, video 6 ("Pesanan mesra", postcard / airmail letter look): frame from IMG_4860 (she
+     holds the jar up beside her face), an airmail-striped envelope edge, the title "Pesanan mesra" in
+     Pacifico over the sky (top-left), a perforated stamp "PROBIOTIK" with a postmark (top-right), and at the bottom a
+     postcard note with HER words "✗ Simpan kat troli" (struck) / "✓ Terus check out" + a blue "ADA HALAL" airmail
+     sticker. Airmail blue + red + cream, navy ink; Pacifico + Zilla Slab (OFL, licences here). Main text inside the
+     3:4 area (y 48-1488); face, veil, glasses and the jar left clear.
+     Render: cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap -->
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Pacifico"; src: url("pacifico-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Zilla Slab"; src: url("zilla-slab-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "Zilla Slab"; src: url("zilla-slab-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  :root { --ink: #1B2A4A; --cream: #FBF4E4; --cream2: #F3E7CC; --blue: #1F5BB5; --blued: #173F86; --red: #D7263D;
+          --air: repeating-linear-gradient(-45deg, #D7263D 0 22px, #FBF4E4 22px 33px, #1F5BB5 33px 55px, #FBF4E4 55px 66px); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--cream); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Zilla Slab", sans-serif; color: var(--ink); }
+  #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1536px; object-fit: cover; object-position: 50% 30%; }
+  #edge { position: absolute; inset: 0; border: 20px solid transparent; border-image: var(--air) 20; pointer-events: none; }
+  #shade { position: absolute; left: 0; right: 0; top: 0; height: 470px;
+           background: linear-gradient(to bottom, rgba(251, 244, 228, 0.62), rgba(251, 244, 228, 0)); }
+  .kick { font-weight: 700; font-size: 30px; letter-spacing: 7px; text-transform: uppercase; white-space: nowrap; color: var(--blue); }
+  #title { position: absolute; left: 64px; top: 64px; }
+  #title .kick { display: flex; align-items: center; gap: 14px; }
+  #title .kick svg { width: 52px; height: 35px; }
+  #title .t { font-family: "Pacifico", cursive; font-size: 128px; line-height: 1.18; color: var(--ink); margin-top: 6px;
+              text-shadow: 0 0 2px var(--cream), 0 4px 0 var(--cream), 0 8px 22px rgba(251, 244, 228, 0.85); }
+  #title .t b { font-weight: 400; color: var(--red); display: block; margin-left: 120px; margin-top: -30px; }
+  #stamp { position: absolute; right: 64px; top: 84px; padding: 16px; transform: rotate(5deg);
+           background: radial-gradient(circle at 11px 11px, transparent 8px, var(--cream) 8.5px) -11px -11px / 22px 22px;
+           filter: drop-shadow(0 12px 20px rgba(10, 18, 40, 0.35)); }
+  #stamp .si { width: 214px; background: var(--cream2); border: 4px solid var(--red); outline: 2.5px solid var(--blue); outline-offset: -13px;
+               padding: 26px 18px 22px; text-align: center; }
+  #stamp .si svg { width: 96px; height: 64px; display: block; margin: 0 auto 12px; }
+  #stamp .k { font-weight: 700; font-size: 30px; letter-spacing: 1.5px; line-height: 1; }
+  #stamp .h { font-size: 34px; color: var(--red); margin-top: 10px; line-height: 1; }
+  #pm { position: absolute; right: 150px; top: 300px; width: 230px; height: 150px; transform: rotate(-8deg); }
+  .env { position: absolute; background: var(--air); padding: 12px; border-radius: 8px; box-shadow: 0 18px 36px rgba(10, 18, 40, 0.35); }
+  .env .in { background: var(--cream); border-radius: 3px; }
+  #note { left: 52px; top: 1196px; }
+  #note .in { padding: 22px 38px 18px 30px; }
+  #note .kr { display: flex; align-items: center; gap: 14px; }
+  #note .kr svg { width: 48px; height: 32px; }
+  #note .kr .ln { width: 150px; border-top: 3px dashed var(--blue); opacity: 0.6; }
+  #note .row { display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+  #note .r1 { margin-top: 14px; }
+  #note .bd { flex: none; width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+              font-weight: 700; font-size: 38px; color: var(--cream); }
+  #note .r1 .bd { background: var(--red); }
+  #note .r2 .bd { background: var(--blue); }
+  #note .t1 { position: relative; font-weight: 700; font-size: 54px; line-height: 1.1; opacity: 0.6; }
+  #note .t1 i { position: absolute; left: -6px; right: -6px; top: 52%; height: 8px; background: var(--red); border-radius: 4px; }
+  #note .t2 { font-family: "Pacifico", cursive; font-size: 66px; line-height: 1.38; color: var(--blued); }
+  #halal { position: absolute; right: 52px; top: 1090px; display: flex; align-items: center; transform: rotate(-4deg); }
+  #halal .ck { position: relative; z-index: 2; width: 92px; height: 92px; margin-right: -40px; border-radius: 50%; background: var(--red);
+               border: 5px solid var(--cream); color: var(--cream); display: flex; align-items: center; justify-content: center;
+               font-weight: 700; font-size: 54px; box-shadow: 0 8px 18px rgba(10, 18, 40, 0.35); }
+  #halal .lb { background: var(--blue); color: var(--cream); font-weight: 700; font-size: 46px; letter-spacing: 5px; line-height: 1;
+               padding: 22px 28px 20px 56px; outline: 3px solid var(--cream); outline-offset: -11px; border-radius: 4px;
+               box-shadow: 0 12px 26px rgba(10, 18, 40, 0.35); white-space: nowrap; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
+  <img id="photo" src="frame.jpg" alt="" />
+  <div id="shade"></div>
+  <div id="title">
+    <div class="kick"><svg viewBox="0 0 60 40"><rect x="2" y="2" width="56" height="36" rx="3" fill="none" stroke="#1F5BB5" stroke-width="4"/><path d="M3 4 L30 23 L57 4" fill="none" stroke="#1F5BB5" stroke-width="4" stroke-linejoin="round"/></svg>Untuk yang add to cart</div>
+    <div class="t">Pesanan<b>mesra</b></div>
+  </div>
+  <div id="stamp"><div class="si">
+    <svg viewBox="0 0 60 40"><rect x="2" y="2" width="56" height="36" rx="3" fill="none" stroke="#1B2A4A" stroke-width="3.2"/><path d="M3 4 L30 23 L57 4" fill="none" stroke="#1B2A4A" stroke-width="3.2" stroke-linejoin="round"/></svg>
+    <div class="k">PROBIOTIK</div><div class="h">&#9829;</div></div></div>
+  <svg id="pm" viewBox="0 0 230 150">
+    <circle cx="70" cy="75" r="58" fill="none" stroke="#1B2A4A" stroke-width="5" opacity="0.75"/>
+    <circle cx="70" cy="75" r="45" fill="none" stroke="#1B2A4A" stroke-width="3" opacity="0.75"/>
+    <text x="70" y="84" text-anchor="middle" font-family="Zilla Slab" font-weight="700" font-size="28" fill="#1B2A4A" opacity="0.8">POS</text>
+    <path d="M134 48 q12 -10 24 0 t24 0 t24 0 t24 0" fill="none" stroke="#1B2A4A" stroke-width="5" opacity="0.75"/>
+    <path d="M134 75 q12 -10 24 0 t24 0 t24 0 t24 0" fill="none" stroke="#1B2A4A" stroke-width="5" opacity="0.75"/>
+    <path d="M134 102 q12 -10 24 0 t24 0 t24 0 t24 0" fill="none" stroke="#1B2A4A" stroke-width="5" opacity="0.75"/>
+  </svg>
+  <div class="env" id="note"><div class="in">
+    <div class="kr"><svg viewBox="0 0 60 40"><rect x="2" y="2" width="56" height="36" rx="3" fill="none" stroke="#1F5BB5" stroke-width="4"/><path d="M3 4 L30 23 L57 4" fill="none" stroke="#1F5BB5" stroke-width="4" stroke-linejoin="round"/></svg><span class="kick">Pesanan mesra</span><span class="ln"></span></div>
+    <div class="row r1"><span class="bd">&#10005;</span><span class="t1">Simpan kat troli<i></i></span></div>
+    <div class="row r2"><span class="bd">&#10003;</span><span class="t2">Terus check out</span></div>
+  </div></div>
+  <div id="halal"><div class="ck">&#10003;</div><div class="lb">ADA HALAL</div></div>
+  <div id="edge"></div>
+</div>
+<script>
+  Promise.all([document.fonts.load('700 30px "Zilla Slab"'), document.fonts.load('400 30px "Pacifico"')]).then(() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 1 }, 0);
+    window.__timelines["cover"] = tl;
+  });
+</script>
+</body>
+</html>
