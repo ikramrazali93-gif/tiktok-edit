@@ -1,21 +1,22 @@
-#!/usr/bin/env python3
-"""Edit for the probiotic capsules ("probiotik"), probiotik series video 6, "postcard / airmail letter" look.
-Angle: PESANAN MESRA. Combined from three clips (work dir build_comb.py -> master1080.mp4 / proxy.mp4):
-  IMG_4860: [him, selfie camera] "Saya ada pesanan mesra sikit untuk siapa-siapa yang rajin add to cart tu kan?"
-            -> camera swings to her: "Jangan simpan kat troli, terus check out."
-  IMG_4856: jar close-up in her hand (music only) -> "Probiotik ni sangat-sangat bagus."
-  IMG_4858: "Dia ada halal." (jar pushed to the camera)
-  IMG_4860: her holding the jar (muted, 0.75x) -> end card.
-The graphics layer is a HyperFrames (HTML + GSAP) composition in a postcard / airmail language: a perforated
-postage stamp "PESANAN mesra" with a postmark that thumps on (hook), a postcard note "✗ Simpan kat troli" (struck
-through on "troli") / "✓ Terus check out", a postcard title "POSKAD / Probiotik" on the jar beat, a ribbon chip
-"♥ Sangat-sangat bagus", a blue airmail sticker "✓ ADA HALAL", tiny numbered stamps on cuts, a dashed airmail route
-progress line with an envelope in the left strip (hidden whenever a face is near it), and an envelope end card
-("Pesanan mesra" + "TERUS CHECK OUT" + red "TEKAN BEG KUNING 🛒"). Pacifico + Zilla Slab 500/700 (OFL, bundled);
-airmail blue + red + cream, navy ink. Every word on screen is theirs or the generic product name.
+"""Edit for the car-care odour spray ("spray pewangi kereta"), Triion folder video 1, "eco clean-up" look.
+Angle: LEPAS BUANG SAMPAH. Combined from two clips (work dir build_comb.py -> master1080.mp4 / proxy.mp4):
+  IMG_6976: [hook] "Lepas buang sampah, bonet jadi busuk. Korang spray je ni. Ya Allah, tu dia wangi!"
+  IMG_6977: "Kita ni kan guna kereta ni untuk angkut sampah. Lepas tu bila dah buang sampah, bau tu masih melekat lah, hampa."
+            -> "Refresh bau dia, hampa. Haa, hilang dah."
+  IMG_6976: "Bau-bau kasut semua dah hilang."
+  IMG_6977: "Dua botol pun tak puas-puas. Sangat berguna tau." -> "Tekan beg kuning" (J-cut over her holding the bottle,
+            0.7x, end card).
+The graphics layer is a HyperFrames (HTML + GSAP) composition in an eco clean-up language: a recycle-bin badge
+"LEPAS BUANG / sampah" whose stink lines rise on "busuk" and get misted away on "spray" (hook), a leaf chip
+"Tu dia, wangi!" with a sparkle on "wangi", a checklist pill that ticks "Angkut sampah" / "Buang sampah" and crosses
+"Bau masih melekat", a spray tag "SPRAY PEWANGI KERETA | Refresh bau", a green "SANGAT BERGUNA" sticker with a tick
+badge, small numbered recycle badges on cuts, a grey track + green fill progress line with a bin pin in the left strip
+(hidden whenever a face is near it) and an end card ("SPRAY PEWANGI KERETA" + green "TEKAN BEG KUNING 🛒").
+Bricolage Grotesque 800 + Outfit 600/700 (OFL, bundled); fresh green + grey, charcoal ink. Every word on screen is
+hers or the generic product name; no label promises the smell is gone for good.
 User rules: MORE than 15s; keep the CENTRE (x 160-920, y 480-1340) free of text and animation; never cover a face
-(his face + cap in the hook; her white hijab + face veil + glasses); no price / promo / stock / urgency lines;
-generic product name only; NO health claims; few compact labels; no full-screen wipes.
+(her white hijab + face veil + glasses); no price / promo / stock / urgency lines; generic product name only;
+NO safety / health claims; few compact labels; no full-screen wipes.
 
 Pipeline (all times in BLOCKS are times of the combined master, same timeline as the proxy):
   1. base.mp4      - cut/zoomed video + cleaned voice (v2 chain, -11.5 LUFS) + soft music bed + SFX   (ffmpeg)
@@ -44,77 +45,81 @@ VOICE_LUFS = -11.5
 SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
 
 # ---------------------------------------------------------------- EDL
-# Combined master (17.03s, frame-exact concat, see work dir build_comb.py; lav mic carries all speech):
-#   0.00- 7.50  IMG_4860 0.00-7.50: him (selfie camera, cap + glasses) "Saya ada pesanan mesra sikit untuk siapa-siapa
-#               yang rajin add to cart tu kan?" (the take starts inside "Saya": large-v3 hears "Saya ada" in every run,
-#               medium "ada"), camera swing 4.4-5.2, her "Jangan simpan kat troli, terus check out." Cut at 7.50:
-#               "laju-laju sebab apa produk ni dia last batch" follows (urgency/scarcity -> CUT); a 7.43/7.47 end loses
-#               "out", 7.62 adds "lah". IMG_4860 7.62-18.40 (laju-laju, last batch, stok baru, harga makin naik,
-#               harga promo, claim voucher, grab laju-laju) -> all CUT.
-#   7.50- 9.77  IMG_4856 19.50-21.77: rear-camera jar close-up in her hand (MUTED: "Ni je, ha, tu. Okay, insyaAllah")
-#   9.77-11.70  IMG_4856 8.63-10.57: "Probiotik ni sangat-sangat bagus." (start after "Ya Allah ... usus ni je",
-#               end before "terus grab sekarang tengah promo"). Rest of IMG_4856 (tak berak, bagus untuk usus, promo,
-#               last day promo, laju-laju) -> CUT.
-#  11.70-13.53  IMG_4858 26.80-28.63: "Dia ada halal." (start after "Dan" and the cut "sangat-sangat berkesan";
-#               audio ends 28.30 = 13.20, the rest of the jar push is music only)
-#  13.53-17.03  IMG_4860 12.90-16.40: her holding the jar beside her face (MUTED price lines), used 0.75x for the end card
+# Combined master (30.60s, frame-exact concat of generous handles, see build_comb.py; lav mic carries all speech):
+#   0.00- 7.20  IMG_6976 0.00-7.20: hook "Lepas buang sampah, bonet jadi busuk. Korang spray je ni. Ya Allah, tu dia
+#               wangi!" ("bonet": large-v3 "Bonnet", medium "bawang naik"; "tu dia": medium "tu kaya", large "Tori").
+#               Cut 7.00+: "Korang, sekarang ni last batch ni tinggal last stock aje. Ambil laju-laju. Nanti takut harga
+#               ni makin naik ... Ambil sekarang, dapat harga diskaun, harga promo. Ambil laju-laju." -> all CUT.
+#   7.20-14.40  IMG_6977 0.00-7.20: "Kita ni kan guna kereta ni untuk angkut sampah. Lepas tu bila dah buang sampah, bau tu
+#               masih melekat lah, hampa." ("ni kan": large-v3 on the source + medium on the preview) (cut 6.66: "Tak mahu, spr.. ni" unclear -> CUT)
+#  14.40-20.40  IMG_6977 7.80-13.80: (8.4-10.8 her at the boot, no speech: unused) "Refresh bau dia, hampa. Haa, hilang dah."
+#               Cut after: "Cepat-cepat. Ini siapa nak grab. Tekan beg kuning sekarang sebelum harga ni tamat. Ini stok
+#               tak banyak. Ambil laju-laju. Siapa nak ambil tu." -> CUT (only "Tekan beg kuning" kept, below)
+#  20.40-23.40  IMG_6976 20.00-23.00: "Bau-bau kasut semua dah hilang." (6976 18.36 "Sangat-sangat bermanfaat tau"
+#               not used: same point as 6977's "Sangat berguna tau")
+#  23.40-26.60  IMG_6977 23.60-26.80: "Dua botol pun tak puas-puas. Sangat berguna tau."
+#  26.60-28.00  IMG_6977 16.20-17.60: "Tekan beg kuning" (16.53-17.13, before "sekarang sebelum harga ni tamat") AUDIO ONLY
+#  28.00-30.60  IMG_6977 21.40-24.00: her holding the bottle at the open boot (MUTED "siapa nak ambil tu"; veil hides the lips)
 # v: list of (src_in, src_out, speed, zoom); a: 'same' (follow v at 1x), None (silence) or list of (src_in, src_out)
 BLOCKS = [
-    # HOOK (him): "Saya ada pesanan mesra sikit untuk siapa-siapa yang rajin add to cart tu kan?" + camera swing
-    dict(name="hook", a="same", v=[(0.00, 4.80, 1, 1.0)]),
-    # her: "Jangan simpan kat troli, | terus check out."  (punch-in on "terus")
-    dict(name="mesra", a="same", v=[(4.80, 6.58, 1, 1.0), (6.58, 7.50, 1, 1.08)]),
-    # jar close-up in her hand, music only
-    dict(name="spot", a=None, v=[(7.5333, 9.7333, 1, 1.0)]),
-    # "Probiotik ni sangat-sangat bagus."
-    dict(name="bagus", a="same", v=[(9.7667, 11.70, 1, 1.0)]),
-    # "Dia ada halal."
-    dict(name="halal", a="same", v=[(11.70, 13.20, 1, 1.0)]),
-    # end card: rest of the jar push (music) + her holding the jar beside her face, 0.75x, music only
-    dict(name="cta", a=None, v=[(13.20, 13.5333, 1, 1.0), (13.5667, 15.60, 0.75, 1.0)]),
+    # HOOK: "Lepas buang sampah, bonet jadi busuk. Korang spray je ni." | "Ya Allah," | "tu dia wangi!" (pauses trimmed)
+    dict(name="hook", a="same", v=[(0.40, 4.10, 1, 1.0), (4.48, 5.06, 1, 1.08), (5.46, 6.90, 1, 1.0)]),
+    # "Kita ni kan guna kereta ni" | "untuk angkut sampah." | "Lepas tu bila dah buang sampah, bau tu masih melekat lah, hampa."
+    dict(name="kereta", a="same", v=[(7.88, 10.30, 1, 1.0), (10.62, 13.86, 1, 1.06)]),
+    # "Refresh bau dia, hampa. Haa, hilang dah."
+    dict(name="refresh", a="same", v=[(17.48, 19.80, 1, 1.0)]),
+    # "Bau-bau kasut semua dah hilang."
+    dict(name="kasut", a="same", v=[(20.84, 23.40, 1, 1.0)]),
+    # "Dua botol pun tak puas-puas. Sangat berguna tau."
+    dict(name="berguna", a="same", v=[(23.86, 26.22, 1, 1.0)]),
+    # end card: "Tekan beg kuning" J-cut over her holding the bottle at the boot, then the same shot 0.7x, music only
+    # (audio ends 27.5333 = src 17.13: the "s" of "sekarang" starts 17.14 and was heard as "kunis")
+    dict(name="cta", a=[(26.9333, 27.5333)], v=[(28.20, 28.80, 1, 1.0)]),
+    dict(name="tail", a=None, v=[(28.80, 30.50, 0.7, 1.0)]),
 ]
 
-# hand-checked words (combined times) from the energy envelope + medium + large-v3 cut tests (build_comb.py)
+# hand-checked words (combined times) from the energy envelope + medium + large-v3 (build_comb.py)
 WORDS = [
-    ("Saya", 0.00, 0.14), ("ada", 0.16, 0.30), ("pesanan", 0.32, 0.68), ("mesra", 0.70, 1.14), ("sikit", 1.16, 1.44),
-    ("untuk", 1.46, 1.78), ("siapa-siapa", 1.80, 2.44), ("yang", 2.46, 2.68), ("rajin", 2.70, 3.02), ("add", 3.04, 3.18),
-    ("to", 3.28, 3.42), ("cart", 3.48, 3.74), ("tu", 3.80, 4.02), ("kan?", 4.08, 4.62),
-    ("Jangan", 5.22, 5.58), ("simpan", 5.60, 5.90), ("kat", 5.92, 6.06), ("troli,", 6.08, 6.54), ("terus", 6.60, 6.94),
-    ("check", 6.96, 7.16), ("out.", 7.18, 7.48),
-    ("Probiotik", 9.89, 10.39), ("ni", 10.51, 10.63), ("sangat-sangat", 10.65, 11.37), ("bagus.", 11.40, 11.69),
-    ("Dia", 11.72, 12.00), ("ada", 12.02, 12.30), ("halal.", 12.32, 13.10),
+    ("Lepas", 0.48, 0.80), ("buang", 0.82, 1.00), ("sampah,", 1.04, 1.50), ("bonet", 1.62, 2.04), ("jadi", 2.08, 2.30),
+    ("busuk.", 2.30, 2.82), ("Korang", 3.04, 3.26), ("spray", 3.46, 3.68), ("je", 3.72, 3.86), ("ni.", 3.86, 4.02),
+    ("Ya", 4.56, 4.70), ("Allah,", 4.70, 4.94), ("tu", 5.60, 5.72), ("dia", 5.72, 5.88), ("wangi!", 5.90, 6.56),
+    ("Kita", 8.02, 8.22), ("ni", 8.28, 8.42), ("kan", 8.42, 8.54), ("guna", 8.58, 8.90), ("kereta", 9.00, 9.32),
+    ("ni", 9.36, 9.52), ("untuk", 9.56, 9.70), ("angkut", 9.72, 9.92), ("sampah.", 10.00, 10.26), ("Lepas", 10.68, 10.88), ("tu", 10.88, 11.02), ("bila", 11.02, 11.16),
+    ("dah", 11.16, 11.28), ("buang", 11.28, 11.56), ("sampah,", 11.64, 11.92), ("bau", 11.94, 12.10), ("tu", 12.10, 12.20),
+    ("masih", 12.22, 12.40), ("melekat", 12.44, 12.70), ("lah,", 12.88, 13.04), ("hampa.", 13.06, 13.60),
+    ("Refresh", 17.52, 17.86), ("bau", 17.88, 18.04), ("dia,", 18.08, 18.22), ("hampa.", 18.24, 18.54),
+    ("Haa,", 18.76, 19.12), ("hilang", 19.18, 19.56), ("dah.", 19.58, 19.72),
+    ("Bau-bau", 20.88, 21.72), ("kasut", 21.78, 22.06), ("semua", 22.24, 22.46), ("dah", 22.46, 22.66), ("hilang.", 22.68, 23.20),
+    ("Dua", 23.94, 24.16), ("botol", 24.18, 24.34), ("pun", 24.38, 24.48), ("tak", 24.52, 24.72), ("puas-puas.", 24.76, 25.12),
+    ("Sangat", 25.16, 25.48), ("berguna", 25.50, 25.94), ("tau.", 25.98, 26.16),
 ]
-BREAK_BEFORE = {1.16, 2.46, 3.80, 6.60, 10.65}   # forced caption chunk starts (combined times)
-KEYWORDS = {"PESANAN", "MESRA", "CART", "TROLI", "CHECK", "OUT", "PROBIOTIK", "BAGUS", "HALAL"}
+BREAK_BEFORE = {1.62, 9.56, 11.94}   # forced caption chunk starts (combined times)
+KEYWORDS = {"SAMPAH", "BUSUK", "SPRAY", "WANGI", "MELEKAT", "REFRESH", "KASUT", "BERGUNA"}
 
-# ---------------------------------------------------------------- heads (face avoidance) + the jar close-ups
-# Head boxes (his cap + face in the hook; her hijab crown to below the face veil, incl. glasses) read once from the
-# gridded proxy sheets (work dir hookgrid.jpg / headgrid.jpg), fractions of the frame (x0, y0, x1, y1), padded HP.
+# ---------------------------------------------------------------- heads (face avoidance)
+# Head boxes (her white hijab crown to below the face veil, incl. glasses) read once from the gridded proxy sheet
+# (work dir headgrid.jpg / tailgrid.jpg), fractions of the frame (x0, y0, x1, y1) at combined times, padded HP.
 _RAW = [
-    (0.2, (0.00, 0.00, 0.50, 0.50)), (0.6, (0.00, 0.00, 0.56, 0.50)), (1.0, (0.00, 0.00, 0.38, 0.56)),
-    (1.4, (0.00, 0.00, 0.35, 0.52)), (1.7, (0.00, 0.00, 0.32, 0.52)), (2.0, (0.00, 0.00, 0.48, 0.52)),
-    (2.3, (0.00, 0.00, 0.62, 0.52)), (2.6, (0.00, 0.00, 0.58, 0.54)), (2.9, (0.00, 0.00, 0.58, 0.56)),
-    (3.2, (0.00, 0.00, 0.85, 0.62)), (3.5, (0.00, 0.00, 1.00, 0.66)), (3.8, (0.00, 0.00, 1.00, 0.66)),
-    (4.1, (0.00, 0.00, 0.92, 0.70)),
-    (5.0, (0.40, 0.36, 0.80, 0.64)), (5.5, (0.40, 0.36, 0.80, 0.64)), (6.0, (0.38, 0.35, 0.80, 0.64)),
-    (6.5, (0.36, 0.35, 0.78, 0.64)), (7.0, (0.34, 0.34, 0.76, 0.64)), (7.45, (0.34, 0.34, 0.76, 0.64)),
-    (9.8, (0.00, 0.21, 0.42, 0.57)), (10.15, (0.08, 0.20, 0.48, 0.57)), (10.6, (0.18, 0.20, 0.55, 0.57)),
-    (11.1, (0.24, 0.19, 0.60, 0.57)), (11.6, (0.27, 0.19, 0.62, 0.57)),
-    (11.75, (0.46, 0.07, 1.00, 0.56)), (12.1, (0.52, 0.09, 1.00, 0.56)), (12.5, (0.58, 0.11, 1.00, 0.56)),
-    (12.9, (0.55, 0.05, 1.00, 0.52)), (13.3, (0.58, 0.05, 1.00, 0.52)),
-    (13.6, (0.36, 0.29, 0.80, 0.63)), (14.0, (0.36, 0.29, 0.80, 0.63)), (14.6, (0.34, 0.29, 0.80, 0.63)),
-    (15.0, (0.44, 0.26, 0.84, 0.61)), (15.45, (0.47, 0.24, 0.86, 0.59)),
-]
-# the jar itself in the close-ups (no face there): kept clear too, unpadded
-_JAR = [
-    (7.55, (0.25, 0.20, 0.72, 0.68)), (7.8, (0.28, 0.24, 0.68, 0.66)), (8.4, (0.30, 0.24, 0.66, 0.66)),
-    (9.0, (0.36, 0.24, 0.68, 0.66)), (9.6, (0.30, 0.24, 0.68, 0.66)),
-    (11.75, (0.24, 0.36, 0.55, 0.66)), (12.5, (0.26, 0.36, 0.58, 0.66)), (12.9, (0.25, 0.22, 0.60, 0.66)),
-    (13.3, (0.24, 0.10, 0.67, 0.67)),
+    (0.5, (0.04, 0.15, 0.50, 0.45)), (1.0, (0.04, 0.15, 0.50, 0.45)), (1.5, (0.00, 0.08, 0.48, 0.42)),
+    (2.0, (0.04, 0.08, 0.50, 0.45)), (2.5, (0.00, 0.10, 0.48, 0.45)), (3.0, (0.02, 0.08, 0.50, 0.44)),
+    (3.5, (0.00, 0.10, 0.45, 0.42)), (4.0, (0.00, 0.10, 0.45, 0.42)), (4.6, (0.00, 0.08, 0.42, 0.46)),
+    (5.0, (0.00, 0.08, 0.42, 0.46)), (5.6, (0.00, 0.00, 0.65, 0.50)), (6.0, (0.00, 0.00, 0.66, 0.50)),
+    (6.5, (0.00, 0.00, 0.66, 0.48)), (6.85, (0.00, 0.00, 0.66, 0.50)),
+    (8.0, (0.12, 0.20, 0.58, 0.50)), (9.0, (0.08, 0.18, 0.52, 0.48)), (10.0, (0.12, 0.17, 0.55, 0.48)),
+    (10.7, (0.15, 0.17, 0.58, 0.48)), (11.5, (0.22, 0.10, 0.62, 0.42)), (12.5, (0.22, 0.15, 0.62, 0.48)),
+    (13.4, (0.28, 0.18, 0.68, 0.50)),
+    (17.5, (0.02, 0.00, 0.62, 0.42)), (18.3, (0.10, 0.00, 0.75, 0.42)), (19.0, (0.25, 0.00, 0.85, 0.40)),
+    (19.7, (0.00, 0.00, 0.60, 0.40)),
+    (20.9, (0.18, 0.18, 0.62, 0.50)), (21.6, (0.00, 0.22, 0.72, 0.60)), (22.3, (0.22, 0.20, 0.68, 0.52)),
+    (23.0, (0.12, 0.20, 0.55, 0.52)), (23.35, (0.08, 0.16, 0.55, 0.52)),
+    (23.9, (0.32, 0.24, 0.68, 0.52)), (24.6, (0.28, 0.24, 0.66, 0.52)), (25.3, (0.22, 0.24, 0.62, 0.52)),
+    (26.0, (0.22, 0.22, 0.60, 0.52)),
+    (28.2, (0.08, 0.14, 0.62, 0.45)), (28.8, (0.20, 0.18, 0.62, 0.46)), (29.4, (0.26, 0.20, 0.66, 0.46)),
+    (29.9, (0.28, 0.21, 0.68, 0.46)), (30.3, (0.30, 0.22, 0.70, 0.46)),
 ]
 HP = 0.03
-HEADS = [(t, (b[0] - HP, b[1] - HP, b[2] + HP, b[3] + HP)) for t, b in _RAW] + _JAR
-HEAD_PAD = 0.3          # samples are 0.3-0.6s apart: look a little further either side
+HEADS = [(t, (b[0] - HP, b[1] - HP, b[2] + HP, b[3] + HP)) for t, b in _RAW]
+HEAD_PAD = 0.5          # samples are 0.5-1.0s apart: look a little further either side
 # preferred centres (px): stamp / cards in the top band above the heads, captions low
 TOP_Y, LOW_Y, CAP_Y = 270, 1372, 1446
 # centre keep-out (user rule: "kurangkan text dan animation bahagian tengah video")
@@ -219,7 +224,7 @@ def caption_chunks(words):
         end = ch[-1]["e"] + (0.55 if last else 0.22)   # last line ends at the file end: hold it into the end card
         if i + 1 < len(chunks):
             end = min(end, chunks[i + 1][0]["s"])
-        end = min(end, BT["cta"]["t0"] + (0.5 if last else 0))   # the CTA line is "captioned" by the CTA plate itself
+        end = min(end, BT["cta"]["t0"])   # the CTA line is "captioned" by the CTA plate itself
         out.append(dict(t0=ch[0]["s"], t1=end, y=CAP_Y, heads=heads_for(ch[0]["s"], end),
                         words=[dict(w=x["w"].strip(","), s=x["s"], e=x["e"],
                                     key=x["w"].upper().strip(",.?!") in KEYWORDS) for x in ch]))
@@ -228,16 +233,16 @@ def caption_chunks(words):
 
 # ---------------------------------------------------------------- graphics (data for comp/index.html)
 def graphics():
-    """Few, compact labels (user rule), postcard / airmail language, their words or the generic product name:
-      - hook: perforated postage stamp "PESANAN / mesra" in the top-right band (his face + cap fill the left), a
-        postmark thumps on at "mesra"; it leaves before his cap swings into that corner
-      - "Jangan simpan kat troli, terus check out": postcard note in the top band, "✗ Simpan kat troli" struck through
-        on "troli", then "✓ Terus check out" on "terus"
-      - jar beat (music only): postcard title "POSKAD" + "Probiotik" with a small stamp (top band)
-      - "sangat-sangat bagus": ribbon chip "♥ Sangat-sangat bagus" (top band)
-      - "ada halal": blue airmail sticker "✓ ADA HALAL" (bottom band, above the captions)
-      - end card: envelope panel "TERUS CHECK OUT | Pesanan mesra" + red "TEKAN BEG KUNING 🛒" button
-    Nothing is drawn in the centre KEEP_OUT box; cuts get small numbered stamps in the top-left corner."""
+    """Few, compact labels (user rule), eco clean-up language, her words or the generic product name:
+      - hook: recycle-bin badge "LEPAS BUANG / sampah" in the top-right band (she stands left); stink lines rise on
+        "busuk", a mist puff + sparkle clears them on "spray"
+      - "Ya Allah, tu dia wangi!": leaf chip, sparkle burst on "wangi" (she steps close: bottom band)
+      - "angkut sampah ... buang sampah ... masih melekat": checklist pill ☑ Angkut sampah -> ☑ Buang sampah ->
+        ☒ Bau masih melekat
+      - "Refresh bau dia": spray tag "SPRAY PEWANGI KERETA | Refresh bau" with a mist puff
+      - "Sangat berguna tau": green sticker "SANGAT BERGUNA" + lime tick badge on "berguna"
+      - end card: "SPRAY PEWANGI KERETA" + green "TEKAN BEG KUNING 🛒" button (on "Tekan beg kuning")
+    Nothing is drawn in the centre KEEP_OUT box; cuts get small numbered recycle badges (top corners, face-aware)."""
     labels, marks, sfx = [], [], []
 
     def lab(style, t0, t1, sound="pop", vol=0.26, **kw):
@@ -246,35 +251,36 @@ def graphics():
             sfx.append((sound, t0 - 0.03, vol))
 
     def mark(t, n, sound="whoosh", vol=0.13):
-        marks.append(dict(t=t, n=n, heads=heads_for(t, t + 0.6)))
+        marks.append(dict(t=t, n=n, heads=heads_for(t, t + 0.75)))
         sfx.append((sound, t - 0.06, vol))
 
-    # HOOK stamp (top-right), postmark on "mesra"
-    lab("stamp", tl(0.32) - 0.04, 1.98, kick="PESANAN", main="mesra", px=CW - SAFE_R - 140, py=TOP_Y + 20,
-        pm=tl(0.70) + 0.02, sound="pop", vol=0.22)
-    sfx += [("pow", tl(0.70) + 0.02, 0.22), ("ding", tl(0.70) + 0.12, 0.12)]
-    sfx.append(("whoosh", 4.45, 0.14))                                   # the camera swing to her
-    # postcard note: ✗ Simpan kat troli (struck on "troli") / ✓ Terus check out
-    lab("note", tl(5.60) - 0.05, bend("mesra") - 0.05, kick="PESANAN MESRA", l1="Simpan kat troli",
-        l2="Terus check out", strike=tl(6.08), at2=tl(6.60) - 0.04, py=TOP_Y + 30, sound="whoosh", vol=0.16)
-    sfx += [("tick", tl(6.08), 0.20), ("pop", tl(6.60) - 0.04, 0.26)]
-    # jar beat: postcard title
-    s0 = BT["spot"]["t0"]
-    mark(s0, "02")
-    lab("title", s0 + 0.14, bend("spot") - 0.05, kick="POSKAD", main="Probiotik", py=TOP_Y + 10, sound="whoosh", vol=0.18)
-    sfx += [("ding", s0 + 0.40, 0.16)]
-    mark(BT["bagus"]["t0"], "03")
-    lab("chip", tl(10.65) - 0.06, bend("bagus") - 0.05, main="Sangat-sangat bagus", py=TOP_Y - 20)
-    mark(BT["halal"]["t0"], "04")
-    # the jar rises into the top band and her face fills the top-right here: the sticker sits low, above the captions
-    lab("air", tl(12.02) - 0.05, bend("halal") - 0.04, main="ADA HALAL", hit=tl(12.32) - 0.02, py=LOW_Y,
-        sound="pow", vol=0.20)
-    sfx.append(("ding", tl(12.32), 0.16))
+    # HOOK bin badge (top-right), stink lines on "busuk", mist + sparkle on "spray"
+    lab("bin", tl(0.48) - 0.04, tl(4.02) + 0.12, kick="LEPAS BUANG", main="sampah", px=CW - SAFE_R - 150,
+        py=TOP_Y + 20, stink=tl(2.30), spray=tl(3.46) - 0.02, sound="pop", vol=0.22)
+    sfx += [("boing", tl(2.32), 0.10), ("whoosh", tl(3.44), 0.16), ("ding", tl(3.56), 0.10)]
+    # "Ya Allah, tu dia wangi!": leaf chip, sparkle on "wangi"
+    lab("chip", tl(4.56) - 0.05, bend("hook") - 0.05, main="Tu dia, wangi!", hit=tl(5.90), py=LOW_Y, sound="pop", vol=0.24)
+    sfx.append(("ding", tl(5.92), 0.16))
+    mark(BT["kereta"]["t0"], "02")
+    # checklist pill (her head is high in this shot: bottom band)
+    lab("check", tl(9.72) - 0.06, bend("kereta") - 0.05, py=LOW_Y, sound="whoosh", vol=0.14,
+        rows=[dict(txt="Angkut sampah", mark="tick", at=tl(9.72) + 0.14), dict(txt="Buang sampah", mark="tick", at=tl(11.28)),
+              dict(txt="Bau masih melekat", mark="cross", at=tl(12.44))])
+    sfx += [("tick", tl(9.72) + 0.16, 0.20), ("tick", tl(11.30), 0.20), ("pow", tl(12.46), 0.14)]
+    mark(BT["refresh"]["t0"], "03")
+    lab("tag", tl(17.52) - 0.06, bend("refresh") - 0.05, kick="SPRAY PEWANGI KERETA", main="Refresh bau", py=LOW_Y,
+        mist=tl(17.52) + 0.05, sound="whoosh", vol=0.16)
+    sfx.append(("pop", tl(17.52) + 0.10, 0.18))
+    mark(BT["kasut"]["t0"], "04")
+    mark(BT["berguna"]["t0"], "05")
+    lab("sticker", tl(24.76) - 0.05, bend("berguna") - 0.04, main="SANGAT BERGUNA", hit=tl(25.50) - 0.02, py=TOP_Y,
+        sound="pop", vol=0.20)
+    sfx += [("pow", tl(25.50) - 0.02, 0.18), ("ding", tl(25.52), 0.14)]
     e0 = BT["cta"]["t0"]
-    c0 = e0 + 0.55      # the last caption ("Dia ada halal.") holds into the jar push, then the CTA comes in
-    end = dict(t0=c0, t1=TOTAL, main="Pesanan mesra", head="TERUS CHECK OUT", no="",
-               cta="TEKAN BEG KUNING 🛒", heads=heads_for(c0, TOTAL), pulse=c0 + 0.7, pulse2=c0 + 1.3)
-    sfx += [("whoosh", e0 - 0.04, 0.18), ("pop", c0 + 0.02, 0.30), ("ding", c0 + 0.3, 0.18)]
+    c0 = e0 + 0.1       # the CTA plate comes in on "Tekan beg kuning", just after the last caption has left
+    end = dict(t0=c0, t1=TOTAL, main="Lepas buang sampah", head="SPRAY PEWANGI KERETA", no="",
+               cta="TEKAN BEG KUNING 🛒", heads=heads_for(c0, TOTAL), pulse=tl(27.38), pulse2=c0 + 1.3)
+    sfx += [("whoosh", e0 - 0.04, 0.16), ("pop", c0 + 0.02, 0.30), ("ding", tl(27.40), 0.18)]
     return labels, marks, end, sfx
 
 

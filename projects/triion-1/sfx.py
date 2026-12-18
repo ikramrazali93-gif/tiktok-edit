@@ -1,11 +1,11 @@
-"""Generated SFX + music bed for probiotik-6 ("postcard / airmail letter" look). No licensed audio: everything
+"""Generated SFX + music bed for triion-1 ("eco clean-up" look). No licensed audio: everything
 is synthesised here with numpy. Usage: python3 sfx.py <sfx_dir>
-  tick   - crisp short click (cards placing, numeral count-up, legend rows, check box)
-  pop    - short pop (stamp landing, check row, CTA)
-  pow    - soft thud (postmark / airmail sticker landing); boing - spare
+  tick   - crisp short click (checklist ticks)
+  pop    - short pop (badge / chip / tag landing, CTA)
+  pow    - soft thud (cross on "melekat", sticker landing); boing - stink lines on "busuk"
   whoosh - quick filtered air swish for the section marks on cuts and the end card
-  ding   - light two-partial chime (hook card, "10" landing, CTA)
-  music  - light "letter in the post" bed, 104 bpm in C major (C - G - Am - F): round sine bass on 1 and 3, soft
+  ding   - light two-partial chime (sparkles, sticker tick, CTA)
+  music  - light fresh clean-up bed, 112 bpm in D major (D - A - Bm - G): round sine bass on 1 and 3, soft
            marimba-like plucks on quarters, rim click on 4, brushed hi-hat ticks on 8ths
 """
 import numpy as np, wave, sys, os
@@ -86,12 +86,12 @@ def tick():
     return x + np.sin(2 * np.pi * 2400 * tt) * np.exp(-tt * 90) * 0.8
 
 
-def music(d=26.0, bpm=104):
+def music(d=26.0, bpm=112):
     beat = 60 / bpm; bar = 4 * beat; n = int(d * SR); x = np.zeros(n); tt_all = np.arange(n) / SR
     roots = [130.81, 98.00, 110.00, 87.31]                      # C - G - Am - F
     arps = [[523.25, 659.25, 783.99, 1046.5], [493.88, 587.33, 783.99, 587.33],
             [523.25, 659.25, 783.99, 659.25], [523.25, 659.25, 698.46, 880.00]]
-    TR = 1.0                                                     # probiotik-6: C major, 104 bpm (bright postcard bed)
+    TR = 1.1225                                                  # triion-1: D major, 112 bpm (fresh clean-up bed)
     roots = [r * TR for r in roots]; arps = [[f * TR for f in a] for a in arps]
     nb = int(np.ceil(d / bar))
     for b in range(nb):

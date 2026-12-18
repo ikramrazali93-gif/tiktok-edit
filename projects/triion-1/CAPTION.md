@@ -1,12 +1,12 @@
-# Caption: probiotik-6 ("Pesanan mesra", postcard / airmail)
+# Caption: triion-1 ("Lepas buang sampah", eco clean-up)
 
 ```
-Pesanan mesra untuk yang dah add to cart 💌 Jangan simpan lama-lama kat troli tu, terus check out! Probiotik ni pun ada halal.
+Lepas angkut sampah guna kereta, bau tu suka melekat kat bonet kan? 🚮 Spray je, terus rasa segar balik. Bau-bau kasut dalam bonet pun sama.
 
-Bila barang sampai: simpan botol di tempat sejuk dan kering, jauh dari cahaya matahari terus, dan tutup penutup rapat-rapat lepas ambil kapsul. Cara ambil, ikut panduan pada label ya. Kalau tengah mengandung, menyusu atau ada ambil ubat lain, elok tanya ahli farmasi dulu.
+Tip guna: sembur dari jarak lebih kurang 20–30 cm, dan biar fabrik kering sendiri dulu sebelum letak barang semula. Kali pertama guna kat kusyen atau karpet, cuba sikit kat tempat tersorok dulu. Lepas spray, buka pintu atau tingkap sekejap bagi angin keluar masuk. Simpan botol jauh dari cahaya matahari terus dalam kereta.
 
-Troli korang sekarang ada berapa barang yang belum check out? 😆👇
+Korang selalu bawa apa dalam bonet yang buat bau melekat? 👇
 👉 Tekan beg kuning 🛒
 
-#probiotik #pesananmesra #addtocart #checkout #suplemen #produkhalal #halalmalaysia #kapsulprobiotik #begkuning #tiktokshopmalaysia #tiktokmalaysia #fypmalaysia
+#spraypewangikereta #pewangikereta #baukereta #keretawangi #bonetkereta #carcare #penjagaankereta #tipskereta #keretabersih #begkuning #tiktokshopmalaysia #fypmalaysia
 ```

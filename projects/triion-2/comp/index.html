@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>probiotik-7</title>
+<!-- Probiotik, video 7 ("Kenali ringkas"; IMG_4854 + 4858 + 4864 + 4859), "minimal clean lab" look: white specimen
+     cards with aqua hairlines and corner crop marks, monoline teal icons (capsule, jar, shop, check, reticle), numeric
+     chips with rolling odometer digits, IBM Plex Mono kickers. Hook spec card (top-left): "30" rolls up, "kapsul",
+     "1 botol" row; capsule tray (bottom band): 10 x 3 monoline capsules fill one by one, counter 00 -> 30 kapsul;
+     "Ada di farmasi" card (top-left) with a check on "semua ada"; recap row of three numeric chips that tick in turn;
+     aqua reticle marks on the cuts into close-ups; graduated-tube progress bar in the left margin; end card = mono
+     kicker "PROBIOTIK · KENALI RINGKAS" + teal "TEKAN BEG KUNING 🛒" button.
+     Sora 600/700/800 + IBM Plex Mono 500/600 (OFL, licences next to the fonts). Nothing is drawn in the centre
+     keep-out box and every graphic keeps 44px clear of her head boxes (placement below). -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "Sora"; src: url("sora-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Sora"; src: url("sora-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Sora"; src: url("sora-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "IBM Plex Mono"; src: url("ibm-plex-mono-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
+  @font-face { font-family: "IBM Plex Mono"; src: url("ibm-plex-mono-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
+  :root { --white: #FFFFFF; --aquaP: #E4F7F5; --aquaM: #C9EEEA; --aqua: #8FDCD5; --teal: #17A398; --tealD: #0D7A72;
+          --ink: #10303A; --mute: #5E7D84; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Sora", "Noto Color Emoji", sans-serif; color: var(--ink); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+  svg { display: block; overflow: visible; }
+  .mono { font-family: "IBM Plex Mono", monospace; }
+
+  /* specimen card: white, aqua hairline, soft cool shadow, four teal crop marks just outside the corners */
+  .wrp { position: absolute; left: 0; top: 0; opacity: 0; padding: 10px; }
+  .card { position: relative; background: var(--white); border: 2px solid var(--aqua); border-radius: 20px;
+          box-shadow: 0 1px 0 rgba(16, 48, 58, 0.06), 0 14px 30px rgba(16, 48, 58, 0.22); }
+  .cm { position: absolute; width: 16px; height: 16px; border: 0 solid var(--teal); }
+  .cm.tl { left: -9px; top: -9px; border-left-width: 3px; border-top-width: 3px; border-top-left-radius: 4px; }
+  .cm.tr { right: -9px; top: -9px; border-right-width: 3px; border-top-width: 3px; border-top-right-radius: 4px; }
+  .cm.bl { left: -9px; bottom: -9px; border-left-width: 3px; border-bottom-width: 3px; border-bottom-left-radius: 4px; }
+  .cm.br { right: -9px; bottom: -9px; border-right-width: 3px; border-bottom-width: 3px; border-bottom-right-radius: 4px; }
+  .kk { font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 19px; letter-spacing: 2px; line-height: 1;
+        color: var(--tealD); white-space: nowrap; }
+  .ic svg { width: 100%; height: 100%; }
+
+  /* rolling odometer digits */
+  .odo { display: inline-flex; align-items: flex-start; overflow: hidden; vertical-align: top; }
+  .odo .col { display: flex; flex-direction: column; }
+  .odo .col span { display: block; text-align: center; }
+
+  /* hook spec card (top-left): kicker, big rolling "30", unit, hairline, "1 botol" row */
+  .spec { padding: 16px 22px 18px 20px; }
+  .spec .num { margin-top: 8px; font-weight: 800; font-size: 108px; line-height: 1; height: 108px; color: var(--tealD);
+               letter-spacing: -2px; }
+  .spec .num .odo { height: 108px; }
+  .spec .num .col span { height: 108px; line-height: 108px; }
+  .spec .unit { margin-top: 2px; font-weight: 700; font-size: 38px; line-height: 1.05; white-space: nowrap; }
+  .spec .hr { height: 2px; margin: 13px 0 12px; background: var(--aqua); transform-origin: 0 50%; }
+  .spec .row { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 34px; line-height: 1; white-space: nowrap; }
+  .spec .row .ic { width: 40px; height: 40px; flex: none; }
+
+  /* capsule tray (bottom band): product tag + 10 x 3 monoline capsules + rolling counter */
+  .tray { display: flex; align-items: center; gap: 24px; padding: 14px 26px 14px 18px; }
+  .tray .lt { display: flex; align-items: center; gap: 14px; }
+  .tray .lt .ic { width: 62px; height: 62px; flex: none; border-radius: 16px; background: var(--aquaP); padding: 8px; }
+  .tray .mn { margin-top: 4px; font-weight: 800; font-size: 36px; line-height: 1; white-space: nowrap; }
+  .tray .ct { margin-top: 6px; font-family: "IBM Plex Mono", monospace; font-weight: 600; font-size: 22px; line-height: 1;
+              color: var(--ink); white-space: nowrap; }
+  .tray .ct .odo .col span { height: 22px; line-height: 22px; }
+  .tray .ct .odo { height: 22px; color: var(--tealD); }
+  .tray .grid { display: grid; grid-template-columns: repeat(10, 34px); grid-auto-rows: 15px; gap: 9px 8px;
+                padding-left: 22px; border-left: 2px solid var(--aquaP); }
+  .cp { position: relative; width: 34px; height: 15px; border: 2.5px solid var(--aqua); border-radius: 8px; overflow: hidden; background: var(--white); }
+  .cp .f { position: absolute; left: 0; top: 0; bottom: 0; width: 50%; background: var(--teal); transform-origin: 0 50%; }
+  .cp .g { position: absolute; left: 50%; top: 0; bottom: 0; right: 0; background: var(--aquaM); transform-origin: 0 50%; }
+
+  /* "Ada di farmasi" card (top-left) */
+  .shop { padding: 16px 22px 16px 18px; }
+  .shop .top { display: flex; align-items: center; gap: 14px; }
+  .shop .top .ic { width: 66px; height: 66px; flex: none; border-radius: 50%; background: var(--aquaP); padding: 11px; }
+  .shop .hd { font-weight: 700; font-size: 32px; line-height: 1; color: var(--mute); white-space: nowrap; }
+  .shop .mn { margin-top: 10px; font-weight: 800; font-size: 54px; line-height: 1; color: var(--tealD); white-space: nowrap; }
+  .shop .hr { height: 2px; margin: 13px 0 11px; background: var(--aqua); transform-origin: 0 50%; }
+  .shop .ck { display: flex; align-items: center; gap: 10px; }
+  .shop .ck .ic { width: 34px; height: 34px; flex: none; }
+  .shop .ck .kk { font-size: 21px; color: var(--ink); }
+
+  /* recap row: kicker tab + three numeric chips with check badges */
+  .rc { margin-top: 12px; }
+  .rc .tab { position: absolute; left: 22px; top: -17px; z-index: 2; background: var(--teal); color: var(--white);
+             padding: 7px 14px 6px; border-radius: 10px; font-size: 17px; }
+  .rc .chips { display: flex; gap: 12px; padding: 20px 14px 14px; }
+  .chip { position: relative; display: flex; align-items: center; gap: 10px; padding: 12px 22px 12px 14px;
+          background: var(--aquaP); border: 2px solid var(--aquaP); border-radius: 16px;
+          font-weight: 700; font-size: 34px; line-height: 1; white-space: nowrap; }
+  .chip .ic { width: 40px; height: 40px; flex: none; }
+  .chip .bd { position: absolute; right: -9px; top: -11px; width: 30px; height: 30px; }
+
+  /* captions: white specimen strip, aqua hairline, crop marks, pale-aqua pill behind the spoken word,
+     a thin teal reading bar along the bottom edge */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 12px; align-items: baseline;
+         padding: 15px 32px 15px; font-weight: 700; font-size: 42px; line-height: 1.12; white-space: nowrap;
+         color: var(--ink); background: var(--white); border: 2px solid var(--aqua); border-radius: 18px;
+         box-shadow: 0 1px 0 rgba(16, 48, 58, 0.06), 0 10px 24px rgba(16, 48, 58, 0.22); }
+  .cap .word { position: relative; display: inline-block; z-index: 1; }
+  .cap .hl { position: absolute; left: 0; top: 0; background: #B3E8E2; border-radius: 999px; width: 10px; z-index: 0; }
+  .cap .bar { position: absolute; left: 18px; right: 18px; bottom: 5px; height: 3px; border-radius: 2px; background: var(--teal);
+              transform-origin: 0 50%; opacity: 0.85; }
+
+  /* reticle mark on cuts into the close-ups */
+  .rt { position: absolute; left: 0; top: 0; opacity: 0; width: 92px; height: 92px; }
+  .rt .disc { position: absolute; inset: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.82);
+              box-shadow: 0 6px 16px rgba(16, 48, 58, 0.25); }
+  .rt svg { position: absolute; inset: 0; width: 92px; height: 92px; }
+
+  /* graduated tube progress (left margin) */
+  #rule { position: absolute; width: 46px; }
+  #rule .tube { position: absolute; left: 0; top: 0; bottom: 0; width: 22px; border-radius: 11px; overflow: hidden;
+                background: rgba(255, 255, 255, 0.80); border: 2px solid var(--aqua); box-shadow: 0 0 8px rgba(16, 48, 58, 0.30); }
+  #rule .fill { position: absolute; left: 0; right: 0; bottom: 0; height: 100%; transform-origin: 50% 100%;
+                background: linear-gradient(90deg, #45C3B8, #17A398 60%, #0D7A72); }
+  #rule .tk { position: absolute; left: 26px; height: 2px; background: rgba(255, 255, 255, 0.92); box-shadow: 0 0 3px rgba(16, 48, 58, 0.45); }
+
+  /* end card: mono kicker row + teal button with a hairline inner edge */
+  .cta { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .cta .kr { display: flex; align-items: center; gap: 9px; background: var(--white); border: 2px solid var(--aqua);
+             border-radius: 999px; padding: 6px 16px 6px 9px; box-shadow: 0 8px 18px rgba(16, 48, 58, 0.18); }
+  .cta .kr .ic { width: 26px; height: 26px; }
+  .cta .btn { position: relative; overflow: hidden; color: var(--white); background: var(--teal); padding: 17px 42px 16px;
+              font-weight: 800; font-size: 42px; letter-spacing: 0.5px; white-space: nowrap; line-height: 1; border-radius: 999px;
+              outline: 2px solid rgba(255, 255, 255, 0.75); outline-offset: -8px;
+              box-shadow: 0 14px 28px rgba(13, 122, 114, 0.40); }
+  .cta .sh { position: absolute; top: -20px; bottom: -20px; left: -80px; width: 46px; background: rgba(255, 255, 255, 0.45);
+             transform: skewX(-20deg); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="16.159" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="16.159" muted playsinline></video>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 30;
+  const KO = E.keep_out;
+  const INK = "#10303A", TEALD = "#0D7A72", TEAL = "#17A398";
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  const MARGIN = 44;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = S.l, x1 = Math.max(S.l, S.r - w), y0 = S.t + 4, y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 2) {
+      for (let x = x0; x <= x1; x += 4) {
+        const r = [x, y, x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        if (!o.isCaption) { const a = ovl(r, KO); if (a > 0) c += 1e7 + a * 10; }
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+  const reserve = (t0, t1, x, y, w, h) => placed.push({ t0, t1, r: [x - 6, y - 6, x + w + 6, y + h + 6] });
+  function put(b, L, px, py, wy, wx) {
+    const w = b.offsetWidth, h = b.offsetHeight;
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px, py, wy, wx });
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    return p;
+  }
+  const fadeOut = (n, t1) => tl.to(n, { opacity: 0, y: -6, duration: 0.18, ease: "power1.in" }, t1 - 0.18);
+  const drawPath = (p, t, d = 0.35, ease = "power1.inOut") => {
+    const len = p.getTotalLength();
+    p.style.strokeDasharray = len + " " + len;
+    tl.set(p, { strokeDashoffset: len }, 0);
+    tl.to(p, { strokeDashoffset: 0, duration: d, ease }, t);
+  };
+  // lab entrance: the card scans in top -> bottom (clip reveal) while the crop marks snap onto its corners
+  const crop = card => ["tl", "tr", "bl", "br"].map(k => el("i", "cm " + k, card));
+  const scanIn = (wr, card, cms, t) => {
+    tl.set(wr, { opacity: 1 }, t);
+    tl.fromTo(card, { clipPath: "inset(0% 0% 100% 0% round 20px)", y: 8 },
+              { clipPath: "inset(0% 0% 0% 0% round 20px)", y: 0, duration: 0.34, ease: "power2.out" }, t);
+    tl.set(card, { clipPath: "none" }, t + 0.35);          // let the crop marks / tabs outside the card show
+    tl.fromTo(cms, { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.26, ease: "power2.out", stagger: 0.03 }, t + 0.36);
+  };
+  // odometer: digit columns roll from 0 to the target value (deterministic, transform only)
+  function odometer(parent, target, digits) {
+    const o = el("span", "odo", parent);
+    const cols = [];
+    const s = String(target).padStart(digits, "0");
+    for (let d = 0; d < digits; d++) {
+      const col = el("span", "col", o);
+      const place10 = Math.pow(10, digits - 1 - d);
+      const steps = Math.floor(target / place10);        // tens: 3, ones: 30
+      let html = "";
+      for (let i = 0; i <= steps; i++) html += "<span>" + (i % 10) + "</span>";
+      col.innerHTML = html;
+      cols.push({ col, steps, final: s[d] });
+    }
+    return { o, roll: (t0, t1, ease = "power2.out") => cols.forEach(c =>
+      tl.fromTo(c.col, { yPercent: 0 }, { yPercent: -100 * c.steps / (c.steps + 1), duration: t1 - t0, ease }, t0)) };
+  }
+  const SW = 'fill="none" stroke="#17A398" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+  const ICON = {
+    caps: '<svg viewBox="0 0 48 48"><g transform="rotate(-38 24 24)"><path d="M24 16 H15 C10.6 16 7 19.6 7 24 C7 28.4 10.6 32 15 32 H24 Z" fill="#C9EEEA" stroke="none"/>' +
+          '<rect x="7" y="16" width="34" height="16" rx="8" ' + SW + '/><path d="M24 16 V32" ' + SW + '/></g></svg>',
+    jar: '<svg viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="9" rx="2.6" ' + SW + '/>' +
+         '<path d="M16 14 V17 C13 18.5 12 20.5 12 23 V38 C12 41 14 43 17 43 H31 C34 43 36 41 36 38 V23 C36 20.5 35 18.5 32 17 V14" ' + SW + '/>' +
+         '<path d="M12 26 H36 V35 H12 Z" fill="#C9EEEA" stroke="none"/><path d="M12 26 H36 M12 35 H36" ' + SW + '/></svg>',
+    shop: '<svg viewBox="0 0 48 48"><path d="M10 21 V41 H38 V21" ' + SW + '/><path d="M20 41 V31 H28 V41" ' + SW + '/>' +
+          '<path d="M6 17 L10 7 H38 L42 17 Z" fill="#C9EEEA" stroke="none"/>' +
+          '<path d="M6 17 L10 7 H38 L42 17 M6 17 H42 M16.5 7 L14.5 17 M24 7 V17 M31.5 7 L33.5 17" ' + SW + '/>' +
+          '<path d="M6 17 C6 20 8 22 10.5 22 C13 22 15 20 15 17 C15 20 17 22 19.5 22 C22 22 24 20 24 17 C24 20 26 22 28.5 22 C31 22 33 20 33 17 C33 20 35 22 37.5 22 C40 22 42 20 42 17" ' + SW + '/></svg>',
+    check: '<svg viewBox="0 0 48 48"><circle class="c" cx="24" cy="24" r="19" ' + SW + '/><path class="k" d="M15 24.5 L21.5 31 L33.5 18" ' +
+           'fill="none" stroke="#17A398" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    badge: '<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#17A398" stroke="#FFFFFF" stroke-width="2.5"/>' +
+           '<path class="k" d="M9 15.5 L13.2 19.5 L21 11" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    reticle: '<svg viewBox="0 0 92 92"><circle class="r1" cx="46" cy="46" r="27" fill="none" stroke="#17A398" stroke-width="3"/>' +
+             '<path class="r2" d="M46 8 V22 M46 70 V84 M8 46 H22 M70 46 H84" fill="none" stroke="#17A398" stroke-width="3" stroke-linecap="round"/>' +
+             '<circle cx="46" cy="46" r="4.5" fill="#17A398"/>' +
+             '<path class="r3" d="M27 35 V27 H35 M57 27 H65 V35 M65 57 V65 H57 M35 65 H27 V57" fill="none" stroke="#0D7A72" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' };
+
+  // ------------------------------------------------------------ captions (white specimen strips, no tilt)
+  function caption(C) {
+    const cap = el("div", "cap");
+    const hl = el("div", "hl", cap);
+    const cms = crop(cap);
+    const bar = el("div", "bar", cap);
+    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
+    spans.forEach((s, i) => { if (C.words[i].key) s.style.color = TEALD; });
+    let fs = 42;
+    while (cap.offsetWidth > MAXW && fs > 30) { fs -= 2; cap.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+    cap.style.left = p.x + "px";
+    reserve(C.t0 - 0.05, C.t1 + 0.05, p.x, p.y, cw + 6, ch + 6);
+    C.placed = { x: p.x, y: p.y, w: cw + 6, h: ch + 6, clear: p.clear };
+    tl.fromTo(cap, { opacity: 0, y: p.y + 12 }, { opacity: 1, y: p.y, duration: 0.22, ease: "power3.out" }, C.t0);
+    tl.fromTo(cms, { opacity: 0, scale: 1.7 }, { opacity: 1, scale: 1, duration: 0.24, ease: "power2.out", stagger: 0.025 }, C.t0 + 0.05);
+    tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: Math.max(0.2, C.t1 - C.t0 - 0.1), ease: "none" }, C.t0);
+    hl.style.top = (spans[0].offsetTop + 2) + "px";
+    hl.style.height = (spans[0].offsetHeight - 2) + "px";
+    tl.set(hl, { x: spans[0].offsetLeft - 11, width: spans[0].offsetWidth + 22, opacity: 1 }, C.t0);
+    C.words.forEach((w, i) => {
+      const s = spans[i];
+      tl.to(hl, { x: s.offsetLeft - 11, width: s.offsetWidth + 22, duration: 0.12, ease: "power2.out" }, w.s);
+      tl.fromTo(s, { y: -2 }, { y: 0, duration: 0.18, ease: "power2.out" }, w.s);
+    });
+    tl.to(cap, { opacity: 0, duration: 0.1 }, C.t1 - 0.1);
+  }
+
+  // ------------------------------------------------------------ hook spec card (top-left): rolling "30", unit, "1 botol"
+  function spec(L) {
+    const wr = el("div", "wrp");
+    const b = el("div", "card spec", wr);
+    const cms = crop(b);
+    el("div", "kk", b, L.kicker);
+    const num = el("div", "num", b);
+    const od = odometer(num, L.num, 2);
+    const unit = el("div", "unit", b, L.unit);
+    const hr = el("div", "hr", b);
+    const row = el("div", "row", b);
+    const ic = el("div", "ic", row, ICON.jar);
+    const rt = el("span", "", row, L.row);
+    put(wr, L, S.l + 120, S.t + 150, 0.8, 1.2);
+    scanIn(wr, b, cms, L.t0);
+    od.roll(L.count0, L.count1, "power2.out");
+    tl.fromTo(num, { scale: 0.9, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.3, ease: "back.out(2.4)" }, L.count1 - 0.04);
+    tl.fromTo(unit, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.26, ease: "power3.out" }, L.count0 + 0.18);
+    tl.fromTo(hr, { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, L.row_at - 0.12);
+    tl.fromTo(row, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.26, ease: "power3.out" }, L.row_at);
+    tl.fromTo(ic, { scale: 0.5, rotation: -14 }, { scale: 1, rotation: 0, duration: 0.36, ease: "back.out(2.6)" }, L.row_at + 0.04);
+    fadeOut(wr, L.t1);
+  }
+
+  // ------------------------------------------------------------ capsule tray (bottom band)
+  function tray(L) {
+    const wr = el("div", "wrp");
+    const b = el("div", "card tray", wr);
+    const cms = crop(b);
+    const lt = el("div", "lt", b);
+    const ic = el("div", "ic", lt, ICON.jar);
+    const tx = el("div", "", lt);
+    el("div", "kk", tx, L.sub.toUpperCase());
+    el("div", "mn", tx, L.name);
+    const ct = el("div", "ct", tx);
+    const od = odometer(ct, L.n, 2);
+    el("span", "", ct, " " + L.unit.toUpperCase());
+    const grid = el("div", "grid", b);
+    const cps = [];
+    for (let i = 0; i < L.n; i++) {
+      const cp = el("div", "cp", grid);
+      cps.push({ cp, f: el("div", "f", cp), g: el("div", "g", cp) });
+    }
+    put(wr, L, CX, L.py, 1, 0.6);
+    scanIn(wr, b, cms, L.t0);
+    tl.fromTo(ic, { scale: 0.6, rotation: -12 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.4)" }, L.t0 + 0.08);
+    od.roll(L.f0, L.f1, "power1.inOut");
+    const dt = (L.f1 - L.f0) / L.n;
+    cps.forEach((o, i) => {
+      const t = L.f0 + i * dt;
+      tl.set([o.f, o.g], { scaleX: 0 }, 0);
+      tl.to(o.f, { scaleX: 1, duration: 0.07, ease: "none" }, t);
+      tl.to(o.g, { scaleX: 1, duration: 0.07, ease: "none" }, t + 0.06);
+      tl.set(o.cp, { borderColor: TEAL }, t);
+      tl.fromTo(o.cp, { scale: 1.3 }, { scale: 1, duration: 0.2, ease: "back.out(3)" }, t);
+    });
+    tl.to(grid, { scale: 1.04, duration: 0.14, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "50% 50%" }, L.f1 + 0.04);
+    fadeOut(wr, L.t1);
+  }
+
+  // ------------------------------------------------------------ "Ada di farmasi" card (top-left), check on "semua ada"
+  function shop(L) {
+    const wr = el("div", "wrp");
+    const b = el("div", "card shop", wr);
+    const cms = crop(b);
+    const top = el("div", "top", b);
+    const ic = el("div", "ic", top, ICON.shop);
+    el("div", "hd", top, L.head);
+    const mn = el("div", "mn", b, L.main);
+    const hr = el("div", "hr", b);
+    const ck = el("div", "ck", b);
+    const ci = el("div", "ic", ck, ICON.check);
+    const ckt = el("div", "kk", ck, L.check.toUpperCase());
+    put(wr, L, S.l + 120, S.t + 150, 0.8, 1.2);
+    scanIn(wr, b, cms, L.t0);
+    tl.fromTo(ic, { scale: 0.5, rotation: -16 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.4)" }, L.t0 + 0.06);
+    tl.fromTo(mn, { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, L.t0 + 0.12);
+    tl.fromTo(hr, { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, L.t0 + 0.2);
+    tl.set([ci, ckt], { opacity: 0.35 }, 0);
+    tl.set([ci, ckt], { opacity: 1 }, L.check_at);
+    drawPath(ci.querySelector(".k"), L.check_at, 0.22, "power2.out");
+    tl.fromTo(ci, { scale: 1.35 }, { scale: 1, duration: 0.3, ease: "back.out(2.5)" }, L.check_at);
+    fadeOut(wr, L.t1);
+  }
+
+  // ------------------------------------------------------------ recap row: three numeric chips tick in turn
+  function recap(L) {
+    const wr = el("div", "wrp");
+    const b = el("div", "card rc", wr);
+    const cms = crop(b);
+    const tab = el("div", "kk tab", b, L.kicker);
+    const row = el("div", "chips", b);
+    const chips = L.items.map(it => {
+      const c = el("div", "chip", row);
+      el("div", "ic", c, ICON[it.icon]);
+      el("span", "", c, it.t);
+      const bd = el("div", "bd", c, ICON.badge);
+      return { c, bd };
+    });
+    put(wr, L, CX, L.py, 1, 0.6);
+    scanIn(wr, b, cms, L.t0);
+    tl.fromTo(tab, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.24, ease: "power3.out" }, L.t0 + 0.12);
+    chips.forEach((o, i) => {
+      tl.fromTo(o.c, { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.26, ease: "power3.out" }, L.t0 + 0.16 + i * 0.09);
+      const t = L.ticks[i];
+      tl.set(o.bd, { opacity: 0 }, 0);
+      tl.set(o.bd, { opacity: 1 }, t);
+      tl.fromTo(o.bd, { scale: 0.3 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, t);
+      drawPath(o.bd.querySelector(".k"), t + 0.05, 0.18, "power2.out");
+      tl.set(o.c, { borderColor: TEAL, backgroundColor: "#FFFFFF" }, t);
+    });
+    fadeOut(wr, L.t1);
+  }
+
+  // ------------------------------------------------------------ reticle mark on cuts (top-left, off her head)
+  function mark(M) {
+    const r = el("div", "rt", fx);
+    el("div", "disc", r);
+    const s = el("div", "", r, ICON.reticle);
+    const p = place(96, 96, { t0: M.t, t1: M.t + 0.75, heads: M.heads, px: S.l + 48, py: S.t + 60, wy: 1, wx: 1 });
+    r.style.left = p.x + "px"; r.style.top = p.y + "px";
+    M.placed = { x: p.x, y: p.y, w: 96, h: 96, clear: p.clear };
+    tl.fromTo(r, { opacity: 0, scale: 1.5, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.34, ease: "power3.out" }, M.t);
+    tl.fromTo(s.querySelector(".r3"), { scale: 1.3, svgOrigin: "46 46" }, { scale: 1, svgOrigin: "46 46", duration: 0.3, ease: "back.out(2)" }, M.t + 0.12);
+    tl.to(r, { opacity: 0, scale: 0.9, duration: 0.2 }, M.t + 0.62);
+  }
+
+  // ------------------------------------------------------------ graduated tube (left margin), fills bottom -> top
+  function ruler() {
+    const top = KO[1] + 20, bot = KO[3] - 20, H = bot - top;
+    const r = el("div", "", fx);
+    r.id = "rule";
+    r.style.left = (S.l + 2) + "px"; r.style.top = top + "px"; r.style.height = H + "px";
+    const tube = el("div", "tube", r);
+    const f = el("div", "fill", tube);
+    for (let i = 1; i < 10; i++) {
+      const k = el("div", "tk", r);
+      k.style.top = (H * i / 10 - 1) + "px";
+      k.style.width = (i === 5 ? 16 : 9) + "px";
+    }
+    tl.fromTo(r, { opacity: 0 }, { opacity: 0.95, duration: 0.4 }, 0.05);
+    tl.fromTo(f, { scaleY: 0 }, { scaleY: 1, duration: E.total, ease: "none" }, 0);
+  }
+
+  // ------------------------------------------------------------ end card: kicker row + teal CTA button (bottom band)
+  function endcard(N) {
+    const box = el("div", "cta");
+    const kr = el("div", "kr", box);
+    el("div", "ic", kr, ICON.jar);
+    el("div", "kk", kr, N.kicker);
+    const btn = el("div", "btn", box, N.cta);
+    const sh = el("div", "sh", btn);
+    const cw = box.offsetWidth + 8, ch = box.offsetHeight + 8;
+    const pc = place(cw, ch, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: E.cap_y - 20, wy: 1.2, wx: 0.6 });
+    box.style.left = pc.x + "px"; box.style.top = pc.y + "px";
+    reserve(N.t0, N.t1 + 1, pc.x, pc.y, cw, ch);
+    N.placed = { cta: { x: pc.x, y: pc.y, w: cw, h: ch, clear: pc.clear } };
+    tl.set(box, { opacity: 1 }, N.t0);
+    tl.fromTo(kr, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, N.t0);
+    tl.fromTo(btn, { opacity: 0, y: 18, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.8)" }, N.t0 + 0.08);
+    tl.to(btn, { scale: 1.06, duration: 0.16, yoyo: true, repeat: 1, ease: "sine.inOut" }, N.pulse);
+    tl.fromTo(sh, { x: 0 }, { x: btn.offsetWidth + 160, duration: 0.6, ease: "power2.inOut" }, N.pulse + 0.05);
+    tl.to(btn, { scale: 1.035, duration: 0.36, yoyo: true, repeat: 3, ease: "sine.inOut" }, N.pulse2);
+    tl.fromTo(sh, { x: 0 }, { x: btn.offsetWidth + 160, duration: 0.6, ease: "power2.inOut" }, N.pulse2 + 0.9);
+  }
+
+  function build() {
+    ruler();
+    E.captions.forEach(caption);
+    const by = { spec, tray, shop, recap };
+    E.labels.forEach(L => by[L.style](L));
+    endcard(E.end);
+    E.marks.forEach(mark);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed),
+                           marks: E.marks.map(m => m.placed), end: E.end.placed };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('600 30px "Sora"'), document.fonts.load('700 30px "Sora"'), document.fonts.load('800 30px "Sora"'),
+               document.fonts.load('500 30px "IBM Plex Mono"'), document.fonts.load('600 30px "IBM Plex Mono"')]).then(build);
+})();
+</script>
+</body>
+</html>

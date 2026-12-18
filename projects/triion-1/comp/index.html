@@ -3,143 +3,135 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1920" />
-<title>probiotik-6</title>
-<!-- Probiotik, video 6 (IMG_4860 + IMG_4856 + IMG_4858), "postcard / airmail letter" look: cream postcards framed by
-     red-and-blue airmail stripes, navy ink. Hook: a perforated postage stamp "PESANAN / mesra" in the top-right band
-     (his face + cap fill the left) with a postmark that thumps on at "mesra"; postcard note "✗ Simpan kat troli"
-     (struck through on "troli") / "✓ Terus check out"; postcard title "POSKAD / Probiotik" on the jar beat; red ribbon
-     "♥ Sangat-sangat bagus"; blue airmail sticker "ADA HALAL" with a red check badge; tiny numbered stamps on cuts
-     (top-left only); dashed airmail-route progress line with an envelope in the left strip (fades out whenever a face
-     is near it); end card envelope "TERUS CHECK OUT | Pesanan mesra" + red "TEKAN BEG KUNING 🛒" button.
-     Every word on screen is theirs or the generic product name. Pacifico + Zilla Slab 500/700 (OFL, licences next to
-     the fonts). Nothing is drawn in the centre keep-out box and every graphic keeps 44px clear of the head (and jar)
-     boxes (placement below). -->
+<title>triion-1</title>
+<!-- Triion, video 1 (IMG_6976 + IMG_6977), "eco clean-up" look: fresh green + grey, charcoal ink, paper-white cards with
+     a green offset shadow. Hook: a recycle-bin badge "LEPAS BUANG / sampah" in the top-right band (she stands left):
+     stink lines rise on "busuk", a mist puff + sparkles clear them on "spray"; leaf chip "Tu dia, wangi!" with a sparkle
+     on "wangi"; checklist pill ☑ Angkut sampah -> ☑ Buang sampah -> ☒ Bau masih melekat; spray tag
+     "SPRAY PEWANGI KERETA | Refresh bau" with a mist puff; green sticker "SANGAT BERGUNA" + lime tick badge; numbered
+     recycle badges on cuts (top corners, face-aware); grey track + green fill progress line with a bin pin in the left
+     strip (fades out whenever a face is near it); end card "SPRAY PEWANGI KERETA" + green "TEKAN BEG KUNING 🛒".
+     Every word on screen is hers or the generic product name. Bricolage Grotesque 800 + Outfit 600/700 (OFL, licences
+     next to the fonts). Nothing is drawn in the centre keep-out box and every graphic keeps 44px clear of the head boxes
+     (placement below). -->
 <script src="gsap.min.js"></script>
 <script src="data.js"></script>
 <style>
-  @font-face { font-family: "Pacifico"; src: url("pacifico-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
-  @font-face { font-family: "Zilla Slab"; src: url("zilla-slab-latin-500-normal.woff2") format("woff2"); font-weight: 500; }
-  @font-face { font-family: "Zilla Slab"; src: url("zilla-slab-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Bricolage Grotesque"; src: url("bricolage-grotesque-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Outfit"; src: url("outfit-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+  @font-face { font-family: "Outfit"; src: url("outfit-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
   @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
-  :root { --ink: #1B2A4A; --cream: #FBF4E4; --cream2: #F3E7CC; --blue: #1F5BB5; --blued: #173F86; --red: #D7263D; --redd: #B01A30;
-          --air: repeating-linear-gradient(-45deg, #D7263D 0 15px, #FBF4E4 15px 23px, #1F5BB5 23px 38px, #FBF4E4 38px 46px); }
+  :root { --ink: #1F2B33; --grey: #5D6B74; --grey2: #AEB9C0; --grey3: #E6EBEE; --paper: #FAFCFA; --mint: #E4F5EA;
+          --green: #2E9E5B; --greend: #1B6F40; --lime: #A6DB4E; --red: #E2553F; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
   #root { width: 100%; height: 100%; position: relative; overflow: hidden;
-          font-family: "Zilla Slab", "Noto Color Emoji", serif; color: var(--ink); }
+          font-family: "Outfit", "Noto Color Emoji", sans-serif; color: var(--ink); }
   #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   #fx { position: absolute; inset: 0; pointer-events: none; }
-  .scr { font-family: "Pacifico", "Noto Color Emoji", cursive; font-weight: 400; }
-  .kick { font-weight: 700; font-size: 26px; letter-spacing: 5px; line-height: 1; text-transform: uppercase; white-space: nowrap;
-          color: var(--blue); }
+  .bri { font-family: "Bricolage Grotesque", "Noto Color Emoji", sans-serif; font-weight: 800; }
+  .kick { font-weight: 700; font-size: 24px; letter-spacing: 4px; line-height: 1; text-transform: uppercase; white-space: nowrap;
+          color: var(--grey); }
+  svg { display: block; overflow: visible; }
 
-  /* airmail envelope frame: striped edge + cream card inside */
-  .env { position: absolute; left: 0; top: 0; opacity: 0; background: var(--air); padding: 9px; border-radius: 6px;
-         box-shadow: 0 14px 30px rgba(10, 18, 40, 0.30); }
-  .env > .in { background: var(--cream); border-radius: 2px; }
+  /* hook: recycle-bin badge (paper card, charcoal rim, green offset) */
+  .bn { position: absolute; left: 0; top: 0; opacity: 0; background: var(--paper); border: 3px solid var(--ink); border-radius: 24px;
+        padding: 12px 22px 14px; text-align: center; box-shadow: 6px 7px 0 var(--green), 0 14px 28px rgba(16, 40, 28, 0.3); }
+  .bn .ic { width: 96px; height: 106px; margin: 0 auto 6px; }
+  .bn .k { font-size: 21px; letter-spacing: 4px; }
+  .bn .m { font-size: 56px; line-height: 1.02; color: var(--greend); margin-top: 4px; letter-spacing: -1px; }
 
-  /* perforated postage stamp (hook) */
-  .stp { position: absolute; left: 0; top: 0; opacity: 0; padding: 13px; filter: drop-shadow(0 10px 18px rgba(10, 18, 40, 0.35));
-         background: radial-gradient(circle at 9px 9px, transparent 6.5px, var(--cream) 7px) -9px -9px / 18px 18px; }
-  .stp .si { position: relative; background: var(--cream2); border: 3px solid var(--red); outline: 2px solid var(--blue);
-             outline-offset: -10px; padding: 18px 22px 14px; text-align: center; }
-  .stp .ic { display: block; width: 74px; height: 50px; margin: 0 auto 8px; }
-  .stp .k { font-weight: 700; font-size: 38px; letter-spacing: 3px; line-height: 1; color: var(--ink); }
-  .stp .m { font-family: "Pacifico", cursive; font-size: 60px; line-height: 1.2; color: var(--red); margin-top: 2px; }
-  .stp .dn { position: absolute; right: 12px; top: 10px; font-size: 24px; line-height: 1; color: var(--red); }
-  .stp .pm { position: absolute; left: -4px; bottom: -60px; width: 150px; height: 100px; overflow: visible; }
+  /* slim pills for the bottom band (must fit between the centre box and the captions) */
+  .pl { position: absolute; left: 0; top: 0; opacity: 0; display: flex; align-items: center; gap: 12px; white-space: nowrap;
+        border-radius: 999px; padding: 3px 26px 3px 6px; border: 2.5px solid var(--ink); }
+  .pl .tx { font-size: 32px; line-height: 1.15; }
+  /* leaf chip: Tu dia, wangi! */
+  .lf { background: var(--green); color: var(--paper); box-shadow: 5px 6px 0 var(--greend), 0 10px 20px rgba(16, 40, 28, 0.28); }
+  .lf .lc { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--paper); display: flex; align-items: center;
+            justify-content: center; }
+  .lf .lc svg { width: 26px; height: 26px; }
+  .lf .sk { flex: none; width: 28px; height: 28px; margin-left: -2px; }
+  /* checklist pill */
+  .cl { background: var(--paper); box-shadow: 5px 6px 0 var(--green), 0 10px 20px rgba(16, 40, 28, 0.25); padding-left: 7px; }
+  .cl .bx { flex: none; width: 34px; height: 34px; border: 3px solid var(--ink); border-radius: 9px; background: #fff; position: relative; }
+  .cl .bx svg { position: absolute; left: -3px; top: -7px; width: 40px; height: 40px; }
+  .cl .st { display: grid; }
+  .cl .st > span { grid-area: 1 / 1; font-weight: 700; position: relative; }
+  .cl .st > span i { position: absolute; left: -4px; right: -4px; top: 54%; height: 4px; border-radius: 2px; background: var(--red);
+                     transform-origin: 0 50%; }
+  .cl .sep { flex: none; width: 2.5px; align-self: stretch; margin: 6px 0; background: var(--grey2); }
+  .cl .kk { font-size: 17px; letter-spacing: 2.5px; color: var(--green); }
+  /* spray tag */
+  .tg { background: var(--paper); box-shadow: 5px 6px 0 var(--green), 0 10px 20px rgba(16, 40, 28, 0.25); padding-left: 8px; }
+  .tg .si { flex: none; width: 38px; height: 38px; }
+  .tg .kk { font-size: 19px; letter-spacing: 2.5px; color: var(--grey); }
+  .tg .dv { flex: none; width: 2.5px; align-self: stretch; margin: 6px 0; background: var(--grey2); }
+  .tg .tx { color: var(--greend); }
 
-  /* postcard note: ✗ Simpan kat troli / ✓ Terus check out */
-  .nt .in { padding: 16px 30px 14px 24px; }
-  .nt .kr { display: flex; align-items: center; gap: 12px; }
-  .nt .kr svg { width: 40px; height: 27px; display: block; }
-  .nt .kr .ln { flex: 1; height: 0; border-top: 3px dashed var(--blue); opacity: 0.6; }
-  .nt .row { display: flex; align-items: center; gap: 16px; white-space: nowrap; }
-  .nt .r1 { margin-top: 12px; }
-  .nt .r2 { margin-top: 4px; }
-  .nt .bd { flex: none; width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 32px; line-height: 1; color: var(--cream); }
-  .nt .r1 .bd { background: var(--red); }
-  .nt .r2 .bd { background: var(--blue); }
-  .nt .t1 { position: relative; font-weight: 700; font-size: 46px; line-height: 1.1; color: var(--ink); }
-  .nt .t1 i { position: absolute; left: -6px; right: -6px; top: 52%; height: 7px; background: var(--red); border-radius: 4px;
-              transform-origin: 0 50%; }
-  .nt .t2 { font-family: "Pacifico", cursive; font-size: 58px; line-height: 1.35; color: var(--blued); }
+  /* green sticker: SANGAT BERGUNA + lime tick badge */
+  .gs { position: absolute; left: 0; top: 0; opacity: 0; display: flex; align-items: center; }
+  .gs .lb { display: flex; align-items: center; gap: 12px; background: var(--green); color: var(--paper); font-size: 48px;
+            line-height: 1; letter-spacing: 1px; padding: 18px 24px 18px 56px; border: 3px solid var(--ink); border-radius: 18px; white-space: nowrap;
+            box-shadow: 6px 7px 0 var(--greend), 0 12px 24px rgba(16, 40, 28, 0.3); }
+  .gs .ck { position: relative; z-index: 2; flex: none; width: 88px; height: 88px; margin-right: -42px; border-radius: 50%;
+            background: var(--lime); border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 8px 16px rgba(16, 40, 28, 0.3); }
+  .gs .ck svg { width: 50px; height: 50px; }
+  .gs .lv { flex: none; width: 42px; height: 42px; }
 
-  /* postcard title: POSKAD | Probiotik + mini stamp */
-  .tt .in { display: flex; align-items: center; gap: 22px; padding: 10px 22px 10px 26px; }
-  .tt .kc { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-  .tt .kc .ln { width: 100%; height: 0; border-top: 3px dashed var(--red); transform-origin: 0 50%; }
-  .tt .mn { font-family: "Pacifico", cursive; font-size: 84px; line-height: 1.32; color: var(--ink); white-space: nowrap; }
-  .tt .ms { flex: none; width: 76px; height: 88px; padding: 8px;
-            background: radial-gradient(circle at 6px 6px, transparent 4.5px, var(--cream2) 5px) -6px -6px / 12px 12px; }
-  .tt .ms div { width: 100%; height: 100%; background: var(--blue); display: flex; align-items: center; justify-content: center;
-                color: var(--cream); font-size: 34px; line-height: 1; }
+  /* end-card panel (top band, only if clear) */
+  .pn { position: absolute; left: 0; top: 0; opacity: 0; display: flex; align-items: center; gap: 18px; background: var(--paper);
+        border: 3px solid var(--ink); border-radius: 20px; padding: 8px 28px 8px 18px; box-shadow: 6px 7px 0 var(--green); }
+  .pn .kick { font-size: 22px; color: var(--green); }
+  .pn .dv { width: 2.5px; align-self: stretch; margin: 6px 0; background: var(--grey2); }
+  .pn .mn { line-height: 1.15; white-space: nowrap; color: var(--ink); }
 
-  /* red ribbon chip: ♥ Sangat-sangat bagus */
-  .rb { position: absolute; left: 0; top: 0; opacity: 0; filter: drop-shadow(5px 7px 0 rgba(23, 63, 134, 0.95)) drop-shadow(0 10px 18px rgba(10, 18, 40, 0.3)); }
-  .rb .in { background: var(--red); color: var(--cream); padding: 4px 58px 8px 56px; display: flex; align-items: center; gap: 14px;
-            clip-path: polygon(0 0, 100% 0, calc(100% - 26px) 50%, 100% 100%, 0 100%, 26px 50%); white-space: nowrap; }
-  .rb .hr { font-size: 38px; line-height: 1; }
-  .rb .mn { font-family: "Pacifico", cursive; font-size: 46px; line-height: 1.4; }
-
-  /* blue airmail sticker: ADA HALAL + red check badge */
-  .am { position: absolute; left: 0; top: 0; opacity: 0; display: flex; align-items: center; gap: 0; }
-  .am .lb { background: var(--blue); color: var(--cream); font-weight: 700; font-size: 50px; letter-spacing: 6px; line-height: 1;
-            padding: 22px 30px 20px 58px; outline: 3px solid var(--cream); outline-offset: -11px; border-radius: 4px;
-            box-shadow: 0 12px 26px rgba(10, 18, 40, 0.35); white-space: nowrap; }
-  .am .ck { position: relative; z-index: 2; flex: none; width: 92px; height: 92px; margin-right: -40px; border-radius: 50%;
-            background: var(--red); border: 5px solid var(--cream); color: var(--cream); display: flex; align-items: center;
-            justify-content: center; font-weight: 700; font-size: 54px; line-height: 1; box-shadow: 0 8px 18px rgba(10, 18, 40, 0.35); }
-
-  /* end-card envelope panel */
-  .pn .in { display: flex; align-items: center; gap: 20px; padding: 8px 30px 8px 24px; }
-  .pn .kick { font-size: 26px; }
-  .pn .dv { width: 0; align-self: stretch; margin: 8px 0; border-left: 3px dashed var(--red); }
-  .pn .mn { font-family: "Pacifico", cursive; line-height: 1.35; white-space: nowrap; color: var(--ink); }
-
-  /* captions: cream postcard strip with navy rule + blue print offset, red block behind the spoken word */
+  /* captions: paper card, charcoal rim, green offset; green block behind the spoken word */
   .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 12px; align-items: baseline; z-index: 0;
          isolation: isolate; padding: 11px 22px 13px; font-weight: 700; font-size: 44px; line-height: 1.12;
-         white-space: nowrap; letter-spacing: -0.2px; color: var(--ink); background: var(--cream);
-         border: 3px solid var(--ink); border-radius: 6px; box-shadow: 5px 6px 0 var(--blue), 0 10px 22px rgba(10, 18, 40, 0.25); }
+         white-space: nowrap; letter-spacing: -0.2px; color: var(--ink); background: var(--paper);
+         border: 3px solid var(--ink); border-radius: 16px; box-shadow: 5px 6px 0 var(--green), 0 10px 22px rgba(16, 40, 28, 0.25); }
   .cap .word { position: relative; display: inline-block; z-index: 1; }
-  .cap .hl { position: absolute; left: 0; top: 0; background: var(--red); border-radius: 4px; width: 10px; z-index: 0; }
+  .cap .hl { position: absolute; left: 0; top: 0; background: var(--green); border-radius: 10px; width: 10px; z-index: 0; }
 
-  /* numbered mini stamp on cuts (top-left only) */
-  .fo { position: absolute; opacity: 0; width: 62px; height: 70px; padding: 6px;
-        background: radial-gradient(circle at 5px 5px, transparent 3.6px, var(--cream) 4px) -5px -5px / 10px 10px;
-        filter: drop-shadow(0 5px 8px rgba(10, 18, 40, 0.35)); }
-  .fo div { width: 100%; height: 100%; border: 2.5px solid var(--red); background: var(--cream2); display: flex; flex-direction: column;
-            align-items: center; justify-content: center; font-weight: 700; font-size: 26px; line-height: 1; color: var(--ink); }
-  .fo div b { font-size: 15px; color: var(--red); margin-top: 3px; }
+  /* numbered recycle badge on cuts */
+  .mk { position: absolute; opacity: 0; width: 64px; height: 72px; border-radius: 16px; background: var(--paper);
+        border: 3px solid var(--ink); box-shadow: 4px 5px 0 var(--green); display: flex; flex-direction: column;
+        align-items: center; justify-content: center; }
+  .mk svg { width: 24px; height: 24px; }
+  .mk b { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; font-size: 24px; line-height: 1; color: var(--greend); margin-top: 3px; }
 
-  /* dashed airmail-route progress line + envelope (left strip) */
+  /* progress line: grey track, green fill, bin pin (left strip) */
   #rule { position: absolute; width: 34px; }
-  #rule .ax { position: absolute; left: 14px; top: 0; bottom: 0; width: 6px; border-radius: 3px;
-              background: repeating-linear-gradient(180deg, #D7263D 0 14px, #FBF4E4 14px 20px, #1F5BB5 20px 34px, #FBF4E4 34px 40px);
-              box-shadow: 0 0 0 1.5px rgba(27, 42, 74, 0.7); opacity: 0.9; }
-  #rule .fill { position: absolute; left: 14px; top: 0; bottom: 0; width: 6px; border-radius: 3px; background: var(--blued);
+  #rule .ax { position: absolute; left: 13px; top: 0; bottom: 0; width: 8px; border-radius: 4px; background: var(--grey3);
+              box-shadow: 0 0 0 2px rgba(31, 43, 51, 0.75); opacity: 0.92; }
+  #rule .fill { position: absolute; left: 13px; top: 0; bottom: 0; width: 8px; border-radius: 4px; background: var(--green);
                 transform-origin: 50% 0; }
-  #rule .pin { position: absolute; left: -1px; width: 36px; height: 26px; }
+  #rule .pin { position: absolute; left: -2px; width: 38px; height: 38px; border-radius: 50%; background: var(--paper);
+               border: 2.5px solid var(--ink); display: flex; align-items: center; justify-content: center; }
+  #rule .pin svg { width: 24px; height: 27px; }
 
-  /* end card CTA: red button, navy offset */
-  .cta { position: absolute; left: 0; top: 0; opacity: 0; }
-  .cta .btn { position: relative; color: var(--cream); background: var(--red); border: 3px solid var(--ink); border-radius: 10px;
-              padding: 16px 34px 15px; font-weight: 700; font-size: 48px; letter-spacing: 1.5px; white-space: nowrap; line-height: 1;
-              box-shadow: 0 9px 0 var(--blued), 0 16px 28px rgba(10, 18, 40, 0.3); }
+  /* end card CTA: green button, charcoal rim, deep-green offset (+ kicker when the top panel does not fit) */
+  .cta { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .cta .ck2 { display: flex; align-items: center; gap: 10px; background: var(--paper); border: 2.5px solid var(--ink);
+              border-radius: 999px; padding: 3px 16px 3px 8px; }
+  .cta .ck2 svg { width: 22px; height: 25px; }
+  .cta .ck2 .kick { font-size: 20px; letter-spacing: 3px; color: var(--greend); }
+  .cta .btn { position: relative; color: var(--paper); background: var(--green); border: 3px solid var(--ink); border-radius: 16px;
+              padding: 13px 32px 12px; font-size: 44px; letter-spacing: 0.5px; white-space: nowrap; line-height: 1;
+              box-shadow: 0 8px 0 var(--greend), 0 16px 28px rgba(16, 40, 28, 0.3); }
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="16.178" data-width="1080" data-height="1920">
-  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="16.178" muted playsinline></video>
+<div id="root" data-composition-id="main" data-start="0" data-duration="21.649" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="21.649" muted playsinline></video>
   <div id="fx"></div>
 </div>
 <script>
 (function () {
   const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 30;
   const KO = E.keep_out;
-  const INK = "#1B2A4A", RED = "#D7263D", CREAM = "#FBF4E4", BLUE = "#1F5BB5";
+  const INK = "#1F2B33", GREEN = "#2E9E5B", GREEND = "#1B6F40", PAPER = "#FAFCFA", RED = "#E2553F", LIME = "#A6DB4E";
   const fx = document.getElementById("fx");
   const tl = gsap.timeline({ paused: true });
   const el = (tag, cls, parent, html) => {
@@ -201,7 +193,7 @@
     const cap = el("div", "cap");
     const hl = el("div", "hl", cap);
     const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
-    spans.forEach((s, i) => { if (C.words[i].key) s.style.color = RED; });
+    spans.forEach((s, i) => { if (C.words[i].key) s.style.color = GREEND; });
     let fs = 44;
     while (cap.offsetWidth > MAXW && fs > 30) { fs -= 2; cap.style.fontSize = fs + "px"; }
     const cw = cap.offsetWidth, ch = cap.offsetHeight;
@@ -216,126 +208,155 @@
     C.words.forEach((w, i) => {
       const s = spans[i];
       tl.to(hl, { x: s.offsetLeft - 7, width: s.offsetWidth + 14, duration: 0.09, ease: "power2.out" }, w.s);
-      tl.set(s, { color: CREAM }, w.s + 0.07);   // once the red block has arrived
+      tl.set(s, { color: PAPER }, w.s + 0.07);   // once the green block has arrived
       tl.fromTo(s, { y: -2 }, { y: 0, duration: 0.14, ease: "power2.out" }, w.s);
       const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
-      tl.set(s, { color: w.key ? RED : INK }, off);
+      tl.set(s, { color: w.key ? GREEND : INK }, off);
     });
     tl.to(cap, { opacity: 0, duration: 0.1 }, C.t1 - 0.1);
   }
 
-  const ENVSVG = (c, w) => '<svg viewBox="0 0 60 40"><rect x="2" y="2" width="56" height="36" rx="3" fill="none" stroke="' + c +
-                 '" stroke-width="' + w + '"/><path d="M3 4 L30 23 L57 4" fill="none" stroke="' + c + '" stroke-width="' + w +
-                 '" stroke-linejoin="round"/></svg>';
+  // ------------------------------------------------------------ icons (inline SVG)
+  const RECY = (c, sw) => '<g fill="none" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round">' +
+    [0, 120, 240].map(r => '<g transform="rotate(' + r + ')"><path d="M-8.08 3.03 L-1.9 -7.7"/><path d="M-6.93 -5.98 L-1.9 -7.7 L-0.87 -2.48"/></g>').join("") + '</g>';
+  const BINBODY = (fill, lid) =>
+    '<g class="lid"><rect x="18" y="40" width="64" height="10" rx="4" fill="' + lid + '"/>' +
+    '<rect x="40" y="32" width="20" height="10" rx="3.5" fill="none" stroke="' + lid + '" stroke-width="4"/></g>' +
+    '<path d="M24 54 H76 L71 103 Q70 108 65 108 H35 Q30 108 29 103 Z" fill="' + fill + '"/>' +
+    '<g transform="translate(50 80) scale(1.3)">' + RECY("#FAFCFA", 3.4) + '</g>';
+  const STAR = (x, y, k, c) => '<path transform="translate(' + x + ' ' + y + ') scale(' + k + ')" d="M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z" fill="' + c + '" stroke="#1F2B33" stroke-width="' + (1.6 / k) + '"/>';
+  const BINMINI = '<svg viewBox="16 30 68 80">' + BINBODY(GREEN, GREEND) + '</svg>';
+  const LEAF = (c, v) => '<svg viewBox="0 0 40 40"><path d="M7 33 C7 17 17 8 34 6 C33 22 24 33 7 33 Z" fill="' + c + '"/>' +
+    '<path d="M9 31 C17 23 23 17 29 11" fill="none" stroke="' + v + '" stroke-width="2.6" stroke-linecap="round"/></svg>';
+  const SPRAYIC = '<svg viewBox="0 0 40 40"><g class="mist" fill="' + LIME + '" stroke="#1F2B33" stroke-width="1.2">' +
+    '<circle cx="5" cy="6" r="2.6"/><circle cx="2.5" cy="12" r="2.2"/><circle cx="7" cy="16" r="2"/></g>' +
+    '<rect x="15" y="5" width="15" height="8" rx="2.5" fill="#1F2B33"/><rect x="9" y="7" width="7" height="3.4" rx="1.2" fill="#1F2B33"/>' +
+    '<path d="M24 13 L21.5 19" stroke="#1F2B33" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<rect x="19" y="12" width="7" height="5" fill="#1F2B33"/><rect x="15" y="17" width="15" height="21" rx="4" fill="' + GREEN + '" stroke="#1F2B33" stroke-width="2"/>' +
+    '<rect x="18" y="24" width="9" height="8" rx="1.5" fill="#FAFCFA"/></svg>';
+  const TICK = (c, w) => '<svg viewBox="0 0 40 40"><path class="pt" d="M8 21 L16 29 L33 9" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const CROSS = (c, w) => '<svg viewBox="0 0 40 40"><path class="pt" d="M10 11 L30 31" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round"/>' +
+    '<path class="pt2" d="M30 11 L10 31" fill="none" stroke="' + c + '" stroke-width="' + w + '" stroke-linecap="round"/></svg>';
 
-  // ------------------------------------------------------------ hook: perforated postage stamp + postmark
-  function stamp(L) {
-    const b = el("div", "stp");
-    const si = el("div", "si", b);
-    el("span", "ic", si, ENVSVG("#1B2A4A", 3.2)).firstChild.setAttribute("class", "ic");
-    el("span", "dn", si, "\u2665");
-    const k = el("div", "k", si, L.kick);
-    const m = el("div", "m", si, L.main);
-    const pm = el("div", "pm", b, '<svg viewBox="0 0 150 100" width="150" height="100">' +
-      '<circle cx="48" cy="50" r="38" fill="none" stroke="#1B2A4A" stroke-width="4" opacity="0.8"/>' +
-      '<circle cx="48" cy="50" r="29" fill="none" stroke="#1B2A4A" stroke-width="2.5" opacity="0.8"/>' +
-      '<path d="M90 30 q10 -8 20 0 t20 0 t20 0" fill="none" stroke="#1B2A4A" stroke-width="4" opacity="0.8"/>' +
-      '<path d="M90 50 q10 -8 20 0 t20 0 t20 0" fill="none" stroke="#1B2A4A" stroke-width="4" opacity="0.8"/>' +
-      '<path d="M90 70 q10 -8 20 0 t20 0 t20 0" fill="none" stroke="#1B2A4A" stroke-width="4" opacity="0.8"/>' +
-      '<text x="48" y="57" text-anchor="middle" font-family="Zilla Slab" font-weight="700" font-size="19" fill="#1B2A4A" opacity="0.85">POS</text></svg>');
+  // ------------------------------------------------------------ hook: recycle-bin badge, stink lines, mist + sparkles
+  function bin(L) {
+    const b = el("div", "bn");
+    const ic = el("div", "ic", b, '<svg viewBox="0 0 100 110" width="96" height="106">' +
+      '<g class="st" fill="none" stroke="#7C8C62" stroke-width="4.5" stroke-linecap="round">' +
+      '<path d="M34 30 q-7 -6 0 -12 t0 -12"/><path d="M50 28 q-7 -6 0 -12 t0 -12"/><path d="M66 30 q-7 -6 0 -12 t0 -12"/></g>' +
+      '<g class="ms" fill="#DDF3E5" stroke="#2E9E5B" stroke-width="2.5"><circle cx="20" cy="22" r="9"/><circle cx="34" cy="14" r="11"/>' +
+      '<circle cx="50" cy="20" r="10"/><circle cx="66" cy="13" r="11"/><circle cx="80" cy="22" r="9"/></g>' +
+      BINBODY(GREEN, GREEND) +
+      '<g class="sp">' + STAR(84, 12, 1.2, LIME) + STAR(16, 34, 0.8, LIME) + STAR(60, 4, 0.7, "#FAFCFA") + '</g></svg>');
+    const k = el("div", "kick k", b, L.kick);
+    const m = el("div", "bri m", b, L.main);
     put(b, L, L.px, L.py, 1, 0.8);
+    const st = ic.querySelector(".st"), ms = ic.querySelector(".ms"), sp = ic.querySelector(".sp"), lid = ic.querySelector(".lid");
     tl.set(b, { opacity: 1 }, L.t0);
-    tl.fromTo(b, { opacity: 0, y: -40, rotation: 8, scale: 0.85 }, { opacity: 1, y: 0, rotation: -3, scale: 1, duration: 0.42,
+    tl.fromTo(b, { opacity: 0, y: -34, rotation: 7, scale: 0.86 }, { opacity: 1, y: 0, rotation: -2, scale: 1, duration: 0.42,
               ease: "back.out(1.7)" }, L.t0);
-    tl.fromTo(m, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.22, ease: "power2.out" }, L.pm - 0.3);
-    tl.set(pm, { opacity: 0 }, 0);
-    tl.fromTo(pm, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.14, ease: "power4.in" }, L.pm);
-    tl.to(b, { y: 5, duration: 0.07, yoyo: true, repeat: 1, ease: "power1.out" }, L.pm + 0.14);
-    tl.to(b, { opacity: 0, y: -24, rotation: 4, duration: 0.2, ease: "power1.in" }, L.t1 - 0.2);
+    tl.fromTo(m, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, L.t0 + 0.2);
+    tl.set([st, ms, sp], { opacity: 0 }, 0);
+    // "busuk": stink lines rise, the lid rattles
+    tl.fromTo(st, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, L.stink);
+    tl.to(st, { x: 3, duration: 0.18, yoyo: true, repeat: 3, ease: "sine.inOut" }, L.stink + 0.3);
+    tl.to(lid, { rotation: -9, svgOrigin: "18 45", duration: 0.09, yoyo: true, repeat: 3, ease: "power1.inOut" }, L.stink);
+    // "spray": a mist puff rolls over the stink, then sparkles
+    tl.fromTo(ms, { opacity: 0, x: -30, scale: 0.6, svgOrigin: "50 18" }, { opacity: 1, x: 0, scale: 1, duration: 0.26, ease: "power2.out" }, L.spray);
+    tl.to(st, { opacity: 0, duration: 0.2 }, L.spray + 0.12);
+    tl.to(ms, { opacity: 0, scale: 1.25, duration: 0.3, ease: "power1.in" }, L.spray + 0.34);
+    tl.fromTo(sp, { opacity: 0, scale: 0.3, svgOrigin: "50 20" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, L.spray + 0.38);
+    tl.to(b, { opacity: 0, y: -20, rotation: 3, duration: 0.2, ease: "power1.in" }, L.t1 - 0.2);
   }
 
-  // ------------------------------------------------------------ postcard note: ✗ Simpan kat troli / ✓ Terus check out
-  function note(L) {
-    const b = el("div", "env nt");
-    const ins = el("div", "in", b);
-    const kr = el("div", "kr", ins);
-    el("span", "", kr, ENVSVG("#1F5BB5", 3.6));
-    el("span", "kick", kr, L.kick);
-    const ln = el("span", "ln", kr);
-    const r1 = el("div", "row r1", ins);
-    el("span", "bd", r1, "\u2715");
-    const t1 = el("span", "t1", r1, L.l1 + "<i></i>");
-    const r2 = el("div", "row r2", ins);
-    el("span", "bd", r2, "\u2713");
-    el("span", "t2", r2, L.l2);
-    put(b, L, CX, L.py, 1, 0.5);
-    popIn(b, L.t0, -30);
-    tl.fromTo(ln, { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out", transformOrigin: "0 50%" }, L.t0 + 0.15);
-    const st = t1.querySelector("i");
-    tl.fromTo(st, { scaleX: 0 }, { scaleX: 1, duration: 0.24, ease: "power2.inOut" }, L.strike);
-    tl.to(t1, { opacity: 0.55, duration: 0.2 }, L.strike + 0.2);
-    tl.set(r2, { opacity: 0 }, L.t0);
-    tl.fromTo(r2, { opacity: 0, x: -18 }, { opacity: 1, x: 0, duration: 0.26, ease: "back.out(1.8)" }, L.at2);
-    fadeOut(b, L.t1);
-  }
-
-  // ------------------------------------------------------------ postcard title: POSKAD | Probiotik + mini stamp
-  function title(L) {
-    const b = el("div", "env tt");
-    const ins = el("div", "in", b);
-    const kc = el("div", "kc", ins);
-    el("span", "kick", kc, L.kick);
-    const ln = el("span", "ln", kc);
-    const mn = el("span", "mn", ins, L.main);
-    const ms = el("div", "ms", ins, "<div>\u2665</div>");
-    put(b, L, CX, L.py, 1, 0.5);
-    popIn(b, L.t0, -30);
-    tl.fromTo(ln, { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power2.out" }, L.t0 + 0.2);
-    tl.fromTo(mn, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, L.t0 + 0.12);
-    tl.fromTo(ms, { opacity: 0, scale: 1.5, rotation: -12 }, { opacity: 1, scale: 1, rotation: 6, duration: 0.18, ease: "power4.in" }, L.t0 + 0.26);
-    fadeOut(b, L.t1);
-  }
-
-  // ------------------------------------------------------------ red ribbon: ♥ Sangat-sangat bagus
+  // ------------------------------------------------------------ leaf chip: Tu dia, wangi! (+ sparkle on "wangi")
   function chip(L) {
-    const b = el("div", "rb");
-    const ins = el("div", "in", b);
-    const hr = el("span", "hr", ins, "\u2665");
-    const mn = el("span", "mn", ins, L.main);
-    let fs = 46;
-    while (b.offsetWidth > MAXW && fs > 34) { fs -= 2; mn.style.fontSize = fs + "px"; }
+    const b = el("div", "pl lf");
+    const lc = el("span", "lc", b, LEAF(GREEN, PAPER));
+    const tx = el("span", "bri tx", b, L.main);
+    const sk = el("span", "sk", b, '<svg viewBox="-12 -12 24 24">' + STAR(0, 0, 1, LIME) + '</svg>');
     put(b, L, CX, L.py, 1.2, 0.6);
     tl.set(b, { opacity: 1 }, L.t0);
     tl.fromTo(b, { opacity: 0, clipPath: "inset(-30px 100% -30px -30px)" }, { opacity: 1, clipPath: "inset(-30px -30px -30px -30px)",
               duration: 0.3, ease: "power2.out" }, L.t0);
-    tl.fromTo(hr, { scale: 0.4 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, L.t0 + 0.18);
-    tl.to(hr, { scale: 1.25, duration: 0.14, yoyo: true, repeat: 1, ease: "sine.inOut" }, L.t0 + 0.55);
+    tl.fromTo(lc, { rotation: -40, scale: 0.5 }, { rotation: 0, scale: 1, duration: 0.36, ease: "back.out(2.4)" }, L.t0 + 0.12);
+    tl.set(sk, { opacity: 0 }, 0);
+    tl.fromTo(sk, { opacity: 0, scale: 0.2, rotation: -60 }, { opacity: 1, scale: 1.25, rotation: 0, duration: 0.22, ease: "back.out(3)" }, L.hit);
+    tl.to(sk, { scale: 1, duration: 0.2, ease: "sine.out" }, L.hit + 0.22);
+    tl.to(tx, { scale: 1.06, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut" }, L.hit);
     tl.to(b, { opacity: 0, duration: 0.14 }, L.t1 - 0.14);
   }
 
-  // ------------------------------------------------------------ blue airmail sticker: ADA HALAL + red check badge
-  function air(L) {
-    const b = el("div", "am");
-    const ck = el("div", "ck", b, "\u2713");
-    const lb = el("div", "lb", b, L.main);
+  // ------------------------------------------------------------ checklist pill: rows tick / cross in turn
+  function check(L) {
+    const b = el("div", "pl cl");
+    const bx = el("span", "bx", b);
+    const marks = L.rows.map(r => el("span", "", bx, r.mark === "tick" ? TICK(GREEN, 6) : CROSS(RED, 6)));
+    const stk = el("span", "st", b);
+    const tx = L.rows.map(r => el("span", "tx", stk, r.txt + (r.mark === "cross" ? "<i></i>" : "")));
+    put(b, L, CX, L.py, 1.2, 0.6);
+    popIn(b, L.t0, -24);
+    marks.forEach(m => tl.set(m, { opacity: 0 }, 0));
+    tx.forEach((t, i) => tl.set(t, { opacity: i ? 0 : 1 }, L.t0));
+    L.rows.forEach((r, i) => {
+      if (i) {
+        tl.to(tx[i - 1], { opacity: 0, y: -16, duration: 0.14, ease: "power1.in" }, r.at - 0.14);
+        tl.to(marks[i - 1], { opacity: 0, duration: 0.1 }, r.at - 0.1);
+        tl.fromTo(tx[i], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, r.at);
+      }
+      tl.set(marks[i], { opacity: 1 }, r.at);
+      marks[i].querySelectorAll("path").forEach((p, j) => drawPath(p, r.at + 0.04 + j * 0.1, 0.16, "power2.out"));
+      tl.fromTo(bx, { scale: 1.18 }, { scale: 1, duration: 0.22, ease: "back.out(3)" }, r.at + 0.04);
+      if (r.mark === "cross") {
+        const st = tx[i].querySelector("i");
+        tl.fromTo(st, { scaleX: 0 }, { scaleX: 1, duration: 0.24, ease: "power2.inOut" }, r.at + 0.3);
+      }
+    });
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ spray tag: SPRAY PEWANGI KERETA | Refresh bau
+  function tag(L) {
+    const b = el("div", "pl tg");
+    const si = el("span", "si", b, SPRAYIC);
+    el("span", "kick kk", b, L.kick);
+    el("span", "dv", b);
+    const tx = el("span", "bri tx", b, L.main);
+    put(b, L, CX, L.py, 1.2, 0.6);
+    popIn(b, L.t0, -24);
+    const mist = si.querySelector(".mist");
+    tl.fromTo(mist, { opacity: 0, x: 8, scale: 0.4, svgOrigin: "10 11" }, { opacity: 1, x: 0, scale: 1, duration: 0.24, ease: "power2.out" }, L.mist);
+    tl.to(mist, { x: -6, opacity: 0, duration: 0.3, ease: "power1.in" }, L.mist + 0.5);
+    tl.fromTo(mist, { opacity: 0, x: 8, scale: 0.4 }, { opacity: 1, x: 0, scale: 1, duration: 0.24, ease: "power2.out", immediateRender: false }, L.mist + 0.95);
+    tl.fromTo(tx, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, L.t0 + 0.16);
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ green sticker: SANGAT BERGUNA + lime tick badge
+  function sticker(L) {
+    const b = el("div", "gs");
+    const ck = el("div", "ck", b, TICK("#1F2B33", 7));
+    const lb = el("div", "bri lb", b, L.main);
+    const lv = el("span", "lv", lb, LEAF(LIME, GREEND));
     put(b, L, CX, L.py, 1, 0.5);
     tl.set(b, { opacity: 1 }, L.t0);
     tl.fromTo(lb, { opacity: 0, x: -30, rotation: 0 }, { opacity: 1, x: 0, rotation: -2, duration: 0.3, ease: "power3.out" }, L.t0);
+    tl.fromTo(lv, { opacity: 0, scale: 0.3, rotation: -30 }, { opacity: 1, scale: 1, rotation: 18, duration: 0.3, ease: "back.out(2.4)" }, L.t0 + 0.2);
     tl.set(ck, { opacity: 0 }, L.t0);
     tl.fromTo(ck, { opacity: 0, scale: 1.9, rotation: -25 }, { opacity: 1, scale: 1, rotation: -8, duration: 0.15, ease: "power4.in" }, L.hit);
+    drawPath(ck.querySelector("path"), L.hit + 0.1, 0.2, "power2.out");
     tl.to(lb, { x: 6, duration: 0.06, yoyo: true, repeat: 1, ease: "power1.out" }, L.hit + 0.15);
     tl.to(b, { opacity: 0, duration: 0.14 }, L.t1 - 0.14);
   }
 
-  // ------------------------------------------------------------ end-card envelope panel (top band, must be clear)
+  // ------------------------------------------------------------ end-card panel (top band, must be clear)
   function panel(L) {
-    const b = el("div", "env pn");
-    const ins = el("div", "in", b);
-    el("span", "kick", ins, L.head);
-    el("span", "dv", ins);
-    const mn = el("div", "mn", ins, L.main);
+    const b = el("div", "pn");
+    el("span", "kick", b, L.head);
+    el("span", "dv", b);
+    const mn = el("div", "bri mn", b, L.main);
     let pick = null;
-    for (const fs of [62, 56, 50, 44, 40]) {
+    for (const fs of [52, 46, 40, 36]) {
       mn.style.fontSize = fs + "px";
       const w0 = b.offsetWidth + 12, h0 = b.offsetHeight + 12;
       const p0 = place(w0, h0, { t0: L.t0, t1: L.t1, heads: L.heads, px: CX, py: L.py, wy: 1.1, wx: 0.5 });
@@ -343,7 +364,7 @@
       if (p0.clear) { pick = { fs, w: w0, h: h0, p: p0 }; break; }
     }
     mn.style.fontSize = pick.fs + "px";
-    if (!pick.p.clear) { b.remove(); L.placed = { skipped: true }; return L.placed; }
+    if (!pick.p.clear || pick.p.y + pick.h > KO[1]) { b.remove(); L.placed = { skipped: true }; return L.placed; }
     const p = pick.p;
     b.style.left = p.x + "px"; b.style.top = p.y + "px";
     reserve(L.t0, L.t1, p.x, p.y, pick.w, pick.h);
@@ -354,18 +375,25 @@
     return L.placed;
   }
 
-  // ------------------------------------------------------------ numbered mini stamp (top-left only, on cuts)
+  // ------------------------------------------------------------ numbered recycle badge on cuts (top corners, face-aware)
   function mark(M) {
-    const r = el("div", "fo", fx, "<div>" + M.n + "<b>\u2665</b></div>");
-    const x = S.l + 2, y = S.t + 8;
+    const w = 72, h = 80;
+    const hb = (M.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const spots = [[S.l + 2, S.t + 8], [S.r - w, S.t + 8]];
+    const spot = spots.find(([x, y]) => hb.every(b => ovl([x, y, x + w, y + h], b) === 0) &&
+                                      placed.filter(p => p.t0 < M.t + 0.75 && M.t < p.t1).every(p => ovl([x, y, x + w, y + h], p.r) === 0));
+    if (!spot) { M.placed = { skipped: true }; return; }
+    const [x, y] = spot;
+    const r = el("div", "mk", fx, '<svg viewBox="-12 -12 24 24">' + RECY(GREEN, 2.8) + '</svg><b>' + M.n + '</b>');
     r.style.left = x + "px"; r.style.top = y + "px";
-    reserve(M.t, M.t + 0.75, x, y, 70, 78);
-    M.placed = { x, y, w: 70, h: 78 };
+    reserve(M.t, M.t + 0.75, x, y, w, h);
+    M.placed = { x, y, w, h };
     tl.fromTo(r, { opacity: 0, scale: 1.5, rotation: -14 }, { opacity: 1, scale: 1, rotation: -5, duration: 0.16, ease: "power4.in" }, M.t);
+    tl.fromTo(r.querySelector("svg"), { rotation: 0 }, { rotation: 120, duration: 0.5, ease: "power2.out" }, M.t + 0.1);
     tl.to(r, { opacity: 0, duration: 0.2 }, M.t + 0.6);
   }
 
-  // ------------------------------------------------------------ dashed airmail-route progress line + envelope (left strip)
+  // ------------------------------------------------------------ progress line: grey track, green fill, bin pin (left strip)
   function ruler() {
     const [x0, top, x1, bot] = E.rule_box;
     const r = el("div", "", fx);
@@ -373,9 +401,9 @@
     r.style.left = x0 + "px"; r.style.top = top + "px"; r.style.height = (bot - top) + "px";
     el("div", "ax", r);
     const f = el("div", "fill", r);
-    const pin = el("div", "pin", r, ENVSVG("#1B2A4A", 4).replace('fill="none"', 'fill="#FBF4E4"'));
+    const pin = el("div", "pin", r, BINMINI);
     tl.fromTo(f, { scaleY: 0 }, { scaleY: 1, duration: E.total, ease: "none" }, 0);
-    pin.style.top = "-13px";
+    pin.style.top = "-19px";
     tl.fromTo(pin, { y: 0 }, { y: bot - top, duration: E.total, ease: "none" }, 0);
     // visible only outside the face windows (edit.py ruler_off)
     let t = 0.05;
@@ -390,19 +418,22 @@
     });
   }
 
-  // ------------------------------------------------------------ end card: envelope panel + red CTA button
+  // ------------------------------------------------------------ end card: (panel if the top band is clear) + green CTA
   function endcard(N) {
+    const t = { t0: N.t0 + 0.2, t1: N.t1 + 1, main: N.main, head: N.head, no: N.no, heads: N.heads, py: S.t + 90 };
+    const tp = panel(t);
     const box = el("div", "cta");
-    const btn = el("div", "btn", box, N.cta);
+    let kr = null;
+    if (tp.skipped) kr = el("div", "ck2", box, BINMINI + '<span class="kick">' + N.head + '</span>');
+    const btn = el("div", "bri btn", box, N.cta);
     const cw = box.offsetWidth + 8, ch = box.offsetHeight + 18;
     const pc = place(cw, ch, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: E.cap_y + 4, wy: 1.2, wx: 0.6 });
     box.style.left = pc.x + "px"; box.style.top = pc.y + "px";
     reserve(N.t0, N.t1 + 1, pc.x, pc.y, cw, ch);
-    const t = { t0: N.t0 + 0.2, t1: N.t1 + 1, main: N.main, head: N.head, no: N.no, heads: N.heads, py: S.t + 90 };
-    const tp = panel(t);
     N.placed = { tab: tp, cta: { x: pc.x, y: pc.y, w: cw, h: ch, clear: pc.clear } };
     tl.set(box, { opacity: 1 }, N.t0);
-    tl.fromTo(box, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, N.t0);
+    tl.fromTo(btn, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, N.t0);
+    if (kr) tl.fromTo(kr, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, N.t0 + 0.25);
     tl.to(btn, { scale: 1.06, duration: 0.14, yoyo: true, repeat: 1, ease: "sine.inOut" }, N.pulse);
     tl.to(btn, { scale: 1.035, duration: 0.32, yoyo: true, repeat: 3, ease: "sine.inOut" }, N.pulse2);
   }
@@ -410,17 +441,17 @@
   function build() {
     ruler();
     E.captions.forEach(caption);
-    E.marks.forEach(mark);
-    const by = { stamp, note, title, chip, air };
+    const by = { bin, chip, check, tag, sticker };
     E.labels.forEach(L => by[L.style](L));
+    E.marks.forEach(mark);
     endcard(E.end);
     window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed), end: E.end.placed,
                            marks: E.marks.map(m => m.placed) };
     tl.to({}, { duration: 0 }, E.total);
     window.__timelines["main"] = tl;
   }
-  Promise.all([document.fonts.load('700 30px "Zilla Slab"'), document.fonts.load('500 30px "Zilla Slab"'),
-               document.fonts.load('400 30px "Pacifico"')]).then(build);
+  Promise.all([document.fonts.load('700 30px "Outfit"'), document.fonts.load('600 30px "Outfit"'),
+               document.fonts.load('800 30px "Bricolage Grotesque"')]).then(build);
 })();
 </script>
 </body>
