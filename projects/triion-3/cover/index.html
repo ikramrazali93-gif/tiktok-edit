@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=1080, height=1536" />
 <title>triion-3 cover</title>
 <!-- Cover 1080x1536 for Triion, video 3 ("Lepas kenduri, anak makan", family kenduri warmth look): frame from IMG_6979
-     24.0s (she sits in the car holding the bottle up), a terracotta kawung-batik frame with a cream inner line, a cream
+     24.0s (she sits in the car holding the bottle up), terracotta kawung-batik strips on all four edges + inner lines, a cream
      title card "SPRAY PEWANGI KERETA / Lepas kenduri, anak makan dalam kereta" with a mangkuk tingkat (top-left, above
      the bottle), a jasmine chip with HER words "Bau fresh, bau wangi" (bottom-left) and a terracotta batik seal stamp
      "SANGAT BERGUNA" (bottom-right). Terracotta + cream, warm brown ink, kenduri gold; Yeseva One + Plus Jakarta Sans
@@ -21,10 +21,13 @@
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--cream); }
   #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Plus Jakarta Sans", sans-serif; color: var(--ink); }
-  #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1536px; object-fit: cover; object-position: 50% 30%; }
-  #edge { position: absolute; inset: 0; pointer-events: none; border: 22px solid transparent;
-          border-image: var(--batik) 32 / 22px round; }
-  #edge::after { content: ""; position: absolute; inset: 6px; border: 3px solid rgba(251, 243, 228, 0.9); border-radius: 8px; }
+  #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1536px; object-fit: cover; object-position: 50% 20%; }
+  #edge { position: absolute; inset: 0; pointer-events: none; }
+  #edge i { position: absolute; background: var(--batik) 0 0 / 24px 24px; }
+  #edge .t { left: 0; right: 0; top: 0; height: 24px; } #edge .b { left: 0; right: 0; bottom: 0; height: 24px; }
+  #edge .l { left: 0; top: 0; bottom: 0; width: 24px; } #edge .r { right: 0; top: 0; bottom: 0; width: 24px; }
+  #edge::after { content: ""; position: absolute; inset: 24px; border: 3px solid var(--ink); }
+  #edge::before { content: ""; position: absolute; inset: 30px; border: 3px solid rgba(251, 243, 228, 0.9); border-radius: 6px; }
   svg { display: block; overflow: visible; }
   .ys { font-family: "Yeseva One", serif; font-weight: 400; }
   .kick { font-weight: 800; font-size: 22px; letter-spacing: 3.5px; text-transform: uppercase; white-space: nowrap; color: var(--terrad); }
@@ -34,18 +37,18 @@
                 box-shadow: 0 20px 36px rgba(58, 36, 24, 0.38); }
   .bk::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 4px solid var(--ink);
                background: var(--face, var(--cream)); z-index: -1; }
-  #title { left: 52px; top: 60px; padding: 22px 34px 26px 30px; transform: rotate(-1.5deg); }
+  #title { left: 56px; top: 62px; padding: 22px 34px 26px 30px; transform: rotate(-1.5deg); }
   #title .kr { display: flex; align-items: center; gap: 12px; }
   #title .kr svg { width: 40px; height: 52px; }
   #title .t { font-size: 76px; line-height: 1.0; margin-top: 12px; white-space: nowrap; }
   #title .t span { display: block; }
   #title .t .a { color: var(--terra); }
   #title .t .s { font-size: 54px; margin-top: 6px; }
-  #wg { left: 52px; top: 1286px; display: flex; align-items: center; gap: 14px; padding: 14px 30px 16px 16px; transform: rotate(-2deg); }
+  #wg { left: 56px; top: 1250px; display: flex; align-items: center; gap: 14px; padding: 14px 30px 16px 16px; transform: rotate(-2deg); }
   #wg svg { width: 84px; height: 84px; }
   #wg .kick { font-size: 18px; color: var(--olive); }
-  #wg .m { font-size: 46px; line-height: 1.02; margin-top: 4px; white-space: nowrap; color: var(--terra); }
-  #stk { position: absolute; right: 56px; top: 1262px; display: flex; align-items: center; transform: rotate(-4deg); }
+  #wg .m { font-size: 46px; line-height: 1.04; margin-top: 4px; white-space: nowrap; color: var(--terra); }
+  #stk { position: absolute; right: 60px; top: 1262px; display: flex; align-items: center; transform: rotate(-4deg); }
   #stk .ro { position: relative; z-index: 2; flex: none; width: 108px; height: 108px; margin-right: -50px; border-radius: 50%;
              background: var(--gold); border: 4px solid var(--ink); display: grid; place-items: center; box-shadow: 0 10px 20px rgba(58, 36, 24, 0.38); }
   #stk .ro svg { width: 78px; height: 78px; }
@@ -64,10 +67,10 @@
   </div>
   <div class="bk" id="wg">
     <svg viewBox="-50 -50 100 100"><path d="M-8 22 C-30 30 -44 18 -44 6 C-28 4 -14 10 -8 22 Z" fill="#6F8A3A" stroke="#3A2418" stroke-width="2.4"/><path d="M8 24 C24 38 42 32 46 20 C30 14 16 16 8 24 Z" fill="#6F8A3A" stroke="#3A2418" stroke-width="2.4"/><g id="pt"></g><circle r="7" fill="#D9A441" stroke="#3A2418" stroke-width="2"/></svg>
-    <div><div class="kick">Lepas spray</div><div class="ys m">Bau fresh, bau wangi</div></div>
+    <div><div class="kick">Lepas spray</div><div class="ys m">Bau fresh,<br>bau wangi!</div></div>
   </div>
   <div id="stk"><div class="ro"><svg viewBox="-24 -24 48 48" id="kw"></svg></div><div class="bk lb"><div class="ys in"><span>SANGAT</span><span>BERGUNA</span></div></div></div>
-  <div id="edge"></div>
+  <div id="edge"><i class="t"></i><i class="b"></i><i class="l"></i><i class="r"></i></div>
 </div>
 <script>
   document.getElementById("pt").innerHTML = [0, 72, 144, 216, 288].map(r => '<g transform="rotate(' + (r + 18) + ')"><path d="M0 -4 C-12 -14 -12 -34 0 -38 C12 -34 12 -14 0 -4 Z" fill="#FFFDF6" stroke="#3A2418" stroke-width="2.4"/></g>').join("");

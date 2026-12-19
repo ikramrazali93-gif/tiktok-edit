@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1536" />
+<title>triion-2 cover</title>
+<!-- Cover 1080x1536 for triion, video 2 ("Jangan biar kereta bau busuk"), "car-wash foam" look: frame IMG_6978 26.55s
+     (thumbs up, spray bottle beside her face), an aqua car-wash sign below her hands ("JANGAN BIAR KERETA" /
+     "BAU BUSUK!" with stink squiggles, foam bubbles on its top edge, a squeegee parked at its right end), a white
+     chip "spray pewangi kereta" under it, soap bubbles in the top-right and bottom-left corners. White, aqua, deep
+     aqua, navy. Main text inside the 3:4 area; face, veil and bottle left clear. Titan One + M PLUS Rounded 1c (OFL, licences here).
+     Render: cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap -->
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Titan One"; src: url("titan-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "M PLUS Rounded 1c"; src: url("m-plus-rounded-1c-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  :root { --white: #FFFFFF; --foam: #F2FCFE; --aquaL: #C4F2F8; --aquaM: #8FE4F0; --aqua: #34CFE3; --aquaD: #0B95B8;
+          --navy: #0B3954; --lemon: #FFF1A0; --rubber: #1C2A35; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--aquaL); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "M PLUS Rounded 1c", sans-serif; color: var(--navy); }
+  #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1536px; object-fit: cover; object-position: 50% 39%; }
+  svg { display: block; overflow: visible; }
+  .ti { font-family: "Titan One", sans-serif; font-weight: 400; }
+
+  #sign { position: absolute; left: 50%; transform: translateX(-50%); top: 1000px; padding: 26px 54px 24px; text-align: center; }
+  #sign .bgp { position: absolute; inset: 0; border-radius: 46px; background: linear-gradient(180deg, #52DAEC 0%, #22B8D6 58%, #129FC2 100%);
+               border: 6px solid var(--white); box-shadow: 0 0 0 4px var(--aquaM), 0 24px 46px rgba(11, 57, 84, 0.38); }
+  #sign .fb { position: absolute; border-radius: 50%; background: var(--foam); border: 4px solid var(--white); box-shadow: 0 0 0 3px var(--aquaM); }
+  #sign .fb::after { content: ""; position: absolute; left: 22%; top: 18%; width: 30%; height: 22%; border-radius: 50%; background: rgba(196, 242, 248, 0.9); }
+  #sign .l1 { position: relative; font-size: 62px; line-height: 1.04; color: var(--white); white-space: nowrap; text-shadow: 0 3px 0 rgba(11, 57, 84, 0.28); }
+  #sign .l2 { position: relative; display: inline-flex; align-items: center; gap: 14px; margin-top: 6px; font-size: 100px; line-height: 1;
+              color: var(--lemon); white-space: nowrap; text-shadow: 0 4px 0 rgba(11, 57, 84, 0.32); }
+  #sign .stk { width: 54px; height: 74px; }
+  #sq { position: absolute; width: 40px; height: 230px; }
+  #sq .hn { position: absolute; left: -34px; top: 50%; width: 52px; height: 18px; margin-top: -9px; border-radius: 9px; background: var(--navy); }
+  #sq .hd { position: absolute; left: 10px; top: 0; bottom: 0; width: 19px; border-radius: 10px; background: linear-gradient(90deg, #52DAEC, #0B95B8);
+            border: 2px solid var(--white); box-shadow: 0 6px 14px rgba(11, 57, 84, 0.35); }
+  #sq .rb { position: absolute; left: 28px; top: 6px; bottom: 6px; width: 9px; border-radius: 5px; background: var(--rubber); }
+
+  #chip { position: absolute; left: 50%; transform: translateX(-50%); top: 1338px; display: flex; align-items: center; gap: 12px;
+          background: var(--white); border: 4px solid var(--aquaM); border-radius: 999px; padding: 10px 34px 10px 16px;
+          font-weight: 800; font-size: 44px; line-height: 1; white-space: nowrap; box-shadow: 0 14px 30px rgba(11, 57, 84, 0.30); }
+  #chip .ic { width: 30px; height: 55px; }
+
+  .eb { position: absolute; border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.95);
+        background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.95) 0 14%, rgba(196, 242, 248, 0.45) 38%, rgba(143, 228, 240, 0.2) 72%);
+        box-shadow: 0 0 10px rgba(11, 57, 84, 0.30), inset 0 0 10px rgba(52, 207, 227, 0.45); }
+  .eb::before { content: ""; position: absolute; inset: -4px; border-radius: 50%;
+                background: conic-gradient(from 200deg, rgba(255, 159, 216, 0.6), rgba(255, 241, 160, 0.55), rgba(143, 228, 240, 0.6), rgba(190, 170, 255, 0.5), rgba(255, 159, 216, 0.6));
+                -webkit-mask: radial-gradient(circle, transparent calc(50% - 9px), #000 calc(50% - 3px)); mask: radial-gradient(circle, transparent calc(50% - 9px), #000 calc(50% - 3px)); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
+  <img id="photo" src="frame.jpg" alt="" />
+  <!-- soap bubbles in the corners (top-right above the car boot lid, bottom-left beside the sign) -->
+  <i class="eb" style="left: 930px; top: 70px; width: 96px; height: 96px;"></i>
+  <i class="eb" style="left: 880px; top: 182px; width: 52px; height: 52px;"></i>
+  <i class="eb" style="left: 978px; top: 196px; width: 40px; height: 40px;"></i>
+  <i class="eb" style="left: 40px; top: 880px; width: 70px; height: 70px;"></i>
+  <i class="eb" style="left: 112px; top: 932px; width: 38px; height: 38px;"></i>
+  <i class="eb" style="left: 30px; top: 1440px; width: 46px; height: 46px;"></i>
+  <div id="sign">
+    <div class="bgp"></div>
+    <i class="fb" style="left: 34px; top: -26px; width: 50px; height: 50px;"></i>
+    <i class="fb" style="left: 76px; top: -38px; width: 66px; height: 66px;"></i>
+    <i class="fb" style="left: 136px; top: -20px; width: 38px; height: 38px;"></i>
+    <div class="l1 ti">JANGAN BIAR KERETA</div>
+    <div class="l2 ti">BAU BUSUK!
+      <svg class="stk" viewBox="0 0 40 54"><g fill="none" stroke="#0B3954" stroke-width="3.6" stroke-linecap="round" opacity="0.8">
+        <path d="M8 50 C2 43 14 38 8 30 C2 22 14 18 9 10"/><path d="M21 46 C15 39 27 34 21 26 C15 18 27 14 22 5"/>
+        <path d="M33 50 C27 43 39 38 33 30 C27 22 39 18 34 11"/></g></svg></div>
+  </div>
+  <div id="sq"><div class="hn"></div><div class="hd"></div><div class="rb"></div></div>
+  <div id="chip"><div class="ic"><svg viewBox="0 0 50 92"><path d="M9 6 H35 L42 12 V15 H31 V21 H15 V15 H9 Z" fill="#26313B"/>
+      <path d="M16 21 L11 33" stroke="#26313B" stroke-width="4.5" stroke-linecap="round"/><rect x="16" y="21" width="15" height="11" fill="#26313B"/>
+      <path d="M14 32 H33 C37 32 40 35 40 39 V85 C40 88 38 90 35 90 H12 C9 90 7 88 7 85 V39 C7 35 10 32 14 32 Z" fill="#161B21"/>
+      <path d="M7 66 H40 V85 C40 88 38 90 35 90 H12 C9 90 7 88 7 85 Z" fill="#F25FA8"/>
+      <rect x="11" y="42" width="25" height="18" rx="3" fill="#FFFFFF"/><rect x="11" y="49" width="25" height="4" fill="#34CFE3"/></svg></div>spray pewangi kereta</div>
+</div>
+<script>
+  Promise.all([document.fonts.load('400 30px "Titan One"'), document.fonts.load('800 30px "M PLUS Rounded 1c"')]).then(() => {
+    // park the squeegee on the sign's right end (as if it just wiped the sign clean)
+    const s = document.getElementById("sign").getBoundingClientRect(), q = document.getElementById("sq");
+    q.style.left = (s.right - 22) + "px"; q.style.top = (s.top + s.height / 2 - 115) + "px";
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 1 }, 0);
+    window.__timelines["cover"] = tl;
+  });
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 """Edit for the car-care odour spray ("spray pewangi kereta"), Triion folder video 3, "family kenduri warmth" look.
 Angle: LEPAS KENDURI, ANAK MAKAN. Single source IMG_6979 (work137: master1080.mp4 / proxy.mp4), she sits in the car:
-  "Kadang anak kita makan dalam kereta masa-masa kenduri ni. Balik kenduri, tisu pun tinggal dekat tepi ni. Tu dia,
+  "Kadang-kadang anak kita makan dalam kereta masa-masa kenduri ni. Balik kenduri, tisu pun tinggal dekat tepi ni. Tu dia,
    sampah pun penuh. Ya Allah, ramai-ramai. Biasalah kan, anak ramai. Ha, ni kereta pula bau. Spray ni (kuang?). Ya Allah,
    tu dia bau fresh, bau wangi macam ni."  ->  [voucher / laju-laju / stok terhad lines CUT]  ->
   "Ya Allah, memang sangat-sangat berguna."  ->  end card over her thumbs-up with the bottle (muted, 0.8x, music only).
@@ -45,8 +45,8 @@ SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
 
 # ---------------------------------------------------------------- EDL
 # IMG_6979 (26.4s, lav mic). Kept: 0.42-15.04 (two pauses trimmed) + 22.98-25.42; end card picture 18.00-19.90 muted.
-#   0.42- 3.54  "Kadang anak kita makan dalam kereta masa-masa kenduri ni." ("dalam": medium "lah", large-v3 "Raita"
-#               = "(da)lam (ke)reta"; "masa-masa": large-v3 "masing-masing"; large-v3 "Kadang-kadang")
+#   0.42- 3.54  "Kadang-kadang anak kita makan dalam kereta masa-masa kenduri ni." ("dalam": medium "lah", large-v3 "Raita"
+#               = "(da)lam (ke)reta"; "masa-masa": large-v3 "masing-masing"; "Kadang-kadang": large-v3 + medium on the preview)
 #   3.54- 8.20  "Balik kenduri, tisu pun tinggal dekat tepi ni. Tu dia, sampah pun penuh." (5.2-6.3 camera on the door
 #               pocket with the tissue)
 #   8.20-10.76  "Ya Allah, ramai-ramai. Biasalah kan, anak ramai."            (10.76-11.00 pause trimmed)
@@ -59,7 +59,7 @@ SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
 #  18.00-19.90  her thumbs-up next to the bottle (MUTED "voucher jangan lepaskan peluang"; the veil hides the lips), 0.8x
 # v: list of (src_in, src_out, speed, zoom); a: 'same' (follow v at 1x), None (silence) or list of (src_in, src_out)
 BLOCKS = [
-    # HOOK: "Kadang anak kita makan dalam kereta masa-masa kenduri ni."
+    # HOOK: "Kadang-kadang anak kita makan dalam kereta masa-masa kenduri ni."
     dict(name="hook", a="same", v=[(0.42, 3.54, 1, 1.0)]),
     # "Balik kenduri, tisu pun tinggal dekat tepi ni." | (door pocket) | "Tu dia, sampah pun penuh."
     dict(name="tisu", a="same", v=[(3.54, 5.15, 1, 1.07), (5.15, 6.62, 1, 1.0), (6.62, 8.20, 1, 1.05)]),
@@ -75,7 +75,7 @@ BLOCKS = [
 
 # hand-checked words (source times) from the energy envelope + medium + large-v3 (work137/lv3.txt)
 WORDS = [
-    ("Kadang", 0.50, 0.72), ("anak", 0.72, 0.88), ("kita", 0.88, 1.04), ("makan", 1.10, 1.38),
+    ("Kadang-kadang", 0.50, 0.72), ("anak", 0.72, 0.88), ("kita", 0.88, 1.04), ("makan", 1.10, 1.38),
     ("dalam", 1.45, 1.64), ("kereta", 1.64, 2.02), ("masa-masa", 2.14, 2.66), ("kenduri", 2.68, 3.18), ("ni.", 3.18, 3.50),
     ("Balik", 3.54, 3.92), ("kenduri,", 3.96, 4.42), ("tisu", 4.50, 4.92), ("pun", 4.96, 5.14), ("tinggal", 5.16, 5.48),
     ("dekat", 5.52, 5.76), ("tepi", 5.84, 6.20), ("ni.", 6.20, 6.48),

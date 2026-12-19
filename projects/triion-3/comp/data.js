@@ -44,7 +44,7 @@ window.EDIT = {
    ],
    "words": [
     {
-     "w": "Kadang",
+     "w": "Kadang-kadang",
      "s": 0.08000000000000002,
      "e": 0.3,
      "key": false

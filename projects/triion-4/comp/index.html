@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>triion-2</title>
+<!-- Triion series video 2 ("Jangan biar kereta bau busuk"; IMG_6978), "car-wash foam" look: white foam-plate captions
+     with soap bubbles sitting on their top edge and an aqua bubble pill behind the spoken word; the hook line is a
+     two-line aqua car-wash sign (Titan One, navy pill on the spoken word, stink squiggles over "busuk") that a
+     squeegee wipes on and off; round iridescent soap-bubble badges in the top-left gutter beside her head
+     ("JADI SARANG LIPAS?" crossed cockroach, "FRESH" + "CAR WASH" pair, "SANGAT BERGUNA" with a check) that inflate
+     and pop; a squeegee-revealed product tag ("NI JE!" chip, generic spray bottle, "Spray pewangi kereta");
+     squeegee wipes down the left edge strip on the jump cuts; bubbles rising in the bottom-left edge strip; a thin
+     rinse-line progress bar just under the clean centre with a mini squeegee riding its front; end card = kicker chip
+     "SPRAY PEWANGI KERETA" + aqua "TEKAN BEG KUNING 🛒" button with foam bubbles.
+     Titan One + M PLUS Rounded 1c 700/800 (OFL, licences next to the fonts). Nothing is drawn in the centre keep-out box and
+     every graphic keeps 44px clear of her head boxes (placement below). -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "Titan One"; src: url("titan-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "M PLUS Rounded 1c"; src: url("m-plus-rounded-1c-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "M PLUS Rounded 1c"; src: url("m-plus-rounded-1c-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
+  :root { --white: #FFFFFF; --foam: #F2FCFE; --aquaL: #C4F2F8; --aquaM: #8FE4F0; --aqua: #34CFE3; --aquaD: #0B95B8;
+          --navy: #0B3954; --lemon: #FFF1A0; --rubber: #1C2A35; --coral: #F2546F; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "M PLUS Rounded 1c", "Noto Color Emoji", sans-serif; color: var(--navy); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+  svg { display: block; overflow: visible; }
+  .ti { font-family: "Titan One", "Noto Color Emoji", sans-serif; font-weight: 400; }
+
+  /* captions: white foam plate, soap bubbles sitting on the top edge (behind the plate), aqua pill on the spoken word,
+     aqua rinse bar along the bottom edge. The plate starts 16px down so the bubbles stay inside the measured box. */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-wrap: wrap; justify-content: center;
+         column-gap: 12px; align-items: baseline; padding: 30px 30px 17px; font-weight: 800; font-size: 44px;
+         line-height: 1.12; white-space: nowrap; color: var(--navy); }
+  .cap .bgp { position: absolute; left: 0; right: 0; top: 16px; bottom: 0; z-index: 0; background: var(--white);
+              border: 3px solid var(--aquaM); border-radius: 30px;
+              box-shadow: 0 2px 0 rgba(11, 57, 84, 0.06), 0 12px 24px rgba(11, 57, 84, 0.26); }
+  .cap .fb { position: absolute; z-index: -1; border-radius: 50%; background: var(--white); border: 3px solid var(--aquaM);
+             box-shadow: inset -3px -4px 6px rgba(52, 207, 227, 0.22); }
+  .cap .fb::after { content: ""; position: absolute; left: 22%; top: 18%; width: 30%; height: 22%; border-radius: 50%;
+                    background: rgba(196, 242, 248, 0.9); }
+  .cap .hl { position: absolute; left: 0; top: 0; z-index: 1; background: var(--aquaL); border-radius: 999px; width: 10px; }
+  .cap .word { position: relative; z-index: 2; display: inline-block; }
+  .cap .br { flex-basis: 100%; height: 0; }
+  .cap .bar { position: absolute; z-index: 2; left: 24px; right: 24px; bottom: 6px; height: 4px; border-radius: 2px;
+              background: linear-gradient(90deg, var(--aqua), var(--aquaD)); transform-origin: 0 50%; opacity: 0.9; }
+  /* hook: aqua car-wash sign */
+  .cap.hook { font-family: "Titan One", sans-serif; font-weight: 400; font-size: 50px; line-height: 1.06; color: var(--white);
+              padding: 27px 36px 13px; row-gap: 0px; text-shadow: 0 2px 0 rgba(11, 57, 84, 0.28); }
+  .cap.hook .bgp { background: linear-gradient(180deg, #52DAEC 0%, #22B8D6 58%, #129FC2 100%); border: 4px solid var(--white);
+                   border-radius: 34px; box-shadow: 0 0 0 3px var(--aquaM), 0 14px 28px rgba(11, 57, 84, 0.32); }
+  .cap.hook .fb { border-color: var(--white); background: var(--foam); box-shadow: 0 0 0 2px var(--aquaM); }
+  .cap.hook .hl { background: var(--navy); }
+  .cap.hook .word.key { color: var(--lemon); }
+  .cap .stk { position: absolute; z-index: 2; width: 40px; height: 54px; }
+
+  /* squeegee blade for horizontal sweeps (vertical blade, handle trailing left, wet sheen behind) */
+  .blade { position: absolute; left: 0; top: 0; width: 30px; opacity: 0; }
+  .blade .wet { position: absolute; right: 18px; top: 4px; bottom: 4px; width: 70px; border-radius: 8px;
+                background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(220, 250, 255, 0.55)); }
+  .blade .hn { position: absolute; left: -24px; top: 50%; width: 38px; height: 13px; margin-top: -6.5px; border-radius: 7px;
+               background: var(--navy); }
+  .blade .hd { position: absolute; left: 8px; top: 0; bottom: 0; width: 14px; border-radius: 7px;
+               background: linear-gradient(90deg, #3FD3E6, #0B95B8); box-shadow: 0 4px 10px rgba(11, 57, 84, 0.35); }
+  .blade .rb { position: absolute; left: 21px; top: 4px; bottom: 4px; width: 7px; border-radius: 3.5px; background: var(--rubber); }
+
+  /* label wrapper */
+  .wrp { position: absolute; left: 0; top: 0; opacity: 0; padding: 8px; }
+  .wrp.nb { padding: 0; }                       /* bubbles: the circle itself is the measured box (narrow gutter) */
+
+  /* soap-bubble badge: pearly white centre, iridescent rim, glossy arc */
+  .bub { position: relative; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+         text-align: center; gap: 1px;
+         background: radial-gradient(circle at 36% 30%, #FFFFFF 0%, #FBFEFF 50%, #E6FAFD 72%, #C2F0F7 90%, #9FE8F2 100%);
+         border: 4px solid rgba(255, 255, 255, 0.96); box-shadow: 0 0 0 3px var(--aquaM), 0 12px 26px rgba(11, 57, 84, 0.30); }
+  .bub .film { position: absolute; inset: -4px; border-radius: 50%; opacity: 0.9;
+               background: conic-gradient(from 200deg, rgba(255, 159, 216, 0.7), rgba(255, 241, 160, 0.65), rgba(143, 228, 240, 0.7),
+                                          rgba(190, 170, 255, 0.6), rgba(255, 159, 216, 0.7));
+               -webkit-mask: radial-gradient(circle, transparent calc(50% - 11px), #000 calc(50% - 3px));
+               mask: radial-gradient(circle, transparent calc(50% - 11px), #000 calc(50% - 3px)); }
+  .bub .shine { position: absolute; left: 15%; top: 9%; width: 36%; height: 24%; border-radius: 50%;
+                border-top: 6px solid rgba(255, 255, 255, 0.95); transform: rotate(-30deg); }
+  .bub .ic { position: relative; }
+  .bub .ic svg { width: 100%; height: auto; }
+  .bub .k { position: relative; font-weight: 800; font-size: 20px; letter-spacing: 3px; color: var(--aquaD); line-height: 1; }
+  .bub .m { position: relative; font-family: "Titan One"; font-size: 33px; line-height: 1.02; color: var(--navy); }
+  .bub .f { position: relative; font-family: "Titan One"; font-size: 31px; line-height: 1.02; color: var(--aquaD); }
+  .bub .l { position: relative; font-family: "Titan One"; font-size: 38px; line-height: 1.02; color: var(--aquaD); }
+  .bub .s { position: relative; font-family: "Titan One"; font-size: 24px; line-height: 1.04; color: var(--navy); }
+  .bub .s2 { position: relative; font-family: "Titan One"; font-size: 23px; line-height: 1.04; color: var(--navy); }
+  .bub .bd { position: absolute; right: -4px; top: 4px; width: 40px; height: 40px; }
+  .drop { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--white); border: 2px solid var(--aqua); opacity: 0; }
+  .duo { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+
+  /* product tag: squeegee-revealed white card, "NI JE!" chip, generic spray bottle */
+  .tag { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 12px 16px 14px 12px;
+         background: var(--white); border: 3px solid var(--aquaM); border-radius: 24px; box-shadow: 0 12px 26px rgba(11, 57, 84, 0.28); }
+  .tag .chip { background: var(--aquaD); color: var(--white); font-size: 21px; padding: 7px 14px 6px; border-radius: 999px; line-height: 1;
+               letter-spacing: 1px; }
+  .tag .row { display: flex; align-items: center; gap: 8px; }
+  .tag .ic { width: 50px; height: 92px; flex: none; }
+  .tag .mn { font-size: 38px; line-height: 1; color: var(--aquaD); }
+  .tag .sb { font-weight: 800; font-size: 26px; line-height: 1.04; color: var(--navy); white-space: nowrap; }
+
+  /* squeegee wipe down the left edge strip (cuts) */
+  .sqw { position: absolute; left: 0; top: 0; width: 140px; opacity: 0; }
+  .sqw .trail { position: absolute; left: 6px; right: 6px; top: 0; height: 0; border-radius: 12px;
+                background: linear-gradient(180deg, rgba(220, 250, 255, 0) 0%, rgba(196, 242, 248, 0.40) 60%, rgba(255, 255, 255, 0.75) 100%); }
+  .sqw .sqb { position: absolute; left: 0; top: 0; width: 140px; height: 44px; filter: drop-shadow(0 4px 6px rgba(11, 57, 84, 0.35)); }
+
+  /* rising edge bubbles */
+  .eb { position: absolute; left: 0; top: 0; border-radius: 50%; opacity: 0; border: 2.5px solid rgba(255, 255, 255, 0.95);
+        background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.95) 0 14%, rgba(196, 242, 248, 0.40) 38%, rgba(143, 228, 240, 0.18) 72%);
+        box-shadow: 0 0 6px rgba(11, 57, 84, 0.30), inset 0 0 6px rgba(52, 207, 227, 0.40); }
+
+  /* rinse-line progress (just under the clean centre) + mini squeegee at its front */
+  #rinse { position: absolute; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.55);
+           box-shadow: 0 0 6px rgba(11, 57, 84, 0.35); overflow: hidden; }
+  #rinse .fill { position: absolute; inset: 0; transform-origin: 0 50%; background: linear-gradient(90deg, #8FE4F0, #34CFE3 55%, #0B95B8); }
+  .msq { position: absolute; left: 0; top: 0; width: 22px; height: 14px; }
+
+  /* end card: kicker chip + aqua button with foam bubbles on its top edge */
+  .cta { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 4px; }
+  .cta .kr { display: flex; align-items: center; gap: 7px; background: var(--white); border: 2.5px solid var(--aquaM); border-radius: 999px;
+             padding: 4px 16px 4px 8px; font-weight: 800; font-size: 19px; line-height: 1.1; letter-spacing: 2.5px; color: var(--aquaD);
+             box-shadow: 0 8px 18px rgba(11, 57, 84, 0.2); white-space: nowrap; }
+  .cta .kr .ic { width: 16px; height: 26px; }
+  .cta .bw { position: relative; }
+  .cta .fb { position: absolute; border-radius: 50%; background: var(--foam); border: 3px solid var(--white); box-shadow: 0 0 0 2px var(--aquaM); }
+  .cta .btn { position: relative; overflow: hidden; color: var(--white); padding: 15px 42px 14px; font-size: 40px; line-height: 1;
+              white-space: nowrap; border-radius: 999px; background: linear-gradient(180deg, #52DAEC, #14A6C8);
+              border: 4px solid var(--white); box-shadow: 0 0 0 3px var(--aquaM), 0 14px 28px rgba(11, 95, 130, 0.42);
+              text-shadow: 0 2px 0 rgba(11, 57, 84, 0.25); }
+  .cta .sh { position: absolute; top: -20px; bottom: -20px; left: -80px; width: 46px; background: rgba(255, 255, 255, 0.45);
+             transform: skewX(-20deg); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="17.690" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="17.690" muted playsinline></video>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 30;
+  const KO = E.keep_out;
+  const NAVY = "#0B3954", AQUAD = "#0B95B8", AQUA = "#34CFE3";
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+  let seed = 136;                                              // deterministic "random" (bubbles)
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  const MARGIN = 44;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = S.l, x1 = Math.max(S.l, S.r - w), y0 = S.t + 4, y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 2) {
+      for (let x = x0; x <= x1; x += 4) {
+        const r = [x, y, x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        if (!o.isCaption) { const a = ovl(r, KO); if (a > 0) c += 1e7 + a * 10; }
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+  const reserve = (t0, t1, x, y, w, h) => placed.push({ t0, t1, r: [x - 6, y - 6, x + w + 6, y + h + 6] });
+  function put(b, L, px, py, wy, wx) {
+    const w = b.offsetWidth, h = b.offsetHeight;
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px, py, wy, wx });
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    return p;
+  }
+  const drawPath = (p, t, d = 0.35, ease = "power1.inOut") => {
+    const len = p.getTotalLength();
+    p.style.strokeDasharray = len + " " + len;
+    tl.set(p, { strokeDashoffset: len }, 0);
+    tl.to(p, { strokeDashoffset: 0, duration: d, ease }, t);
+  };
+
+  const ICON = {
+    roach: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="29" fill="#FFFFFF"/>' +
+           '<g stroke="#0B3954" stroke-width="2.6" stroke-linecap="round" fill="none">' +
+           '<path d="M29.5 17 C26 10 20 7.5 14 8.5 M34.5 17 C38 10 44 7.5 50 8.5"/>' +
+           '<path d="M24.5 30 L16 25.5 M24 36 L14.5 37 M25 42 L17 48.5 M39.5 30 L48 25.5 M40 36 L49.5 37 M39 42 L47 48.5"/></g>' +
+           '<ellipse cx="32" cy="36.5" rx="9.5" ry="13.5" fill="#0B3954"/><circle cx="32" cy="20.5" r="5.4" fill="#0B3954"/>' +
+           '<path d="M32 25 V49" stroke="#8FE4F0" stroke-width="1.6" opacity="0.8"/>' +
+           '<circle cx="32" cy="32" r="27" fill="none" stroke="#F2546F" stroke-width="5"/>' +
+           '<path d="M13 13 L51 51" stroke="#F2546F" stroke-width="5" stroke-linecap="round"/></svg>',
+    bottle: '<svg viewBox="0 0 50 92"><path d="M9 6 H35 L42 12 V15 H31 V21 H15 V15 H9 Z" fill="#26313B"/>' +
+            '<path d="M16 21 L11 33" stroke="#26313B" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<rect x="16" y="21" width="15" height="11" fill="#26313B"/>' +
+            '<path d="M14 32 H33 C37 32 40 35 40 39 V85 C40 88 38 90 35 90 H12 C9 90 7 88 7 85 V39 C7 35 10 32 14 32 Z" fill="#161B21"/>' +
+            '<path d="M7 66 H40 V85 C40 88 38 90 35 90 H12 C9 90 7 88 7 85 Z" fill="#F25FA8"/>' +
+            '<rect x="11" y="42" width="25" height="18" rx="3" fill="#FFFFFF"/><rect x="11" y="49" width="25" height="4" fill="#34CFE3"/>' +
+            '<path d="M11 37 V60" stroke="#FFFFFF" stroke-width="2" opacity="0.25"/>' +
+            '<circle cx="46" cy="8" r="3" fill="none" stroke="#34CFE3" stroke-width="2"/><circle cx="49" cy="15" r="2" fill="none" stroke="#34CFE3" stroke-width="1.8"/></svg>',
+    sparkle: '<svg viewBox="0 0 64 64"><path d="M30 6 C32 22 36 27 52 30 C36 33 32 38 30 56 C28 38 24 33 8 30 C24 27 28 22 30 6 Z" fill="#34CFE3" stroke="#0B95B8" stroke-width="2.5" stroke-linejoin="round"/>' +
+             '<path d="M51 6 C52 12 54 13.5 60 14.5 C54 15.5 52 17 51 23 C50 17 48 15.5 42 14.5 C48 13.5 50 12 51 6 Z" fill="#FFF1A0" stroke="#0B95B8" stroke-width="2" stroke-linejoin="round"/>' +
+             '<circle cx="52" cy="48" r="4" fill="none" stroke="#0B95B8" stroke-width="2"/></svg>',
+    car: '<svg viewBox="0 0 72 52"><circle cx="20" cy="11" r="7" fill="#FFFFFF" stroke="#34CFE3" stroke-width="2.2"/>' +
+         '<circle cx="31" cy="7" r="5" fill="#FFFFFF" stroke="#34CFE3" stroke-width="2.2"/><circle cx="44" cy="10" r="8" fill="#FFFFFF" stroke="#34CFE3" stroke-width="2.2"/>' +
+         '<circle cx="56" cy="14" r="4.5" fill="#FFFFFF" stroke="#34CFE3" stroke-width="2"/>' +
+         '<path d="M6 38 V31 C6 28 8 26.5 11 26 L20 24 L27 17.5 C28.5 16.3 30 16 32 16 H45 C47.5 16 49.5 17 51 19 L56 25 L63 26.5 C66 27.2 67 29 67 31.5 V38 C67 39.5 66 40.5 64.5 40.5 H8.5 C7 40.5 6 39.5 6 38 Z" fill="#0B3954"/>' +
+         '<path d="M24 25 L29.5 19.8 C30.3 19.2 31 19 32 19 H37 V25 Z M40 19 H44.5 C46 19 47 19.6 48 20.7 L51.5 25 H40 Z" fill="#8FE4F0"/>' +
+         '<circle cx="19" cy="41" r="6.5" fill="#26313B" stroke="#FFFFFF" stroke-width="2.4"/><circle cx="54" cy="41" r="6.5" fill="#26313B" stroke="#FFFFFF" stroke-width="2.4"/></svg>',
+    thumb: '<svg viewBox="0 0 64 64"><rect x="8" y="28" width="11" height="28" rx="3" fill="#0B3954"/>' +
+           '<path d="M22 30 L31 13 C32.5 10 37 10.5 37.5 14 C38 17 36.5 21 35.5 25 H50 C53.5 25 56 28 55 31.5 L51 50 C50.3 53 48 55 45 55 H22 Z" fill="#8FE4F0" stroke="#0B3954" stroke-width="3" stroke-linejoin="round"/>' +
+           '<path d="M38 34 H52 M37 42 H50" stroke="#0B3954" stroke-width="2.4" stroke-linecap="round" opacity="0.55"/></svg>',
+    badge: '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" fill="#0B95B8" stroke="#FFFFFF" stroke-width="3"/>' +
+           '<path class="k" d="M12 20.5 L17.5 26 L28 14.5" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    stink: '<svg viewBox="0 0 40 54"><g fill="none" stroke="#0B3954" stroke-width="3.4" stroke-linecap="round" opacity="0.75">' +
+           '<path d="M8 50 C2 43 14 38 8 30 C2 22 14 18 9 10"/><path d="M21 46 C15 39 27 34 21 26 C15 18 27 14 22 5"/>' +
+           '<path d="M33 50 C27 43 39 38 33 30 C27 22 39 18 34 11"/></g></svg>',
+    squeegee: '<svg viewBox="0 0 140 44"><defs><linearGradient id="sqg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#52DAEC"/><stop offset="1" stop-color="#0B95B8"/></linearGradient></defs>' +
+              '<rect x="62" y="0" width="16" height="24" rx="8" fill="#0B3954"/><rect x="2" y="19" width="136" height="15" rx="7.5" fill="url(#sqg)" stroke="#FFFFFF" stroke-width="2"/>' +
+              '<rect x="6" y="33" width="128" height="8" rx="4" fill="#1C2A35"/></svg>',
+    mini: '<svg viewBox="0 0 22 14"><rect x="0" y="5" width="9" height="4" rx="2" fill="#0B3954"/><rect x="7" y="0" width="8" height="14" rx="4" fill="#34CFE3" stroke="#FFFFFF" stroke-width="1.4"/>' +
+          '<rect x="14" y="1" width="4" height="12" rx="2" fill="#1C2A35"/></svg>' };
+
+  // ------------------------------------------------------------ squeegee blade sweep (horizontal, inside a band)
+  function blade(x0, x1, y, h, t, d) {
+    const b = el("div", "blade");
+    el("div", "wet", b); el("div", "hn", b); el("div", "hd", b); el("div", "rb", b);
+    b.style.top = (y - 4) + "px"; b.style.height = (h + 8) + "px";
+    tl.set(b, { opacity: 1, x: x0 }, t);
+    tl.to(b, { x: x1, duration: d, ease: "power2.inOut" }, t);
+    tl.to(b, { opacity: 0, duration: 0.12 }, t + d - 0.04);
+    return b;
+  }
+
+  // ------------------------------------------------------------ captions (foam plates; the hook is a car-wash sign)
+  function caption(C) {
+    const cap = el("div", "cap" + (C.hook ? " hook" : ""));
+    el("div", "bgp", cap);
+    const hl = el("div", "hl", cap);
+    const bar = C.hook ? null : el("div", "bar", cap);
+    const spans = [];
+    C.words.forEach(w => { if (w.br) el("i", "br", cap); spans.push(el("span", "word" + (w.key ? " key" : ""), cap, w.w)); });
+    if (!C.hook) spans.forEach((s, i) => { if (C.words[i].key) s.style.color = AQUAD; });
+    let fs = C.hook ? 50 : 44;
+    while (cap.offsetWidth > MAXW && fs > 30) { fs -= 2; cap.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const FB = C.hook ? [[0.05, 26], [0.12, 34], [0.20, 22], [0.83, 30], [0.91, 34], [0.97, 22]]
+                      : [[0.07, 26], [0.15, 32], [0.24, 20], [0.83, 28], [0.92, 22]];
+    const fbs = FB.map(([f, d]) => {
+      const b = el("i", "fb", cap);
+      b.style.width = b.style.height = d + "px";
+      b.style.left = Math.round(f * cw - d / 2) + "px"; b.style.top = Math.round(16 - d * 0.5) + "px";
+      return b;
+    });
+    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+    cap.style.left = p.x + "px";
+    reserve(C.t0 - 0.05, C.t1 + 0.05, p.x, p.y, cw + 6, ch + 6);
+    C.placed = { x: p.x, y: p.y, w: cw + 6, h: ch + 6, clear: p.clear };
+    const pos = s => ({ x: s.offsetLeft - 11, y: s.offsetTop + 1, width: s.offsetWidth + 22 });
+    hl.style.height = (spans[0].offsetHeight - 2) + "px";
+    if (C.hook) {
+      // squeegee wipes the sign on (left -> right), stink squiggles rise over "busuk", squeegee wipes it off at the end
+      const ki = C.words.findIndex(w => w.key);
+      let stk = null;
+      if (ki >= 0) {
+        const s = spans[ki];
+        stk = el("div", "stk", cap, ICON.stink);
+        stk.style.left = (s.offsetLeft + s.offsetWidth + 8) + "px"; stk.style.top = (s.offsetTop - 6) + "px";
+        tl.set(stk, { opacity: 0 }, 0);
+        tl.fromTo(stk, { opacity: 0, y: 10, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, C.words[ki - 1 >= 0 ? ki - 1 : ki].s);
+        tl.to(stk, { y: -5, duration: 0.35, yoyo: true, repeat: 3, ease: "sine.inOut" }, C.words[ki].s + 0.1);
+      }
+      tl.set(cap, { opacity: 1, y: p.y, clipPath: "inset(0px 100% 0px 0px)" }, C.t0);
+      tl.to(cap, { clipPath: "inset(0px 0% 0px 0px)", duration: 0.42, ease: "power2.inOut" }, C.t0);
+      blade(p.x - 22, p.x + cw - 14, p.y + 14, ch - 14, C.t0, 0.42);
+      tl.set(cap, { clipPath: "none" }, C.t0 + 0.43);
+      tl.fromTo(fbs, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)", stagger: 0.035 }, C.t0 + 0.2);
+      tl.set(hl, { ...pos(spans[0]), opacity: 0 }, 0);
+      tl.set(hl, { opacity: 1 }, C.words[0].s - 0.02);
+      const w0 = C.t1 - 0.40;
+      tl.set(cap, { clipPath: "inset(0px 0px 0px 0%)" }, w0);
+      tl.to(cap, { clipPath: "inset(0px 0px 0px 100%)", duration: 0.38, ease: "power2.inOut" }, w0);
+      blade(p.x - 22, p.x + cw - 14, p.y + 14, ch - 14, w0, 0.38);
+      tl.set(cap, { opacity: 0 }, C.t1);
+    } else {
+      tl.fromTo(cap, { opacity: 0, y: p.y + 14, scaleY: 0.86, scaleX: 1.03, transformOrigin: "50% 100%" },
+                { opacity: 1, y: p.y, scaleY: 1, scaleX: 1, duration: 0.26, ease: "back.out(2)" }, C.t0);
+      tl.fromTo(fbs, { scale: 0 }, { scale: 1, duration: 0.26, ease: "back.out(3)", stagger: 0.03 }, C.t0 + 0.05);
+      tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: Math.max(0.2, C.t1 - C.t0 - 0.1), ease: "none" }, C.t0);
+      tl.set(hl, { ...pos(spans[0]), opacity: 1 }, C.t0);
+      tl.to(cap, { opacity: 0, duration: 0.1 }, C.t1 - 0.1);
+    }
+    C.words.forEach((w, i) => {
+      const s = spans[i];
+      tl.to(hl, { ...pos(s), duration: 0.12, ease: "power2.out" }, w.s);
+      tl.fromTo(s, { y: -3 }, { y: 0, duration: 0.18, ease: "power2.out" }, w.s);
+    });
+  }
+
+  // ------------------------------------------------------------ soap-bubble badges
+  function bubbleEl(parent, o) {
+    const b = el("div", "bub", parent);
+    b.style.width = b.style.height = o.d + "px";
+    el("div", "film", b); el("div", "shine", b);
+    const ic = el("div", "ic", b, ICON[o.kind]);
+    ic.style.width = Math.round(o.d * (o.kind === "car" ? 0.44 : o.d > 180 ? 0.30 : 0.32)) + "px";
+    const lines = o.lines.map(([c, t]) => el("div", c, b, t));
+    return { b, ic, lines };
+  }
+  function inflate(B, t) {
+    tl.fromTo(B.b, { scale: 0.15, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.45, ease: "back.out(2.2)" }, t);
+    tl.fromTo(B.ic, { scale: 0.4, rotation: -14 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.6)" }, t + 0.1);
+    tl.fromTo(B.lines, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.24, stagger: 0.06, ease: "power3.out" }, t + 0.14);
+  }
+  function popOut(B, wr, t, d) {
+    const n = 6, drops = [];
+    for (let i = 0; i < n; i++) {
+      const a = (i / n) * Math.PI * 2 + 0.4, r = d / 2 - 6;
+      const dp = el("i", "drop", wr);
+      dp.style.left = (d / 2 + Math.cos(a) * r - 4.5) + "px"; dp.style.top = (d / 2 + Math.sin(a) * r - 4.5) + "px";
+      tl.fromTo(dp, { opacity: 0, x: 0, y: 0 }, { opacity: 1, x: Math.cos(a) * 8, y: Math.sin(a) * 8, duration: 0.1 }, t - 0.12);
+      tl.to(dp, { opacity: 0, duration: 0.1 }, t - 0.02);
+      drops.push(dp);
+    }
+    tl.to(B.b, { scale: 1.1, opacity: 0, duration: 0.13, ease: "power2.in" }, t - 0.14);
+  }
+  const bob = (n, t0, t1) => {
+    const k = Math.max(1, Math.floor((t1 - t0 - 0.6) / 0.8));
+    tl.to(n, { y: -5, duration: 0.8, yoyo: true, repeat: k, ease: "sine.inOut" }, t0 + 0.45);
+  };
+  function bubble(L) {
+    const wr = el("div", "wrp nb");
+    const B = bubbleEl(wr, L);
+    const bd = L.check_at ? el("div", "bd", B.b, ICON.badge) : null;
+    put(wr, L, S.l + L.d / 2, S.t + 30 + L.d / 2, 0.9, 1.0);
+    tl.set(wr, { opacity: 1 }, L.t0);
+    inflate(B, L.t0);
+    bob(B.b, L.t0, L.t1);
+    if (bd) {
+      tl.set(bd, { opacity: 0 }, 0);
+      tl.set(bd, { opacity: 1 }, L.check_at);
+      tl.fromTo(bd, { scale: 0.3 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, L.check_at);
+      drawPath(bd.querySelector(".k"), L.check_at + 0.05, 0.18, "power2.out");
+    }
+    popOut(B, wr, L.t1, L.d);
+    tl.set(wr, { opacity: 0 }, L.t1);
+  }
+  function duo(L) {
+    const wr = el("div", "wrp nb");
+    const col = el("div", "duo", wr);
+    const A = bubbleEl(col, L.a), B = bubbleEl(col, L.b);
+    B.b.style.marginLeft = "4px";
+    put(wr, L, S.l + 80, S.t + 170, 0.9, 1.0);
+    tl.set(wr, { opacity: 1 }, L.t0);
+    tl.set(B.b, { opacity: 0 }, 0);
+    inflate(A, L.t0);
+    inflate(B, L.b_at);
+    bob(A.b, L.t0, L.t1);
+    tl.to(B.b, { y: -4, duration: 0.7, yoyo: true, repeat: 1, ease: "sine.inOut" }, L.b_at + 0.45);
+    tl.to([A.b, B.b], { scale: 1.1, opacity: 0, duration: 0.13, ease: "power2.in", stagger: 0.04 }, L.t1 - 0.18);
+    tl.set(wr, { opacity: 0 }, L.t1);
+  }
+
+  // ------------------------------------------------------------ product tag (top-left), squeegee reveal
+  function tag(L) {
+    const wr = el("div", "wrp nb");
+    const b = el("div", "tag", wr);
+    const chip = el("div", "chip ti", b, L.chip);
+    const row = el("div", "row", b);
+    const ic = el("div", "ic", row, ICON.bottle);
+    const tx = el("div", "", row);
+    const mn = el("div", "mn ti", tx, L.main);
+    const subs = L.sub.map(s => el("div", "sb", tx, s));
+    const p = put(wr, L, S.l + 120, S.t + 130, 0.8, 1.2);
+    const w = b.offsetWidth, h = b.offsetHeight;
+    tl.set(wr, { opacity: 1 }, L.t0);
+    tl.fromTo(b, { clipPath: "inset(0px 100% 0px 0px round 24px)" }, { clipPath: "inset(0px 0% 0px 0px round 24px)", duration: 0.4, ease: "power2.inOut" }, L.t0);
+    tl.set(b, { clipPath: "none" }, L.t0 + 0.41);
+    blade(p.x - 16, p.x + w - 26, p.y, h, L.t0, 0.4);
+    tl.fromTo(ic, { y: 12, rotation: -10 }, { y: 0, rotation: 0, duration: 0.42, ease: "back.out(2.2)" }, L.t0 + 0.12);
+    tl.fromTo([mn, ...subs], { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.24, stagger: 0.06, ease: "power3.out" }, L.t0 + 0.2);
+    tl.set(chip, { opacity: 0.25 }, 0);
+    tl.set(chip, { opacity: 1 }, L.chip_at);
+    tl.fromTo(chip, { scale: 1.35 }, { scale: 1, duration: 0.3, ease: "back.out(2.5)" }, L.chip_at);
+    tl.to(wr, { opacity: 0, y: -6, duration: 0.16, ease: "power1.in" }, L.t1 - 0.16);
+  }
+
+  // ------------------------------------------------------------ squeegee wipe down the left edge strip (cuts)
+  function mark(M) {
+    const X0 = 8, W = 140, yB = 1326;
+    let yA = KO[1] + 20;
+    (M.heads || []).forEach(h => { if (h[0] - MARGIN < X0 + W && h[2] + MARGIN > X0) yA = Math.max(yA, h[3] + MARGIN); });
+    M.placed = { x: X0, y: yA, w: W, h: yB - yA, clear: yB - yA >= 160 };
+    if (yB - yA < 160) return;
+    const r = el("div", "sqw"); r.style.left = X0 + "px"; r.style.top = yA + "px"; r.style.height = (yB - yA) + "px";
+    const trail = el("div", "trail", r);
+    const bl = el("div", "sqb", r, ICON.squeegee);
+    const L = yB - yA - 44;
+    tl.set(r, { opacity: 1 }, M.t);
+    tl.fromTo(bl, { y: 0, opacity: 0 }, { opacity: 1, duration: 0.06 }, M.t);
+    tl.to(bl, { y: L, duration: 0.46, ease: "power2.inOut" }, M.t);
+    tl.fromTo(trail, { height: 0, opacity: 1 }, { height: L + 30, duration: 0.46, ease: "power2.inOut" }, M.t);
+    tl.to(bl, { opacity: 0, x: -24, duration: 0.18 }, M.t + 0.48);
+    tl.to(trail, { opacity: 0, duration: 0.3 }, M.t + 0.5);
+    for (let i = 0; i < 3; i++) {                                    // a few drips off the blade
+      const dp = el("i", "drop", r);
+      dp.style.left = (18 + i * 46) + "px"; dp.style.top = (L + 36) + "px";
+      tl.fromTo(dp, { opacity: 0, y: 0 }, { opacity: 0.9, y: 6, duration: 0.12 }, M.t + 0.44 + i * 0.03);
+      tl.to(dp, { opacity: 0, y: 14, duration: 0.2 }, M.t + 0.6 + i * 0.03);
+    }
+    tl.set(r, { opacity: 0 }, M.t + 0.85);
+  }
+
+  // ------------------------------------------------------------ bubbles rising in the bottom-left edge strip
+  function edgeBubbles(t0, t1) {
+    let t = t0;
+    while (t < t1 - 1.2) {
+      const d = Math.round(14 + rnd() * 24), x = Math.round(12 + rnd() * (118 - d)), life = 2.6 + rnd() * 1.4;
+      const end = Math.min(t + life, t1);
+      const b = el("i", "eb");
+      b.style.width = b.style.height = d + "px"; b.style.left = x + "px"; b.style.top = (1468 - d) + "px";
+      const rise = -(300 + rnd() * 70) * (end - t) / life;
+      tl.fromTo(b, { opacity: 0, y: 0, scale: 0.4 }, { opacity: 0.95, scale: 1, duration: 0.3, ease: "back.out(2)" }, t);
+      tl.to(b, { y: rise, duration: end - t, ease: "none" }, t);
+      tl.to(b, { x: (rnd() < 0.5 ? -1 : 1) * (5 + rnd() * 6), duration: 0.6, yoyo: true, repeat: Math.max(1, Math.floor((end - t) / 0.6) - 1), ease: "sine.inOut" }, t);
+      tl.to(b, { opacity: 0, scale: 1.25, duration: 0.14, ease: "power2.in" }, end - 0.14);
+      t += 0.42 + rnd() * 0.3;
+    }
+  }
+
+  // ------------------------------------------------------------ rinse-line progress just under the clean centre
+  function rinse(tIn, tOut) {
+    const Y = 1348, X0 = S.l, X1 = S.r - 16;
+    const r = el("div", "", fx); r.id = "rinse";
+    r.style.left = X0 + "px"; r.style.top = (Y - 3) + "px"; r.style.width = (X1 - X0) + "px";
+    const f = el("div", "fill", r);
+    const sq = el("div", "msq", fx, ICON.mini);
+    sq.style.left = (X0 - 14) + "px"; sq.style.top = (Y - 7) + "px";
+    tl.set([r, sq], { opacity: 0 }, 0);
+    tl.to([r, sq], { opacity: 1, duration: 0.3 }, tIn);
+    tl.to([r, sq], { opacity: 0, duration: 0.25 }, tOut);              // the end card takes the band
+    tl.fromTo(f, { scaleX: 0 }, { scaleX: 1, duration: E.total, ease: "none" }, 0);
+    tl.fromTo(sq, { x: 0 }, { x: X1 - X0, duration: E.total, ease: "none" }, 0);
+  }
+
+  // ------------------------------------------------------------ end card: kicker chip + aqua button (bottom band)
+  function endcard(N) {
+    const box = el("div", "cta");
+    const kr = el("div", "kr", box);
+    el("div", "ic", kr, ICON.bottle);
+    el("span", "", kr, N.kicker);
+    const bw = el("div", "bw", box);
+    const btn = el("div", "btn ti", bw, N.cta);
+    const sh = el("div", "sh", btn);
+    const bwW = btn.offsetWidth;
+    const fbs = [[0.06, 26], [0.13, 18], [0.88, 28], [0.95, 18]].map(([f, d]) => {
+      const b = el("i", "fb", bw);
+      b.style.width = b.style.height = d + "px"; b.style.left = Math.round(f * bwW - d / 2) + "px"; b.style.top = Math.round(-d * 0.45) + "px";
+      bw.insertBefore(b, btn);
+      return b;
+    });
+    const cw = box.offsetWidth + 8, ch = box.offsetHeight + 8;
+    const pc = place(cw, ch, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: E.cap_y - 20, wy: 1.2, wx: 0.6 });
+    box.style.left = pc.x + "px"; box.style.top = pc.y + "px";
+    reserve(N.t0, N.t1 + 1, pc.x, pc.y, cw, ch);
+    N.placed = { cta: { x: pc.x, y: pc.y, w: cw, h: ch, clear: pc.clear } };
+    tl.set(box, { opacity: 1 }, N.t0);
+    tl.fromTo(kr, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }, N.t0);
+    tl.fromTo(btn, { opacity: 0, y: 18, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.36, ease: "back.out(1.8)" }, N.t0 + 0.08);
+    tl.fromTo(fbs, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)", stagger: 0.04 }, N.t0 + 0.22);
+    tl.to(btn, { scale: 1.06, duration: 0.16, yoyo: true, repeat: 1, ease: "sine.inOut" }, N.pulse);
+    tl.fromTo(sh, { x: 0 }, { x: btn.offsetWidth + 160, duration: 0.6, ease: "power2.inOut" }, N.pulse + 0.05);
+    tl.to(btn, { scale: 1.035, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, N.pulse2);
+  }
+
+  function build() {
+    E.captions.forEach(caption);
+    rinse(E.captions[0].t1 + 0.05, E.end.t0 - 0.1);
+    const by = { bubble, duo, tag };
+    E.labels.forEach(L => by[L.style](L));
+    endcard(E.end);
+    E.marks.forEach(mark);
+    edgeBubbles(E.captions[0].t1 + 0.1, E.total);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed),
+                           marks: E.marks.map(m => m.placed), end: E.end.placed };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('400 30px "Titan One"'), document.fonts.load('700 30px "M PLUS Rounded 1c"'),
+               document.fonts.load('800 30px "M PLUS Rounded 1c"')]).then(build);
+})();
+</script>
+</body>
+</html>
