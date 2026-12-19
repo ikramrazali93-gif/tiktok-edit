@@ -1,0 +1,8 @@
+{
+  "name": "triion-5-comp",
+  "private": true,
+  "description": "HyperFrames graphics layer for triion video 5 TikTok edit (rendered by ../edit.py)",
+  "devDependencies": {
+    "hyperframes": "0.8.181"
+  }
+}

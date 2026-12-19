@@ -1,14 +1,15 @@
-"""Generated SFX + music bed for triion-2 ("car-wash foam" look). No licensed audio: everything is
+"""Generated SFX + music bed for triion-4 ("car dashboard HUD" look). No licensed audio: everything is
 synthesised here with numpy. Usage: python3 sfx.py <sfx_dir>
-  pop     - short pop (bubble badges inflate / burst, CTA)
-  bubbles - a handful of tiny rising "bloop" bubbles over ~0.5s (hook sign, car-wash bubble)
-  squeak  - rubber squeegee squeak, stick-slip buzz on an arched pitch (squeegee wipes, tag reveal)
-  tick    - crisp short click (chip, check)
+  blip    - short rising HUD beep (panels power on, hook display, end card)
+  count   - fast accelerating ticks (speedo needle revs, WANGI meter bars)
+  scan    - rising sine sweep (scan beams on the jump cuts, gauge sweep, product card, lights-off scan)
+  warn    - soft two-tone dashboard chime (amber warning lights)
+  tick    - crisp short click (LEDs, chip, check)
   whoosh  - quick filtered air swish (end card)
-  ding    - light two-partial chime (fresh, CTA)
-  blip / count / scan / stamp / shutter / boing / pow - spare (not used in this video)
-  music   - bubbly car-wash bed, 112 bpm in D major: vi-IV-I-V, airy pad, water-drop "bloop" plucks on 8ths
-            (pitch glides up into each note), soft round kick on 1 and 3, light closed-hat ticks on the off-beats
+  ding    - light two-partial chime (fresh, berguna, CTA)
+  pop / squeak / bubbles / stamp / shutter / boing / pow - spare (not used in this video)
+  music   - night-drive synth bed, 100 bpm in A minor: i-VI-III-VII, airy pad, pulsing 8th-note bass, soft
+            square-ish arp on 8ths, round kick on 1 and 3, light closed-hat ticks on the off-beats
 """
 import numpy as np, wave, sys, os
 
@@ -104,13 +105,13 @@ def shutter():
     return (click(0.0, 0.9) + click(0.055, 0.55) + body + whirr) * np.minimum(1, tt * 3000)
 
 
-def music(d=26.0, bpm=112):
+def music(d=27.5, bpm=100):
     beat = 60 / bpm; bar = 4 * beat; n = int(d * SR); x = np.zeros(n); tt_all = np.arange(n) / SR
     roots = [110.00, 174.61, 130.81, 196.00]                     # Am - F - C - G (vi-IV-I-V), transposed to A below
     chords = [[220.00, 261.63, 329.63], [174.61, 220.00, 261.63], [261.63, 329.63, 392.00], [196.00, 246.94, 293.66]]
     arps = [[440.00, 523.25, 659.25, 523.25], [440.00, 523.25, 698.46, 523.25],
             [523.25, 659.25, 783.99, 659.25], [493.88, 587.33, 783.99, 587.33]]
-    TR = 1.1225                                                  # triion-2: D major (vi = Bm), 112 bpm, car-wash bed
+    TR = 1.0                                                     # triion-4: A minor, 100 bpm, night-drive bed
     roots = [r * TR for r in roots]; arps = [[f * TR for f in a] for a in arps]
     chords = [[f * TR for f in c] for c in chords]
     nb = int(np.ceil(d / bar))
@@ -123,21 +124,21 @@ def music(d=26.0, bpm=112):
             env = np.minimum(1, pt / 0.6) * np.exp(-pt * 0.5) * np.minimum(1, (pl / SR - pt) / 0.3)
             pad = sum(np.sin(2 * np.pi * f * pt) + 0.25 * np.sin(2 * np.pi * 2 * f * pt + 0.3) for f in chords[b % 4])
             x[o:o + pl] += pad * env * 0.030
-        for k, f in [(0, r / 2), (2, r / 2 * 1.4983)]:                       # round root / fifth on 1 and 3
-            bo = o + int(k * beat * SR); bl = min(int(beat * 1.8 * SR), n - bo)
-            if bl > 0:
-                bt = np.arange(bl) / SR
-                s = np.sin(2 * np.pi * f * bt) + 0.12 * np.sin(2 * np.pi * 2 * f * bt) * np.exp(-bt * 8)
-                x[bo:bo + bl] += s * np.exp(-bt * 2.2) * np.minimum(1, bt * 200) * 0.28
-        for k in range(8):                                                   # marimba-like plucks on 8ths
+        for k in range(8):                                                   # soft square-ish arp on 8ths
             f = arps[b % 4][k % 4] * (2 if k in (3, 6) else 1)
-            mo = o + int(k * beat / 2 * SR); ml = min(int(0.45 * SR), n - mo)
+            mo = o + int(k * beat / 2 * SR); ml = min(int(0.32 * SR), n - mo)
             if ml > 0:
                 mt = np.arange(ml) / SR
-                fg = f * (1 - 0.22 * np.exp(-mt * 45))                       # water-drop "bloop": glide up into the note
-                ph = 2 * np.pi * np.cumsum(fg) / SR
-                s = (np.sin(ph) + 0.22 * np.sin(2 * ph) * np.exp(-mt * 30)) * np.exp(-mt * 11)
-                x[mo:mo + ml] += s * np.minimum(1, mt * 900) * (0.062 if k % 2 == 0 else 0.040)
+                ph = 2 * np.pi * f * mt
+                s = np.sin(ph) + np.sin(3 * ph) / 3 * np.exp(-mt * 18) + np.sin(5 * ph) / 5 * np.exp(-mt * 30)
+                x[mo:mo + ml] += s * np.exp(-mt * 9) * np.minimum(1, mt * 600) * (0.034 if k % 2 == 0 else 0.024)
+        for k in range(8):                                                   # pulsing 8th-note bass (ducked attack)
+            bo = o + int(k * beat / 2 * SR); bl = min(int(beat / 2 * SR), n - bo)
+            if bl > 0:
+                bt = np.arange(bl) / SR
+                f = r / 2
+                s = np.sin(2 * np.pi * f * bt) + 0.35 * np.sin(4 * np.pi * f * bt) + 0.12 * np.sin(6 * np.pi * f * bt)
+                x[bo:bo + bl] += s * np.minimum(1, bt / 0.05) * np.exp(-bt * 3.5) * 0.11
         for k in (0, 2):                                                     # soft round kick on 1 and 3
             ko = o + int(k * beat * SR); kl = min(int(0.22 * SR), n - ko)
             if kl > 0:
@@ -195,6 +196,15 @@ def bubbles():
     return x
 
 
-save("blip", blip()); save("count", count()); save("scan", scan())
+def warn():
+    x = np.zeros(int(0.5 * SR))
+    for o, f in [(0.0, 1046.5), (0.14, 784.0)]:
+        tt = t(0.34)
+        k = (np.sin(2 * np.pi * f * tt) + 0.25 * np.sin(2 * np.pi * 2 * f * tt)) * np.exp(-tt * 9) * np.minimum(1, tt * 800)
+        i = int(o * SR); x[i:i + len(k)] += k[:len(x) - i]
+    return x * 0.8
+
+
+save("warn", warn()); save("blip", blip()); save("count", count()); save("scan", scan())
 save("tick", tick()); save("pop", pop()); save("boing", boing()); save("pow", pow_()); save("whoosh", whoosh())
 save("ding", chime()); save("stamp", stamp()); save("shutter", shutter()); save("music", music()); save("squeak", squeak()); save("bubbles", bubbles())

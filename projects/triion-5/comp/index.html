@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>triion-5</title>
+<!-- Triion, video 5 (IMG_6981), "road trip" look: sunset orange + navy, amber, coral, cream "map paper". Cards are cream
+     with retro sunset stripes on top and a solid orange offset; captions are navy plates with a dashed amber lane line;
+     map pins and dashed road lines live only at the edges. Hook: a route card "MACAM TAK MASUK AKAL / Bau macam car
+     wash!" (a dashed route draws itself, the map pin drops on "car wash"); spray pill "Spray sekali, dua je" (mist puff +
+     1/2 counter) -> "SPRAY | pewangi kereta"; sunset card "BAU WANGI / Wangi!" -> "Semerbak!" (the sun rises over the road on
+     "semerbak", the word swaps "Wangi!" -> "Semerbak!"); two-state pill "Dah segar" -> "Rasa tenang"; mini-map card "BOLEH / jalan jauh" (a little car drives
+     the winding road to the pin); pin pill "Guna hat ni saja!"; map-pin drops on cuts; a road progress strip on the left
+     edge with a little car (fades out whenever a face is near it); end card "SPRAY PEWANGI KERETA" + orange "TEKAN BEG
+     KUNING 🛒". Every word on screen is hers or the generic product name. Righteous 400 + Hanken Grotesk 700/800/900
+     (OFL, licences next to the fonts). Nothing is drawn in the centre keep-out box and every graphic keeps 44px clear of
+     the head boxes (placement below). -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "Righteous"; src: url("righteous-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Hanken Grotesk"; src: url("hanken-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Hanken Grotesk"; src: url("hanken-grotesk-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Hanken Grotesk"; src: url("hanken-grotesk-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
+  :root { --ink: #14213D; --navyd: #0C1630; --orange: #F46B1F; --oranged: #C9500E; --amber: #FFB43A; --coral: #EF5A4E;
+          --cream: #FFF4E2; --sand: #F7DDB5; --sky: #3C5A8C; }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Hanken Grotesk", "Noto Color Emoji", sans-serif; color: var(--ink); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+  .rg { font-family: "Righteous", "Noto Color Emoji", sans-serif; font-weight: 400; }
+  .kick { font-weight: 900; font-size: 20px; letter-spacing: 3px; line-height: 1.12; text-transform: uppercase; white-space: nowrap;
+          color: var(--ink); }
+  svg { display: block; overflow: visible; }
+
+  /* map-paper card: cream face (::after) on a solid sunset-orange offset (::before), retro sunset stripes on top */
+  .bk { position: absolute; left: 0; top: 0; opacity: 0; isolation: isolate; border-radius: 16px; }
+  .bk::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 3px solid var(--ink);
+                background: var(--orange); transform: translate(8px, 9px); z-index: -2;
+                box-shadow: 0 14px 26px rgba(12, 22, 48, 0.34); }
+  .bk::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 3px solid var(--ink);
+               background: var(--face, var(--cream)); z-index: -1; }
+  .stp { position: absolute; left: 3px; right: 3px; top: 3px; height: 21px; border-radius: 13px 13px 0 0; overflow: hidden;
+         display: flex; flex-direction: column; border-bottom: 2.5px solid var(--ink); }
+  .stp i { flex: 1; } .stp i:nth-child(1) { background: var(--amber); } .stp i:nth-child(2) { background: var(--orange); }
+  .stp i:nth-child(3) { background: var(--coral); }
+
+  /* hook: route card */
+  .rt { padding: 32px 16px 16px; }
+  .rt .map { width: 180px; height: 66px; margin: 0 auto 8px; }
+  .rt .kick { font-size: 19px; color: var(--oranged); }
+  .rt .m { font-size: 38px; line-height: 1.02; margin-top: 8px; white-space: nowrap; color: var(--ink); }
+  .rt .m em { font-style: normal; color: var(--orange); }
+
+  /* slim pills for the bottom band (must fit between the centre box and the captions) */
+  .pl { display: flex; align-items: center; gap: 12px; white-space: nowrap; border-radius: 999px; padding: 4px 28px 4px 6px; }
+  .pl .tx { font-weight: 900; font-size: 31px; line-height: 1.15; letter-spacing: -0.2px; }
+  .pl .ic { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--amber);
+            border: 2.5px solid var(--ink); display: grid; place-items: center; }
+  .pl .ic > span { grid-area: 1 / 1; }
+  .pl .ic svg { width: 28px; height: 28px; }
+  .pl.sp { gap: 20px; }
+  .pl .stk { display: grid; }
+  .pl .stk > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 12px; }
+  .pl .dv { flex: none; width: 2.5px; height: 30px; background: var(--sand); }
+  .pl .kick { font-size: 22px; color: var(--oranged); }
+  .pl .cnt { position: absolute; right: -13px; bottom: -6px; width: 26px; height: 26px; border-radius: 50%; background: var(--orange);
+             border: 2.5px solid var(--ink); color: var(--cream); font-weight: 900; font-size: 16px; line-height: 1;
+             display: grid; place-items: center; }
+  .pl .cnt b { grid-area: 1 / 1; font-weight: 900; }
+
+  /* sunset card */
+  .sn { padding: 32px 22px 16px; text-align: center; }
+  .sn .sv { width: 150px; height: 74px; margin: 0 auto 6px; }
+  .sn .kick { font-size: 19px; color: var(--oranged); }
+  .sn .m { display: grid; justify-items: center; font-size: 52px; line-height: 1; margin-top: 6px; white-space: nowrap; color: var(--ink); }
+  .sn .m > span { grid-area: 1 / 1; }
+
+  /* mini-map card */
+  .tr { padding: 32px 16px 14px; }
+  .tr .mv { width: 240px; height: 84px; margin: 0 auto 8px; border-radius: 10px; overflow: hidden; border: 2.5px solid var(--ink);
+            background: #F3E3C4; }
+  .tr .row { display: flex; align-items: baseline; justify-content: center; gap: 10px; }
+  .tr .kick { font-size: 20px; color: var(--oranged); }
+  .tr .m { font-size: 42px; line-height: 1; white-space: nowrap; color: var(--ink); }
+
+  /* end-card panel (top band, only if clear) */
+  .pn { display: flex; align-items: center; gap: 18px; padding: 30px 28px 12px 20px; border-radius: 16px; }
+  .pn .kick { font-size: 22px; color: var(--oranged); }
+  .pn .dv { width: 2.5px; align-self: stretch; margin: 6px 0; background: var(--sand); }
+  .pn .mn { line-height: 1.15; white-space: nowrap; color: var(--ink); }
+
+  /* captions: navy plate on an orange offset, dashed amber lane line; amber block behind the spoken word */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 12px; align-items: baseline;
+         isolation: isolate; padding: 10px 22px 15px; font-weight: 900; font-size: 44px; line-height: 1.12;
+         white-space: nowrap; letter-spacing: -0.3px; color: var(--cream); border-radius: 14px; }
+  .cap::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 3px solid var(--ink);
+                 background: var(--orange); transform: translate(6px, 7px); z-index: -2;
+                 box-shadow: 0 10px 22px rgba(12, 22, 48, 0.3); }
+  .cap::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 3px solid var(--navyd);
+                background: var(--ink); z-index: -1; }
+  .cap .lane { position: absolute; left: 20px; right: 20px; bottom: 5px; height: 3px; border-radius: 2px; opacity: 0.9;
+               background: repeating-linear-gradient(90deg, var(--amber) 0 16px, transparent 16px 28px); }
+  .cap .word { position: relative; display: inline-block; z-index: 1; }
+  .cap .hl { position: absolute; left: 0; top: 0; background: var(--amber); border-radius: 9px; width: 10px; z-index: 0; }
+
+  /* map-pin drop on cuts */
+  .mk { position: absolute; opacity: 0; width: 64px; height: 84px; }
+  .mk svg { width: 64px; height: 84px; }
+
+  /* progress strip: navy road with a dashed lane line, orange travelled part, little car (left edge) */
+  #rule { position: absolute; width: 34px; }
+  #rule .ax, #rule .fill { position: absolute; left: 4px; top: 0; bottom: 0; width: 26px; border-radius: 13px; border: 2.5px solid var(--navyd); }
+  #rule .ax { background: var(--ink); opacity: 0.92; }
+  #rule .fill { background: var(--orange); }
+  #rule .ax::after, #rule .fill::after { content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 3px;
+              background: repeating-linear-gradient(180deg, var(--cream) 0 12px, transparent 12px 24px); }
+  #rule .car { position: absolute; left: 1px; width: 32px; height: 46px; }
+  #rule .car svg { width: 32px; height: 46px; }
+
+  /* end card CTA: orange button on a navy offset (+ kicker when the top panel does not fit) */
+  .cta { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .cta .ck2 { display: flex; align-items: center; gap: 10px; background: var(--cream); border: 2.5px solid var(--ink);
+              border-radius: 999px; padding: 4px 18px 4px 6px; box-shadow: 0 6px 14px rgba(12, 22, 48, 0.28); }
+  .cta .ck2 .ci { width: 36px; height: 36px; border-radius: 50%; background: var(--amber); border: 2px solid var(--ink);
+                  display: grid; place-items: center; }
+  .cta .ck2 .ci svg { width: 26px; height: 26px; }
+  .cta .ck2 .kick { font-size: 20px; letter-spacing: 3px; color: var(--ink); }
+  .cta .btn { position: relative; opacity: 1; --face: var(--orange); color: var(--cream); border-radius: 16px;
+              padding: 12px 34px 11px; font-size: 44px; letter-spacing: 0.5px; white-space: nowrap; line-height: 1; }
+  .cta .btn::before { background: var(--ink); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="18.050" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="18.050" muted playsinline></video>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 30;
+  const KO = E.keep_out;
+  const INK = "#14213D", NAVYD = "#0C1630", ORANGE = "#F46B1F", ORANGED = "#C9500E", AMBER = "#FFB43A", CORAL = "#EF5A4E",
+        CREAM = "#FFF4E2", SAND = "#F7DDB5", SKY = "#3C5A8C";
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+  const stripes = b => el("div", "stp", b, "<i></i><i></i><i></i>");
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  const MARGIN = 44;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = S.l, x1 = Math.max(S.l, S.r - w), y0 = S.t + 4, y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 2) {
+      for (let x = x0; x <= x1; x += 4) {
+        const r = [x, y, x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        if (!o.isCaption) { const a = ovl(r, KO); if (a > 0) c += 1e7 + a * 10; }
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+  const reserve = (t0, t1, x, y, w, h) => placed.push({ t0, t1, r: [x - 6, y - 6, x + w + 6, y + h + 6] });
+  // the orange offset hangs 8-9px right/below the face: count it in the footprint
+  function put(b, L, px, py, wy, wx) {
+    const w = b.offsetWidth + 12, h = b.offsetHeight + 12;
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px, py, wy, wx });
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    return p;
+  }
+  // shrink a card's main line until the card fits the free width next to her head (top band)
+  function fit(b, m, fs, min, maxw) {
+    while (b.offsetWidth + 12 > maxw && fs > min) { fs -= 2; m.style.fontSize = fs + "px"; }
+  }
+  // entrance: card rolls in from the left edge and settles; exit is a quick fade
+  const popIn = (n, t, dx = -26) => {
+    tl.set(n, { opacity: 1 }, t);
+    tl.fromTo(n, { x: dx, opacity: 0, clipPath: "inset(-40px 100% -60px -40px)" },
+              { x: 0, opacity: 1, clipPath: "inset(-40px -60px -60px -40px)", duration: 0.34, ease: "power3.out" }, t);
+  };
+  const fadeOut = (n, t1) => tl.to(n, { opacity: 0, y: -6, duration: 0.16, ease: "power1.in" }, t1 - 0.16);
+  const drawPath = (p, t, d = 0.35, ease = "power1.inOut") => {
+    const len = p.getTotalLength();
+    p.style.strokeDasharray = len + " " + len;
+    tl.set(p, { strokeDashoffset: len }, 0);
+    tl.to(p, { strokeDashoffset: 0, duration: d, ease }, t);
+  };
+
+  // ------------------------------------------------------------ captions
+  function caption(C) {
+    const cap = el("div", "cap");
+    el("div", "lane", cap);
+    const hl = el("div", "hl", cap);
+    const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
+    spans.forEach((s, i) => { if (C.words[i].key) s.style.color = AMBER; });
+    let fs = 44;
+    while (cap.offsetWidth > MAXW && fs > 30) { fs -= 2; cap.style.fontSize = fs + "px"; }
+    const cw = cap.offsetWidth, ch = cap.offsetHeight;
+    const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+    cap.style.left = p.x + "px";
+    reserve(C.t0 - 0.05, C.t1 + 0.05, p.x, p.y, cw + 8, ch + 9);
+    C.placed = { x: p.x, y: p.y, w: cw + 8, h: ch + 9, clear: p.clear };
+    tl.fromTo(cap, { opacity: 0, y: p.y + 8 }, { opacity: 1, y: p.y, duration: 0.16, ease: "power2.out" }, C.t0);
+    hl.style.top = (spans[0].offsetTop + 3) + "px";
+    hl.style.height = (spans[0].offsetHeight - 4) + "px";
+    tl.set(hl, { x: spans[0].offsetLeft - 7, width: spans[0].offsetWidth + 14, opacity: 1 }, C.t0);
+    C.words.forEach((w, i) => {
+      const s = spans[i];
+      tl.to(hl, { x: s.offsetLeft - 7, width: s.offsetWidth + 14, duration: 0.09, ease: "power2.out" }, w.s);
+      tl.set(s, { color: INK }, w.s + 0.07);   // once the amber block has arrived
+      tl.fromTo(s, { y: -2 }, { y: 0, duration: 0.14, ease: "power2.out" }, w.s);
+      const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
+      tl.set(s, { color: w.key ? AMBER : CREAM }, off);
+    });
+    tl.to(cap, { opacity: 0, duration: 0.1 }, C.t1 - 0.1);
+  }
+
+  // ------------------------------------------------------------ icons (inline SVG)
+  const STAR = (x, y, k, c) => '<path transform="translate(' + x + ' ' + y + ') scale(' + k + ')" d="M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z" fill="' + c + '" stroke="#14213D" stroke-width="' + (1.6 / k) + '"/>';
+  // map pin with its tip on 0,0 (height ~34, radius 12)
+  const PIN = (fill, dot) => '<path d="M0 0 C-3 -7 -12 -13 -12 -22 A12 12 0 1 1 12 -22 C12 -13 3 -7 0 0 Z" fill="' + fill +
+    '" stroke="#14213D" stroke-width="2.6" stroke-linejoin="round"/><circle cx="0" cy="-22" r="4.6" fill="' + dot + '" stroke="#14213D" stroke-width="2"/>';
+  const ROUTE_D = "M10 52 C34 54 34 24 62 24 S92 50 116 46 S146 20 160 26";
+  const ROUTE = '<svg viewBox="0 0 180 66" width="180" height="66">' +
+    '<defs><mask id="rtm" maskUnits="userSpaceOnUse" x="-10" y="-30" width="200" height="110"><path class="mp" d="' + ROUTE_D + '" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></mask></defs>' +
+    '<path d="' + ROUTE_D + '" fill="none" stroke="#E9D3AE" stroke-width="9" stroke-linecap="round"/>' +
+    '<path d="' + ROUTE_D + '" fill="none" stroke="#14213D" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="8 7" mask="url(#rtm)"/>' +
+    '<circle cx="10" cy="52" r="7" fill="#14213D"/><circle cx="10" cy="52" r="2.8" fill="#FFF4E2"/>' +
+    '<ellipse class="sh" cx="160" cy="28" rx="9" ry="3.4" fill="#14213D" opacity="0.28"/>' +
+    '<g transform="translate(160 28)"><g class="pin">' + PIN("#F46B1F", "#FFF4E2") + '</g></g>' +
+    '<g class="sp">' + STAR(140, -6, 0.75, "#FFB43A") + STAR(178, -2, 0.6, "#EF5A4E") + STAR(172, 40, 0.5, "#FFB43A") + '</g></svg>';
+  const SPRAYIC = '<svg viewBox="0 0 40 40"><g class="mist" fill="#FFF4E2" stroke="#14213D" stroke-width="1.2">' +
+    '<circle cx="5" cy="6" r="2.6"/><circle cx="2.5" cy="12" r="2.2"/><circle cx="7" cy="16" r="2"/></g>' +
+    '<rect x="15" y="5" width="15" height="8" rx="2.5" fill="#14213D"/><rect x="9" y="7" width="7" height="3.4" rx="1.2" fill="#14213D"/>' +
+    '<path d="M24 13 L21.5 19" stroke="#14213D" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<rect x="19" y="12" width="7" height="5" fill="#14213D"/><rect x="15" y="17" width="15" height="21" rx="4" fill="#14213D" stroke="#14213D" stroke-width="2"/>' +
+    '<rect x="18" y="24" width="9" height="8" rx="1.5" fill="#E58FB0"/></svg>';
+  const BREEZE = '<svg viewBox="0 0 40 40"><g fill="none" stroke="#14213D" stroke-width="3.2" stroke-linecap="round">' +
+    '<path class="b1" d="M5 14 H25 C31 14 31 6 26 6 C23 6 22 9 23 10"/><path class="b2" d="M5 21 H33 C38 21 38 29 33 29 C30 29 29 26 30 25"/>' +
+    '<path class="b3" d="M8 28 H19"/></g></svg>';
+  const WHEEL = '<svg viewBox="0 0 40 40"><g class="wh"><circle cx="20" cy="20" r="15" fill="none" stroke="#14213D" stroke-width="4"/>' +
+    '<path d="M6 18 Q20 13 34 18" fill="none" stroke="#14213D" stroke-width="3.4"/><path d="M20 24 V34" stroke="#14213D" stroke-width="3.4"/>' +
+    '<circle cx="20" cy="21" r="5" fill="#F46B1F" stroke="#14213D" stroke-width="2.2"/></g></svg>';
+  const PINIC = '<svg viewBox="0 0 40 40"><ellipse class="rg2" cx="20" cy="35" rx="9" ry="3" fill="none" stroke="#14213D" stroke-width="2"/>' +
+    '<g transform="translate(20 35)"><g class="pin">' + PIN("#F46B1F", "#FFF4E2") + '</g></g></svg>';
+  // sunset over the road: striped sun (rises), rays, navy horizon, road with dashed lane
+  const SUNSET = '<svg viewBox="-75 -52 150 74" width="150" height="74">' +
+    '<defs><clipPath id="hz"><rect x="-75" y="-80" width="150" height="84"/></clipPath>' +
+    '<linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB43A"/><stop offset="0.55" stop-color="#F46B1F"/><stop offset="1" stop-color="#EF5A4E"/></linearGradient></defs>' +
+    '<g class="rays" stroke="#F46B1F" stroke-width="3.4" stroke-linecap="round">' +
+    [-80, -55, -30, -5, 20, 45, 70].map(a => '<path transform="rotate(' + a + ')" d="M0 -36 V-46"/>').join("") + '</g>' +
+    '<g clip-path="url(#hz)"><g class="sun"><circle cx="0" cy="0" r="27" fill="url(#sg)" stroke="#14213D" stroke-width="2.6"/>' +
+    '<g stroke="#FFF4E2" stroke-width="3">' + [-10, -3, 4].map((y, i) => '<path d="M' + (-26 + i * 2) + ' ' + y + ' H' + (26 - i * 2) + '"/>').join("") + '</g></g></g>' +
+    '<path d="M-72 4 H72" stroke="#14213D" stroke-width="3.4" stroke-linecap="round"/>' +
+    '<path d="M-12 4 L-40 22 H40 L12 4 Z" fill="#14213D"/>' +
+    '<path d="M0 7 V10 M0 13 V17 M0 19 V22" stroke="#FFB43A" stroke-width="2.6"/>' +
+    '<g class="sp">' + STAR(-54, -26, 0.75, "#FFB43A") + STAR(56, -30, 0.6, "#EF5A4E") + STAR(-36, -44, 0.5, "#F46B1F") + '</g></svg>';
+  // mini map: winding road, travelled part in orange, little car, pin at the end
+  const MAP_D = "M12 64 C44 66 50 24 86 28 S132 70 166 58 S206 38 222 42";
+  const CAR = '<g class="car"><rect x="-12" y="-7" width="24" height="14" rx="5" fill="#F46B1F" stroke="#14213D" stroke-width="2"/>' +
+    '<rect x="1" y="-5" width="6" height="10" rx="2" fill="#14213D"/><rect x="-9" y="-5" width="4" height="10" rx="1.5" fill="#3C5A8C"/>' +
+    '<rect x="-9" y="-10" width="6" height="3" rx="1.2" fill="#14213D"/><rect x="4" y="-10" width="6" height="3" rx="1.2" fill="#14213D"/>' +
+    '<rect x="-9" y="7" width="6" height="3" rx="1.2" fill="#14213D"/><rect x="4" y="7" width="6" height="3" rx="1.2" fill="#14213D"/></g>';
+  const MAP = '<svg viewBox="0 0 240 84" width="240" height="84">' +
+    '<g fill="none" stroke="#E2CDA6" stroke-width="2"><path d="M0 18 C40 10 70 26 120 12 S200 8 240 16"/><path d="M0 44 C30 38 60 52 96 46"/>' +
+    '<path d="M150 82 C170 70 210 76 240 66"/></g>' +
+    '<path d="M196 84 C202 74 214 72 222 62 L240 60 V84 Z" fill="#9CC3D9" opacity="0.7"/>' +
+    '<path d="' + MAP_D + '" fill="none" stroke="#14213D" stroke-width="12" stroke-linecap="round"/>' +
+    '<path class="done" d="' + MAP_D + '" fill="none" stroke="#F46B1F" stroke-width="7" stroke-linecap="round"/>' +
+    '<path d="' + MAP_D + '" fill="none" stroke="#FFF4E2" stroke-width="2.2" stroke-dasharray="6 6"/>' +
+    '<circle cx="12" cy="64" r="6.5" fill="#FFF4E2" stroke="#14213D" stroke-width="2.4"/>' +
+    '<ellipse class="sh" cx="222" cy="42" rx="8" ry="3" fill="#14213D" opacity="0.3"/>' +
+    '<g transform="translate(222 42)"><g class="pin">' + PIN("#EF5A4E", "#FFF4E2") + '</g></g>' + CAR + '</svg>';
+  const MARKPIN = '<svg viewBox="-32 -78 64 84" width="64" height="84"><ellipse class="rg2" cx="0" cy="0" rx="16" ry="5" fill="none" stroke="#FFF4E2" stroke-width="3"/>' +
+    '<ellipse cx="0" cy="0" rx="10" ry="3.4" fill="#14213D" opacity="0.4"/>' +
+    '<g class="pin"><g transform="scale(2)">' + PIN("#F46B1F", "#FFF4E2") + '</g></g></svg>';
+  const RULECAR = '<svg viewBox="-16 -23 32 46" width="32" height="46"><g transform="rotate(90)"><g transform="scale(1.55)">' + CAR + '</g></g></svg>';
+
+  // ------------------------------------------------------------ hook: route card (route draws, pin drops on "car wash")
+  function route(L) {
+    const b = el("div", "bk rt");
+    stripes(b);
+    const mp = el("div", "map", b, ROUTE);
+    el("div", "kick", b, L.kick);
+    const m = el("div", "rg m", b, L.main.replace("car wash!", "<em>car wash!</em>"));
+    fit(b, m, 38, 28, 236);
+    put(b, L, L.px, L.py, 1, 0.8);
+    const pin = mp.querySelector(".pin"), sh = mp.querySelector(".sh"), sp = mp.querySelector(".sp");
+    tl.set(b, { opacity: 1 }, L.t0);
+    tl.fromTo(b, { opacity: 0, y: -30, rotation: -5, scale: 0.88 }, { opacity: 1, y: 0, rotation: -1.5, scale: 1, duration: 0.42,
+              ease: "back.out(1.7)" }, L.t0);
+    drawPath(mp.querySelector(".mp"), L.t0 + 0.25, Math.max(0.6, L.pin - L.t0 - 0.5), "power1.inOut");
+    tl.set([pin, sh, sp], { opacity: 0 }, 0);
+    tl.set(m, { opacity: 0 }, 0);
+    tl.fromTo(m, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.26, ease: "power2.out" }, L.t0 + 0.2);
+    tl.to(m, { scale: 1.05, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "0% 50%" }, L.main_at);
+    // "car wash": the pin drops onto the end of the route
+    tl.fromTo(pin, { opacity: 0, y: -34 }, { opacity: 1, y: 0, duration: 0.3, ease: "bounce.out" }, L.pin);
+    tl.fromTo(sh, { opacity: 0, scale: 0.2, svgOrigin: "160 28" }, { opacity: 0.28, scale: 1, duration: 0.3, ease: "power2.out" }, L.pin);
+    tl.fromTo(sp, { opacity: 0, scale: 0.3, svgOrigin: "160 20" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, L.pin + 0.2);
+    tl.to(m.querySelector("em"), { color: CORAL, duration: 0.12, yoyo: true, repeat: 1 }, L.pin + 0.05);
+    tl.to(b, { opacity: 0, y: -16, rotation: 0, duration: 0.2, ease: "power1.in" }, L.t1 - 0.2);
+  }
+
+  // ------------------------------------------------------------ spray pill: puffs + 1/2 counter, then the product name
+  function spray(L) {
+    const b = el("div", "bk pl sp");
+    const ic = el("span", "ic", b, SPRAYIC);
+    const cnt = el("span", "cnt", ic, "<b>1</b><b>2</b>");
+    const [n1, n2] = cnt.querySelectorAll("b");
+    const stk = el("span", "stk", b);
+    const s1 = el("span", "tx s1", stk, L.main1);
+    const s2 = el("span", "s2", stk, '<span class="kick">' + L.kick2 + '</span><span class="dv"></span><span class="tx">' + L.main2 + '</span>');
+    put(b, L, CX, L.py, 1.2, 0.6);
+    popIn(b, L.t0, -24);
+    tl.set([s2, cnt, n2], { opacity: 0 }, 0);
+    tl.set(s1, { opacity: 1 }, L.t0);
+    const mist = ic.querySelector(".mist");
+    tl.set(mist, { opacity: 0 }, 0);
+    L.puffs.forEach((t, i) => {
+      tl.fromTo(mist, { opacity: 0, x: 8, scale: 0.4, svgOrigin: "10 11" }, { opacity: 1, x: 0, scale: 1, duration: 0.18, ease: "power2.out" }, t);
+      tl.to(mist, { x: -6, opacity: 0, duration: 0.24, ease: "power1.in" }, t + 0.2);
+      if (i === 0) tl.fromTo(cnt, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(3)" }, t);
+      else {
+        tl.to(n1, { opacity: 0, duration: 0.06 }, t);
+        tl.fromTo(n2, { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)" }, t);
+        tl.fromTo(cnt, { scale: 1.3 }, { scale: 1, duration: 0.22, ease: "back.out(3)" }, t);
+      }
+    });
+    tl.to(cnt, { opacity: 0, scale: 0.4, duration: 0.14 }, L.swap - 0.14);
+    tl.to(s1, { opacity: 0, y: -14, duration: 0.14, ease: "power1.in" }, L.swap - 0.14);
+    tl.fromTo(s2, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, L.swap);
+    tl.fromTo(ic, { rotation: -14 }, { rotation: 0, duration: 0.3, ease: "back.out(3)" }, L.swap);
+    tl.fromTo(mist, { opacity: 0, x: 8, scale: 0.4 }, { opacity: 1, x: 0, scale: 1, duration: 0.2, ease: "power2.out" }, L.swap + 0.06);
+    tl.to(mist, { x: -6, opacity: 0, duration: 0.3, ease: "power1.in" }, L.swap + 0.4);
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ sunset card: BAU WANGI / Semerbak! (the sun rises)
+  function sunset(L) {
+    const b = el("div", "bk sn");
+    stripes(b);
+    const sv = el("div", "sv", b, SUNSET);
+    el("div", "kick", b, L.kick);
+    const m = el("div", "rg m", b);
+    const w0 = el("span", "", m, L.main0), w1 = el("span", "", m, L.main);
+    fit(b, m, 52, 34, 250);
+    put(b, L, L.px, L.py, 1, 0.8);
+    popIn(b, L.t0, -30);
+    const sun = sv.querySelector(".sun"), rays = sv.querySelector(".rays"), sp = sv.querySelector(".sp");
+    tl.set([rays, sp, w0, w1], { opacity: 0 }, 0);
+    tl.set(sun, { y: 24 }, 0);
+    tl.to(sun, { y: 14, duration: 0.6, ease: "power1.out" }, L.t0 + 0.2);
+    // "bau wangi" -> "semerbak": the word swaps as the sun comes up
+    tl.fromTo(w0, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, L.t0 + 0.18);
+    tl.to(w0, { opacity: 0, y: -12, duration: 0.12, ease: "power1.in" }, L.hit - 0.12);
+    tl.fromTo(w1, { opacity: 0, y: 10, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: "back.out(2)" }, L.hit);
+    tl.to(sun, { y: 0, duration: 0.45, ease: "back.out(1.6)" }, L.hit);
+    tl.fromTo(rays, { opacity: 0, scale: 0.6, svgOrigin: "0 0" }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.2)" }, L.hit + 0.12);
+    tl.to(rays, { rotation: 10, svgOrigin: "0 0", duration: 1.4, ease: "sine.inOut" }, L.hit + 0.48);
+    tl.fromTo(sp, { opacity: 0, scale: 0.3, svgOrigin: "0 -20" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, L.hit + 0.2);
+    tl.to(b, { opacity: 0, duration: 0.14 }, L.t1 - 0.14);
+  }
+
+  // ------------------------------------------------------------ two-state pill: breeze "Dah segar" -> wheel "Rasa tenang"
+  function list(L) {
+    const b = el("div", "bk pl ls");
+    const ic = el("span", "ic", b);
+    const icons = L.rows.map(r => el("span", "", ic, r.icon === "breeze" ? BREEZE : WHEEL));
+    const stk = el("span", "stk", b);
+    const tx = L.rows.map(r => el("span", "tx", stk, r.txt));
+    put(b, L, CX, L.py, 1.2, 0.6);
+    popIn(b, L.t0, -24);
+    icons.forEach((n, i) => tl.set(n, { opacity: i ? 0 : 1 }, 0));
+    tx.forEach((t, i) => tl.set(t, { opacity: i ? 0 : 1 }, L.t0));
+    const bz = icons[0].querySelectorAll("path");
+    bz.forEach((p, i) => tl.fromTo(p, { x: -8, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, L.t0 + 0.2 + i * 0.1));
+    tl.to(bz, { x: 3, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut", stagger: 0.12 }, L.t0 + 0.6);
+    L.rows.forEach((r, i) => {
+      if (i) {
+        tl.to([tx[i - 1], icons[i - 1]], { opacity: 0, y: -14, duration: 0.14, ease: "power1.in" }, r.at - 0.14);
+        tl.fromTo(tx[i], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, r.at);
+        tl.fromTo(icons[i], { opacity: 0, y: 14, rotation: -60 }, { opacity: 1, y: 0, rotation: 0, duration: 0.3, ease: "back.out(2.4)" }, r.at);
+      }
+      tl.fromTo(ic, { scale: 1.2 }, { scale: 1, duration: 0.24, ease: "back.out(3)" }, r.at + 0.04);
+    });
+    const wh = icons[icons.length - 1].querySelector(".wh");
+    tl.to(wh, { rotation: 16, svgOrigin: "20 20", duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, L.rows[L.rows.length - 1].at + 0.34);
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ mini-map card: BOLEH / jalan jauh (car drives to the pin)
+  function trip(L) {
+    const b = el("div", "bk tr");
+    stripes(b);
+    const mv = el("div", "mv", b, MAP);
+    const row = el("div", "row", b, '<span class="kick">' + L.kick + '</span>');
+    const m = el("span", "rg m", row, L.main);
+    fit(b, m, 42, 30, 320);
+    put(b, L, L.px, L.py, 1, 0.8);
+    popIn(b, L.t0, -30);
+    const road = mv.querySelector(".done"), car = mv.querySelector(".car"), pin = mv.querySelector(".pin"), sh = mv.querySelector(".sh");
+    // car follows the road: keyframes sampled from the path (deterministic, no plugins)
+    const N = 24, len = road.getTotalLength(), d = Math.max(0.5, L.arrive - L.drive), kf = [];
+    const at = s => road.getPointAtLength(Math.min(len, Math.max(0, s)));
+    for (let i = 0; i <= N; i++) {
+      const s = len * i / N, p = at(s), q = at(s + 2), r = at(s - 2);
+      kf.push({ x: p.x, y: p.y, rotation: Math.atan2(q.y - r.y, q.x - r.x) * 180 / Math.PI, duration: d / N, ease: "none" });
+    }
+    const p0 = at(0), p1 = at(2);
+    tl.set(car, { x: p0.x, y: p0.y, rotation: Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180 / Math.PI, transformOrigin: "50% 50%" }, 0);
+    tl.to(car, { keyframes: kf, ease: "power1.inOut" }, L.drive);
+    drawPath(road, L.drive, d, "power1.inOut");
+    tl.set([pin, sh], { opacity: 0 }, 0);
+    tl.fromTo(pin, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "bounce.out" }, L.t0 + 0.25);
+    tl.fromTo(sh, { opacity: 0 }, { opacity: 0.3, duration: 0.2 }, L.t0 + 0.3);
+    tl.to(pin, { y: -8, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.out" }, L.arrive);
+    tl.fromTo(m, { scale: 1 }, { scale: 1.07, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "0% 60%" }, L.arrive);
+    tl.to(b, { opacity: 0, duration: 0.14 }, L.t1 - 0.14);
+  }
+
+  // ------------------------------------------------------------ pin pill: Guna hat ni saja! (pin bounces on "saja")
+  function pinpill(L) {
+    const b = el("div", "bk pl pp");
+    const ic = el("span", "ic", b, PINIC);
+    el("span", "tx", b, L.main);
+    put(b, L, CX, L.py, 1.2, 0.6);
+    popIn(b, L.t0, -24);
+    const pin = ic.querySelector(".pin"), rg = ic.querySelector(".rg2");
+    tl.fromTo(pin, { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "bounce.out" }, L.t0 + 0.1);
+    tl.set(rg, { opacity: 0 }, 0);
+    tl.to(pin, { y: -7, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.out" }, L.hit);
+    tl.fromTo(rg, { opacity: 1, scale: 0.4, svgOrigin: "20 35" }, { opacity: 0, scale: 1.8, duration: 0.45, ease: "power2.out" }, L.hit + 0.1);
+    fadeOut(b, L.t1);
+  }
+
+  // ------------------------------------------------------------ end-card panel (top band, must be clear)
+  function panel(L) {
+    const b = el("div", "bk pn");
+    stripes(b);
+    el("span", "kick", b, L.head);
+    el("span", "dv", b);
+    const mn = el("div", "rg mn", b, L.main);
+    let pick = null;
+    for (const fs of [50, 44, 40, 36]) {
+      mn.style.fontSize = fs + "px";
+      const w0 = b.offsetWidth + 14, h0 = b.offsetHeight + 14;
+      const p0 = place(w0, h0, { t0: L.t0, t1: L.t1, heads: L.heads, px: CX, py: L.py, wy: 1.1, wx: 0.5 });
+      if (!pick || p0.c < pick.p.c) pick = { fs, w: w0, h: h0, p: p0 };
+      if (p0.clear) { pick = { fs, w: w0, h: h0, p: p0 }; break; }
+    }
+    mn.style.fontSize = pick.fs + "px";
+    if (!pick.p.clear || pick.p.y + pick.h > KO[1]) { b.remove(); L.placed = { skipped: true }; return L.placed; }
+    const p = pick.p;
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, pick.w, pick.h);
+    L.placed = { x: p.x, y: p.y, w: pick.w, h: pick.h, clear: p.clear };
+    popIn(b, L.t0, -30);
+    tl.fromTo(mn, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, L.t0 + 0.2);
+    tl.to(b, { opacity: 0, duration: 0.14 }, L.t1 - 0.14);
+    return L.placed;
+  }
+
+  // ------------------------------------------------------------ map-pin drop on cuts (top corners, face-aware)
+  function mark(M) {
+    const w = 64, h = 84;
+    const hb = (M.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const spots = [[S.l + 4, S.t + 8], [S.r - w, S.t + 8]];
+    const spot = spots.find(([x, y]) => hb.every(b => ovl([x, y, x + w, y + h], b) === 0) &&
+                                      placed.filter(p => p.t0 < M.t + 0.75 && M.t < p.t1).every(p => ovl([x, y, x + w, y + h], p.r) === 0));
+    if (!spot) { M.placed = { skipped: true }; return; }
+    const [x, y] = spot;
+    const r = el("div", "mk", fx, MARKPIN);
+    r.style.left = x + "px"; r.style.top = y + "px";
+    reserve(M.t, M.t + 0.75, x, y, w, h);
+    M.placed = { x, y, w, h };
+    const pin = r.querySelector(".pin"), rg = r.querySelector(".rg2");
+    tl.set(r, { opacity: 1 }, M.t);
+    tl.fromTo(pin, { y: -44, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "bounce.out" }, M.t);
+    tl.fromTo(rg, { opacity: 0.9, scale: 0.3, svgOrigin: "0 0" }, { opacity: 0, scale: 1.7, duration: 0.45, ease: "power2.out" }, M.t + 0.22);
+    tl.to(r, { opacity: 0, duration: 0.2 }, M.t + 0.62);
+  }
+
+  // ------------------------------------------------------------ progress strip: navy road, orange travelled part, little car
+  function ruler() {
+    const [x0, top, x1, bot] = E.rule_box;
+    const r = el("div", "", fx);
+    r.id = "rule";
+    r.style.left = x0 + "px"; r.style.top = top + "px"; r.style.height = (bot - top) + "px";
+    el("div", "ax", r);
+    const f = el("div", "fill", r);
+    const car = el("div", "car", r, RULECAR);
+    tl.fromTo(f, { clipPath: "inset(0px 0px 100% 0px)" }, { clipPath: "inset(0px 0px 0% 0px)", duration: E.total, ease: "none" }, 0);
+    car.style.top = "-23px";
+    tl.fromTo(car, { y: 0 }, { y: bot - top, duration: E.total, ease: "none" }, 0);
+    // visible only outside the face windows (edit.py ruler_off)
+    let t = 0.05;
+    const off = E.ruler_off.concat([[E.total + 1, E.total + 2]]);
+    tl.set(r, { opacity: 0 }, 0);
+    off.forEach(([a, b]) => {
+      if (a - t > 0.4) {
+        tl.to(r, { opacity: 0.95, duration: 0.25 }, t);
+        tl.to(r, { opacity: 0, duration: 0.15 }, Math.min(a, E.total) - 0.15);
+      }
+      t = b;
+    });
+  }
+
+  // ------------------------------------------------------------ end card: (panel if the top band is clear) + orange CTA
+  function endcard(N) {
+    const t = { t0: N.t0 + 0.2, t1: N.t1 + 1, main: N.main, head: N.head, no: N.no, heads: N.heads, py: S.t + 90 };
+    const tp = panel(t);
+    const box = el("div", "cta");
+    let kr = null;
+    if (tp.skipped) kr = el("div", "ck2", box, '<span class="ci">' + SPRAYIC + '</span><span class="kick">' + N.head + '</span>');
+    const btn = el("div", "bk rg btn", box, N.cta);
+    const cw = box.offsetWidth + 12, ch = box.offsetHeight + 14;
+    const pc = place(cw, ch, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: E.cap_y - 10, wy: 1.2, wx: 0.6 });
+    box.style.left = pc.x + "px"; box.style.top = pc.y + "px";
+    reserve(N.t0, N.t1 + 1, pc.x, pc.y, cw, ch);
+    N.placed = { tab: tp, cta: { x: pc.x, y: pc.y, w: cw, h: ch, clear: pc.clear } };
+    tl.set(box, { opacity: 1 }, N.t0);
+    tl.fromTo(btn, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, N.t0);
+    if (kr) tl.fromTo(kr, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, N.t0 + 0.2);
+    tl.to(btn, { scale: 1.06, duration: 0.14, yoyo: true, repeat: 1, ease: "sine.inOut" }, N.pulse);
+    tl.to(btn, { scale: 1.035, duration: 0.32, yoyo: true, repeat: 3, ease: "sine.inOut" }, N.pulse2);
+  }
+
+  function build() {
+    ruler();
+    E.captions.forEach(caption);
+    const by = { route, spray, sunset, list, trip, pin: pinpill };
+    E.labels.forEach(L => by[L.style](L));
+    E.marks.forEach(mark);
+    endcard(E.end);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed), end: E.end.placed,
+                           marks: E.marks.map(m => m.placed) };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('800 30px "Hanken Grotesk"'), document.fonts.load('900 30px "Hanken Grotesk"'),
+               document.fonts.load('400 30px "Righteous"')]).then(build);
+})();
+</script>
+</body>
+</html>

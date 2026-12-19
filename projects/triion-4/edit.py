@@ -1,25 +1,29 @@
 #!/usr/bin/env python3
-"""Edit for the car odour spray ("spray pewangi kereta"), triion series video 2 ("Jangan biar kereta bau busuk"),
-"car-wash foam" look. Single take IMG_6978 (open car boot outdoors): "Jangan biar kereta hampa bau busuk, jadi sarang
-lipas, nanti orang nak naik pun tak lalu hampa. Ni spray ni je. | Ni bau dia fresh macam hampa baru keluar daripada
-car wash tu. | Best dia, | bau dia fresh, itulah sangat-sangat berguna. Tekan dekat beg kuning bawah sekarang."
-The graphics layer is a HyperFrames (HTML + GSAP) composition: white foam-plate captions (soap bubbles sitting on the
-top edge, aqua bubble pill behind the spoken word, aqua rinse bar); the hook line is a bigger aqua car-wash sign in
-the bottom band (two lines, navy pill on the spoken word, stink squiggles over "busuk" that a squeegee wipes away);
-round soap-bubble badges in the top-left gutter beside her head ("JADI SARANG LIPAS?" with a crossed cockroach,
-"FRESH" + "CAR WASH" pair, "SANGAT BERGUNA" with a check), a squeegee-revealed product tag ("NI JE!" chip, generic
-spray bottle, "Spray pewangi kereta"); squeegee wipes down the left edge strip on the jump cuts; soap bubbles rising
-in the bottom-left edge strip; a thin rinse-line progress bar just under the clean centre with a mini squeegee riding
-its front; end card = kicker chip "SPRAY PEWANGI KERETA" + aqua "TEKAN BEG KUNING 🛒" button with foam bubbles.
-Titan One + M PLUS Rounded 1c 700/800 (OFL, bundled); white, aqua, deep aqua, navy ink.
+"""Edit for the car odour spray ("spray pewangi kereta"), triion series video 4 ("Ramai dah pesan: spray kat sofa,
+cushion"), "car dashboard HUD" look. Single take IMG_6980 (inside the car, watermelon cushion on her lap):
+"Ramai dah repeat order tau ni. Spray dekat sofa, cushion kereta ni. | Bau kereta ter-refresh, tak ada lagi bau
+kepam. | Spray kat bantal macam ni, | dah wangi-wangi. Senang je, simpan kat tepi ni, kat dalam kereta. Sangat-sangat
+berguna. Anak makan, bau busuk, | bau sampah ke, apa-apa, | spray je, | dah bau fresh. Tak adalah malu kalau orang
+naik kereta kita kan."
+The graphics layer is a HyperFrames (HTML + GSAP) composition: dark smoked-glass HUD captions with neon-cyan corner
+brackets, a cyan readout bar behind the spoken word and a scan-line timer along the bottom edge; the hook line is a
+bigger HUD display (Orbitron, two lines) with a mini speedometer whose needle revs to the red line on "repeat order",
+scanned on and off by a cyan beam; compact dashboard instruments in the top-left gutter beside her head: a "SPRAY KAT"
+mode panel (SOFA / CUSHION LEDs light as she says them), a round "FRESH" gauge (needle sweeps on "refresh"), a "WANGI"
+level meter (bars step up on "wangi-wangi"), a product readout card ("SENANG SIMPAN" chip, generic spray bottle,
+"Spray pewangi kereta"), a "SANGAT BERGUNA" status dial with a check, and an amber warning-light cluster ("ANAK MAKAN",
+"BAU BUSUK", "BAU SAMPAH") that a cyan scan switches off on "spray je" before "DAH BAU FRESH" lights; a scan beam runs
+down the left edge strip on the jump cuts; a slow speed tape scrolls in the bottom-left edge strip; a thin odometer
+progress line just under the clean centre with a glowing chevron; end card = kicker chip "SPRAY PEWANGI KERETA" + an
+engine-start style "TEKAN BEG KUNING 🛒" button. Orbitron 700/900 + Chakra Petch 600/700 (OFL, bundled); smoked
+black glass, neon cyan, ice white, amber only for the warning lights.
 User rules: MORE than 15s; keep the CENTRE (x 160-920, y 480-1340) free of text and animation; never cover her face
-(white hijab + face veil + glasses); no price / promo / urgency lines; no safety / health claims ("water based,
-jadi tak bahaya" is cut); generic product name only (no brand); few compact labels; no full-screen wipes (squeegee
-wipes stay in the edge strips / inside a label).
+(white hijab + face veil + glasses); no price / promo / urgency lines; no safety / health claims; generic product name
+only (no brand); few compact labels; no full-screen wipes (scan beams stay in the edge strips / inside a label).
 
 Pipeline (all times in BLOCKS are source times of <work>/master1080.mp4 = proxy.mp4 timeline):
   1. base.mp4      - cut video + cleaned voice (v2 chain, -11.5 LUFS) + soft music bed + SFX   (ffmpeg)
-  2. comp/data.js  - captions, labels, wipes, end card + her head boxes for each (this script)
+  2. comp/data.js  - captions, labels, scans, end card + her head boxes for each (this script)
   3. hf.mp4        - comp/index.html rendered by HyperFrames with base.mp4 as its muted video layer; the
                      composition places every graphic itself, scanning the safe area for the spot nearest its
                      preferred position that keeps a margin clear of every head box in its time window
@@ -44,79 +48,99 @@ VOICE_LUFS = -11.5
 SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
 
 # ---------------------------------------------------------------- EDL
-# Source = IMG_6978 (28.9s). Cut tests: 20 ms voice-band energy (quiet runs) + large-v3 on each exact range.
-#    1.78- 9.92  "Jangan biar kereta hampa bau busuk, jadi sarang lipas, nanti orang nak naik pun tak lalu hampa.
-#                 Ni spray ni je."  (1.78 = quiet before the soft "J"; 9.92 = quiet 9.89-9.97 after "je")
-#    9.92-10.83  CUT "Haa, tu," (filler)              10.83 = quiet 10.82-10.84 before the soft "ni"
-#   10.83-14.12  "Ni bau dia fresh macam hampa baru keluar daripada car wash tu."  (14.12 = quiet 14.11-14.21)
-#   14.12-19.42  CUT "Order hampa, stok gerak… Ya Allah, ni pun tengah ada harga promo"  (order / stock / PRICE)
-#   19.42-20.50  "Best dia,"   (19.42 = after the "promo" tail, quiet 19.27-19.44; 20.50 = quiet 20.48-20.51)
-#   20.50-24.12  CUT "dia daripada water based, jadi tak bahaya. Lepas tu" (safety claim; label not legible)
-#   24.12-28.60  "bau dia fresh, itulah sangat-sangat berguna. Tekan dekat beg kuning bawah sekarang."
-#                (24.12 = quiet 24.09-24.16; 27.33 = quiet 27.31-27.34 splits the CTA block; 28.60 = end of voice)
-#   28.60-28.88  silent tail at 0.4x under the end card
+# Source = IMG_6980 (31.4s). Cut points from 10/20 ms voice-band energy + pitch tracks; words from Whisper medium +
+# large-v3 (full clip) aligned to the voiced runs.
+#    1.58- 3.90  ⭐ HOOK "Ramai dah repeat order tau ni."   (voice starts 1.66; quiet 3.80-4.26)
+#    3.90- 4.18  CUT pause
+#    4.18- 6.88  "Spray dekat sofa, cushion kereta ni."   (6.88 = dip after the drawn "ni"; 30 ms fade)
+#    6.88- 7.44  CUT "Haa," (filler; 7.44 = dip before "bau")
+#    7.44-10.44  "Bau kereta ter-refresh, tak ada lagi bau kepam."   (10.44 = quiet 10.40-10.56; "kepam(is)" unclear)
+#   10.44-11.92  CUT "tu. Tu dia," (filler; quiet 11.78-11.98 before the "s" of spray)
+#   11.92-13.94  "Spray kat bantal macam ni,"   (13.94 = dip between the drawn "ni" and "haa")
+#   13.94-14.72  CUT "haa, kan" (filler; quiet 14.62-14.94)
+#   14.72-21.54  "dah wangi-wangi. Senang je, simpan kat tepi ni, kat dalam kereta. Sangat-sangat berguna. Anak makan,
+#                 bau busuk,"   (21.54 = quiet 21.48-21.62)
+#   21.54-22.92  CUT "luk-luk dalam kereta ke," (unclear word: Whisper medium + large-v3 "luk-luk"; quiet 22.92)
+#   22.92-24.48  "bau sampah ke, apa-apa,"   (24.48 = quiet 24.48-24.62)
+#   24.48-26.12  CUT "jadi sarang lipas ke, ba…" (unclear tail + long pause; quiet 25.88-26.14)
+#   26.12-26.74  "spray je,"   (26.74 = dip after "je")
+#   26.74-27.31  CUT "haa" (filler)
+#   27.31-30.70  "dah bau fresh. Tak adalah malu kalau orang naik kereta kita kan."
+#   30.70-31.40  silent tail at 0.4x under the end card
 # v: list of (src_in, src_out, speed, zoom); a: 'same' (follow v at 1x), None (silence) or list of (src_in, src_out)
 BLOCKS = [
-    dict(name="hook", a="same", v=[(1.78, 9.92, 1, 1.0)]),
-    dict(name="fresh", a="same", v=[(10.83, 14.12, 1, 1.0)]),
-    dict(name="best", a="same", v=[(19.42, 20.50, 1, 1.0)]),
-    dict(name="berguna", a="same", v=[(24.12, 27.33, 1, 1.0)]),
-    dict(name="cta", a="same", v=[(27.33, 28.60, 1, 1.0)]),
-    dict(name="tail", a=None, v=[(28.60, 28.88, 0.4, 1.0)]),
+    dict(name="hook", a="same", v=[(1.58, 3.90, 1, 1.0)]),
+    dict(name="sofa", a="same", v=[(4.18, 6.88, 1, 1.0)]),
+    dict(name="refresh", a="same", v=[(7.44, 10.44, 1, 1.0)]),
+    dict(name="bantal", a="same", v=[(11.92, 13.94, 1, 1.0)]),
+    dict(name="wangi", a="same", v=[(14.72, 21.54, 1, 1.0)]),
+    dict(name="sampah", a="same", v=[(22.92, 24.48, 1, 1.0)]),
+    dict(name="sprayje", a="same", v=[(26.12, 26.74, 1, 1.0)]),
+    dict(name="fresh", a="same", v=[(27.31, 30.70, 1, 1.0)]),
+    dict(name="cta", a=None, v=[(30.70, 31.40, 0.4, 1.0)]),
 ]
 
 
-# hand-checked words (source times) from the 20 ms voice-band energy bursts + large-v3 word times
+# hand-checked words (source times): voiced runs of the 10 ms voice-band energy + both Whisper word times
 WORDS = [
-    ("Jangan", 2.18, 2.46), ("biar", 2.46, 2.76), ("kereta", 2.76, 3.26), ("hampa", 3.26, 3.46), ("bau", 3.46, 3.84),
-    ("busuk,", 3.84, 4.42), ("jadi", 4.42, 4.68), ("sarang", 4.68, 5.12), ("lipas,", 5.12, 5.64),
-    ("nanti", 5.64, 5.94), ("orang", 5.94, 6.10), ("nak", 6.10, 6.42), ("naik", 6.42, 6.78), ("pun", 6.78, 7.08),
-    ("tak", 7.08, 7.40), ("lalu", 7.40, 8.06), ("hampa.", 8.06, 8.40),
-    ("Ni", 8.72, 8.96), ("spray", 9.02, 9.44), ("ni", 9.46, 9.62), ("je.", 9.64, 9.88),
-    ("Ni", 10.84, 11.26), ("bau", 11.29, 11.74), ("dia", 11.76, 11.86), ("fresh,", 11.86, 12.04),
-    ("macam", 12.04, 12.40), ("hampa", 12.40, 12.58), ("baru", 12.58, 12.72), ("keluar", 12.72, 12.92),
-    ("daripada", 12.92, 13.16), ("car", 13.16, 13.34), ("wash", 13.34, 13.62), ("tu.", 13.62, 13.95),
-    ("Best", 19.44, 19.90), ("dia,", 20.16, 20.44),
-    ("bau", 24.14, 24.38), ("dia", 24.38, 24.58), ("fresh,", 24.60, 25.10),
-    ("itulah,", 25.30, 26.08), ("sangat-sangat", 26.10, 26.80), ("berguna.", 26.80, 27.28),
-    ("Tekan", 27.36, 27.62), ("dekat", 27.62, 27.76), ("beg", 27.78, 27.88), ("kuning", 27.88, 28.08),
-    ("bawah", 28.10, 28.32), ("sekarang.", 28.34, 28.58),
+    ("Ramai", 1.66, 2.08), ("dah", 2.10, 2.30), ("repeat", 2.34, 2.64), ("order", 2.72, 3.12), ("tau", 3.14, 3.40),
+    ("ni.", 3.46, 3.78),
+    ("Spray", 4.26, 4.62), ("dekat", 4.62, 4.84), ("sofa,", 4.86, 5.42), ("cushion", 5.52, 5.98), ("kereta", 6.04, 6.44),
+    ("ni.", 6.50, 6.86),
+    ("Bau", 7.46, 7.62), ("kereta", 7.63, 7.98), ("ter-refresh,", 8.06, 8.90), ("tak", 9.02, 9.16), ("ada", 9.16, 9.34),
+    ("lagi", 9.36, 9.50), ("bau", 9.50, 9.76), ("kepam.", 9.80, 10.40),
+    ("Spray", 11.98, 12.22), ("kat", 12.24, 12.38), ("bantal", 12.42, 12.76), ("macam", 12.80, 13.12), ("ni,", 13.16, 13.90),
+    ("dah", 14.98, 15.18), ("wangi-wangi.", 15.18, 16.15),
+    ("Senang", 16.20, 16.48), ("je,", 16.50, 16.66), ("simpan", 16.70, 17.08), ("kat", 17.10, 17.30), ("tepi", 17.32, 17.60),
+    ("ni,", 17.62, 17.74), ("kat", 17.74, 17.86), ("dalam", 17.86, 18.02), ("kereta.", 18.02, 18.42),
+    ("Sangat-sangat", 18.48, 19.22), ("berguna.", 19.26, 19.84),
+    ("Anak", 20.19, 20.44), ("makan,", 20.46, 20.76), ("bau", 20.78, 21.06), ("busuk,", 21.08, 21.50),
+    ("bau", 22.96, 23.10), ("sampah", 23.10, 23.46), ("ke,", 23.56, 23.74), ("apa-apa,", 23.82, 24.32),
+    ("spray", 26.16, 26.50), ("je,", 26.52, 26.70),
+    ("dah", 27.33, 27.50), ("bau", 27.52, 27.70), ("fresh.", 27.86, 28.38),
+    ("Tak", 28.62, 28.72), ("adalah", 28.72, 28.98), ("malu", 29.00, 29.26), ("kalau", 29.28, 29.46), ("orang", 29.46, 29.64),
+    ("naik", 29.64, 29.82), ("kereta", 29.84, 30.04), ("kita", 30.06, 30.28), ("kan.", 30.30, 30.56),
 ]
-HOOK_END = 4.42        # the hook line "Jangan biar kereta hampa | bau busuk," is one two-line car-wash sign
-HOOK_BR = {3.46}       # line break before "bau"
-BREAK_BEFORE = {5.64, 7.08, 12.04, 12.92, 25.30}   # "jadi sarang lipas, | nanti orang nak naik pun | tak lalu
-                       # hampa." / "Ni bau dia fresh, | macam hampa baru keluar | daripada car wash tu." / "… fresh, | itulah"
+HOOK_END = 4.20        # the hook line "Ramai dah | repeat order tau ni." is one two-line HUD display
+HOOK_BR = {2.34}       # line break before "repeat"
+BREAK_BEFORE = {5.52, 9.02, 14.98, 22.96, 26.16, 29.28, 29.84}
+                       # "Spray dekat sofa, | cushion kereta ni." / "Bau kereta ter-refresh, | tak ada lagi bau kepam." /
+                       # "…macam ni, | dah wangi-wangi." / "Anak makan, bau busuk, | bau sampah ke, apa-apa, |
+                       # spray je, dah bau fresh." / "Tak adalah malu | kalau orang naik | kereta kita kan."
 SKIP_CHUNKS = set()
-KEYWORDS = {"BUSUK", "LIPAS", "SPRAY", "FRESH", "CAR", "WASH", "BERGUNA"}
+KEYWORDS = {"REPEAT", "ORDER", "SOFA", "CUSHION", "TER-REFRESH", "WANGI-WANGI", "BERGUNA", "BUSUK", "SAMPAH", "FRESH"}
 
 # ---------------------------------------------------------------- her head (face avoidance)
-# Head box (hijab crown to below the face veil, incl. glasses) read once from 0.4s gridded 270x480 proxy strips
-# (work dir hg/hook.jpg, s1-s5.jpg), fractions of the frame (x0, y0, x1, y1), padded HP. At 1.8s the camera is still
-# swinging from the car boot to her (head entering on the left).
+# Head box (hijab crown to below the face veil, incl. glasses) read once from 0.4s gridded 216x384 proxy strips
+# (work dir t4/hg/s0-s2.jpg), fractions of the frame (x0, y0, x1, y1), padded HP. She sits close to the camera on the
+# right, so the box is big; 18.4-23.2 is the door-pocket close-up (no head), 26.5-27.3 the back-seat spray shot (head
+# off the right edge).
 _RAW = [
-    (1.8, (0.00, 0.22, 0.22, 0.47)), (2.0, (0.00, 0.22, 0.30, 0.47)), (2.4, (0.30, 0.25, 0.66, 0.49)),
-    (2.8, (0.31, 0.25, 0.67, 0.48)), (3.2, (0.42, 0.24, 0.78, 0.50)), (3.6, (0.40, 0.17, 0.80, 0.49)),
-    (4.0, (0.33, 0.16, 0.76, 0.48)), (4.4, (0.36, 0.13, 0.76, 0.48)), (4.8, (0.43, 0.11, 0.82, 0.48)),
-    (5.2, (0.50, 0.13, 0.92, 0.48)), (5.6, (0.54, 0.15, 0.92, 0.48)), (6.0, (0.54, 0.15, 0.94, 0.48)),
-    (6.4, (0.46, 0.13, 0.90, 0.48)), (6.8, (0.42, 0.11, 0.82, 0.48)), (7.2, (0.40, 0.11, 0.81, 0.48)),
-    (7.6, (0.39, 0.11, 0.78, 0.48)), (8.0, (0.39, 0.11, 0.76, 0.48)), (8.4, (0.39, 0.12, 0.81, 0.48)),
-    (8.8, (0.41, 0.14, 0.76, 0.48)), (9.2, (0.37, 0.13, 0.74, 0.48)), (9.6, (0.35, 0.15, 0.72, 0.48)),
-    (10.0, (0.35, 0.16, 0.72, 0.48)), (10.9, (0.37, 0.18, 0.72, 0.48)), (11.3, (0.28, 0.17, 0.65, 0.48)),
-    (11.7, (0.26, 0.18, 0.65, 0.48)), (12.1, (0.28, 0.19, 0.67, 0.48)), (12.5, (0.29, 0.20, 0.69, 0.48)),
-    (12.9, (0.31, 0.19, 0.71, 0.48)), (13.3, (0.29, 0.19, 0.69, 0.48)), (13.7, (0.28, 0.19, 0.65, 0.48)),
-    (14.1, (0.11, 0.22, 0.48, 0.49)),
-    (19.4, (0.05, 0.22, 0.48, 0.49)), (19.8, (0.07, 0.19, 0.45, 0.48)), (20.2, (0.15, 0.15, 0.50, 0.48)),
-    (20.6, (0.24, 0.14, 0.61, 0.48)),
-    (24.1, (0.31, 0.17, 0.67, 0.48)), (24.5, (0.31, 0.17, 0.69, 0.48)), (24.9, (0.29, 0.18, 0.67, 0.48)),
-    (25.3, (0.28, 0.16, 0.65, 0.48)), (25.7, (0.26, 0.16, 0.63, 0.48)), (26.1, (0.28, 0.15, 0.65, 0.48)),
-    (26.5, (0.31, 0.14, 0.69, 0.48)), (26.9, (0.33, 0.17, 0.71, 0.48)), (27.3, (0.31, 0.17, 0.69, 0.48)),
-    (27.7, (0.37, 0.18, 0.72, 0.48)), (28.1, (0.41, 0.18, 0.76, 0.48)), (28.5, (0.44, 0.19, 0.80, 0.48)),
-    (28.9, (0.46, 0.19, 0.82, 0.49)),
+    (1.6, (0.56, 0.00, 1.00, 0.48)), (2.0, (0.48, 0.00, 1.00, 0.48)), (2.4, (0.48, 0.00, 1.00, 0.50)),
+    (2.8, (0.52, 0.04, 0.98, 0.50)), (3.2, (0.52, 0.03, 0.98, 0.50)), (3.6, (0.50, 0.03, 0.98, 0.50)),
+    (3.9, (0.55, 0.05, 1.00, 0.50)), (4.2, (0.58, 0.00, 1.00, 0.48)), (4.6, (0.62, 0.00, 1.00, 0.46)),
+    (5.0, (0.68, 0.00, 1.00, 0.46)), (5.4, (0.70, 0.04, 1.00, 0.50)), (5.8, (0.72, 0.04, 1.00, 0.50)),
+    (6.2, (0.72, 0.04, 1.00, 0.50)), (6.5, (0.56, 0.00, 1.00, 0.48)), (6.9, (0.54, 0.00, 1.00, 0.50)),
+    (7.4, (0.53, 0.02, 1.00, 0.50)), (7.8, (0.54, 0.09, 1.00, 0.52)), (8.2, (0.58, 0.12, 1.00, 0.52)),
+    (8.6, (0.64, 0.14, 1.00, 0.54)), (9.0, (0.66, 0.14, 1.00, 0.54)), (9.4, (0.70, 0.15, 1.00, 0.54)),
+    (9.8, (0.68, 0.14, 1.00, 0.54)), (10.2, (0.63, 0.16, 1.00, 0.55)), (10.4, (0.58, 0.16, 1.00, 0.55)),
+    (11.9, (0.32, 0.08, 0.80, 0.50)), (12.3, (0.40, 0.07, 0.86, 0.50)), (12.7, (0.46, 0.09, 0.92, 0.50)),
+    (13.1, (0.50, 0.11, 0.96, 0.52)), (13.5, (0.50, 0.11, 0.96, 0.52)), (13.9, (0.53, 0.11, 1.00, 0.52)),
+    (14.4, (0.53, 0.11, 1.00, 0.52)), (14.8, (0.53, 0.21, 1.00, 0.58)), (15.2, (0.56, 0.21, 1.00, 0.58)),
+    (15.6, (0.55, 0.21, 1.00, 0.58)), (16.0, (0.53, 0.20, 1.00, 0.58)), (16.4, (0.46, 0.17, 0.96, 0.56)),
+    (16.8, (0.43, 0.14, 0.94, 0.54)), (17.2, (0.38, 0.09, 0.90, 0.50)), (17.6, (0.36, 0.07, 0.96, 0.52)),
+    (18.0, (0.38, 0.00, 0.96, 0.48)),
+    (23.6, (0.40, 0.11, 0.90, 0.50)), (24.0, (0.48, 0.14, 0.88, 0.50)), (24.4, (0.52, 0.14, 0.90, 0.50)),
+    (26.1, (0.78, 0.18, 1.00, 0.50)), (26.5, (0.88, 0.25, 1.00, 0.60)),
+    (27.7, (0.78, 0.00, 1.00, 0.50)), (28.1, (0.53, 0.00, 1.00, 0.58)), (28.5, (0.58, 0.00, 1.00, 0.58)),
+    (28.9, (0.50, 0.04, 1.00, 0.58)), (29.3, (0.48, 0.07, 0.97, 0.60)), (29.7, (0.43, 0.09, 0.92, 0.62)),
+    (30.1, (0.40, 0.11, 0.90, 0.62)), (30.5, (0.38, 0.12, 0.92, 0.62)), (30.9, (0.32, 0.12, 0.86, 0.62)),
+    (31.3, (0.30, 0.13, 0.86, 0.62)),
 ]
 HP = 0.03
 HEADS = [(t, (b[0] - HP, b[1] - HP, b[2] + HP, b[3] + HP)) for t, b in _RAW]
 HEAD_PAD = 0.4          # samples are 0.4s apart: look a little further either side
-# preferred centres (px): badges in the top-left gutter beside her head, captions / end card low
+# preferred centres (px): instruments in the top-left gutter beside her head, captions / end card low
 TOP_Y, LOW_Y, CAP_Y = 300, 1410, 1446
 # centre keep-out (user rule: "kurangkan text dan animation bahagian tengah video")
 KEEP_OUT = (160, 480, 920, 1340)
@@ -230,55 +254,69 @@ def caption_chunks(words):
 
 # ---------------------------------------------------------------- graphics (data for comp/index.html)
 def graphics():
-    """Few, compact labels (user rule), car-wash foam language, her words or the generic product name only:
-      - hook: the first caption is a two-line aqua car-wash sign in the bottom band (captions.hook)
-      - "jadi sarang lipas": soap-bubble badge (top-left gutter) "JADI / SARANG / LIPAS?" with a crossed cockroach
-      - "Ni spray ni je.": squeegee-revealed tag (top-left) "NI JE!" chip, generic spray bottle, "Spray pewangi kereta"
-      - "Ni bau dia fresh … car wash tu.": bubble pair (top-left) "FRESH" (sparkles) then "CAR WASH" (car + suds)
-      - "itulah sangat-sangat berguna": bubble badge (top-left) "SANGAT / BERGUNA", check pops on "berguna"
-      - end card: kicker chip "SPRAY PEWANGI KERETA" + aqua "TEKAN BEG KUNING 🛒" button (bottom band)
-    Nothing is drawn in the centre KEEP_OUT box; each jump cut gets a squeegee wipe down the left edge strip."""
+    """Few, compact dashboard instruments (user rule), her words or the generic product name only:
+      - hook: the first caption is a two-line HUD display with a mini speedometer (captions.hook), needle revs to the
+        red line on "repeat order"
+      - "Spray dekat sofa, cushion kereta ni": mode panel "SPRAY KAT" (top-left), SOFA / CUSHION LEDs light as spoken
+      - "Bau kereta refresh": round gauge "FRESH" (top-left), the arc sweeps up on "refresh"
+      - "dah wangi-wangi": level meter "WANGI" (top-left), bars step up through "wangi-wangi"
+      - "Senang je, simpan kat tepi ni": product readout card "SENANG SIMPAN" chip, generic bottle, "Spray pewangi kereta"
+      - "Sangat-sangat berguna": status dial "SANGAT / BERGUNA" (top-left), check on "berguna"
+      - "Anak makan, bau busuk, … bau sampah ke": amber warning lights light one by one; a cyan scan switches them off
+        on "spray je" and "DAH BAU FRESH" lights on "fresh"
+      - end card: kicker chip "SPRAY PEWANGI KERETA" + engine-start "TEKAN BEG KUNING 🛒" button (bottom band)
+    Nothing is drawn in the centre KEEP_OUT box; each jump cut gets a scan beam down the left edge strip."""
     labels, marks, sfx = [], [], []
 
-    def lab(style, t0, t1, sound="pop", vol=0.22, **kw):
+    def lab(style, t0, t1, sound="blip", vol=0.14, **kw):
         labels.append(dict(style=style, t0=t0, t1=t1, heads=heads_for(t0, t1), **kw))
         if sound:
             sfx.append((sound, t0 - 0.02, vol))
 
-    def mark(t, sound="squeak", vol=0.13):
+    def mark(t, sound="scan", vol=0.06):
         marks.append(dict(t=t, heads=heads_for(t, t + 0.7)))
         sfx.append((sound, t - 0.01, vol))
 
-    # hook sign (caption 0): suds + squeegee squeak as it wipes in, squeak again as it is wiped off
-    sfx += [("bubbles", 0.03, 0.20), ("squeak", 0.06, 0.12)]
-    # "jadi sarang lipas" bubble
-    b0 = tl(4.62) - 0.08
-    lab("bubble", b0, tl(7.30), kind="roach", d=226, lines=[("k", "JADI"), ("m", "SARANG"), ("l", "LIPAS?")],
-        sound="pop", vol=0.26)
-    sfx += [("pop", tl(7.30) - 0.14, 0.12)]
-    # "Ni spray ni je." tag
-    g0 = tl(8.72) - 0.06
-    lab("tag", g0, bend("hook") - 0.05, chip="NI JE!", main="Spray", sub=["pewangi", "kereta"], chip_at=tl(9.64) - 0.02,
-        sound="squeak", vol=0.15)
-    sfx += [("tick", tl(9.64) - 0.02, 0.22)]
-    # "fresh … car wash" bubble pair
-    f0, c0 = tl(11.86) - 0.06, tl(13.16) - 0.06
-    lab("duo", f0, tl(13.66), a=dict(kind="sparkle", d=142, lines=[("f", "FRESH")]),
-        b=dict(kind="car", d=136, lines=[("s", "CAR"), ("s", "WASH")]), b_at=c0, sound="pop", vol=0.24)
-    sfx += [("ding", f0 + 0.08, 0.08), ("pop", c0, 0.22), ("bubbles", c0 + 0.04, 0.14)]
-    # "sangat-sangat berguna" bubble, check on "berguna"
-    s0, ck = tl(26.10) - 0.06, tl(26.80) - 0.02
-    lab("bubble", s0, tl(28.10), kind="thumb", d=144, lines=[("s2", "SANGAT"), ("s2", "BERGUNA")], check_at=ck,
-        sound="pop", vol=0.24)
-    sfx += [("tick", ck, 0.24)]
-    # squeegee wipes on the jump cuts (left edge strip only)
-    for name in ("fresh", "best", "berguna"):
+    # hook display: power-on blip as the beam scans it on, rev ticks while the speedo needle climbs
+    sfx += [("blip", 0.04, 0.14), ("count", tl(2.34) - 0.10, 0.09)]
+    # "Spray dekat sofa, cushion kereta ni." mode panel
+    m0 = tl(4.26) - 0.06
+    lab("modes", m0, bend("sofa") - 0.06, head="SPRAY KAT",
+        items=[dict(t="SOFA", at=tl(4.86) - 0.03), dict(t="CUSHION", at=tl(5.52) - 0.03)])
+    sfx += [("tick", tl(4.86) - 0.04, 0.22), ("tick", tl(5.52) - 0.04, 0.22)]
+    # "Bau kereta refresh," FRESH gauge
+    g0 = tl(7.63) - 0.06
+    lab("gauge", g0, bend("refresh") - 0.06, kicker="BAU KERETA", main="FRESH", sweep_at=tl(8.24) - 0.04, d=226)
+    sfx += [("scan", tl(8.24) - 0.06, 0.07), ("ding", tl(8.66), 0.08)]
+    # "dah wangi-wangi." WANGI level meter
+    w0 = tl(14.98) - 0.06
+    lab("meter", w0, tl(16.20) - 0.10, title="WANGI", n=6, fill_at=tl(15.18) - 0.02, fill_to=tl(16.00))
+    sfx += [("count", tl(15.18) - 0.06, 0.07)]
+    # "Senang je, simpan kat tepi ni, kat dalam kereta." product readout card
+    p0 = tl(16.20) - 0.06
+    lab("tag", p0, tl(18.40) - 0.06, chip="SENANG SIMPAN", main="Spray", sub=["pewangi", "kereta"], chip_at=tl(16.70) - 0.02,
+        sound="scan", vol=0.07)
+    sfx += [("tick", tl(16.70) - 0.03, 0.22)]
+    # "Sangat-sangat berguna." status dial, check on "berguna"
+    s0 = tl(18.48) - 0.06
+    lab("status", s0, tl(20.19) - 0.14, kicker="STATUS", lines=["SANGAT", "BERGUNA"], check_at=tl(19.26) - 0.02, d=210)
+    sfx += [("tick", tl(19.26) - 0.03, 0.24), ("ding", tl(19.26) + 0.04, 0.08)]
+    # warning lights: "anak makan", "bau busuk", "bau sampah" -> off on "spray je" -> "DAH BAU FRESH" on "fresh"
+    a0 = tl(20.19) - 0.06
+    lab("warn", a0, tl(28.38) + 0.40, sound="warn", vol=0.10,
+        items=[dict(t="ANAK MAKAN", ic="food", at=a0 + 0.02), dict(t="BAU BUSUK", ic="stink", at=tl(20.78) - 0.04),
+               dict(t="BAU SAMPAH", ic="trash", at=tl(22.96) - 0.04)],
+        off_at=tl(26.16) - 0.04, ok="DAH BAU FRESH", ok_at=tl(27.86) - 0.04)
+    sfx += [("warn", tl(20.78) - 0.06, 0.09), ("warn", tl(22.96) - 0.06, 0.09), ("scan", tl(26.16) - 0.08, 0.08),
+            ("ding", tl(27.86), 0.12)]
+    # scan beams on the jump cuts (left edge strip only)
+    for name in ("refresh", "bantal", "sampah", "sprayje"):
         mark(BT[name]["t0"])
     e0 = BT["cta"]["t0"]
-    c0 = e0 + 0.10
+    c0 = e0 + 0.04
     end = dict(t0=c0, t1=TOTAL, kicker="SPRAY PEWANGI KERETA", cta="TEKAN BEG KUNING 🛒",
-               heads=heads_for(c0, TOTAL), pulse=c0 + 0.7, pulse2=c0 + 1.25)
-    sfx += [("whoosh", e0 - 0.04, 0.14), ("pop", c0 + 0.02, 0.28), ("ding", c0 + 0.3, 0.16)]
+               heads=heads_for(c0, TOTAL), pulse=c0 + 0.62, pulse2=c0 + 1.2)
+    sfx += [("whoosh", e0 - 0.06, 0.12), ("blip", c0 + 0.02, 0.18), ("ding", c0 + 0.3, 0.14)]
     return labels, marks, end, sfx
 
 
