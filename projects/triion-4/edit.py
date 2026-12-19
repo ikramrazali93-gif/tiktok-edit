@@ -3,7 +3,7 @@
 cushion"), "car dashboard HUD" look. Single take IMG_6980 (inside the car, watermelon cushion on her lap):
 "Ramai dah repeat order tau ni. Spray dekat sofa, cushion kereta ni. | Bau kereta ter-refresh, tak ada lagi bau
 kepam. | Spray kat bantal macam ni, | dah wangi-wangi. Senang je, simpan kat tepi ni, kat dalam kereta. Sangat-sangat
-berguna. Anak makan, bau busuk, | bau sampah ke, apa-apa, | spray je, | dah bau fresh. Tak adalah malu kalau orang
+berguna. Nak makan, bau busuk, | bau sampah ke, apa-apa, | spray je, | dah bau fresh. Tak adalah malu kalau orang
 naik kereta kita kan."
 The graphics layer is a HyperFrames (HTML + GSAP) composition: dark smoked-glass HUD captions with neon-cyan corner
 brackets, a cyan readout bar behind the spoken word and a scan-line timer along the bottom edge; the hook line is a
@@ -11,7 +11,7 @@ bigger HUD display (Orbitron, two lines) with a mini speedometer whose needle re
 scanned on and off by a cyan beam; compact dashboard instruments in the top-left gutter beside her head: a "SPRAY KAT"
 mode panel (SOFA / CUSHION LEDs light as she says them), a round "FRESH" gauge (needle sweeps on "refresh"), a "WANGI"
 level meter (bars step up on "wangi-wangi"), a product readout card ("SENANG SIMPAN" chip, generic spray bottle,
-"Spray pewangi kereta"), a "SANGAT BERGUNA" status dial with a check, and an amber warning-light cluster ("ANAK MAKAN",
+"Spray pewangi kereta"), a "SANGAT BERGUNA" status dial with a check, and an amber warning-light cluster ("MAKAN",
 "BAU BUSUK", "BAU SAMPAH") that a cyan scan switches off on "spray je" before "DAH BAU FRESH" lights; a scan beam runs
 down the left edge strip on the jump cuts; a slow speed tape scrolls in the bottom-left edge strip; a thin odometer
 progress line just under the clean centre with a glowing chevron; end card = kicker chip "SPRAY PEWANGI KERETA" + an
@@ -58,7 +58,7 @@ SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
 #   10.44-11.92  CUT "tu. Tu dia," (filler; quiet 11.78-11.98 before the "s" of spray)
 #   11.92-13.94  "Spray kat bantal macam ni,"   (13.94 = dip between the drawn "ni" and "haa")
 #   13.94-14.72  CUT "haa, kan" (filler; quiet 14.62-14.94)
-#   14.72-21.54  "dah wangi-wangi. Senang je, simpan kat tepi ni, kat dalam kereta. Sangat-sangat berguna. Anak makan,
+#   14.72-21.54  "dah wangi-wangi. Senang je, simpan kat tepi ni, kat dalam kereta. Sangat-sangat berguna. Nak makan,
 #                 bau busuk,"   (21.54 = quiet 21.48-21.62)
 #   21.54-22.92  CUT "luk-luk dalam kereta ke," (unclear word: Whisper medium + large-v3 "luk-luk"; quiet 22.92)
 #   22.92-24.48  "bau sampah ke, apa-apa,"   (24.48 = quiet 24.48-24.62)
@@ -94,7 +94,7 @@ WORDS = [
     ("Senang", 16.20, 16.48), ("je,", 16.50, 16.66), ("simpan", 16.70, 17.08), ("kat", 17.10, 17.30), ("tepi", 17.32, 17.60),
     ("ni,", 17.62, 17.74), ("kat", 17.74, 17.86), ("dalam", 17.86, 18.02), ("kereta.", 18.02, 18.42),
     ("Sangat-sangat", 18.48, 19.22), ("berguna.", 19.26, 19.84),
-    ("Anak", 20.19, 20.44), ("makan,", 20.46, 20.76), ("bau", 20.78, 21.06), ("busuk,", 21.08, 21.50),
+    ("Nak", 20.19, 20.44), ("makan,", 20.46, 20.76), ("bau", 20.78, 21.06), ("busuk,", 21.08, 21.50),
     ("bau", 22.96, 23.10), ("sampah", 23.10, 23.46), ("ke,", 23.56, 23.74), ("apa-apa,", 23.82, 24.32),
     ("spray", 26.16, 26.50), ("je,", 26.52, 26.70),
     ("dah", 27.33, 27.50), ("bau", 27.52, 27.70), ("fresh.", 27.86, 28.38),
@@ -105,7 +105,7 @@ HOOK_END = 4.20        # the hook line "Ramai dah | repeat order tau ni." is one
 HOOK_BR = {2.34}       # line break before "repeat"
 BREAK_BEFORE = {5.52, 9.02, 14.98, 22.96, 26.16, 29.28, 29.84}
                        # "Spray dekat sofa, | cushion kereta ni." / "Bau kereta ter-refresh, | tak ada lagi bau kepam." /
-                       # "…macam ni, | dah wangi-wangi." / "Anak makan, bau busuk, | bau sampah ke, apa-apa, |
+                       # "…macam ni, | dah wangi-wangi." / "Nak makan, bau busuk, | bau sampah ke, apa-apa, |
                        # spray je, dah bau fresh." / "Tak adalah malu | kalau orang naik | kereta kita kan."
 SKIP_CHUNKS = set()
 KEYWORDS = {"REPEAT", "ORDER", "SOFA", "CUSHION", "TER-REFRESH", "WANGI-WANGI", "BERGUNA", "BUSUK", "SAMPAH", "FRESH"}
@@ -262,7 +262,7 @@ def graphics():
       - "dah wangi-wangi": level meter "WANGI" (top-left), bars step up through "wangi-wangi"
       - "Senang je, simpan kat tepi ni": product readout card "SENANG SIMPAN" chip, generic bottle, "Spray pewangi kereta"
       - "Sangat-sangat berguna": status dial "SANGAT / BERGUNA" (top-left), check on "berguna"
-      - "Anak makan, bau busuk, … bau sampah ke": amber warning lights light one by one; a cyan scan switches them off
+      - "Nak makan, bau busuk, … bau sampah ke": amber warning lights light one by one; a cyan scan switches them off
         on "spray je" and "DAH BAU FRESH" lights on "fresh"
       - end card: kicker chip "SPRAY PEWANGI KERETA" + engine-start "TEKAN BEG KUNING 🛒" button (bottom band)
     Nothing is drawn in the centre KEEP_OUT box; each jump cut gets a scan beam down the left edge strip."""
@@ -301,10 +301,10 @@ def graphics():
     s0 = tl(18.48) - 0.06
     lab("status", s0, tl(20.19) - 0.14, kicker="STATUS", lines=["SANGAT", "BERGUNA"], check_at=tl(19.26) - 0.02, d=210)
     sfx += [("tick", tl(19.26) - 0.03, 0.24), ("ding", tl(19.26) + 0.04, 0.08)]
-    # warning lights: "anak makan", "bau busuk", "bau sampah" -> off on "spray je" -> "DAH BAU FRESH" on "fresh"
+    # warning lights: "makan", "bau busuk", "bau sampah" -> off on "spray je" -> "DAH BAU FRESH" on "fresh"
     a0 = tl(20.19) - 0.06
     lab("warn", a0, tl(28.38) + 0.40, sound="warn", vol=0.10,
-        items=[dict(t="ANAK MAKAN", ic="food", at=a0 + 0.02), dict(t="BAU BUSUK", ic="stink", at=tl(20.78) - 0.04),
+        items=[dict(t="MAKAN", ic="food", at=a0 + 0.02), dict(t="BAU BUSUK", ic="stink", at=tl(20.78) - 0.04),
                dict(t="BAU SAMPAH", ic="trash", at=tl(22.96) - 0.04)],
         off_at=tl(26.16) - 0.04, ok="DAH BAU FRESH", ok_at=tl(27.86) - 0.04)
     sfx += [("warn", tl(20.78) - 0.06, 0.09), ("warn", tl(22.96) - 0.06, 0.09), ("scan", tl(26.16) - 0.08, 0.08),

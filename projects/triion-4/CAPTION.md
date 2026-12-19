@@ -1,15 +1,15 @@
-# Caption: triion, video 2 ("Jangan biar kereta bau busuk", car-wash foam)
+# Caption: triion, video 4 ("Ramai dah pesan: spray kat sofa, cushion", car dashboard HUD)
 
-Jangan biar kereta bau busuk sampai orang tak lalu nak naik 🚗🫧 Sembur sikit, bau dia fresh macam baru keluar car wash ✨
+Bukan untuk tempat duduk je 👀 Sofa, cushion dan bantal dalam kereta pun boleh sembur. Lepas makan dalam kereta atau angkut sampah, sembur sikit, bau kereta rasa fresh balik 🚗✨
 
-Tip guna spray pewangi kereta:
-▪ Sembur dari jarak lebih kurang 20–30cm, jangan terlalu rapat dengan kain.
-▪ Biar kusyen dan karpet kering sendiri sebelum duduk.
-▪ Cuba dulu sikit kat tempat tersorok untuk tengok kesan pada kain.
-▪ Lepas sembur, buka tingkap sekejap bagi angin keluar masuk.
-▪ Jangan tinggal botol kena cahaya matahari terus dalam kereta.
+Cara guna spray pewangi kereta kat fabrik:
+▪ Sembur dari jarak lebih kurang 20–30cm, sekata atas kusyen atau bantal, jangan sampai basah lencun.
+▪ Biar fabrik kering sendiri dulu sebelum duduk atau peluk bantal tu.
+▪ Kali pertama, cuba sikit kat tempat tersorok untuk tengok kesan pada kain.
+▪ Lepas sembur, buka tingkap atau pintu sekejap bagi angin keluar masuk.
+▪ Simpan botol kat poket pintu, jangan biar kena cahaya matahari terus atas dashboard.
 
-Bau apa yang paling susah nak hilang dalam kereta korang? 👇
+Korang selalu sembur kat mana: tempat duduk, cushion atau but kereta? 👇
 👉 Tekan beg kuning 🛒
 
-#pewangikereta #spraypewangi #keretawangi #baukereta #carcare #keretabersih #tipskereta #dalamkereta #carinterior #tiktokshopmalaysia #begkuning #fypmalaysia
+#pewangikereta #spraypewangi #keretawangi #baukereta #kusyenkereta #carcare #keretabersih #tipskereta #dalamkereta #carinterior #tiktokshopmalaysia #fypmalaysia

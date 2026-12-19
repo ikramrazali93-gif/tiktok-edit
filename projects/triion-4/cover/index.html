@@ -3,87 +3,86 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1536" />
-<title>triion-2 cover</title>
-<!-- Cover 1080x1536 for triion, video 2 ("Jangan biar kereta bau busuk"), "car-wash foam" look: frame IMG_6978 26.55s
-     (thumbs up, spray bottle beside her face), an aqua car-wash sign below her hands ("JANGAN BIAR KERETA" /
-     "BAU BUSUK!" with stink squiggles, foam bubbles on its top edge, a squeegee parked at its right end), a white
-     chip "spray pewangi kereta" under it, soap bubbles in the top-right and bottom-left corners. White, aqua, deep
-     aqua, navy. Main text inside the 3:4 area; face, veil and bottle left clear. Titan One + M PLUS Rounded 1c (OFL, licences here).
+<title>triion-4 cover</title>
+<!-- Cover 1080x1536 for triion, video 4 ("Ramai dah pesan: spray kat sofa, cushion"), "car dashboard HUD" look: frame
+     IMG_6980 16.7s (spray bottle held up beside her face, watermelon cushion on her lap, inside the car), a smoked
+     black-glass HUD display below her face (chamfered plate, neon-cyan corner brackets, mini speedometer revved into the
+     red line): kicker "RAMAI DAH REPEAT ORDER", "SPRAY KAT" / "SOFA & CUSHION"; a HUD chip "spray pewangi kereta"
+     under it; thin cyan corner brackets framing the picture. Main text inside the 3:4 area; face, veil and bottle left
+     clear. Orbitron 900 + Chakra Petch 700 (OFL, licences here).
      Render: cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap -->
 <script src="gsap.min.js"></script>
 <style>
-  @font-face { font-family: "Titan One"; src: url("titan-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
-  @font-face { font-family: "M PLUS Rounded 1c"; src: url("m-plus-rounded-1c-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
-  :root { --white: #FFFFFF; --foam: #F2FCFE; --aquaL: #C4F2F8; --aquaM: #8FE4F0; --aqua: #34CFE3; --aquaD: #0B95B8;
-          --navy: #0B3954; --lemon: #FFF1A0; --rubber: #1C2A35; }
+  @font-face { font-family: "Orbitron"; src: url("orbitron-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  @font-face { font-family: "Chakra Petch"; src: url("chakra-petch-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  :root { --ink: #051018; --cyan: #2BF0FF; --cyanM: #17C9E2; --ice: #E8FDFF; --glow: rgba(43, 240, 255, 0.75); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--aquaL); }
-  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "M PLUS Rounded 1c", sans-serif; color: var(--navy); }
-  #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1536px; object-fit: cover; object-position: 50% 39%; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: #051018; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Chakra Petch", sans-serif; color: var(--ice); }
+  #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1536px; object-fit: cover; object-position: 50% 50%; }
+  #shade { position: absolute; left: 0; right: 0; top: 960px; bottom: 0;
+            background: linear-gradient(180deg, rgba(5, 16, 24, 0) 0%, rgba(5, 16, 24, 0.45) 45%, rgba(5, 16, 24, 0.65) 100%); }
   svg { display: block; overflow: visible; }
-  .ti { font-family: "Titan One", sans-serif; font-weight: 400; }
-
-  #sign { position: absolute; left: 50%; transform: translateX(-50%); top: 1000px; padding: 26px 54px 24px; text-align: center; }
-  #sign .bgp { position: absolute; inset: 0; border-radius: 46px; background: linear-gradient(180deg, #52DAEC 0%, #22B8D6 58%, #129FC2 100%);
-               border: 6px solid var(--white); box-shadow: 0 0 0 4px var(--aquaM), 0 24px 46px rgba(11, 57, 84, 0.38); }
-  #sign .fb { position: absolute; border-radius: 50%; background: var(--foam); border: 4px solid var(--white); box-shadow: 0 0 0 3px var(--aquaM); }
-  #sign .fb::after { content: ""; position: absolute; left: 22%; top: 18%; width: 30%; height: 22%; border-radius: 50%; background: rgba(196, 242, 248, 0.9); }
-  #sign .l1 { position: relative; font-size: 62px; line-height: 1.04; color: var(--white); white-space: nowrap; text-shadow: 0 3px 0 rgba(11, 57, 84, 0.28); }
-  #sign .l2 { position: relative; display: inline-flex; align-items: center; gap: 14px; margin-top: 6px; font-size: 100px; line-height: 1;
-              color: var(--lemon); white-space: nowrap; text-shadow: 0 4px 0 rgba(11, 57, 84, 0.32); }
-  #sign .stk { width: 54px; height: 74px; }
-  #sq { position: absolute; width: 40px; height: 230px; }
-  #sq .hn { position: absolute; left: -34px; top: 50%; width: 52px; height: 18px; margin-top: -9px; border-radius: 9px; background: var(--navy); }
-  #sq .hd { position: absolute; left: 10px; top: 0; bottom: 0; width: 19px; border-radius: 10px; background: linear-gradient(90deg, #52DAEC, #0B95B8);
-            border: 2px solid var(--white); box-shadow: 0 6px 14px rgba(11, 57, 84, 0.35); }
-  #sq .rb { position: absolute; left: 28px; top: 6px; bottom: 6px; width: 9px; border-radius: 5px; background: var(--rubber); }
-
-  #chip { position: absolute; left: 50%; transform: translateX(-50%); top: 1338px; display: flex; align-items: center; gap: 12px;
-          background: var(--white); border: 4px solid var(--aquaM); border-radius: 999px; padding: 10px 34px 10px 16px;
-          font-weight: 800; font-size: 44px; line-height: 1; white-space: nowrap; box-shadow: 0 14px 30px rgba(11, 57, 84, 0.30); }
+  .ob { font-family: "Orbitron", sans-serif; font-weight: 900; }
+  #panel { position: absolute; left: 50%; transform: translateX(-50%); top: 1018px; display: flex; align-items: center; gap: 26px;
+            padding: 26px 44px 28px 30px; }
+  #panel > .plate, #chip > .plate { position: absolute; left: 0; top: 0; z-index: 0;
+            filter: drop-shadow(0 0 12px rgba(43, 240, 255, 0.45)) drop-shadow(0 18px 30px rgba(0, 0, 0, 0.5)); }
+  #panel > *, #chip > * { position: relative; z-index: 1; }
+  #panel .kk { font-weight: 700; font-size: 29px; letter-spacing: 4px; color: var(--cyan); line-height: 1; margin-bottom: 12px; white-space: nowrap; }
+  #panel .kk i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #FF4D5E; margin-right: 12px;
+                 box-shadow: 0 0 10px #FF4D5E; vertical-align: 2px; }
+  #panel .t1 { font-size: 72px; line-height: 1.02; color: var(--ice); white-space: nowrap; text-shadow: 0 0 16px rgba(43, 240, 255, 0.35); }
+  #panel .t2 { font-size: 60px; line-height: 1.05; color: var(--cyan); white-space: nowrap; text-shadow: 0 0 18px var(--glow); }
+  #chip { position: absolute; left: 50%; transform: translateX(-50%); top: 1352px; display: flex; align-items: center; gap: 14px;
+           padding: 12px 34px 12px 20px; font-weight: 700; font-size: 42px; line-height: 1; white-space: nowrap; color: var(--ice); }
   #chip .ic { width: 30px; height: 55px; }
-
-  .eb { position: absolute; border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.95);
-        background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.95) 0 14%, rgba(196, 242, 248, 0.45) 38%, rgba(143, 228, 240, 0.2) 72%);
-        box-shadow: 0 0 10px rgba(11, 57, 84, 0.30), inset 0 0 10px rgba(52, 207, 227, 0.45); }
-  .eb::before { content: ""; position: absolute; inset: -4px; border-radius: 50%;
-                background: conic-gradient(from 200deg, rgba(255, 159, 216, 0.6), rgba(255, 241, 160, 0.55), rgba(143, 228, 240, 0.6), rgba(190, 170, 255, 0.5), rgba(255, 159, 216, 0.6));
-                -webkit-mask: radial-gradient(circle, transparent calc(50% - 9px), #000 calc(50% - 3px)); mask: radial-gradient(circle, transparent calc(50% - 9px), #000 calc(50% - 3px)); }
+  .cb { position: absolute; width: 64px; height: 64px; border-color: var(--cyan); border-style: solid; border-width: 0;
+         filter: drop-shadow(0 0 6px rgba(43, 240, 255, 0.8)); }
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <linearGradient id="hudg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0C2432" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#040C12" stop-opacity="0.90"/></linearGradient>
+    <pattern id="scanl" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="1.6" fill="#2BF0FF" fill-opacity="0.07"/></pattern>
+  </defs></svg>
   <img id="photo" src="frame.jpg" alt="" />
-  <!-- soap bubbles in the corners (top-right above the car boot lid, bottom-left beside the sign) -->
-  <i class="eb" style="left: 930px; top: 70px; width: 96px; height: 96px;"></i>
-  <i class="eb" style="left: 880px; top: 182px; width: 52px; height: 52px;"></i>
-  <i class="eb" style="left: 978px; top: 196px; width: 40px; height: 40px;"></i>
-  <i class="eb" style="left: 40px; top: 880px; width: 70px; height: 70px;"></i>
-  <i class="eb" style="left: 112px; top: 932px; width: 38px; height: 38px;"></i>
-  <i class="eb" style="left: 30px; top: 1440px; width: 46px; height: 46px;"></i>
-  <div id="sign">
-    <div class="bgp"></div>
-    <i class="fb" style="left: 34px; top: -26px; width: 50px; height: 50px;"></i>
-    <i class="fb" style="left: 76px; top: -38px; width: 66px; height: 66px;"></i>
-    <i class="fb" style="left: 136px; top: -20px; width: 38px; height: 38px;"></i>
-    <div class="l1 ti">JANGAN BIAR KERETA</div>
-    <div class="l2 ti">BAU BUSUK!
-      <svg class="stk" viewBox="0 0 40 54"><g fill="none" stroke="#0B3954" stroke-width="3.6" stroke-linecap="round" opacity="0.8">
-        <path d="M8 50 C2 43 14 38 8 30 C2 22 14 18 9 10"/><path d="M21 46 C15 39 27 34 21 26 C15 18 27 14 22 5"/>
-        <path d="M33 50 C27 43 39 38 33 30 C27 22 39 18 34 11"/></g></svg></div>
+  <div id="shade"></div>
+  <!-- HUD corner brackets framing the picture -->
+  <i class="cb" style="left: 26px; top: 26px; border-left-width: 5px; border-top-width: 5px;"></i>
+  <i class="cb" style="right: 26px; top: 26px; border-right-width: 5px; border-top-width: 5px;"></i>
+  <i class="cb" style="left: 26px; bottom: 26px; border-left-width: 5px; border-bottom-width: 5px;"></i>
+  <i class="cb" style="right: 26px; bottom: 26px; border-right-width: 5px; border-bottom-width: 5px;"></i>
+  <div id="panel">
+    <div class="spd"><svg viewBox="0 0 120 120" width="150" height="150"><circle cx="60" cy="60" r="57" fill="#020A10" fill-opacity="0.75" stroke="#2BF0FF" stroke-opacity="0.75" stroke-width="2"/><line x1="23.23" y1="96.77" x2="30.3" y2="89.7" stroke="#2BF0FF" stroke-width="3" stroke-opacity="1"/><line x1="15.66" y1="87.17" x2="19.93" y2="84.56" stroke="#2BF0FF" stroke-width="1.6" stroke-opacity="0.6"/><line x1="10.55" y1="76.07" x2="20.06" y2="72.98" stroke="#2BF0FF" stroke-width="3" stroke-opacity="1"/><line x1="8.16" y1="64.08" x2="13.14" y2="63.69" stroke="#2BF0FF" stroke-width="1.6" stroke-opacity="0.6"/><line x1="8.64" y1="51.87" x2="18.52" y2="53.43" stroke="#2BF0FF" stroke-width="3" stroke-opacity="1"/><line x1="11.96" y1="40.1" x2="16.58" y2="42.01" stroke="#2BF0FF" stroke-width="1.6" stroke-opacity="0.6"/><line x1="17.93" y1="29.44" x2="26.02" y2="35.31" stroke="#2BF0FF" stroke-width="3" stroke-opacity="1"/><line x1="26.23" y1="20.46" x2="29.48" y2="24.26" stroke="#2BF0FF" stroke-width="1.6" stroke-opacity="0.6"/><line x1="36.39" y1="13.67" x2="40.93" y2="22.58" stroke="#2BF0FF" stroke-width="3" stroke-opacity="1"/><line x1="47.86" y1="9.44" x2="49.03" y2="14.3" stroke="#2BF0FF" stroke-width="1.6" stroke-opacity="0.6"/><line x1="60.0" y1="8.0" x2="60.0" y2="18.0" stroke="#2BF0FF" stroke-width="3" stroke-opacity="1"/><line x1="72.14" y1="9.44" x2="70.97" y2="14.3" stroke="#2BF0FF" stroke-width="1.6" stroke-opacity="0.6"/><line x1="83.61" y1="13.67" x2="79.07" y2="22.58" stroke="#2BF0FF" stroke-width="3" stroke-opacity="1"/><line x1="93.77" y1="20.46" x2="90.52" y2="24.26" stroke="#2BF0FF" stroke-width="1.6" stroke-opacity="0.6"/><line x1="102.07" y1="29.44" x2="93.98" y2="35.31" stroke="#2BF0FF" stroke-width="3" stroke-opacity="1"/><line x1="108.04" y1="40.1" x2="103.42" y2="42.01" stroke="#2BF0FF" stroke-width="1.6" stroke-opacity="0.6"/><line x1="111.36" y1="51.87" x2="101.48" y2="53.43" stroke="#FF4D5E" stroke-width="3" stroke-opacity="1"/><line x1="111.84" y1="64.08" x2="106.86" y2="63.69" stroke="#FF4D5E" stroke-width="1.6" stroke-opacity="0.6"/><line x1="109.45" y1="76.07" x2="99.94" y2="72.98" stroke="#FF4D5E" stroke-width="3" stroke-opacity="1"/><line x1="104.34" y1="87.17" x2="100.07" y2="84.56" stroke="#FF4D5E" stroke-width="1.6" stroke-opacity="0.6"/><line x1="96.77" y1="96.77" x2="89.7" y2="89.7" stroke="#FF4D5E" stroke-width="3" stroke-opacity="1"/><path d="M95.56,54.37 A36,36 0 0 1 85.46,85.46" fill="none" stroke="#FF4D5E" stroke-width="5"/><g transform="rotate(108 60 60)"><path d="M60 64 L56.8 60 L60 13 L63.2 60 Z" fill="#E8FDFF"/></g><circle cx="60" cy="60" r="7" fill="#2BF0FF"/><circle cx="60" cy="60" r="3" fill="#051018"/></svg></div>
+    <div class="tx">
+      <div class="kk"><i></i>RAMAI DAH REPEAT ORDER</div>
+      <div class="t1 ob">SPRAY KAT</div>
+      <div class="t2 ob">SOFA &amp; CUSHION</div>
+    </div>
   </div>
-  <div id="sq"><div class="hn"></div><div class="hd"></div><div class="rb"></div></div>
-  <div id="chip"><div class="ic"><svg viewBox="0 0 50 92"><path d="M9 6 H35 L42 12 V15 H31 V21 H15 V15 H9 Z" fill="#26313B"/>
-      <path d="M16 21 L11 33" stroke="#26313B" stroke-width="4.5" stroke-linecap="round"/><rect x="16" y="21" width="15" height="11" fill="#26313B"/>
-      <path d="M14 32 H33 C37 32 40 35 40 39 V85 C40 88 38 90 35 90 H12 C9 90 7 88 7 85 V39 C7 35 10 32 14 32 Z" fill="#161B21"/>
-      <path d="M7 66 H40 V85 C40 88 38 90 35 90 H12 C9 90 7 88 7 85 Z" fill="#F25FA8"/>
-      <rect x="11" y="42" width="25" height="18" rx="3" fill="#FFFFFF"/><rect x="11" y="49" width="25" height="4" fill="#34CFE3"/></svg></div>spray pewangi kereta</div>
+  <div id="chip"><div class="ic"><svg viewBox="0 0 50 92"><path d="M9 6 H35 L42 12 V15 H31 V21 H15 V15 H9 Z" fill="#3A4A56"/>
+      <path d="M16 21 L11 33" stroke="#3A4A56" stroke-width="4.5" stroke-linecap="round"/><rect x="16" y="21" width="15" height="11" fill="#3A4A56"/>
+      <path d="M14 32 H33 C37 32 40 35 40 39 V85 C40 88 38 90 35 90 H12 C9 90 7 88 7 85 V39 C7 35 10 32 14 32 Z" fill="#11171D" stroke="#2BF0FF" stroke-width="1.6"/>
+      <path d="M7.8 66 H39.2 V85 C39.2 88 37.5 89.2 35 89.2 H12 C9.5 89.2 7.8 88 7.8 85 Z" fill="#F25FA8"/>
+      <rect x="11" y="42" width="25" height="18" rx="3" fill="#E8FDFF"/><rect x="11" y="49" width="25" height="4" fill="#2BF0FF"/></svg></div><span>spray pewangi kereta</span></div>
 </div>
 <script>
-  Promise.all([document.fonts.load('400 30px "Titan One"'), document.fonts.load('800 30px "M PLUS Rounded 1c"')]).then(() => {
-    // park the squeegee on the sign's right end (as if it just wiped the sign clean)
-    const s = document.getElementById("sign").getBoundingClientRect(), q = document.getElementById("sq");
-    q.style.left = (s.right - 22) + "px"; q.style.top = (s.top + s.height / 2 - 115) + "px";
+  function hud(parent, o) {
+    const w = parent.offsetWidth, h = parent.offsetHeight, c = o.c, L = o.bl;
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("width", w); s.setAttribute("height", h); s.setAttribute("class", "plate");
+    const pts = `${c},1 ${w - 1},1 ${w - 1},${h - c} ${w - c},${h - 1} 1,${h - 1} 1,${c}`;
+    const br = `M2,${c + L} L2,${c} L${c},2 L${c + L},2 M${w - 2},${h - c - L} L${w - 2},${h - c} L${w - c},${h - 2} L${w - c - L},${h - 2}`;
+    s.innerHTML = `<polygon points="${pts}" fill="url(#hudg)" stroke="#2BF0FF" stroke-opacity="0.8" stroke-width="2.5"/>` +
+                  `<polygon points="${pts}" fill="url(#scanl)"/><path d="${br}" fill="none" stroke="#2BF0FF" stroke-width="6"/>`;
+    parent.insertBefore(s, parent.firstChild);
+  }
+  Promise.all([document.fonts.load('900 30px "Orbitron"'), document.fonts.load('700 30px "Chakra Petch"')]).then(() => {
+    hud(document.getElementById("panel"), { c: 28, bl: 54 });
+    hud(document.getElementById("chip"), { c: 14, bl: 26 });
     const tl = gsap.timeline({ paused: true });
     tl.to({}, { duration: 1 }, 0);
     window.__timelines["cover"] = tl;

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "7d3e72a4-cc19-4853-aee7-ee152fc9e4ca",
-  "currentRevision": "f3bd5f55-a67f-4a64-86ac-f93f7d3b740b",
+  "currentRevision": "5df6cf05-29bb-4c8a-a719-1d1a9451119f",
   "pendingChanges": false,
   "files": {
     "CHAKRA-PETCH-OFL.txt": {
@@ -21,16 +21,16 @@
       "content": "/root/.cache/hyperframes/history/7d3e72a4-cc19-4853-aee7-ee152fc9e4ca/blobs/ce/ce5095dc1cb200aaa939e38067a0677018d10e9f26ec38cdcf1557ac524fc775"
     },
     "data.js": {
-      "hash": "ebe3e29aaf4122501f938ac2a9f91c75d4b8549215bab41f8050fe1273c90f7b",
-      "content": "/root/.cache/hyperframes/history/7d3e72a4-cc19-4853-aee7-ee152fc9e4ca/blobs/eb/ebe3e29aaf4122501f938ac2a9f91c75d4b8549215bab41f8050fe1273c90f7b"
+      "hash": "b0881419e7abcc20882dbb0e36afc0e4c8b3aaf24e39bbc7c445ba0d20316e9d",
+      "content": "/root/.cache/hyperframes/history/7d3e72a4-cc19-4853-aee7-ee152fc9e4ca/blobs/b0/b0881419e7abcc20882dbb0e36afc0e4c8b3aaf24e39bbc7c445ba0d20316e9d"
     },
     "gsap.min.js": {
       "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
       "content": "/root/.cache/hyperframes/history/7d3e72a4-cc19-4853-aee7-ee152fc9e4ca/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
     },
     "index.html": {
-      "hash": "80c9a9c3b34b5e5d654678becccefb75229e3c2cc0fddb0f62c535dde4820e05",
-      "content": "/root/.cache/hyperframes/history/7d3e72a4-cc19-4853-aee7-ee152fc9e4ca/blobs/80/80c9a9c3b34b5e5d654678becccefb75229e3c2cc0fddb0f62c535dde4820e05"
+      "hash": "2ef16e2db1c1d8a0729143ba0d99409c89e998ca8d71652fb20e600af7971097",
+      "content": "/root/.cache/hyperframes/history/7d3e72a4-cc19-4853-aee7-ee152fc9e4ca/blobs/2e/2ef16e2db1c1d8a0729143ba0d99409c89e998ca8d71652fb20e600af7971097"
     },
     "orbitron-latin-700-normal.woff2": {
       "hash": "ee6acc5ad5349018f9ca71fab8118144160e110838931874150a1ac3f97db38d",
@@ -76,6 +76,40 @@
           "after": "/root/.cache/hyperframes/history/7d3e72a4-cc19-4853-aee7-ee152fc9e4ca/blobs/80/80c9a9c3b34b5e5d654678becccefb75229e3c2cc0fddb0f62c535dde4820e05"
         }
       }
+    },
+    "a95aa9c7-be73-46c7-b821-248bf4513868": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797642705625,
+      "endedAt": 1797642705686,
+      "files": {
+        "data.js": {
+          "before": "/root/.cache/hyperframes/history/7d3e72a4-cc19-4853-aee7-ee152fc9e4ca/blobs/eb/ebe3e29aaf4122501f938ac2a9f91c75d4b8549215bab41f8050fe1273c90f7b",
+          "after": "/root/.cache/hyperframes/history/7d3e72a4-cc19-4853-aee7-ee152fc9e4ca/blobs/b0/b0881419e7abcc20882dbb0e36afc0e4c8b3aaf24e39bbc7c445ba0d20316e9d"
+        },
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/7d3e72a4-cc19-4853-aee7-ee152fc9e4ca/blobs/80/80c9a9c3b34b5e5d654678becccefb75229e3c2cc0fddb0f62c535dde4820e05",
+          "after": "/root/.cache/hyperframes/history/7d3e72a4-cc19-4853-aee7-ee152fc9e4ca/blobs/57/5793833f81fff00dd2c74113480eff5ef6928bb5e221bd6d89bb17ab712ff876"
+        }
+      }
+    },
+    "5df6cf05-29bb-4c8a-a719-1d1a9451119f": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797642842085,
+      "endedAt": 1797642842188,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/7d3e72a4-cc19-4853-aee7-ee152fc9e4ca/blobs/57/5793833f81fff00dd2c74113480eff5ef6928bb5e221bd6d89bb17ab712ff876",
+          "after": "/root/.cache/hyperframes/history/7d3e72a4-cc19-4853-aee7-ee152fc9e4ca/blobs/2e/2ef16e2db1c1d8a0729143ba0d99409c89e998ca8d71652fb20e600af7971097"
+        }
+      }
     }
   },
   "checks": {
@@ -90,15 +124,15 @@
   },
   "renders": {
     "latest": {
-      "id": "9f8c4cb9-8999-4676-884e-d77a3980462c",
-      "completedAt": 1797642553105,
+      "id": "363e18ee-a02c-451c-9cc2-285722ab53fa",
+      "completedAt": 1797642976428,
       "output": "/tmp/claude-0/-home-user-tiktok-edit/e13a842d-03d7-5b65-8ccb-553016c42c9a/scratchpad/work138/out/hf.mp4",
       "status": "completed",
-      "revision": "f3bd5f55-a67f-4a64-86ac-f93f7d3b740b"
+      "revision": "5df6cf05-29bb-4c8a-a719-1d1a9451119f"
     },
     "retainedRevisions": [
-      "f3bd5f55-a67f-4a64-86ac-f93f7d3b740b",
-      "8efdc1f7-9376-4895-9f61-b4ca2d7bcb73"
+      "5df6cf05-29bb-4c8a-a719-1d1a9451119f",
+      "a95aa9c7-be73-46c7-b821-248bf4513868"
     ]
   },
   "pendingArtifactCleanup": []

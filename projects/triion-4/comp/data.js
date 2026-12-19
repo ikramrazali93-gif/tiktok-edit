@@ -745,7 +745,7 @@ window.EDIT = {
    "heads": [],
    "words": [
     {
-     "w": "Anak",
+     "w": "Nak",
      "s": 15.51,
      "e": 15.76,
      "br": false,
@@ -1387,7 +1387,7 @@ window.EDIT = {
    ],
    "items": [
     {
-     "t": "ANAK MAKAN",
+     "t": "MAKAN",
      "ic": "food",
      "at": 15.469999999999999
     },
