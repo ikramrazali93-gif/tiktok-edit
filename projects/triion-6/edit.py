@@ -1,34 +1,40 @@
-"""Edit for the car-care odour spray ("spray pewangi kereta"), Triion folder video 5, "road trip" look.
-Angle: MACAM TAK MASUK AKAL, BAU MACAM CAR WASH. Single source IMG_6981 (work139: master1080.mp4 / proxy.mp4), she sits
-in the open car door with the bottle:
-  "Macam tak masuk akal hampa, bau macam baru keluar daripada car wash. Padahal kita spray sekali dua je kat sofa macam
-   tu. Dah bau wangi dalam kereta, semerbak dah hampa. Dah segar, elok duduk dalam kereta pun rasa tenang. Boleh jalan
-   jauh kan. Tu, guna hat ni saja."  ->  [safety claims CUT: "selamat, dia water based", "sangat-sangat sesuai untuk
-   kita, baby ke apa, duduk dalam kereta kan", and the unclear sign-off]  ->  end card over her thumbs-up (muted, 0.8x).
-The graphics layer is a HyperFrames (HTML + GSAP) composition in a road-trip language: cream "map paper" cards with
-retro sunset stripes on an orange offset, navy ink, map pins and dashed road lines, all at the edges:
-a route card "MACAM TAK MASUK AKAL / Bau macam car wash!" (a dashed route draws itself, the pin drops on "car wash"),
-a spray pill "Spray sekali, dua je" (mist puffs + 1/2 counter) -> "SPRAY | pewangi kereta", a sunset card "BAU WANGI /
-Wangi!" -> "Semerbak!" (the sun rises on "semerbak"), a two-state pill "Dah segar" -> "Rasa tenang", a mini-map card "BOLEH / jalan
-jauh" (a little car drives the winding road to the pin on "jauh"), a pin pill "Guna hat ni saja!", map-pin drops on
-cuts, a left-edge road progress strip with a little car, and an end card ("SPRAY PEWANGI KERETA" + orange
+"""Edit for the car-care odour spray ("spray pewangi kereta"), Triion folder video 6, "air-freshener tag" look.
+Angle: SATU KERETA SEMERBAK. Voice source IMG_6982 (work140: master1080.mp4 / proxy.mp4), she sits in the car with the
+bottle. Only ~8s of it is usable, so the video is built to > 15s with silent spraying / product footage under a
+generated music bed (the b-roll is muted; no speech is taken from it):
+  cold open (muted): IMG_6983 she sprays the back seat (pink bottle) + IMG_6980 she sprays a cushion
+  -> "Ini spray saja dalam kereta. Terus bau satu kereta semerbak, fresh macam baru keluar daripada car wash.
+      Sangat-sangat berguna."  (IMG_6982 5.14-13.82, two pauses trimmed)
+  -> (muted) IMG_6980 close-up: she slips the bottle into the door pocket
+  -> end card over IMG_6982 0.95-3.75 (she points at the bottle, muted, 0.85x).
+CUT from IMG_6982: 0-5.1 "Jangan simpan, jangan terlalu (hijau?). Terus cekap sebelum harganya berubah tahu." (price /
+urgency), "apa" filler, 13.9-18.1 "Ada bayi ke apa ke dia selamat sebab dia water-based" (safety claim), 18.8-21.1 "Terus
+cekap, terus cekap. Jangan tunggu lama-lama." (urgency). Their pictures carry no price / claim text; only 0.95-3.75 is reused.
+The graphics layer is a HyperFrames (HTML + GSAP) composition in a hanging air-freshener language: glossy black and hot
+pink tags that hang on a string from the top safe line and swing in, a gloss sheen sweeping across them, scent waves,
+mist dots and four-point sparkles, all at the edges:
+a hook tag "SATU KERETA / Semerbak!" over the spray cold open, a product pill "SPRAY | pewangi kereta" (mist puffs on
+"spray"), a little car-shaped freshener charm that swings in on "satu kereta" and bursts into scent waves on "semerbak", a
+bubble pill "Fresh macam car wash!", a pink tag "SANGAT-SANGAT / Berguna!" over the door-pocket close-up, sparkle bursts
+on cuts, a small scent-strip progress gauge at the lower-left edge, and the end card (chip "SPRAY PEWANGI KERETA" + pink
 "TEKAN BEG KUNING 🛒").
-Righteous 400 + Hanken Grotesk 700/800/900 (OFL, bundled); sunset orange + navy, amber, coral, cream.
+Unbounded 800/900 + Red Hat Display 700/800/900 (OFL, bundled); hot pink + glossy black, white, blush.
 Every word on screen is hers or the generic product name; no label promises the smell is gone for good.
 User rules: MORE than 15s; keep the CENTRE (x 160-920, y 480-1340) free of text and animation; never cover a face
 (her white hijab + face veil + glasses); no price / promo / stock / urgency lines; generic product name only;
 NO safety / health claims; few compact labels; no full-screen wipes.
 
-Pipeline (all times in BLOCKS are source times of IMG_6981, same timeline as the proxy):
-  1. base.mp4      - cut/zoomed video + cleaned voice (v2 chain, -11.5 LUFS) + soft music bed + SFX   (ffmpeg)
-  2. comp/data.js  - captions, labels, pin marks, end card + head boxes for each (this script)
+Pipeline (all times in BLOCKS are source times of the clip named in the 5th field, default IMG_6982 = the proxy given):
+  1. base.mp4      - cut/zoomed video + cleaned voice (v2 chain, -11.5 LUFS) + music bed + SFX   (ffmpeg)
+  2. comp/data.js  - captions, labels, sparkle marks, end card + head boxes for each (this script)
   3. hf.mp4        - comp/index.html rendered by HyperFrames with base.mp4 as its muted video layer; the
                      composition places every graphic itself, scanning the safe area for the spot nearest its
                      preferred position that keeps a margin clear of every head box in its time window
   4. preview.mp4 / final.mp4 - hf.mp4 video + base.mp4 audio (preview is scaled to 720x1280)
 
-Usage: python3 edit.py <proxy.mp4|master1080.mp4> <transcript.json> <sfx_dir> <out_dir> [--final]
+Usage: python3 edit.py <work140/proxy.mp4|work140/master1080.mp4> <transcript.json> <sfx_dir> <out_dir> [--final]
          [--no-render | --graphics-only]
+       (the b-roll is read from the sibling work dirs work141/ and work138/, same file name as the one given)
 Needs: ffmpeg, Node 18+, `npm install` inside comp/ (pins hyperframes), Chrome/Chromium for HyperFrames
 (set HYPERFRAMES_BROWSER_PATH to use a preinstalled one).
 """
@@ -44,89 +50,90 @@ RW, RH = (1080, 1920) if FINAL else (720, 1280)   # base.mp4 size
 VOICE_LUFS = -11.5
 # TikTok UI safe zone in 1080x1920 px: right column (profile/like/comment/share), bottom caption, top tabs
 SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
+# picture sources: the voice clip (argv) + muted b-roll of the same product from the sibling work dirs
+_ROOT = os.path.dirname(os.path.dirname(PROXY))
+SRCS = {"6982": PROXY,
+        "6983": os.path.join(_ROOT, "work141", os.path.basename(PROXY)),
+        "6980": os.path.join(_ROOT, "work138", os.path.basename(PROXY))}
 
 # ---------------------------------------------------------------- EDL
-# IMG_6981 (28.8s, lav mic). Kept: 0.50-19.00 (pauses + filler trimmed); end card picture 26.80-28.40 muted.
-#   0.50- 4.44  HOOK "Macam tak masuk akal hampa, bau macam baru keluar daripada car wash." (2.10-2.54 breath trimmed;
-#               "keluar": medium "kulap", large-v3 "kulak" = northern "keluaq"; "daripada": source runs "pada", medium on the
-#               preview "keluar daripada"; "akal" is her northern "akai")
-#   4.50- 7.56  "Padahal kita spray sekali dua je kat sofa macam tu." ("kat": medium x2, large-v3 "dekat") (5.9-7.9 camera on the back seat, she sprays)
-#   8.02-10.66  "Dah bau wangi dalam kereta, semerbak dah hampa." ("bau wangi": source runs "berwangi", preview "bawangi")
-#  10.70-14.34  "Dah segar, elok duduk dalam kereta pun rasa tenang." ("duduk dalam": medium; large-v3 "dekat")
-#  14.70-16.55  "Boleh jalan jauh kan."  (16.55-17.32 "aa ni dia" filler tail CUT)
-#  17.64-19.00  "Tu, guna hat ni saja." ("saja" = s 18.75 + voiced 18.82-18.97; "selamat" starts 19.02)
-#  19.00-26.80  CUT: "Selamat, dia water based (sikit?). Sangat-sangat sesuai lah untuk kita, baby ke apa. Kalau duduk
-#               dalam kereta kan." (safety claims) + "Tu hampa (great/gerak?) terima kasih" (unclear, models disagree)
-#  26.80-28.40  her thumbs-up next to the bottle, MUTED (the veil hides the lips), 0.8x, music only
-# v: list of (src_in, src_out, speed, zoom); a: 'same' (follow v at 1x), None (silence) or list of (src_in, src_out)
+# IMG_6982 (22.0s, lav mic). Voice kept: 5.14-13.82 (two pauses trimmed). Everything else of it is cut.
+#   5.14- 7.32  "Ini spray saja dalam kereta."  ("saja": medium; large-v3 "je" - the envelope shows two syllables;
+#               "kereta": she says northern "reta")                      (7.32-7.62 pause trimmed)
+#   7.62-12.44  "Terus bau satu kereta semerbak, fresh macam baru keluar daripada car wash." ("semerbak": medium
+#               "semerbuk", large-v3 "semua bau"; "keluar": medium "kulak", large-v3 "pulang" = her northern "keluaq",
+#               cf. IMG_6981/6984 "bau macam baru keluar daripada car wash")  (12.44-12.80 pause trimmed)
+#  12.80-13.82  "Sangat-sangat berguna."  ("apa" tag 13.84-14.10 CUT)
+#  CUT: 0.00-5.10 "Jangan simpan, jangan terlalu (hijau?). Terus cekap sebelum harganya berubah tahu." (price/urgency);
+#       13.84-18.10 "apa. Ada bayi ke apa ke dia selamat sebab dia water-based." (safety claim); 18.80-21.10 "Terus
+#       cekap, terus cekap. Jangan tunggu lama-lama." (urgency)
+#   0.95- 3.75  her pointing at the bottle (picture of the cut opener, no text on screen), MUTED (the veil hides the
+#               lips), 0.85x, under the end card
+# b-roll (muted, music + SFX only): IMG_6983 25.00-26.25 she sprays the back seat; IMG_6980 4.85-5.95 she sprays a
+#   cushion; IMG_6980 19.45-21.85 she slips the bottle into the door pocket (close-up, no face)
+# v: list of (src_in, src_out, speed, zoom[, source]); a: 'same' (follow v at 1x), None (silence) or list of (src_in, src_out)
 BLOCKS = [
-    # HOOK: "Macam tak masuk akal hampa," | "bau macam baru keluar dari car wash."
-    dict(name="hook", a="same", v=[(0.50, 2.10, 1, 1.0), (2.54, 4.44, 1, 1.0)]),
-    # "Padahal kita spray sekali dua je dekat sofa macam tu."
-    dict(name="spray", a="same", v=[(4.50, 5.68, 1, 1.0), (5.68, 7.56, 1, 1.04)]),
-    # "Dah bau wangi dalam kereta, semerbak dah hampa."
-    dict(name="wangi", a="same", v=[(8.02, 10.66, 1, 1.05)]),
-    # "Dah segar," | "elok duduk dalam kereta pun rasa tenang."
-    dict(name="segar", a="same", v=[(10.70, 11.62, 1, 1.0), (11.62, 14.34, 1, 1.08)]),
-    # "Boleh jalan jauh kan."  ("aa ni dia" filler tail 16.55-17.32 cut)
-    dict(name="jauh", a="same", v=[(14.70, 16.55, 1, 1.0)]),
-    # "Tu, guna hat ni saja."
-    dict(name="hatni", a="same", v=[(17.64, 19.00, 1, 1.04)]),
-    # end card: her thumbs-up with the bottle, 0.8x, music only
-    dict(name="cta", a=None, v=[(26.80, 28.40, 0.8, 1.0)]),
+    # COLD OPEN (muted): the pink bottle sprays the back seat, then a cushion
+    dict(name="cold", a=None, v=[(25.00, 26.25, 1, 1.0, "6983"), (4.85, 5.95, 1, 1.0, "6980")]),
+    # "Ini spray saja dalam kereta."
+    dict(name="s1", a="same", v=[(5.14, 7.32, 1, 1.0)]),
+    # "Terus bau satu kereta semerbak, fresh macam baru keluar daripada car wash."  (punch-in hides the jump)
+    dict(name="s2", a="same", v=[(7.62, 12.44, 1, 1.08)]),
+    # "Sangat-sangat berguna."
+    dict(name="s3", a="same", v=[(12.80, 13.82, 1, 1.0)]),
+    # (muted) close-up: the bottle goes into the door pocket
+    dict(name="door", a=None, v=[(19.45, 21.85, 1, 1.0, "6980")]),
+    # end card: she points at the bottle, 0.85x, music only
+    dict(name="cta", a=None, v=[(0.95, 3.75, 0.85, 1.0)]),
 ]
 
-# hand-checked words (source times) from the energy envelope + medium + large-v3 (work139/lv3.txt)
+# hand-checked words (source times) from the energy envelope + medium + large-v3 (work140/lv3.txt)
 WORDS = [
-    ("Macam", 0.52, 0.72), ("tak", 0.74, 0.90), ("masuk", 0.92, 1.20), ("akal", 1.30, 1.66), ("hampa,", 1.70, 2.06),
-    ("Bau", 2.58, 2.72), ("macam", 2.72, 2.98), ("baru", 3.02, 3.30), ("keluar", 3.30, 3.62), ("daripada", 3.62, 3.84),
-    ("car", 3.86, 4.06), ("wash.", 4.06, 4.40),
-    ("Padahal", 4.54, 4.86), ("kita", 4.90, 5.16), ("spray", 5.36, 5.60), ("sekali", 5.76, 6.06), ("dua", 6.08, 6.26),
-    ("je", 6.26, 6.42), ("kat", 6.44, 6.62), ("sofa", 6.66, 6.98), ("macam", 7.02, 7.36), ("tu.", 7.38, 7.54),
-    ("Dah", 8.04, 8.18), ("bau", 8.18, 8.40), ("wangi", 8.40, 9.02), ("dalam", 9.04, 9.20), ("kereta,", 9.20, 9.38),
-    ("semerbak", 9.46, 10.12), ("dah", 10.14, 10.36), ("hampa.", 10.36, 10.62),
-    ("Dah", 10.72, 11.00), ("segar,", 11.14, 11.54), ("elok", 11.74, 12.12), ("duduk", 12.14, 12.56),
-    ("dalam", 12.58, 12.68), ("kereta", 12.68, 12.96), ("pun", 13.02, 13.12), ("rasa", 13.20, 13.46),
-    ("tenang.", 13.50, 14.30),
-    ("Boleh", 14.74, 14.92), ("jalan", 14.94, 15.32), ("jauh", 15.36, 15.72), ("kan.", 15.74, 16.30),
-    ("Tu,", 17.68, 17.86), ("guna", 17.88, 18.20), ("hat", 18.22, 18.40), ("ni", 18.42, 18.74), ("saja.", 18.80, 18.98),
+    ("Ini", 5.22, 5.40), ("spray", 5.40, 5.80), ("saja", 5.86, 6.42), ("dalam", 6.44, 6.64), ("kereta.", 6.66, 7.26),
+    ("Terus", 7.66, 8.18), ("bau", 8.20, 8.44), ("satu", 8.46, 8.70), ("kereta", 8.72, 9.38),
+    ("semerbak,", 9.58, 10.20), ("fresh", 10.38, 10.58), ("macam", 10.60, 10.84), ("baru", 10.86, 11.16),
+    ("keluar", 11.18, 11.42), ("daripada", 11.42, 11.72), ("car", 11.84, 12.02), ("wash.", 12.02, 12.40),
+    ("Sangat-sangat", 12.86, 13.32), ("berguna.", 13.32, 13.80),
 ]
-BREAK_BEFORE = {2.58, 3.62, 5.76, 6.44, 9.46, 11.74, 13.02}   # forced caption chunk starts (source times)
-KEYWORDS = {"CAR", "WASH", "SPRAY", "WANGI", "SEMERBAK", "SEGAR", "TENANG", "JAUH"}
+BREAK_BEFORE = {8.46, 10.38, 11.18}   # forced caption chunk starts (source times)
+KEYWORDS = {"SPRAY", "SEMERBAK", "FRESH", "CAR", "WASH", "BERGUNA"}
 
 # ---------------------------------------------------------------- heads (face avoidance)
 # Head boxes (her white hijab crown to below the face veil, incl. glasses) read once from the gridded proxy sheets
-# (work139 headgrid1/2/3.jpg every 0.5s), fractions of the frame (x0, y0, x1, y1) at source times, padded HP.
-# 6.2-7.6: the camera is on the back seat (only the back of her hijab, face out of frame right);
-# 27.2-27.8: her thumbs-up hand top-left (kept clear too).
+# (work140 hg1-3.jpg every 0.5s + hx1/hx2.jpg at 360x640), fractions of the frame (x0, y0, x1, y1) at source times of
+# that source, padded HP. IMG_6982: she sits left (head top-left, bottle right); 8.0-9.5 the camera swings right while
+# she sprays (only the edge of her face at the left). IMG_6983 / IMG_6980 b-roll: her face at the right edge;
+# IMG_6980 19.45-21.85 is a close-up of the door pocket (no face).
 _RAW = [
-    (0.50, (0.40, 0.15, 0.95, 0.60)), (0.75, (0.58, 0.14, 1.00, 0.58)), (1.25, (0.55, 0.22, 1.00, 0.60)),
-    (1.75, (0.35, 0.26, 0.98, 0.62)), (2.25, (0.40, 0.21, 1.00, 0.60)), (2.75, (0.45, 0.21, 1.00, 0.60)),
-    (3.25, (0.40, 0.24, 0.98, 0.62)), (3.75, (0.48, 0.22, 1.00, 0.62)), (4.25, (0.52, 0.25, 1.00, 0.62)),
-    (4.75, (0.52, 0.23, 1.00, 0.62)), (5.25, (0.58, 0.24, 1.00, 0.62)), (5.75, (0.70, 0.18, 1.00, 0.58)),
-    (6.10, (0.78, 0.15, 1.00, 0.50)), (6.75, (0.62, 0.28, 1.00, 0.62)), (7.25, (0.62, 0.28, 1.00, 0.62)),
-    (7.75, (0.62, 0.25, 1.00, 0.62)),
-    (8.25, (0.40, 0.15, 1.00, 0.56)), (8.75, (0.40, 0.20, 0.98, 0.60)), (9.25, (0.38, 0.22, 1.00, 0.60)),
-    (9.75, (0.36, 0.22, 0.98, 0.60)), (10.25, (0.36, 0.22, 0.95, 0.62)), (10.75, (0.40, 0.20, 0.98, 0.60)),
-    (11.25, (0.43, 0.22, 0.98, 0.62)), (11.75, (0.45, 0.24, 1.00, 0.62)), (12.25, (0.48, 0.25, 0.92, 0.55)),
-    (12.75, (0.50, 0.27, 0.92, 0.56)), (13.25, (0.48, 0.28, 0.90, 0.56)), (13.75, (0.38, 0.28, 0.82, 0.58)),
-    (14.25, (0.38, 0.27, 0.84, 0.58)), (14.75, (0.42, 0.25, 0.92, 0.58)), (15.25, (0.45, 0.25, 0.95, 0.58)),
-    (15.75, (0.52, 0.25, 1.00, 0.58)), (16.25, (0.52, 0.22, 0.98, 0.60)), (16.75, (0.45, 0.16, 1.00, 0.60)),
-    (17.25, (0.45, 0.13, 1.00, 0.60)), (17.75, (0.50, 0.11, 1.00, 0.58)), (18.25, (0.48, 0.11, 1.00, 0.58)),
-    (18.75, (0.50, 0.11, 1.00, 0.58)), (19.10, (0.50, 0.11, 1.00, 0.58)),
-    (26.75, (0.52, 0.17, 1.00, 0.58)), (27.25, (0.52, 0.16, 1.00, 0.58)), (27.25, (0.00, 0.03, 0.20, 0.24)),
-    (27.75, (0.52, 0.18, 1.00, 0.58)), (27.75, (0.00, 0.04, 0.32, 0.30)), (28.25, (0.50, 0.20, 1.00, 0.58)),
+    ("6982", 0.75, (0.00, 0.06, 0.50, 0.45)), ("6982", 1.00, (0.00, 0.10, 0.45, 0.45)),
+    ("6982", 1.50, (0.00, 0.08, 0.48, 0.45)), ("6982", 2.00, (0.00, 0.06, 0.48, 0.44)),
+    ("6982", 2.50, (0.00, 0.06, 0.46, 0.44)), ("6982", 3.00, (0.00, 0.06, 0.48, 0.44)),
+    ("6982", 3.50, (0.00, 0.06, 0.48, 0.45)), ("6982", 4.00, (0.00, 0.08, 0.45, 0.45)),
+    ("6982", 5.00, (0.00, 0.09, 0.44, 0.45)), ("6982", 5.50, (0.00, 0.10, 0.42, 0.45)),
+    ("6982", 6.00, (0.00, 0.11, 0.42, 0.46)), ("6982", 6.50, (0.00, 0.13, 0.44, 0.48)),
+    ("6982", 7.00, (0.00, 0.19, 0.36, 0.50)), ("6982", 7.50, (0.00, 0.21, 0.32, 0.52)),
+    ("6982", 8.00, (0.00, 0.16, 0.30, 0.48)), ("6982", 8.50, (0.00, 0.18, 0.18, 0.46)),
+    ("6982", 9.00, (0.00, 0.00, 0.28, 0.42)), ("6982", 9.50, (0.00, 0.00, 0.32, 0.34)),
+    ("6982", 10.00, (0.00, 0.02, 0.48, 0.44)), ("6982", 10.50, (0.02, 0.05, 0.54, 0.44)),
+    ("6982", 11.00, (0.06, 0.08, 0.56, 0.44)), ("6982", 11.50, (0.04, 0.08, 0.56, 0.44)),
+    ("6982", 12.00, (0.04, 0.04, 0.55, 0.44)), ("6982", 12.50, (0.06, 0.04, 0.58, 0.44)),
+    ("6982", 13.00, (0.10, 0.08, 0.62, 0.44)), ("6982", 13.50, (0.12, 0.06, 0.62, 0.45)),
+    ("6982", 14.00, (0.14, 0.06, 0.62, 0.45)),
+    ("6983", 25.00, (0.72, 0.08, 1.00, 0.48)), ("6983", 25.40, (0.82, 0.08, 1.00, 0.45)),
+    ("6983", 25.80, (0.82, 0.08, 1.00, 0.45)), ("6983", 26.25, (0.66, 0.03, 1.00, 0.45)),
+    ("6980", 4.75, (0.58, 0.04, 1.00, 0.50)), ("6980", 5.25, (0.62, 0.03, 1.00, 0.50)),
+    ("6980", 5.75, (0.66, 0.03, 1.00, 0.50)), ("6980", 6.10, (0.70, 0.00, 1.00, 0.50)),
 ]
 HP = 0.03
-HEADS = [(t, (b[0] - HP, b[1] - HP, b[2] + HP, b[3] + HP)) for t, b in _RAW]
+HEADS = [(s, t, (b[0] - HP, b[1] - HP, b[2] + HP, b[3] + HP)) for s, t, b in _RAW]
 HEAD_PAD = 0.5          # samples are 0.5s apart: look a little further either side
-# preferred centres (px): cards in the top-left corner (she sits right), pills low, captions lower
-TOP_Y, LOW_Y, CAP_Y = 270, 1372, 1446
+# preferred centres (px): tags hang from the top band away from her head, pills low, captions lower
+TOP_Y, LOW_Y, CAP_Y = 290, 1372, 1446
 # centre keep-out (user rule: "kurangkan text dan animation bahagian tengah video")
 KEEP_OUT = (160, 480, 920, 1340)
-MUSIC_VOL, MUSIC_DUCK = 0.30, 0.07   # music.wav gain alone / under the voice
-# road progress strip on the left edge (px): hidden whenever a head box comes within MARGIN of it
-RULE_BOX = (SAFE_L, KEEP_OUT[1] + 20, SAFE_L + 34, KEEP_OUT[3] - 20)
+MUSIC_VOL, MUSIC_DUCK = 0.75, 0.08   # music.wav gain alone (it carries ~7s of b-roll) / under the voice
+# scent-strip progress gauge at the lower-left edge (px): hidden whenever a head box comes within MARGIN of it
+RULE_BOX = (SAFE_L, 1120, SAFE_L + 26, 1330)
 
 
 # ---------------------------------------------------------------- timeline
@@ -136,11 +143,12 @@ def build_timeline():
     for b in BLOCKS:
         b["t0"] = t
         dur = 0.0
-        for (s, e, sp, z) in b["v"]:
+        for v in b["v"]:
+            s, e, sp, z = v[:4]
             d = (e - s) / sp
-            vclips.append(dict(s=s, e=e, sp=sp, z=z, t=t + dur, d=d, block=b["name"]))
+            vclips.append(dict(s=s, e=e, sp=sp, z=z, t=t + dur, d=d, block=b["name"], src=v[4] if len(v) > 4 else "6982"))
             dur += d
-        al = [(s, e) for (s, e, sp, z) in b["v"]] if b["a"] == "same" else b["a"]
+        al = [v[:2] for v in b["v"]] if b["a"] == "same" else b["a"]
         if al is None:
             aclips.append(dict(silence=dur, t=t))
         else:
@@ -182,9 +190,9 @@ def heads_for(t0, t1):
         s0 = c["s"] + (a - c["t"]) * c["sp"]
         s1 = c["s"] + (b - c["t"]) * c["sp"]
         z = c["z"]
-        for st, (x0, y0, x1, y1) in HEADS:
-            # never borrow a sample across the clip's own range (neighbouring clips can be other moments)
-            if max(s0 - HEAD_PAD, c["s"] - 0.02) <= st <= min(s1 + HEAD_PAD, c["e"] + 0.02):
+        for src, st, (x0, y0, x1, y1) in HEADS:
+            # never borrow a sample across the clip's own range (neighbouring clips can be other moments / sources)
+            if src == c["src"] and max(s0 - HEAD_PAD, c["s"] - 0.02) <= st <= min(s1 + HEAD_PAD, c["e"] + 0.02):
                 # same crop as render_base: centred in x, 60% of the excess cut from the top
                 fx = lambda x: (x * z - (z - 1) * 0.5) * CW
                 fy = lambda y: (y * z - (z - 1) * 0.3) * CH
@@ -218,13 +226,13 @@ def caption_chunks(words):
     if cur:
         chunks.append(cur)
     out = []
-    chunks = [ch for ch in chunks if ch[0]["s"] < BT["cta"]["t0"] - 0.1]
+    chunks = [ch for ch in chunks if ch[0]["s"] < BT["door"]["t0"] - 0.1]
     for i, ch in enumerate(chunks):
         last = i + 1 == len(chunks)
         end = ch[-1]["e"] + (0.55 if last else 0.22)   # last line ends at the file end: hold it into the end card
         if i + 1 < len(chunks):
             end = min(end, chunks[i + 1][0]["s"])
-        end = min(end, BT["cta"]["t0"])   # the CTA line is "captioned" by the CTA plate itself
+        end = min(end, BT["door"]["t0"] + 0.05)   # speech ends at the door-pocket cut; its tag carries the last line
         out.append(dict(t0=ch[0]["s"], t1=end, y=CAP_Y, heads=heads_for(ch[0]["s"], end),
                         words=[dict(w=x["w"].strip(","), s=x["s"], e=x["e"],
                                     key=x["w"].upper().strip(",.?!") in KEYWORDS) for x in ch]))
@@ -233,62 +241,56 @@ def caption_chunks(words):
 
 # ---------------------------------------------------------------- graphics (data for comp/index.html)
 def graphics():
-    """Few, compact labels (user rule), road-trip language, her words or the generic product name:
-      - hook: route card "MACAM TAK MASUK AKAL / Bau macam car wash!" (top-left, she sits right); a dashed route draws
-        itself while she talks, the map pin drops on "car wash"
-      - "spray sekali dua je dekat sofa": spray pill "Spray sekali, dua je" (mist puff + 1/2 counter on "sekali", "dua")
-        -> "SPRAY | pewangi kereta" on "sofa"
-      - "Dah bau wangi ... semerbak": sunset card "BAU WANGI / Wangi!" -> "Semerbak!", the sun rises on "semerbak"
-      - "Dah segar ... rasa tenang": two-state pill, breeze "Dah segar" -> steering wheel "Rasa tenang"
-      - "Boleh jalan jauh": mini-map card "BOLEH / jalan jauh", a little car drives the winding road to the pin
-      - "Tu, guna hat ni saja": pin pill "Guna hat ni saja!"
-      - end card: "SPRAY PEWANGI KERETA" + orange "TEKAN BEG KUNING 🛒" button
-    Nothing is drawn in the centre KEEP_OUT box; cuts get small map-pin drops (top corners, face-aware)."""
+    """Few, compact labels (user rule), hanging air-freshener language, her words or the generic product name:
+      - cold open (muted spray shots, her face at the right edge): black glossy hook tag "SATU KERETA / Semerbak!"
+        swings in on its string top-left, mist puffs + sparkles on the sprays, re-swings on the second shot
+      - "Ini spray saja dalam kereta": product pill "SPRAY | pewangi kereta" (mist puffs on "spray", "saja")
+      - "Terus bau satu kereta semerbak": a little car-shaped freshener charm swings in (top right) on "satu kereta"
+        and bursts into scent waves + sparkles on "semerbak" (no text)
+      - "fresh macam baru keluar daripada car wash": bubble pill "Fresh macam car wash!" (bubbles pop on "car wash")
+      - door-pocket close-up (muted): pink glossy tag "SANGAT-SANGAT / Berguna!" (her last line)
+      - end card: chip "SPRAY PEWANGI KERETA" + pink "TEKAN BEG KUNING 🛒" button
+    Nothing is drawn in the centre KEEP_OUT box; cuts get small sparkle bursts (top corners, face-aware)."""
     labels, marks, sfx = [], [], []
 
     def lab(style, t0, t1, sound="pop", vol=0.26, **kw):
         labels.append(dict(style=style, t0=t0, t1=t1, heads=heads_for(t0, t1), **kw))
         if sound:
-            sfx.append((sound, t0 - 0.03, vol))
+            sfx.append((sound, max(0.0, t0 - 0.03), vol))
 
-    def mark(t, n, sound="whoosh", vol=0.13):
+    def mark(t, n, sound="shine", vol=0.10):
         marks.append(dict(t=t, n=n, heads=heads_for(t, t + 0.75)))
-        sfx.append((sound, t - 0.06, vol))
+        sfx.append((sound, t - 0.04, vol))
 
-    # HOOK route card (top-left): route draws, pin drops on "car wash"
-    lab("route", max(0.0, tl(0.52) - 0.04), bend("hook") + 0.02, kick="MACAM TAK<br>MASUK AKAL", main="Bau macam<br>car wash!",
-        main_at=tl(2.58) - 0.04, pin=tl(3.86) - 0.02, px=SAFE_L + 120, py=TOP_Y + 40, sound="pop", vol=0.22)
-    sfx += [("tick", tl(0.92), 0.10), ("tick", tl(1.30), 0.10), ("whoosh", tl(2.56), 0.10), ("pow", tl(3.86), 0.16),
-            ("ding", tl(4.08), 0.12)]
-    # spray pill (bottom band): puffs on "sekali", "dua"; product name on "sofa"
-    lab("spray", tl(4.54) - 0.06, bend("spray") - 0.04, main1="Spray sekali, dua je", kick2="SPRAY",
-        main2="pewangi kereta", puffs=[tl(5.78), tl(6.10)], swap=tl(6.66) - 0.04, py=LOW_Y, sound="whoosh", vol=0.14)
-    sfx += [("psst", tl(5.78), 0.12), ("tick", tl(5.80), 0.12), ("psst", tl(6.10), 0.12), ("tick", tl(6.12), 0.12),
-            ("whoosh", tl(6.62), 0.14), ("pop", tl(6.68), 0.16)]
-    mark(BT["wangi"]["t0"], "02")
-    # sunset card (top-left): the sun rises on "semerbak"
-    lab("sunset", tl(8.04) - 0.05, bend("wangi") - 0.05, kick="BAU WANGI", main0="Wangi!", main="Semerbak!", hit=tl(9.46) - 0.02,
-        px=SAFE_L + 130, py=TOP_Y + 40, sound="pop", vol=0.22)
-    sfx += [("ding", tl(9.48), 0.16)]
-    # two-state pill (bottom band): breeze -> steering wheel
-    lab("list", tl(10.72) - 0.06, bend("segar") - 0.04, py=LOW_Y, sound="whoosh", vol=0.14,
-        rows=[dict(txt="Dah segar", icon="breeze", at=tl(10.72) - 0.06),
-              dict(txt="Rasa tenang", icon="wheel", at=tl(13.20) - 0.04)])
-    sfx += [("tick", tl(11.16), 0.14), ("pop", tl(13.20), 0.16)]
-    mark(BT["jauh"]["t0"], "03")
-    # mini-map card (top-left): the little car drives to the pin on "jalan jauh"
-    lab("trip", tl(14.74) - 0.05, bend("jauh") - 0.05, kick="BOLEH", main="jalan jauh", drive=tl(14.94),
-        arrive=tl(15.72), px=SAFE_L + 150, py=TOP_Y + 40, sound="pop", vol=0.22)
-    sfx += [("whoosh", tl(14.94), 0.10), ("beep", tl(15.74), 0.10), ("pow", tl(15.76), 0.10)]
-    # pin pill (bottom band) on "guna hat ni saja"
-    lab("pin", tl(17.68) - 0.06, bend("hatni") - 0.03, main="Guna hat ni saja!", hit=tl(18.80), py=LOW_Y,
-        sound="pop", vol=0.18)
-    sfx += [("pow", tl(18.80), 0.12)]
+    cold2 = BT["cold"]["t0"] + 1.25            # second cold-open shot (the cushion)
+    # HOOK tag (top-left, her face is at the right edge in both spray shots)
+    lab("hook", 0.0, bend("cold") - 0.03, kick="SATU KERETA", main="Semerbak!", hit=cold2,
+        puffs=[0.22, 0.62, cold2 + 0.22, cold2 + 0.6], px=SAFE_L + 260, py=SAFE_T, maxw=560, sound="whoosh", vol=0.12)
+    sfx += [("psst", 0.20, 0.16), ("psst", 0.60, 0.14), ("pop", 0.30, 0.18), ("shine", 0.62, 0.10),
+            ("psst", cold2 + 0.20, 0.15), ("psst", cold2 + 0.58, 0.13), ("ding", cold2 + 0.05, 0.10)]
+    # product pill (bottom band): puffs on "spray", "saja"
+    lab("pill", tl(5.22) - 0.06, bend("s1") - 0.04, icon="spray", kick="SPRAY", main="pewangi kereta",
+        puffs=[tl(5.42), tl(5.88)], py=LOW_Y, sound="pop", vol=0.18)
+    sfx += [("psst", tl(5.42), 0.12), ("tick", tl(5.44), 0.10), ("psst", tl(5.88), 0.10)]
+    # car charm (top right): swings in on "satu kereta", scent waves + sparkles on "semerbak"
+    lab("charm", tl(8.46) - 0.10, tl(10.24), hit=tl(9.58) - 0.02, px=CW - SAFE_R - 140, py=SAFE_T,
+        sound="whoosh", vol=0.10)
+    sfx += [("tick", tl(8.72), 0.10), ("ding", tl(9.58), 0.14), ("shine", tl(9.62), 0.12)]
+    # bubble pill (bottom band): bubbles pop on "car wash"
+    lab("pill", tl(10.38) - 0.06, bend("s2") - 0.04, icon="bubbles", main="Fresh macam car wash!",
+        puffs=[tl(10.40), tl(11.86)], py=LOW_Y, sound="pop", vol=0.18)
+    sfx += [("pop", tl(11.86), 0.12), ("pop", tl(12.04), 0.10)]
+    mark(BT["s3"]["t0"], "01")
+    # pink tag over the door-pocket close-up (no face): her last line
+    d0 = BT["door"]["t0"]
+    lab("tag", d0 + 0.06, bend("door") - 0.05, kick="SANGAT-SANGAT", main="Berguna!", hit=d0 + 0.75,
+        px=SAFE_L + 260, py=SAFE_T, sound="whoosh", vol=0.14)
+    sfx += [("pop", d0 + 0.30, 0.16), ("ding", d0 + 0.77, 0.12)]
     e0 = BT["cta"]["t0"]
     c0 = e0 + 0.06
-    end = dict(t0=c0, t1=TOTAL, main="Bau macam car wash", head="SPRAY PEWANGI KERETA", no="",
+    end = dict(t0=c0, t1=TOTAL, main="Satu kereta semerbak", head="SPRAY PEWANGI KERETA", no="",
                cta="TEKAN BEG KUNING 🛒", heads=heads_for(c0, TOTAL), pulse=c0 + 0.55, pulse2=c0 + 1.15)
-    sfx += [("whoosh", e0 - 0.04, 0.16), ("pop", c0 + 0.02, 0.30), ("beep", c0 + 0.5, 0.10), ("ding", c0 + 0.57, 0.14)]
+    sfx += [("whoosh", e0 - 0.04, 0.16), ("pop", c0 + 0.02, 0.30), ("shine", c0 + 0.5, 0.10), ("ding", c0 + 0.57, 0.14)]
     return labels, marks, end, sfx
 
 
@@ -324,7 +326,7 @@ def render_base(sfx):
         z = c["z"]
         n = round((c["t"] + c["d"]) * FPS) - round(c["t"] * FPS)
         path = os.path.join(cdir, f"{i:02d}.mp4")
-        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{c['s']}", "-to", f"{c['e']}", "-i", PROXY, "-an",
+        run(["ffmpeg", "-v", "error", "-y", "-ss", f"{c['s']}", "-to", f"{c['e']}", "-i", SRCS[c["src"]], "-an",
              "-vf", f"setpts=(PTS-STARTPTS)/{c['sp']},"
                     f"scale={int(RW * z) // 2 * 2}:{int(RH * z) // 2 * 2},crop={RW}:{RH}:(iw-{RW})/2:(ih-{RH})/2*0.6,"
                     f"fps={FPS},setsar=1,tpad=stop_mode=clone:stop=3,trim=end_frame={n}",

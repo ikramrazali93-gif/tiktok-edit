@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>triion-7</title>
+<!-- Triion series video 7 ("Wajib ada satu dalam kereta"; IMG_6983), "glovebox essentials kit" look: manila luggage
+     tags (khaki card, cut corners, punched eyelet with a metal ring and a red string loop, stitched inner border);
+     captions are luggage tags (Work Sans, dark-brown ink, red marker box behind the spoken word, red stitched timer);
+     the hook is two bigger tags (the second flips in like the back of the tag) with a red "WAJIB" rubber stamp
+     thumped on with "wajiblah"; kit labels at the edges only: hanging product tag ("LETAK DALAM KERETA" stamp, generic
+     bottle, "Spray pewangi kereta", checklist row "MAKAN APA-APA?"), narrow vertical tag "AMBIL TERUS / SPRAY / JE!"
+     in the top-right gutter, "SPRAY DEKAT / SOFA" tag with a seat icon; red check stamps on the caption tags on
+     "wangi" / "boleh"; a tiny 3-box kit checklist in the bottom-left edge strip; mini tags swing down the left edge
+     strip on jump cuts; khaki webbing strap with red stitching + buckle = progress line under the clean centre; end
+     card = kicker tag "SPRAY PEWANGI KERETA" + red stitched "TEKAN BEG KUNING 🛒" button. Alfa Slab One + Work Sans
+     700/800/900 (OFL, licences next to the fonts). Nothing is drawn in the centre keep-out box and every graphic keeps
+     44px clear of her head boxes (placement below). -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "Alfa Slab One"; src: url("alfa-slab-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Work Sans"; src: url("work-sans-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Work Sans"; src: url("work-sans-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Work Sans"; src: url("work-sans-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
+  :root { --paper: #EFE4C6; --paper2: #E2D3AB; --khaki: #B9A36B; --khakiD: #8C7A45; --olive: #6B5E33; --ink: #2A2117;
+          --red: #D62828; --redD: #A11A1F; --cream: #FBF6E8; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Work Sans", "Noto Color Emoji", sans-serif; color: var(--ink); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+  svg { display: block; overflow: visible; }
+  .as { font-family: "Alfa Slab One", "Noto Color Emoji", serif; font-weight: 400; }
+  .plate { position: absolute; left: 0; top: 0; z-index: 0; filter: drop-shadow(0 3px 0 rgba(42, 33, 23, 0.28)) drop-shadow(0 10px 16px rgba(0, 0, 0, 0.38)); }
+
+  /* captions: luggage tag (eyelet on the left), red marker box behind the spoken word, red stitched timer */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-wrap: wrap; justify-content: center;
+         column-gap: 12px; align-items: baseline; padding: 16px 30px 22px 72px; font-weight: 800; font-size: 44px;
+         line-height: 1.14; white-space: nowrap; color: var(--ink); }
+  .cap.st { padding-right: 92px; }
+  .cap.slim { padding: 9px 24px 14px 60px; font-size: 38px; }
+  .cap.slim.st { padding-right: 80px; }
+  .cap .hl { position: absolute; left: 0; top: 0; z-index: 1; background: var(--red); border-radius: 6px; width: 10px;
+             transform: rotate(-1.2deg); box-shadow: 0 2px 0 var(--redD); }
+  .cap .word { position: relative; z-index: 2; display: inline-block; }
+  .cap .br { flex-basis: 100%; height: 0; }
+  .cap .bar { position: absolute; z-index: 2; left: 70px; right: 26px; bottom: 9px; height: 4px; transform-origin: 0 50%;
+              background: repeating-linear-gradient(90deg, var(--red) 0 12px, transparent 12px 19px); }
+  .cap.slim .bar { left: 58px; bottom: 5px; height: 3px; }
+  /* hook: two bigger tags, red "WAJIB" stamp on the right end */
+  .cap.hook { font-weight: 900; font-size: 46px; line-height: 1.12; row-gap: 0; padding: 18px 128px 20px 80px; letter-spacing: -0.3px; }
+  .stp { position: absolute; z-index: 3; right: 16px; top: 50%; width: 100px; height: 100px; margin-top: -50px; }
+  .cap:not(.hook) .stp { width: 62px; height: 62px; margin-top: -33px; right: 14px; }
+  .cap.slim .stp { width: 54px; height: 54px; margin-top: -29px; right: 12px; }
+
+  /* label wrapper */
+  .wrp { position: absolute; left: 0; top: 0; opacity: 0; }
+  .tag { position: relative; }
+  .tag > * { position: relative; z-index: 1; }
+  .tag > .plate { position: absolute; left: 0; top: 0; z-index: 0; }
+
+  /* product tag */
+  .ptag { padding: 18px 30px 20px 80px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .rstamp { font-family: "Alfa Slab One"; font-size: 23px; letter-spacing: 1.5px; line-height: 1; color: var(--red);
+            border: 3.5px solid var(--red); border-radius: 6px; padding: 7px 12px 6px; white-space: nowrap; transform: rotate(-3deg);
+            background: rgba(214, 40, 40, 0.06); }
+  .prow { display: flex; align-items: center; gap: 14px; }
+  .prow .ic { width: 44px; height: 82px; flex: none; }
+  .pm { font-family: "Alfa Slab One"; font-size: 50px; line-height: 0.95; color: var(--ink); }
+  .ps { font-weight: 800; font-size: 30px; line-height: 1.05; color: var(--olive); white-space: nowrap; }
+  .dash { align-self: stretch; height: 0; border-top: 3px dashed rgba(107, 94, 51, 0.55); transform-origin: 0 50%; }
+  .crow { display: flex; align-items: center; gap: 12px; font-weight: 900; font-size: 27px; line-height: 1; color: var(--ink); white-space: nowrap; }
+  .cbx { width: 34px; height: 34px; flex: none; border: 3.5px solid var(--ink); border-radius: 5px; background: var(--cream); position: relative; }
+  .cbx svg { position: absolute; left: -4px; top: -10px; width: 44px; height: 40px; }
+
+  /* narrow vertical tag (eyelet on top) */
+  .vtag { width: 148px; padding: 62px 10px 22px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .vk { font-weight: 900; font-size: 22px; letter-spacing: 1.5px; line-height: 1.05; color: var(--olive); }
+  .vm { font-family: "Alfa Slab One"; font-size: 31px; line-height: 1; color: var(--ink); margin-top: 8px; }
+  .vj { font-family: "Alfa Slab One"; font-size: 50px; line-height: 1; color: var(--red); margin-top: 2px; }
+  .vtag .stp { position: absolute; right: -16px; top: auto; bottom: -14px; width: 58px; height: 58px; margin: 0; z-index: 3; }
+
+  /* seat tag */
+  .stag { padding: 16px 90px 18px 80px; display: flex; align-items: center; gap: 14px; }
+  .stag .ic { width: 70px; height: 82px; flex: none; }
+  .sk2 { font-weight: 900; font-size: 25px; letter-spacing: 1.5px; line-height: 1; color: var(--olive); white-space: nowrap; }
+  .sm { font-family: "Alfa Slab One"; font-size: 62px; line-height: 1; color: var(--ink); margin-top: 4px; }
+  .stag .stp { right: 14px; width: 70px; height: 70px; margin-top: -35px; position: absolute; top: 50%; }
+
+  /* kit checklist strip (bottom-left edge) */
+  .kit { position: absolute; width: 78px; padding: 8px 0 10px; border-radius: 10px; background: rgba(239, 228, 198, 0.94);
+         border: 2.5px solid var(--khakiD); display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0;
+         box-shadow: 0 3px 0 rgba(42, 33, 23, 0.25), 0 8px 14px rgba(0, 0, 0, 0.3); }
+  .kit .kh { font-family: "Alfa Slab One"; font-size: 17px; letter-spacing: 1px; line-height: 1; color: var(--red); }
+  .kit .cbx { width: 30px; height: 30px; border-width: 3px; }
+  .kit .cbx svg { left: -4px; top: -9px; width: 40px; height: 36px; }
+
+  /* mini tag swinging down the left edge strip (jump cuts) */
+  .mt { position: absolute; left: 0; top: 0; width: 64px; opacity: 0; }
+
+  /* khaki webbing strap progress line (just under the clean centre) + buckle */
+  #strap { position: absolute; height: 10px; border-radius: 2px; background: rgba(42, 33, 23, 0.45); overflow: hidden;
+           box-shadow: 0 0 0 1.5px rgba(239, 228, 198, 0.55), 0 2px 6px rgba(0, 0, 0, 0.45); }
+  #strap .fill { position: absolute; inset: 0; transform-origin: 0 50%; background: linear-gradient(180deg, #CDB884, #A8925A); }
+  #strap .sti { position: absolute; left: 0; right: 0; top: 4px; height: 2px;
+                background: repeating-linear-gradient(90deg, var(--red) 0 9px, transparent 9px 15px); }
+  .bk { position: absolute; left: 0; top: 0; width: 26px; height: 26px; }
+
+  /* end card: kicker tag + red stitched button */
+  .cta { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 4px; }
+  .cta .kr { position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 18px 6px 46px; font-weight: 900;
+             font-size: 22px; line-height: 1.1; letter-spacing: 2px; color: var(--ink); white-space: nowrap; }
+  .cta .kr > * { position: relative; z-index: 1; }
+  .cta .kr > .plate { position: absolute; z-index: 0; }
+  .cta .kr .ic { width: 16px; height: 30px; }
+  .cta .btn { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; color: var(--cream);
+              padding: 16px 40px 17px 34px; font-size: 38px; line-height: 1; white-space: nowrap; border-radius: 18px;
+              background: linear-gradient(180deg, #E23A36 0%, #C42222 60%, #A81B1E 100%);
+              box-shadow: 0 5px 0 #7E1418, 0 14px 22px rgba(0, 0, 0, 0.4); }
+  .cta .btn::before { content: ""; position: absolute; inset: 6px; border: 2.5px dashed rgba(251, 246, 232, 0.75); border-radius: 13px; }
+  .cta .btn > span { position: relative; }
+  .cta .sh { position: absolute; top: -20px; bottom: -20px; left: -80px; width: 46px; background: rgba(251, 246, 232, 0.3); transform: skewX(-20deg); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="19.117" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="19.117" muted playsinline></video>
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <linearGradient id="papg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4EBD2"/><stop offset="1" stop-color="#E6D8B2"/></linearGradient>
+    <pattern id="fib" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="3" cy="4" r="0.9" fill="#8C7A45" fill-opacity="0.16"/>
+      <circle cx="10" cy="11" r="0.7" fill="#8C7A45" fill-opacity="0.13"/><path d="M6 1 L9 2" stroke="#8C7A45" stroke-opacity="0.1" stroke-width="0.8"/></pattern>
+  </defs></svg>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 30;
+  const KO = E.keep_out;
+  const INK = "#2A2117", RED = "#D62828", CREAM = "#FBF6E8", OLIVE = "#6B5E33";
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  const MARGIN = 44;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = S.l, x1 = Math.max(S.l, S.r - w), y0 = S.t + 4, y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 2) {
+      for (let x = x0; x <= x1; x += 4) {
+        const r = [x, y, x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        { const a = ovl(r, KO); if (a > 0) c += (o.isCaption ? 1e6 : 1e7) + a * 10; }   // captions: centre only as a last resort
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+  const reserve = (t0, t1, x, y, w, h) => placed.push({ t0, t1, r: [x - 6, y - 6, x + w + 6, y + h + 6] });
+  function put(b, L, px, py, wy, wx) {
+    const w = b.offsetWidth, h = b.offsetHeight;
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px, py, wy, wx });
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    return p;
+  }
+  const drawPath = (p, t, d = 0.35, ease = "power1.inOut") => {
+    const len = p.getTotalLength();
+    p.style.strokeDasharray = len + " " + len;
+    tl.set(p, { strokeDashoffset: len }, 0);
+    tl.to(p, { strokeDashoffset: 0, duration: d, ease }, t);
+  };
+
+  // ------------------------------------------------------------ manila luggage tag (cut corners at the eyelet end)
+  // side "left": eyelet in the left end, red string loop leaving to the left; side "top": eyelet at the top centre
+  function tagPlate(parent, w, h, o = {}) {
+    const side = o.side || "left", c = o.c ?? Math.min(26, h * 0.26), r = 10;
+    const s = document.createElementNS(SVGNS, "svg");
+    s.setAttribute("width", w); s.setAttribute("height", h); s.setAttribute("class", "plate");
+    let d, ex, ey, inner, str;
+    if (side === "left") {
+      d = `M${c},1 H${w - r - 1} Q${w - 1},1 ${w - 1},${r + 1} V${h - r - 1} Q${w - 1},${h - 1} ${w - r - 1},${h - 1} H${c} L1,${h - c} V${c} Z`;
+      inner = `M${c + 5},8 H${w - r - 7} Q${w - 8},8 ${w - 8},${r + 7} V${h - r - 7} Q${w - 8},${h - 8} ${w - r - 7},${h - 8} H${c + 5} L9,${h - c - 3} V${c + 3} Z`;
+      ex = o.ex ?? 34; ey = h / 2;
+      str = `M${ex},${ey} C${ex - 26},${ey - 30} -14,${ey - 34} -30,${ey - 12} C-38,${ey - 2} -36,${ey + 10} -26,${ey + 14}` +
+            ` C-12,${ey + 18} ${ex - 18},${ey + 16} ${ex},${ey}`;
+    } else {
+      d = `M${c},1 H${w - c} L${w - 1},${c} V${h - r - 1} Q${w - 1},${h - 1} ${w - r - 1},${h - 1} H${r + 1} Q1,${h - 1} 1,${h - r - 1} V${c} Z`;
+      inner = `M${c + 3},9 H${w - c - 3} L${w - 9},${c + 5} V${h - r - 7} Q${w - 9},${h - 9} ${w - r - 7},${h - 9} H${r + 7} Q9,${h - 9} 9,${h - r - 7} V${c + 5} Z`;
+      ex = w / 2; ey = o.ey ?? 30;
+      str = `M${ex},${ey} C${ex - 26},${ey - 22} ${ex - 30},-30 ${ex - 8},-40 C${ex + 8},-46 ${ex + 24},-34 ${ex + 18},-18` +
+            ` C${ex + 14},${ey - 18} ${ex + 10},${ey - 6} ${ex},${ey}`;
+    }
+    s.innerHTML = `<path d="${d}" fill="url(#papg)" stroke="#8C7A45" stroke-width="2.5"/>` +
+                  `<path d="${d}" fill="url(#fib)"/>` +
+                  `<path d="${inner}" fill="none" stroke="#B9A36B" stroke-width="2" stroke-dasharray="7 6"/>` +
+                  `<path class="str" d="${str}" fill="none" stroke="#C92A2A" stroke-width="4.5" stroke-linecap="round"/>` +
+                  `<circle cx="${ex}" cy="${ey}" r="13" fill="#C9B98C" stroke="#7A6A3E" stroke-width="3"/>` +
+                  `<circle cx="${ex}" cy="${ey}" r="6.5" fill="#2A2117" fill-opacity="0.85"/>` +
+                  `<path d="M${ex - 4},${ey - 6} C${ex - 9},${ey - 14} ${ex - 18},${ey - 18} ${ex - 26},${ey - 20}" fill="none" stroke="#C92A2A" stroke-width="4.5" stroke-linecap="round"/>`;
+    parent.insertBefore(s, parent.firstChild);
+    return s;
+  }
+
+  const ICON = {
+    bottle: '<svg viewBox="0 0 50 92"><path d="M9 6 H35 L42 12 V15 H31 V21 H15 V15 H9 Z" fill="#2A2117"/>' +
+            '<path d="M16 21 L11 33" stroke="#2A2117" stroke-width="4.5" stroke-linecap="round"/>' +
+            '<rect x="16" y="21" width="15" height="11" fill="#2A2117"/>' +
+            '<path d="M14 32 H33 C37 32 40 35 40 39 V85 C40 88 38 90 35 90 H12 C9 90 7 88 7 85 V39 C7 35 10 32 14 32 Z" fill="#1A1611" stroke="#8C7A45" stroke-width="1.6"/>' +
+            '<path d="M7.8 66 H39.2 V85 C39.2 88 37.5 89.2 35 89.2 H12 C9.5 89.2 7.8 88 7.8 85 Z" fill="#F25FA8"/>' +
+            '<rect x="11" y="42" width="25" height="18" rx="3" fill="#FBF6E8"/><rect x="11" y="49" width="25" height="4" fill="#D62828"/>' +
+            '<path d="M44 6 L48 4 M45 11 L50 11 M44 16 L48 18" stroke="#D62828" stroke-width="2" stroke-linecap="round"/></svg>',
+    seat: '<svg viewBox="0 0 70 82"><rect x="20" y="1" width="26" height="14" rx="6" fill="#2A2117"/><rect x="26" y="14" width="4" height="7" fill="#2A2117"/>' +
+          '<rect x="37" y="14" width="4" height="7" fill="#2A2117"/>' +
+          '<path d="M16 21 H48 C52 21 54 24 53 28 L47 58 H14 L11 28 C10.5 24 12 21 16 21 Z" fill="#3B3024"/>' +
+          '<path d="M20 27 H45 M19 36 H44 M18 45 H43" stroke="#B9A36B" stroke-width="1.6" stroke-dasharray="3 3"/>' +
+          '<path d="M8 58 H58 C62 58 64 61 63 65 L61 72 C60 75 58 76 55 76 H10 C7 76 5 74 5 71 V62 C5 60 6 58 8 58 Z" fill="#2A2117"/>' +
+          '<path d="M11 66 H58" stroke="#B9A36B" stroke-width="1.6" stroke-dasharray="3 3"/>' +
+          '<path d="M60 30 C66 34 66 40 61 44 M64 24 C72 31 72 43 64 50" fill="none" stroke="#D62828" stroke-width="3" stroke-linecap="round"/></svg>',
+    tick: '<svg viewBox="0 0 44 40"><path class="k" d="M6 21 L17 32 L39 5" fill="none" stroke="#D62828" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    buckle: '<svg viewBox="0 0 26 26"><rect x="2" y="2" width="22" height="22" rx="4" fill="none" stroke="#E9DDBA" stroke-width="4"/>' +
+            '<rect x="2" y="2" width="22" height="22" rx="4" fill="none" stroke="#7A6A3E" stroke-width="1.2"/><path d="M13 4 V22" stroke="#E9DDBA" stroke-width="3"/></svg>',
+    minitag: '<svg viewBox="0 0 64 120"><path d="M32 -60 V20" stroke="#C92A2A" stroke-width="3.5" stroke-linecap="round"/>' +
+             '<path d="M14 18 H50 L62 32 V112 Q62 118 56 118 H8 Q2 118 2 112 V32 Z" fill="#EFE4C6" stroke="#8C7A45" stroke-width="2.5"/>' +
+             '<path d="M15 25 H49 L56 34 V108 Q56 111 53 111 H11 Q8 111 8 108 V34 Z" fill="none" stroke="#B9A36B" stroke-width="1.6" stroke-dasharray="5 4"/>' +
+             '<circle cx="32" cy="34" r="8" fill="#C9B98C" stroke="#7A6A3E" stroke-width="2.5"/><circle cx="32" cy="34" r="3.6" fill="#2A2117"/>' +
+             '<rect x="14" y="56" width="36" height="36" rx="5" fill="#FBF6E8" stroke="#2A2117" stroke-width="3.5"/>' +
+             '<path class="k" d="M18 74 L28 84 L50 52" fill="none" stroke="#D62828" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>' };
+
+  // red rubber stamp: text ring ("WAJIB") or a check mark ("ok")
+  function stampSVG(kind) {
+    if (kind === "ok")
+      return '<svg viewBox="0 0 100 100"><g transform="rotate(-12 50 50)"><circle cx="50" cy="50" r="44" fill="rgba(214,40,40,0.10)" stroke="#D62828" stroke-width="7"/>' +
+             '<circle cx="50" cy="50" r="34" fill="none" stroke="#D62828" stroke-width="2.5" stroke-dasharray="4 4"/>' +
+             '<path class="k" d="M29 52 L44 66 L72 34" fill="none" stroke="#D62828" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></g></svg>';
+    return '<svg viewBox="0 0 100 100"><g transform="rotate(-14 50 50)"><circle cx="50" cy="50" r="46" fill="rgba(214,40,40,0.12)" stroke="#D62828" stroke-width="6"/>' +
+           '<circle cx="50" cy="50" r="37" fill="none" stroke="#D62828" stroke-width="2.5"/>' +
+           '<path d="M18 40 H82 V60 H18 Z" fill="#D62828"/>' +
+           `<text x="50" y="57.5" text-anchor="middle" font-family="Alfa Slab One" font-size="17.5" fill="#FBF6E8" letter-spacing="0.5">${kind}</text>` +
+           '<path d="M33 27 L50 21 L67 27 M33 73 L50 79 L67 73" fill="none" stroke="#D62828" stroke-width="3" stroke-linecap="round"/></g></svg>';
+  }
+  function thump(st, t, big) {
+    tl.set(st, { opacity: 0 }, 0);
+    tl.fromTo(st, { opacity: 0, scale: big ? 2.4 : 2.0, rotation: -18 },
+              { opacity: 1, scale: 1, rotation: 0, duration: 0.16, ease: "power4.in" }, t);
+    tl.to(st, { scale: 1.08, duration: 0.06, yoyo: true, repeat: 1, ease: "sine.out" }, t + 0.16);
+  }
+  // tag swing on its string (pivot = eyelet)
+  function swingIn(node, t, ox, oy, from = -9) {
+    tl.fromTo(node, { rotation: from, opacity: 0, transformOrigin: `${ox}px ${oy}px` },
+              { rotation: 0, opacity: 1, duration: 0.75, ease: "elastic.out(1, 0.45)" }, t);
+    tl.set(node, { opacity: 1 }, t + 0.12);
+  }
+
+  // ------------------------------------------------------------ captions (luggage tags; the hook = two bigger tags)
+  let hookTags = 0;
+  function caption(C) {
+    const hasStamp = !!C.stamp;
+    const build = slim => {
+      const cap = el("div", "cap" + (C.hook ? " hook" : "") + (slim ? " slim" : "") + (hasStamp ? " st" : ""));
+      const hl = el("div", "hl", cap);
+      const bar = el("div", "bar", cap);
+      const spans = [];
+      C.words.forEach(w => { if (w.br) el("i", "br", cap); spans.push(el("span", "word" + (w.key ? " key" : ""), cap, w.w)); });
+      let fs = C.hook ? 46 : (slim ? 38 : 44);
+      while (cap.offsetWidth > MAXW && fs > 30) { fs -= 2; cap.style.fontSize = fs + "px"; }
+      return { cap, hl, bar, spans };
+    };
+    let B = build(false);
+    let cw = B.cap.offsetWidth, ch = B.cap.offsetHeight;
+    let p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+    if (!p.clear && !C.hook) {                 // no room for the full tag: try the slim tag
+      const B2 = build(true);
+      const w2 = B2.cap.offsetWidth, h2 = B2.cap.offsetHeight;
+      const p2 = place(w2, h2, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+      if (p2.c < p.c) { B.cap.remove(); B = B2; cw = w2; ch = h2; p = p2; } else B2.cap.remove();
+    }
+    const { cap, hl, bar, spans } = B;
+    const base = i => (C.words[i].key ? RED : INK);
+    spans.forEach((s, i) => { s.style.color = base(i); });
+    const ex = cap.classList.contains("slim") ? 28 : (C.hook ? 36 : 34);
+    tagPlate(cap, cw, ch, { ex, c: C.hook ? 30 : undefined });
+    let st = null;
+    if (hasStamp) st = el("div", "stp", cap, stampSVG(C.stamp.text));
+    cap.style.left = p.x + "px";
+    reserve(C.t0 - 0.05, C.t1 + 0.05, p.x, p.y, cw + 6, ch + 6);
+    C.placed = { x: p.x, y: p.y, w: cw + 6, h: ch + 6, clear: p.clear };
+    const pos = s => ({ x: s.offsetLeft - 8, y: s.offsetTop + 4, width: s.offsetWidth + 16 });
+    hl.style.height = (spans[0].offsetHeight - 6) + "px";
+    tl.set(cap, { y: p.y }, 0);
+    if (C.hook && hookTags++ === 0) {
+      swingIn(cap, C.t0, ex, ch / 2, -12);                         // first hook tag swings in on its string
+      tl.fromTo(cap, { x: -40 }, { x: 0, duration: 0.35, ease: "power3.out" }, C.t0);
+    } else if (C.hook) {
+      tl.fromTo(cap, { opacity: 0, rotationX: -90, transformPerspective: 900, transformOrigin: "50% 50%" },
+                { opacity: 1, rotationX: 0, duration: 0.24, ease: "power2.out" }, C.t0);   // flips to the back of the tag
+    } else {
+      tl.fromTo(cap, { opacity: 0, y: p.y + 10, rotation: 3, transformOrigin: `${ex}px ${ch / 2}px` },
+                { opacity: 1, y: p.y, rotation: 0, duration: 0.24, ease: "back.out(2.2)" }, C.t0);
+    }
+    tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: Math.max(0.2, C.t1 - C.t0 - 0.1), ease: "none" }, C.t0);
+    tl.set(hl, { ...pos(spans[0]), opacity: 0 }, 0);
+    tl.set(hl, { opacity: 1 }, Math.max(C.t0, C.words[0].s - 0.02));
+    if (st) {
+      if (C.stamp.at === null) tl.set(st, { opacity: 1 }, 0);
+      else thump(st, C.stamp.at, C.hook);
+      if (C.stamp.text === "ok") { const k = st.querySelector(".k"); if (k) drawPath(k, (C.stamp.at ?? C.t0) + 0.1, 0.16, "power2.out"); }
+    }
+    const nextHook = C.hook && E.captions[E.captions.indexOf(C) + 1] && E.captions[E.captions.indexOf(C) + 1].hook;
+    if (nextHook) {
+      tl.to(cap, { rotationX: 90, transformPerspective: 900, transformOrigin: "50% 50%", duration: 0.12, ease: "power2.in" }, C.t1 - 0.12);
+      tl.set(cap, { opacity: 0 }, C.t1);
+    } else {
+      tl.to(cap, { opacity: 0, duration: 0.12 }, C.t1 - 0.12);
+    }
+    C.words.forEach((w, i) => {
+      const s = spans[i], nxt = i + 1 < C.words.length ? C.words[i + 1].s : C.t1 + 0.2;
+      tl.to(hl, { ...pos(s), duration: 0.12, ease: "power2.out" }, w.s);
+      tl.set(s, { color: CREAM }, w.s);
+      tl.set(s, { color: base(i) }, nxt);
+      tl.fromTo(s, { y: -3 }, { y: 0, duration: 0.18, ease: "power2.out" }, w.s);
+    });
+  }
+
+  // ------------------------------------------------------------ hanging product tag: stamp, bottle, checklist row
+  function ptag(L) {
+    const wr = el("div", "wrp");
+    const b = el("div", "tag ptag", wr);
+    const rs = el("div", "rstamp", b, L.stamp);
+    const row = el("div", "prow", b);
+    const ic = el("div", "ic", row, ICON.bottle);
+    const tx = el("div", "", row);
+    const mn = el("div", "pm", tx, L.main), sb = el("div", "ps", tx, L.sub);
+    const ds = el("div", "dash", b);
+    const cr = el("div", "crow", b), cb = el("div", "cbx", cr, ICON.tick), ct = el("span", "", cr, L.row);
+    const w = b.offsetWidth, h = b.offsetHeight;
+    tagPlate(b, w, h, { ex: 36, c: 34 });
+    put(wr, L, S.l + w / 2 + 20, S.t + 24 + h / 2, 0.9, 0.5);
+    tl.set(wr, { opacity: 1 }, L.t0);
+    swingIn(b, L.t0, 36, h / 2, -10);
+    tl.fromTo(ic, { y: 14, rotation: -12 }, { y: 0, rotation: 0, duration: 0.42, ease: "back.out(2.2)" }, L.t0 + 0.12);
+    tl.fromTo([mn, sb], { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.24, stagger: 0.06, ease: "power3.out" }, L.t0 + 0.16);
+    tl.fromTo(ds, { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power2.out" }, L.t0 + 0.24);
+    tl.fromTo(cr, { opacity: 0 }, { opacity: 0.5, duration: 0.2 }, L.t0 + 0.3);
+    thump(rs, L.stamp_at, false);
+    const k = cb.querySelector(".k");
+    tl.to(cr, { opacity: 1, duration: 0.08 }, L.row_at);
+    drawPath(k, L.row_at, 0.2, "power2.out");
+    tl.fromTo(ct, { x: 6 }, { x: 0, duration: 0.24, ease: "back.out(2)" }, L.row_at);
+    tl.to(ct, { color: RED, duration: 0.08 }, L.row_at);
+    tl.to(wr, { opacity: 0, y: -14, duration: 0.18, ease: "power1.in" }, L.t1 - 0.18);
+  }
+
+  // ------------------------------------------------------------ narrow vertical tag (top-right gutter)
+  function vtag(L) {
+    const wr = el("div", "wrp");
+    wr.style.paddingTop = "50px";                 // room for the string loop above the eyelet (kept out of the top zone)
+    const b = el("div", "tag vtag", wr);
+    const ks = L.kicker.map(k => el("div", "vk", b, k));
+    const m = el("div", "vm", b, L.lines[0]), j = el("div", "vj", b, L.lines[1]);
+    const st = el("div", "stp", b, stampSVG("ok"));
+    const w = b.offsetWidth, h = b.offsetHeight;
+    tagPlate(b, w, h, { side: "top", ey: 30, c: 30 });
+    put(wr, L, S.r - w / 2, S.t + 50 + h / 2, 0.8, 1.6);
+    tl.set(wr, { opacity: 1 }, L.t0);
+    tl.fromTo(b, { y: -40 }, { y: 0, duration: 0.3, ease: "power3.out" }, L.t0);
+    swingIn(b, L.t0, w / 2, 30, 14);
+    tl.fromTo([...ks, m], { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.2, stagger: 0.05 }, L.t0 + 0.14);
+    tl.fromTo(j, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, L.t0 + 0.26);
+    thump(st, L.check_at, false);
+    drawPath(st.querySelector(".k"), L.check_at + 0.1, 0.16, "power2.out");
+    tl.to(j, { scale: 1.15, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut" }, L.check_at);
+    tl.to(wr, { opacity: 0, y: -16, duration: 0.18, ease: "power1.in" }, L.t1 - 0.18);
+  }
+
+  // ------------------------------------------------------------ "SPRAY DEKAT / SOFA" seat tag
+  function seat(L) {
+    const wr = el("div", "wrp");
+    const b = el("div", "tag stag", wr);
+    const ic = el("div", "ic", b, ICON.seat);
+    const tx = el("div", "", b);
+    const k = el("div", "sk2", tx, L.kicker), m = el("div", "sm", tx, L.main);
+    const st = el("div", "stp", b, stampSVG("ok"));
+    const w = b.offsetWidth, h = b.offsetHeight;
+    tagPlate(b, w, h, { ex: 36, c: 30 });
+    put(wr, L, S.l + w / 2 + 10, S.t + 40 + h / 2, 0.9, 0.6);
+    tl.set(wr, { opacity: 1 }, L.t0);
+    swingIn(b, L.t0, 36, h / 2, -10);
+    tl.fromTo(ic, { scale: 0.6, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.36, ease: "back.out(2.4)" }, L.t0 + 0.1);
+    tl.fromTo([k, m], { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.22, stagger: 0.06, ease: "power3.out" }, L.t0 + 0.14);
+    thump(st, L.check_at, false);
+    drawPath(st.querySelector(".k"), L.check_at + 0.1, 0.16, "power2.out");
+    tl.to(wr, { opacity: 0, y: -14, duration: 0.16, ease: "power1.in" }, L.t1 - 0.16);
+  }
+
+  // ------------------------------------------------------------ kit checklist strip (bottom-left edge, fixed)
+  function kit(L) {
+    const X = 14, Y = 1186;
+    const k = el("div", "kit");
+    k.style.left = X + "px"; k.style.top = Y + "px";
+    el("div", "kh", k, "KIT");
+    const boxes = L.ticks.map(() => el("div", "cbx", k, ICON.tick));
+    const w = k.offsetWidth, h = k.offsetHeight;
+    const r = [X, Y, X + w, Y + h];
+    const clear = !(L.heads || []).some(b => ovl(r, [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]) > 0) && ovl(r, KO) === 0;
+    L.placed = { x: X, y: Y, w, h, clear };
+    reserve(L.t0, L.t1, X, Y, w, h);
+    tl.fromTo(k, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power3.out" }, L.t0);
+    boxes.forEach((bx, i) => {
+      const t = L.ticks[i];
+      drawPath(bx.querySelector(".k"), t, 0.2, "power2.out");
+      tl.fromTo(bx, { scale: 1.3 }, { scale: 1, duration: 0.26, ease: "back.out(3)" }, t);
+    });
+    tl.to(k, { opacity: 0, x: -24, duration: 0.25 }, L.t1);
+  }
+
+  // ------------------------------------------------------------ mini tag swinging down the left edge strip (cuts)
+  function mark(M) {
+    const X0 = 20, W = 64, yB = 1166;
+    let yA = KO[1] + 10;
+    (M.heads || []).forEach(h => { if (h[0] - MARGIN < X0 + W && h[2] + MARGIN > X0) yA = Math.max(yA, h[3] + MARGIN); });
+    const H = 120;
+    M.placed = { x: X0, y: yA, w: W, h: H, clear: yB - yA >= H };
+    if (yB - yA < H) return;
+    const y = Math.min(yB - H, yA + 60);
+    const m = el("div", "mt", fx, ICON.minitag);
+    m.style.left = X0 + "px"; m.style.top = y + "px"; m.style.height = H + "px";
+    M.placed.y = y;
+    tl.set(m, { opacity: 1 }, M.t);
+    tl.fromTo(m, { y: -24, rotation: 16, transformOrigin: "32px -60px" },
+              { y: 0, rotation: 0, duration: 0.7, ease: "elastic.out(1, 0.4)" }, M.t);
+    drawPath(m.querySelector(".k"), M.t + 0.18, 0.18, "power2.out");
+    tl.to(m, { opacity: 0, y: -30, duration: 0.2, ease: "power1.in" }, M.t + 0.95);
+  }
+
+  // ------------------------------------------------------------ khaki webbing strap progress line + buckle
+  function strap(tIn, tOut) {
+    const Y = 1350, X0 = S.l, X1 = S.r - 16;
+    const r = el("div", "", fx); r.id = "strap";
+    r.style.left = X0 + "px"; r.style.top = (Y - 5) + "px"; r.style.width = (X1 - X0) + "px";
+    const f = el("div", "fill", r);
+    el("div", "sti", f);
+    const bk = el("div", "bk", fx, ICON.buckle);
+    bk.style.left = (X0 - 13) + "px"; bk.style.top = (Y - 13) + "px";
+    tl.set([r, bk], { opacity: 0 }, 0);
+    tl.to([r, bk], { opacity: 1, duration: 0.3 }, tIn);
+    tl.to([r, bk], { opacity: 0, duration: 0.25 }, tOut);              // the end card takes the band
+    tl.fromTo(f, { scaleX: 0 }, { scaleX: 1, duration: E.total, ease: "none" }, 0);
+    tl.fromTo(bk, { x: 0 }, { x: X1 - X0, duration: E.total, ease: "none" }, 0);
+  }
+
+  // ------------------------------------------------------------ end card: kicker tag + red stitched button (bottom band)
+  function endcard(N) {
+    const box = el("div", "cta");
+    const kr = el("div", "kr", box);
+    el("div", "ic", kr, ICON.bottle);
+    el("span", "", kr, N.kicker);
+    const btn = el("div", "btn as", box);
+    el("span", "", btn, N.cta);
+    const sh = el("div", "sh", btn);
+    const kw = kr.offsetWidth, kh = kr.offsetHeight;
+    tagPlate(kr, kw, kh, { ex: 22, c: 14 });
+    kr.querySelectorAll("circle").forEach(c => c.setAttribute("r", c.getAttribute("r") * 0.62));
+    const cw = box.offsetWidth + 8, ch = box.offsetHeight + 8;
+    const pc = place(cw, ch, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: E.cap_y - 16, wy: 1.2, wx: 0.6 });
+    box.style.left = pc.x + "px"; box.style.top = pc.y + "px";
+    reserve(N.t0, N.t1 + 1, pc.x, pc.y, cw, ch);
+    N.placed = { cta: { x: pc.x, y: pc.y, w: cw, h: ch, clear: pc.clear } };
+    tl.set(box, { opacity: 1 }, N.t0);
+    swingIn(kr, N.t0, 22, kh / 2, -10);
+    tl.fromTo(btn, { opacity: 0, y: 18, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(2)" }, N.t0 + 0.1);
+    tl.to(btn, { scale: 1.06, duration: 0.16, yoyo: true, repeat: 1, ease: "sine.inOut" }, N.pulse);
+    tl.fromTo(sh, { x: 0 }, { x: btn.offsetWidth + 160, duration: 0.6, ease: "power2.inOut" }, N.pulse + 0.05);
+    tl.to(btn, { scale: 1.035, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, N.pulse2);
+  }
+
+  function build() {
+    E.captions.forEach(caption);
+    const lastHook = E.captions.filter(c => c.hook).pop();
+    strap(lastHook.t1 + 0.05, E.end.t0 - 0.1);
+    const by = { ptag, vtag, seat, kit };
+    E.labels.forEach(L => by[L.style](L));
+    endcard(E.end);
+    E.marks.forEach(mark);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed),
+                           marks: E.marks.map(m => m.placed), end: E.end.placed };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('400 30px "Alfa Slab One"'), document.fonts.load('700 30px "Work Sans"'),
+               document.fonts.load('800 30px "Work Sans"'), document.fonts.load('900 30px "Work Sans"')]).then(build);
+})();
+</script>
+</body>
+</html>

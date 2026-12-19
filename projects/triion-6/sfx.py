@@ -1,15 +1,16 @@
-"""Generated SFX + music bed for triion-5 ("road trip" look). No licensed audio: everything
+"""Generated SFX + music bed for triion-6 ("hanging air-freshener tag" look). No licensed audio: everything
 is synthesised here with numpy. Usage: python3 sfx.py <sfx_dir>
-  tick   - crisp short click (counter chips, route dots)
-  pop    - short pop (cards / pills landing, CTA)
-  pow    - soft thud (map pin landing)
+  tick   - crisp short click (product pill, charm string)
+  pop    - short pop (tags / pills landing, bubbles, CTA)
+  pow    - spare (not used by default)
   boing  - spare (not used by default)
-  whoosh - quick filtered air swish for the map-pin marks on cuts and the end card
-  ding   - light two-partial chime (sun rising, sparkles, CTA)
-  psst   - short spray mist burst (spray pill puffs)
-  beep   - soft two-tone car horn "beep-beep" (little car arriving, end card)
-  music  - sunny road-trip bed, 112 bpm in D major (D - A - Bm - G): driving eighth-note bass, light clap on
-           2 and 4, open hi-hat offbeats, bright plucked arpeggio on 8ths
+  whoosh - quick filtered air swish (tags swinging in, end card)
+  ding   - light two-partial chime (semerbak, sparkles, CTA)
+  psst   - short spray mist burst (cold-open sprays, pill puffs)
+  beep   - spare (not used by default)
+  shine  - glossy rising sparkle (cut sparkles, hook, CTA)
+  music  - glossy pop bed, 118 bpm in A major (A - F#m - D - E): soft four-on-the-floor kick, pumping offbeat bass,
+           side-chained pad, bright bell arpeggio on 8ths, snaps on 2 and 4, light 16th shaker
 """
 import numpy as np, wave, sys, os
 
@@ -105,44 +106,64 @@ def beep():
     return x
 
 
-def music(d=26.0, bpm=112):
+def shine():
+    x = np.zeros(int(0.75 * SR))
+    for i, f in enumerate((2093.0, 2637.0, 3136.0, 3951.0, 4699.0)):
+        tt = t(0.32)
+        s = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * 2.01 * f * tt)) * np.exp(-tt * 16) * np.minimum(1, tt * 900)
+        o = int(i * 0.055 * SR); x[o:o + len(s)] += s * (0.55 + 0.1 * i)
+    tt = t(0.75)
+    x += hp(rng.standard_normal(len(tt)), 0.7) * np.sin(np.pi * np.minimum(1, tt / 0.5)) ** 2 * 0.12
+    return x
+
+
+def music(d=24.0, bpm=118):
     beat = 60 / bpm; bar = 4 * beat; n = int(d * SR); x = np.zeros(n); tt_all = np.arange(n) / SR
-    roots = [146.83, 110.00, 123.47, 98.00]                     # D - A - Bm - G
-    arps = [[587.33, 739.99, 880.00, 739.99], [554.37, 659.25, 880.00, 659.25],
-            [587.33, 739.99, 987.77, 739.99], [587.33, 783.99, 987.77, 783.99]]
+    roots = [110.00, 92.50, 73.42, 82.41]                                       # A - F#m - D - E
+    chords = [[440.00, 554.37, 659.25], [369.99, 440.00, 554.37], [293.66, 369.99, 440.00], [329.63, 415.30, 493.88]]
+    arps = [[880.00, 1108.73, 1318.51, 1108.73], [739.99, 880.00, 1108.73, 880.00],
+            [739.99, 880.00, 1174.66, 880.00], [830.61, 987.77, 1318.51, 987.77]]
+    pump = 1 - 0.62 * np.exp(-(tt_all % beat) * 9)                              # side-chain feel on the pad
     nb = int(np.ceil(d / bar))
     for b in range(nb):
         o = int(b * bar * SR)
         r = roots[b % 4]
-        for k in range(8):                                                   # driving root eighths (octave on offbeats)
-            f = r / 2 if k % 2 == 0 else r
-            bo = o + int(k * beat / 2 * SR); bl = min(int(beat * 0.45 * SR), n - bo)
-            if bl > 0:
-                bt = np.arange(bl) / SR
-                s = np.sin(2 * np.pi * f * bt) + 0.2 * np.sin(2 * np.pi * 2 * f * bt) * np.exp(-bt * 10)
-                x[bo:bo + bl] += s * np.exp(-bt * 7) * np.minimum(1, bt * 300) * (0.26 if k % 2 == 0 else 0.13)
-        for k in range(8):                                                   # bright plucked arpeggio on 8ths
-            f = arps[b % 4][k % 4] * (1 if k < 4 else 0.5)
-            mo = o + int(k * beat / 2 * SR); ml = min(int(0.32 * SR), n - mo)
+        bl = min(int(bar * SR), n - o)
+        if bl > 0:                                                              # pad: soft saw-ish chord, pumped
+            bt = np.arange(bl) / SR
+            pad = sum(sum(np.sin(2 * np.pi * f * h * bt + h) / h ** 1.6 for h in (1, 2, 3, 4)) for f in chords[b % 4])
+            x[o:o + bl] += pad * pump[o:o + bl] * np.minimum(1, bt / 0.05) * 0.018
+        for k in range(4):                                                      # kick on every beat
+            ko = o + int(k * beat * SR); kl = min(int(0.28 * SR), n - ko)
+            if kl > 0:
+                kt = np.arange(kl) / SR
+                f = 46 + 70 * np.exp(-kt * 32)
+                x[ko:ko + kl] += np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-kt * 11) * 0.30
+            bo = o + int((k + 0.5) * beat * SR); bl2 = min(int(beat * 0.42 * SR), n - bo)   # offbeat bass
+            if bl2 > 0:
+                bt2 = np.arange(bl2) / SR
+                s = np.sin(2 * np.pi * r * bt2) + 0.35 * np.sin(2 * np.pi * 2 * r * bt2) + 0.12 * np.sin(2 * np.pi * 3 * r * bt2)
+                x[bo:bo + bl2] += s * np.exp(-bt2 * 6) * np.minimum(1, bt2 * 400) * 0.16
+        for k in range(8):                                                      # bell arpeggio on 8ths
+            f = arps[b % 4][k % 4] * (1 if (k // 4) % 2 == 0 else 1.5)
+            mo = o + int(k * beat / 2 * SR); ml = min(int(0.4 * SR), n - mo)
             if ml > 0:
                 mt = np.arange(ml) / SR
-                s = (np.sin(2 * np.pi * f * mt) + 0.35 * np.sin(2 * np.pi * 3.0 * f * mt) * np.exp(-mt * 18)) * np.exp(-mt * 9)
-                x[mo:mo + ml] += s * np.minimum(1, mt * 900) * (0.06 if k % 4 == 0 else 0.04)
-        for k in (1, 3):                                                     # light clap on 2 and 4
-            co = o + int(k * beat * SR); cl = min(int(0.18 * SR), n - co)
+                s = (np.sin(2 * np.pi * f * mt) + 0.25 * np.sin(2 * np.pi * 4.0 * f * mt) * np.exp(-mt * 30)) * np.exp(-mt * 8)
+                x[mo:mo + ml] += s * np.minimum(1, mt * 900) * (0.05 if k % 2 == 0 else 0.032)
+        for k in (1, 3):                                                        # snaps on 2 and 4
+            co = o + int(k * beat * SR); cl = min(int(0.12 * SR), n - co)
             if cl > 0:
                 ct = np.arange(cl) / SR
-                nz = hp(rng.standard_normal(cl), 0.3)
-                env = sum(np.exp(-np.maximum(0, ct - dd) * 60) * (ct >= dd) for dd in (0, 0.012, 0.024))
-                x[co:co + cl] += nz * env * 0.045
-        for k in range(8):                                                   # hats: closed on 8ths, open on offbeats
-            so = o + int(k * beat / 2 * SR); sl = min(int((0.12 if k % 2 else 0.04) * SR), n - so)
+                x[co:co + cl] += hp(rng.standard_normal(cl), 0.45) * np.exp(-ct * 70) * 0.07
+        for k in range(16):                                                     # light 16th shaker
+            so = o + int(k * beat / 4 * SR); sl = min(int(0.05 * SR), n - so)
             if sl > 0:
                 st = np.arange(sl) / SR
-                x[so:so + sl] += np.diff(rng.standard_normal(sl + 1)) * np.exp(-st * (25 if k % 2 else 80)) * (0.022 if k % 2 else 0.018)
-    fade = np.minimum(1, tt_all / 0.4) * np.minimum(1, (d - tt_all) / 1.2)
+                x[so:so + sl] += np.diff(rng.standard_normal(sl + 1)) * np.exp(-st * 70) * (0.016 if k % 2 else 0.009)
+    fade = np.minimum(1, tt_all / 0.25) * np.minimum(1, (d - tt_all) / 1.2)
     return x * fade
 
 
 save("tick", tick()); save("pop", pop()); save("boing", boing()); save("pow", pow_()); save("whoosh", whoosh())
-save("ding", chime()); save("psst", psst()); save("beep", beep()); save("music", music())
+save("ding", chime()); save("psst", psst()); save("beep", beep()); save("shine", shine()); save("music", music())

@@ -3,148 +3,137 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1920" />
-<title>triion-5</title>
-<!-- Triion, video 5 (IMG_6981), "road trip" look: sunset orange + navy, amber, coral, cream "map paper". Cards are cream
-     with retro sunset stripes on top and a solid orange offset; captions are navy plates with a dashed amber lane line;
-     map pins and dashed road lines live only at the edges. Hook: a route card "MACAM TAK MASUK AKAL / Bau macam car
-     wash!" (a dashed route draws itself, the map pin drops on "car wash"); spray pill "Spray sekali, dua je" (mist puff +
-     1/2 counter) -> "SPRAY | pewangi kereta"; sunset card "BAU WANGI / Wangi!" -> "Semerbak!" (the sun rises over the road on
-     "semerbak", the word swaps "Wangi!" -> "Semerbak!"); two-state pill "Dah segar" -> "Rasa tenang"; mini-map card "BOLEH / jalan jauh" (a little car drives
-     the winding road to the pin); pin pill "Guna hat ni saja!"; map-pin drops on cuts; a road progress strip on the left
-     edge with a little car (fades out whenever a face is near it); end card "SPRAY PEWANGI KERETA" + orange "TEKAN BEG
-     KUNING 🛒". Every word on screen is hers or the generic product name. Righteous 400 + Hanken Grotesk 700/800/900
-     (OFL, licences next to the fonts). Nothing is drawn in the centre keep-out box and every graphic keeps 44px clear of
-     the head boxes (placement below). -->
+<title>triion-6</title>
+<!-- Triion, video 6 (IMG_6982 voice + muted IMG_6983 / IMG_6980 b-roll), "hanging air-freshener tag" look: hot pink +
+     glossy black, white, blush. Labels are tags hanging on a string from the top safe line (they swing in, a gloss sheen
+     sweeps across them); captions are glossy black tags with a pink rim and an eyelet, a pink block behind the spoken word;
+     sparkles, mist dots and scent waves only at the edges. Hook tag "SATU KERETA / Semerbak!" over the spray cold open;
+     product pill "SPRAY | pewangi kereta" (mist puffs); a car-shaped freshener charm that bursts into scent waves on
+     "semerbak"; bubble pill "Fresh macam car wash!"; pink tag "SANGAT-SANGAT / Berguna!" over the door-pocket close-up;
+     sparkle bursts on cuts; a scent-strip progress gauge at the lower-left edge (fades out whenever a face is near it);
+     end card chip "SPRAY PEWANGI KERETA" + pink "TEKAN BEG KUNING 🛒". Every word on screen is hers or the generic
+     product name. Unbounded 800/900 + Red Hat Display 700/800/900 (OFL, licences next to the fonts). Nothing is drawn in
+     the centre keep-out box and every graphic keeps 44px clear of the head boxes (placement below). -->
 <script src="gsap.min.js"></script>
 <script src="data.js"></script>
 <style>
-  @font-face { font-family: "Righteous"; src: url("righteous-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
-  @font-face { font-family: "Hanken Grotesk"; src: url("hanken-grotesk-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
-  @font-face { font-family: "Hanken Grotesk"; src: url("hanken-grotesk-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
-  @font-face { font-family: "Hanken Grotesk"; src: url("hanken-grotesk-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  @font-face { font-family: "Unbounded"; src: url("unbounded-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Unbounded"; src: url("unbounded-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  @font-face { font-family: "Red Hat Display"; src: url("red-hat-display-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Red Hat Display"; src: url("red-hat-display-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Red Hat Display"; src: url("red-hat-display-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
   @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
-  :root { --ink: #14213D; --navyd: #0C1630; --orange: #F46B1F; --oranged: #C9500E; --amber: #FFB43A; --coral: #EF5A4E;
-          --cream: #FFF4E2; --sand: #F7DDB5; --sky: #3C5A8C; }
+  :root { --ink: #121014; --ink2: #2B2530; --pink: #FF2E8B; --pinkd: #D6156E; --rose: #FF6FB1; --blush: #FFD6E8;
+          --white: #FFFFFF; --silver: #D9D4DE; }
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
   #root { width: 100%; height: 100%; position: relative; overflow: hidden;
-          font-family: "Hanken Grotesk", "Noto Color Emoji", sans-serif; color: var(--ink); }
+          font-family: "Red Hat Display", "Noto Color Emoji", sans-serif; color: var(--white); }
   #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   #fx { position: absolute; inset: 0; pointer-events: none; }
-  .rg { font-family: "Righteous", "Noto Color Emoji", sans-serif; font-weight: 400; }
-  .kick { font-weight: 900; font-size: 20px; letter-spacing: 3px; line-height: 1.12; text-transform: uppercase; white-space: nowrap;
-          color: var(--ink); }
+  .ub { font-family: "Unbounded", "Noto Color Emoji", sans-serif; font-weight: 900; }
+  .kick { font-weight: 900; font-size: 22px; letter-spacing: 4px; line-height: 1.1; text-transform: uppercase; white-space: nowrap; }
   svg { display: block; overflow: visible; }
 
-  /* map-paper card: cream face (::after) on a solid sunset-orange offset (::before), retro sunset stripes on top */
-  .bk { position: absolute; left: 0; top: 0; opacity: 0; isolation: isolate; border-radius: 16px; }
-  .bk::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 3px solid var(--ink);
-                background: var(--orange); transform: translate(8px, 9px); z-index: -2;
-                box-shadow: 0 14px 26px rgba(12, 22, 48, 0.34); }
-  .bk::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 3px solid var(--ink);
-               background: var(--face, var(--cream)); z-index: -1; }
-  .stp { position: absolute; left: 3px; right: 3px; top: 3px; height: 21px; border-radius: 13px 13px 0 0; overflow: hidden;
-         display: flex; flex-direction: column; border-bottom: 2.5px solid var(--ink); }
-  .stp i { flex: 1; } .stp i:nth-child(1) { background: var(--amber); } .stp i:nth-child(2) { background: var(--orange); }
-  .stp i:nth-child(3) { background: var(--coral); }
+  /* hanging tag: an SVG skin (string + eyelet tab + glossy body + sheen) is drawn behind the content after layout */
+  .tg { position: absolute; left: 0; top: 0; opacity: 0; isolation: isolate; text-align: center; }
+  .tg > .skin { position: absolute; left: 0; top: 0; z-index: -1; filter: drop-shadow(0 12px 16px rgba(18, 16, 20, 0.42)); }
+  .tg .kick { color: var(--rose); }
+  .tg .m { font-size: 50px; line-height: 1.04; white-space: nowrap; margin-top: 6px; letter-spacing: -0.5px;
+           text-shadow: 0 0 18px rgba(255, 46, 139, 0.55); }
+  .tg .m em { font-style: normal; color: var(--pink); }
+  .tg.pk .kick { color: var(--ink); }
+  .tg.pk .m { color: var(--ink); text-shadow: 0 2px 0 rgba(255, 255, 255, 0.35); }
+  .tg .spk { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 
-  /* hook: route card */
-  .rt { padding: 32px 16px 16px; }
-  .rt .map { width: 180px; height: 66px; margin: 0 auto 8px; }
-  .rt .kick { font-size: 19px; color: var(--oranged); }
-  .rt .m { font-size: 38px; line-height: 1.02; margin-top: 8px; white-space: nowrap; color: var(--ink); }
-  .rt .m em { font-style: normal; color: var(--orange); }
-
-  /* slim pills for the bottom band (must fit between the centre box and the captions) */
-  .pl { display: flex; align-items: center; gap: 12px; white-space: nowrap; border-radius: 999px; padding: 4px 28px 4px 6px; }
-  .pl .tx { font-weight: 900; font-size: 31px; line-height: 1.15; letter-spacing: -0.2px; }
-  .pl .ic { position: relative; flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--amber);
+  /* slim glossy pills for the bottom band (must fit between the centre box and the captions) */
+  .pl { position: absolute; left: 0; top: 0; opacity: 0; display: flex; align-items: center; gap: 12px; white-space: nowrap;
+        border-radius: 999px; padding: 5px 28px 5px 6px; isolation: isolate;
+        background: linear-gradient(180deg, #342C3A 0%, #17131A 52%, #0D0B0F 100%); border: 3px solid var(--pink);
+        box-shadow: 0 10px 22px rgba(18, 16, 20, 0.4), inset 0 -3px 0 rgba(255, 46, 139, 0.35); }
+  .pl::after { content: ""; position: absolute; left: 18px; right: 18px; top: 3px; height: 40%; border-radius: 999px;
+               background: linear-gradient(180deg, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0)); z-index: 2; pointer-events: none; }
+  .pl .tx { font-weight: 900; font-size: 31px; line-height: 1.15; letter-spacing: -0.2px; color: var(--white); }
+  .pl .ic { position: relative; flex: none; width: 44px; height: 44px; border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #FF8CC2 0%, var(--pink) 55%, var(--pinkd) 100%);
             border: 2.5px solid var(--ink); display: grid; place-items: center; }
-  .pl .ic > span { grid-area: 1 / 1; }
-  .pl .ic svg { width: 28px; height: 28px; }
-  .pl.sp { gap: 20px; }
-  .pl .stk { display: grid; }
-  .pl .stk > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 12px; }
-  .pl .dv { flex: none; width: 2.5px; height: 30px; background: var(--sand); }
-  .pl .kick { font-size: 22px; color: var(--oranged); }
-  .pl .cnt { position: absolute; right: -13px; bottom: -6px; width: 26px; height: 26px; border-radius: 50%; background: var(--orange);
-             border: 2.5px solid var(--ink); color: var(--cream); font-weight: 900; font-size: 16px; line-height: 1;
-             display: grid; place-items: center; }
-  .pl .cnt b { grid-area: 1 / 1; font-weight: 900; }
+  .pl .ic svg { width: 30px; height: 30px; }
+  .pl .kick { font-size: 22px; color: var(--rose); }
+  .pl .dv { flex: none; width: 3px; height: 30px; border-radius: 2px; background: var(--pink); }
 
-  /* sunset card */
-  .sn { padding: 32px 22px 16px; text-align: center; }
-  .sn .sv { width: 150px; height: 74px; margin: 0 auto 6px; }
-  .sn .kick { font-size: 19px; color: var(--oranged); }
-  .sn .m { display: grid; justify-items: center; font-size: 52px; line-height: 1; margin-top: 6px; white-space: nowrap; color: var(--ink); }
-  .sn .m > span { grid-area: 1 / 1; }
+  /* car-shaped freshener charm on a string */
+  .ch { position: absolute; left: 0; top: 0; opacity: 0; width: 170px; height: 250px; }
+  .ch svg { width: 170px; height: 250px; }
 
-  /* mini-map card */
-  .tr { padding: 32px 16px 14px; }
-  .tr .mv { width: 240px; height: 84px; margin: 0 auto 8px; border-radius: 10px; overflow: hidden; border: 2.5px solid var(--ink);
-            background: #F3E3C4; }
-  .tr .row { display: flex; align-items: baseline; justify-content: center; gap: 10px; }
-  .tr .kick { font-size: 20px; color: var(--oranged); }
-  .tr .m { font-size: 42px; line-height: 1; white-space: nowrap; color: var(--ink); }
-
-  /* end-card panel (top band, only if clear) */
-  .pn { display: flex; align-items: center; gap: 18px; padding: 30px 28px 12px 20px; border-radius: 16px; }
-  .pn .kick { font-size: 22px; color: var(--oranged); }
-  .pn .dv { width: 2.5px; align-self: stretch; margin: 6px 0; background: var(--sand); }
-  .pn .mn { line-height: 1.15; white-space: nowrap; color: var(--ink); }
-
-  /* captions: navy plate on an orange offset, dashed amber lane line; amber block behind the spoken word */
+  /* captions: glossy black tag with a pink rim and a silver eyelet; pink block behind the spoken word */
   .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; gap: 12px; align-items: baseline;
-         isolation: isolate; padding: 10px 22px 15px; font-weight: 900; font-size: 44px; line-height: 1.12;
-         white-space: nowrap; letter-spacing: -0.3px; color: var(--cream); border-radius: 14px; }
-  .cap::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 3px solid var(--ink);
-                 background: var(--orange); transform: translate(6px, 7px); z-index: -2;
-                 box-shadow: 0 10px 22px rgba(12, 22, 48, 0.3); }
-  .cap::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 3px solid var(--navyd);
-                background: var(--ink); z-index: -1; }
-  .cap .lane { position: absolute; left: 20px; right: 20px; bottom: 5px; height: 3px; border-radius: 2px; opacity: 0.9;
-               background: repeating-linear-gradient(90deg, var(--amber) 0 16px, transparent 16px 28px); }
+         isolation: isolate; padding: 10px 24px 14px 52px; font-weight: 900; font-size: 44px; line-height: 1.12;
+         white-space: nowrap; letter-spacing: -0.3px; color: var(--white); border-radius: 18px 999px 999px 18px; }
+  .cap::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 3px solid var(--pink);
+                 background: linear-gradient(180deg, #342C3A 0%, #16121A 50%, #0C0A0E 100%); z-index: -2;
+                 box-shadow: 0 10px 22px rgba(18, 16, 20, 0.38), inset 0 -3px 0 rgba(255, 46, 139, 0.3); }
+  .cap::after { content: ""; position: absolute; left: 44px; right: 22px; top: 4px; height: 38%; border-radius: 999px;
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0)); z-index: 2; }
+  .cap .eye { position: absolute; left: 16px; top: 50%; width: 20px; height: 20px; margin-top: -10px; border-radius: 50%;
+              border: 4px solid var(--silver); background: #050406; box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.8); }
   .cap .word { position: relative; display: inline-block; z-index: 1; }
-  .cap .hl { position: absolute; left: 0; top: 0; background: var(--amber); border-radius: 9px; width: 10px; z-index: 0; }
+  .cap .hl { position: absolute; left: 0; top: 0; border-radius: 10px; width: 10px; z-index: 0;
+             background: linear-gradient(180deg, #FF6FB1 0%, var(--pink) 55%, var(--pinkd) 100%); }
 
-  /* map-pin drop on cuts */
+  /* sparkle burst on cuts */
   .mk { position: absolute; opacity: 0; width: 64px; height: 84px; }
   .mk svg { width: 64px; height: 84px; }
 
-  /* progress strip: navy road with a dashed lane line, orange travelled part, little car (left edge) */
-  #rule { position: absolute; width: 34px; }
-  #rule .ax, #rule .fill { position: absolute; left: 4px; top: 0; bottom: 0; width: 26px; border-radius: 13px; border: 2.5px solid var(--navyd); }
-  #rule .ax { background: var(--ink); opacity: 0.92; }
-  #rule .fill { background: var(--orange); }
-  #rule .ax::after, #rule .fill::after { content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 3px;
-              background: repeating-linear-gradient(180deg, var(--cream) 0 12px, transparent 12px 24px); }
-  #rule .car { position: absolute; left: 1px; width: 32px; height: 46px; }
-  #rule .car svg { width: 32px; height: 46px; }
+  /* scent-strip progress gauge (lower-left edge): glossy black strip, pink fill rises */
+  #rule { position: absolute; width: 26px; }
+  #rule .ax, #rule .fill { position: absolute; left: 0; right: 0; top: 0; bottom: 0; border-radius: 13px; }
+  #rule .ax { background: linear-gradient(90deg, #2B2530, #0D0B0F); border: 2.5px solid var(--pink); opacity: 0.92; }
+  #rule .fill { left: 5px; right: 5px; top: 5px; bottom: 5px; border-radius: 8px;
+                background: linear-gradient(90deg, #FF8CC2, var(--pink) 60%, var(--pinkd)); }
+  #rule .fill::after { content: ""; position: absolute; left: 3px; top: 4px; bottom: 4px; width: 3px; border-radius: 2px;
+                       background: rgba(255, 255, 255, 0.55); }
+  #rule .eye { position: absolute; left: 6px; top: -20px; width: 14px; height: 14px; border-radius: 50%;
+               border: 3px solid var(--silver); background: #050406; }
 
-  /* end card CTA: orange button on a navy offset (+ kicker when the top panel does not fit) */
-  .cta { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  .cta .ck2 { display: flex; align-items: center; gap: 10px; background: var(--cream); border: 2.5px solid var(--ink);
-              border-radius: 999px; padding: 4px 18px 4px 6px; box-shadow: 0 6px 14px rgba(12, 22, 48, 0.28); }
-  .cta .ck2 .ci { width: 36px; height: 36px; border-radius: 50%; background: var(--amber); border: 2px solid var(--ink);
-                  display: grid; place-items: center; }
+  /* end card CTA: pink glossy button on an ink offset + black chip (kicker) when the top panel does not fit */
+  .cta { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .cta .ck2 { position: relative; display: flex; align-items: center; gap: 10px; border-radius: 999px; padding: 4px 20px 4px 5px;
+              background: linear-gradient(180deg, #342C3A 0%, #121014 100%); border: 2.5px solid var(--pink);
+              box-shadow: 0 6px 14px rgba(18, 16, 20, 0.35); }
+  .cta .ck2 .ci { width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--ink); display: grid; place-items: center;
+                  background: radial-gradient(circle at 35% 30%, #FF8CC2 0%, var(--pink) 55%, var(--pinkd) 100%); }
   .cta .ck2 .ci svg { width: 26px; height: 26px; }
-  .cta .ck2 .kick { font-size: 20px; letter-spacing: 3px; color: var(--ink); }
-  .cta .btn { position: relative; opacity: 1; --face: var(--orange); color: var(--cream); border-radius: 16px;
-              padding: 12px 34px 11px; font-size: 44px; letter-spacing: 0.5px; white-space: nowrap; line-height: 1; }
-  .cta .btn::before { background: var(--ink); }
+  .cta .ck2 .kick { font-size: 20px; letter-spacing: 3.5px; color: var(--white); }
+  .cta .btn { position: relative; isolation: isolate; overflow: visible; color: var(--white); border-radius: 999px;
+              padding: 14px 36px 13px; font-size: 40px; letter-spacing: 0.3px; white-space: nowrap; line-height: 1; }
+  .cta .btn::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--ink);
+                      transform: translate(6px, 8px); z-index: -2; }
+  .cta .btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 3px solid var(--ink); z-index: -1;
+                     background: linear-gradient(180deg, #FF7DB9 0%, var(--pink) 48%, var(--pinkd) 100%); }
+  .cta .btn .cl { position: absolute; inset: 3px; border-radius: 999px; overflow: hidden; z-index: 0; }
+  .cta .btn .gl { position: absolute; left: 20px; right: 20px; top: 1px; height: 42%; border-radius: 999px; z-index: 0;
+                  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0)); }
+  .cta .btn .sh { position: absolute; top: 0; bottom: 0; width: 40px; left: 0; z-index: 0; border-radius: 999px;
+                  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+                  transform: skewX(-20deg); opacity: 0; }
+  .cta .btn .t { position: relative; z-index: 1; text-shadow: 0 2px 0 rgba(18, 16, 20, 0.35); }
+
+  /* end-card panel (top band, only if clear) */
+  .pn .row { display: flex; align-items: center; gap: 16px; }
+  .pn .m { font-size: 40px; margin-top: 0; }
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="18.050" data-width="1080" data-height="1920">
-  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="18.050" muted playsinline></video>
+<div id="root" data-composition-id="main" data-start="0" data-duration="16.064" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="16.064" muted playsinline></video>
   <div id="fx"></div>
 </div>
 <script>
 (function () {
   const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 30;
   const KO = E.keep_out;
-  const INK = "#14213D", NAVYD = "#0C1630", ORANGE = "#F46B1F", ORANGED = "#C9500E", AMBER = "#FFB43A", CORAL = "#EF5A4E",
-        CREAM = "#FFF4E2", SAND = "#F7DDB5", SKY = "#3C5A8C";
+  const INK = "#121014", PINK = "#FF2E8B", PINKD = "#D6156E", ROSE = "#FF6FB1", BLUSH = "#FFD6E8", WHITE = "#FFFFFF",
+        SILVER = "#D9D4DE";
   const fx = document.getElementById("fx");
   const tl = gsap.timeline({ paused: true });
   const el = (tag, cls, parent, html) => {
@@ -154,7 +143,7 @@
     (parent || fx).appendChild(n);
     return n;
   };
-  const stripes = b => el("div", "stp", b, "<i></i><i></i><i></i>");
+  let uid = 0;
 
   // ------------------------------------------------------------ face- and centre-aware placement
   const MARGIN = 44;
@@ -207,20 +196,87 @@
     tl.to(p, { strokeDashoffset: 0, duration: d, ease }, t);
   };
 
+  // tags swing a little while they settle: keep a wider footprint than the box so the swing never reaches a margin
+  function putPad(b, L, px, py, padX, wy, wx) {
+    const w = b.offsetWidth + 2 * padX, h = b.offsetHeight + 12;
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px, py, wy, wx });
+    b.style.left = (p.x + padX) + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    return p;
+  }
+
+  // ------------------------------------------------------------ shapes (inline SVG)
+  // four-point glossy sparkle centred on x,y
+  const STAR = (x, y, k, c) => '<path transform="translate(' + x + ' ' + y + ') scale(' + k + ')" d="M0 -12 C1.4 -3.4 3.4 -1.4 12 0 C3.4 1.4 1.4 3.4 0 12 C-1.4 3.4 -3.4 1.4 -12 0 C-3.4 -1.4 -1.4 -3.4 0 -12 Z" fill="' + c + '" stroke="#121014" stroke-width="' + (1.4 / k) + '" stroke-linejoin="round"/>';
+  const DOTS = (pts, c) => pts.map(([x, y, r]) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + c + '" stroke="#121014" stroke-width="1.3"/>').join("");
+  const SPRAYIC = '<svg viewBox="0 0 40 40"><g class="mist">' + DOTS([[5, 7, 2.6], [2.5, 13, 2.2], [7, 17, 2]], "#FFFFFF") + '</g>' +
+    '<rect x="15" y="5" width="15" height="8" rx="2.5" fill="#121014"/><rect x="9" y="7" width="7" height="3.4" rx="1.2" fill="#121014"/>' +
+    '<path d="M24 13 L21.5 19" stroke="#121014" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<rect x="19" y="12" width="7" height="5" fill="#121014"/><rect x="15" y="17" width="15" height="21" rx="4" fill="#121014"/>' +
+    '<rect x="18" y="24" width="9" height="9" rx="1.5" fill="#FF6FB1"/></svg>';
+  const BUBBLES = '<svg viewBox="0 0 40 40"><g class="bb">' +
+    '<g class="b0"><circle cx="15" cy="22" r="10" fill="#FFFFFF" fill-opacity="0.9" stroke="#121014" stroke-width="2.4"/><path d="M9.5 19 A6 6 0 0 1 14 14" fill="none" stroke="#FF2E8B" stroke-width="2.2" stroke-linecap="round"/></g>' +
+    '<g class="b1"><circle cx="29" cy="12" r="6.5" fill="#FFFFFF" fill-opacity="0.9" stroke="#121014" stroke-width="2.2"/><path d="M25.8 10.4 A3.6 3.6 0 0 1 28.4 7.6" fill="none" stroke="#FF2E8B" stroke-width="1.8" stroke-linecap="round"/></g>' +
+    '<g class="b2"><circle cx="30" cy="30" r="4.5" fill="#FFFFFF" fill-opacity="0.9" stroke="#121014" stroke-width="2"/></g></g></svg>';
+  // the tag skin: string from the top edge to the eyelet, keyhole tab, rounded glossy body, gloss + sheen (clipped)
+  function skin(b, pink) {
+    const W = b.offsetWidth, H = b.offsetHeight, id = "tg" + (uid++);
+    const BT = 96, R = 25, TW = 17, r = 24, x0 = 3, x1 = W - 3, y0 = BT, y1 = H - 4, cx = W / 2;
+    const d = "M" + (x0 + r) + " " + y0 + " H" + (cx - TW) + " A" + R + " " + R + " 0 1 1 " + (cx + TW) + " " + y0 +
+      " H" + (x1 - r) + " A" + r + " " + r + " 0 0 1 " + x1 + " " + (y0 + r) + " V" + (y1 - r) + " A" + r + " " + r + " 0 0 1 " +
+      (x1 - r) + " " + y1 + " H" + (x0 + r) + " A" + r + " " + r + " 0 0 1 " + x0 + " " + (y1 - r) + " V" + (y0 + r) +
+      " A" + r + " " + r + " 0 0 1 " + (x0 + r) + " " + y0 + " Z";
+    const ey = y0 - 16;                    // eyelet centre inside the tab
+    const f0 = pink ? "#FF7DB9" : "#3A3140", f1 = pink ? "#FF2E8B" : "#17131A", f2 = pink ? "#D6156E" : "#0B090D";
+    const st = pink ? "#121014" : "#FF2E8B";
+    const svg = '<svg class="skin" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
+      '<defs><linearGradient id="' + id + 'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + f0 + '"/>' +
+      '<stop offset="0.5" stop-color="' + f1 + '"/><stop offset="1" stop-color="' + f2 + '"/></linearGradient>' +
+      '<linearGradient id="' + id + 'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="' + (pink ? 0.5 : 0.28) + '"/>' +
+      '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '<clipPath id="' + id + 'c"><path d="' + d + '"/></clipPath></defs>' +
+      '<path class="str" d="M' + cx + ' 2 C' + (cx - 5) + ' ' + (ey * 0.35) + ' ' + (cx + 5) + ' ' + (ey * 0.65) + ' ' + cx + ' ' + (ey - 6) + '" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>' +
+      '<path class="str" d="M' + cx + ' 2 C' + (cx - 5) + ' ' + (ey * 0.35) + ' ' + (cx + 5) + ' ' + (ey * 0.65) + ' ' + cx + ' ' + (ey - 6) + '" fill="none" stroke="#121014" stroke-width="1" stroke-linecap="round" opacity="0.5"/>' +
+      '<circle cx="' + cx + '" cy="2" r="4.5" fill="#FFFFFF" stroke="#121014" stroke-width="1.6"/>' +
+      '<path d="' + d + '" fill="url(#' + id + 'f)" stroke="' + st + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<g clip-path="url(#' + id + 'c)">' +
+      '<path d="M' + (x0 + 14) + ' ' + (y0 + 8) + ' H' + (x1 - 14) + ' V' + (y0 + (y1 - y0) * 0.42) + ' Q' + cx + ' ' + (y0 + (y1 - y0) * 0.52) + ' ' + (x0 + 14) + ' ' + (y0 + (y1 - y0) * 0.42) + ' Z" fill="url(#' + id + 'g)"/>' +
+      '<g transform="skewX(-18)"><rect class="sheen" x="-60" y="' + (ey - 30) + '" width="46" height="' + (H + 40) + '" fill="#fff" opacity="0.55"/></g></g>' +
+      '<path d="' + d + '" fill="none" stroke="' + (pink ? "#FFFFFF" : "#FF6FB1") + '" stroke-width="1.6" stroke-dasharray="2 7" stroke-linecap="round" opacity="0.6" transform="translate(' + cx + ' ' + (y0 + (y1 - y0) / 2) + ') scale(' + ((W - 22) / W) + ' ' + ((H - y0 - 18) / (H - y0)) + ') translate(' + (-cx) + ' ' + (-(y0 + (y1 - y0) / 2)) + ')"/>' +
+      '<circle cx="' + cx + '" cy="' + ey + '" r="9" fill="#050406" stroke="' + SILVER + '" stroke-width="4.5"/>' +
+      '<circle cx="' + (cx - 2.5) + '" cy="' + (ey - 3) + '" r="2" fill="#fff" opacity="0.9"/></svg>';
+    b.insertAdjacentHTML("afterbegin", svg);
+    return { W, H, sheen: b.querySelector(".sheen"), str: b.querySelectorAll(".str"), cx, ey };
+  }
+  // sparkles / mist around a tag (absolute layer, drawn over the tag)
+  function sparkLayer(b, W, H, pts) {
+    return el("div", "spk", b, '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
+      pts.map((p, i) => '<g class="s' + i + '">' + STAR(p[0], p[1], p[2], p[3]) + '</g>').join("") + '</svg>');
+  }
+  // entrance: the tag drops on its string and swings to rest about the string top (small angles: see putPad)
+  const swingIn = (b, t, W) => {
+    tl.set(b, { opacity: 1, transformOrigin: (W / 2) + "px 0px" }, t);
+    tl.fromTo(b, { y: -36, rotation: -8, opacity: 0 }, { y: 0, opacity: 1, duration: 0.32, ease: "power2.out" }, t);
+    tl.fromTo(b, { rotation: -8 }, { rotation: 0, duration: 1.3, ease: "elastic.out(1, 0.32)" }, t);
+  };
+  const sheen = (sk, t) => tl.fromTo(sk.sheen, { attr: { x: -60 } }, { attr: { x: sk.W + 160 }, duration: 0.6, ease: "power2.inOut" }, t);
+  const swingOut = (b, t1) => tl.to(b, { opacity: 0, y: -18, rotation: 5, duration: 0.2, ease: "power1.in" }, t1 - 0.2);
+
   // ------------------------------------------------------------ captions
   function caption(C) {
     const cap = el("div", "cap");
-    el("div", "lane", cap);
+    el("div", "eye", cap);
     const hl = el("div", "hl", cap);
     const spans = C.words.map(w => el("span", "word" + (w.key ? " key" : ""), cap, w.w));
-    spans.forEach((s, i) => { if (C.words[i].key) s.style.color = AMBER; });
+    spans.forEach((s, i) => { if (C.words[i].key) s.style.color = ROSE; });
     let fs = 44;
     while (cap.offsetWidth > MAXW && fs > 30) { fs -= 2; cap.style.fontSize = fs + "px"; }
     const cw = cap.offsetWidth, ch = cap.offsetHeight;
     const p = place(cw, ch, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
     cap.style.left = p.x + "px";
-    reserve(C.t0 - 0.05, C.t1 + 0.05, p.x, p.y, cw + 8, ch + 9);
-    C.placed = { x: p.x, y: p.y, w: cw + 8, h: ch + 9, clear: p.clear };
+    reserve(C.t0 - 0.05, C.t1 + 0.05, p.x, p.y, cw + 4, ch + 4);
+    C.placed = { x: p.x, y: p.y, w: cw + 4, h: ch + 4, clear: p.clear };
     tl.fromTo(cap, { opacity: 0, y: p.y + 8 }, { opacity: 1, y: p.y, duration: 0.16, ease: "power2.out" }, C.t0);
     hl.style.top = (spans[0].offsetTop + 3) + "px";
     hl.style.height = (spans[0].offsetHeight - 4) + "px";
@@ -228,244 +284,165 @@
     C.words.forEach((w, i) => {
       const s = spans[i];
       tl.to(hl, { x: s.offsetLeft - 7, width: s.offsetWidth + 14, duration: 0.09, ease: "power2.out" }, w.s);
-      tl.set(s, { color: INK }, w.s + 0.07);   // once the amber block has arrived
+      tl.set(s, { color: WHITE }, w.s + 0.05);
       tl.fromTo(s, { y: -2 }, { y: 0, duration: 0.14, ease: "power2.out" }, w.s);
       const off = i + 1 < C.words.length ? C.words[i + 1].s : C.t1;
-      tl.set(s, { color: w.key ? AMBER : CREAM }, off);
+      tl.set(s, { color: w.key ? ROSE : WHITE }, off);
     });
     tl.to(cap, { opacity: 0, duration: 0.1 }, C.t1 - 0.1);
   }
 
-  // ------------------------------------------------------------ icons (inline SVG)
-  const STAR = (x, y, k, c) => '<path transform="translate(' + x + ' ' + y + ') scale(' + k + ')" d="M0 -10 C1 -3 3 -1 10 0 C3 1 1 3 0 10 C-1 3 -3 1 -10 0 C-3 -1 -1 -3 0 -10 Z" fill="' + c + '" stroke="#14213D" stroke-width="' + (1.6 / k) + '"/>';
-  // map pin with its tip on 0,0 (height ~34, radius 12)
-  const PIN = (fill, dot) => '<path d="M0 0 C-3 -7 -12 -13 -12 -22 A12 12 0 1 1 12 -22 C12 -13 3 -7 0 0 Z" fill="' + fill +
-    '" stroke="#14213D" stroke-width="2.6" stroke-linejoin="round"/><circle cx="0" cy="-22" r="4.6" fill="' + dot + '" stroke="#14213D" stroke-width="2"/>';
-  const ROUTE_D = "M10 52 C34 54 34 24 62 24 S92 50 116 46 S146 20 160 26";
-  const ROUTE = '<svg viewBox="0 0 180 66" width="180" height="66">' +
-    '<defs><mask id="rtm" maskUnits="userSpaceOnUse" x="-10" y="-30" width="200" height="110"><path class="mp" d="' + ROUTE_D + '" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round"/></mask></defs>' +
-    '<path d="' + ROUTE_D + '" fill="none" stroke="#E9D3AE" stroke-width="9" stroke-linecap="round"/>' +
-    '<path d="' + ROUTE_D + '" fill="none" stroke="#14213D" stroke-width="4.2" stroke-linecap="round" stroke-dasharray="8 7" mask="url(#rtm)"/>' +
-    '<circle cx="10" cy="52" r="7" fill="#14213D"/><circle cx="10" cy="52" r="2.8" fill="#FFF4E2"/>' +
-    '<ellipse class="sh" cx="160" cy="28" rx="9" ry="3.4" fill="#14213D" opacity="0.28"/>' +
-    '<g transform="translate(160 28)"><g class="pin">' + PIN("#F46B1F", "#FFF4E2") + '</g></g>' +
-    '<g class="sp">' + STAR(140, -6, 0.75, "#FFB43A") + STAR(178, -2, 0.6, "#EF5A4E") + STAR(172, 40, 0.5, "#FFB43A") + '</g></svg>';
-  const SPRAYIC = '<svg viewBox="0 0 40 40"><g class="mist" fill="#FFF4E2" stroke="#14213D" stroke-width="1.2">' +
-    '<circle cx="5" cy="6" r="2.6"/><circle cx="2.5" cy="12" r="2.2"/><circle cx="7" cy="16" r="2"/></g>' +
-    '<rect x="15" y="5" width="15" height="8" rx="2.5" fill="#14213D"/><rect x="9" y="7" width="7" height="3.4" rx="1.2" fill="#14213D"/>' +
-    '<path d="M24 13 L21.5 19" stroke="#14213D" stroke-width="2.6" stroke-linecap="round"/>' +
-    '<rect x="19" y="12" width="7" height="5" fill="#14213D"/><rect x="15" y="17" width="15" height="21" rx="4" fill="#14213D" stroke="#14213D" stroke-width="2"/>' +
-    '<rect x="18" y="24" width="9" height="8" rx="1.5" fill="#E58FB0"/></svg>';
-  const BREEZE = '<svg viewBox="0 0 40 40"><g fill="none" stroke="#14213D" stroke-width="3.2" stroke-linecap="round">' +
-    '<path class="b1" d="M5 14 H25 C31 14 31 6 26 6 C23 6 22 9 23 10"/><path class="b2" d="M5 21 H33 C38 21 38 29 33 29 C30 29 29 26 30 25"/>' +
-    '<path class="b3" d="M8 28 H19"/></g></svg>';
-  const WHEEL = '<svg viewBox="0 0 40 40"><g class="wh"><circle cx="20" cy="20" r="15" fill="none" stroke="#14213D" stroke-width="4"/>' +
-    '<path d="M6 18 Q20 13 34 18" fill="none" stroke="#14213D" stroke-width="3.4"/><path d="M20 24 V34" stroke="#14213D" stroke-width="3.4"/>' +
-    '<circle cx="20" cy="21" r="5" fill="#F46B1F" stroke="#14213D" stroke-width="2.2"/></g></svg>';
-  const PINIC = '<svg viewBox="0 0 40 40"><ellipse class="rg2" cx="20" cy="35" rx="9" ry="3" fill="none" stroke="#14213D" stroke-width="2"/>' +
-    '<g transform="translate(20 35)"><g class="pin">' + PIN("#F46B1F", "#FFF4E2") + '</g></g></svg>';
-  // sunset over the road: striped sun (rises), rays, navy horizon, road with dashed lane
-  const SUNSET = '<svg viewBox="-75 -52 150 74" width="150" height="74">' +
-    '<defs><clipPath id="hz"><rect x="-75" y="-80" width="150" height="84"/></clipPath>' +
-    '<linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB43A"/><stop offset="0.55" stop-color="#F46B1F"/><stop offset="1" stop-color="#EF5A4E"/></linearGradient></defs>' +
-    '<g class="rays" stroke="#F46B1F" stroke-width="3.4" stroke-linecap="round">' +
-    [-80, -55, -30, -5, 20, 45, 70].map(a => '<path transform="rotate(' + a + ')" d="M0 -36 V-46"/>').join("") + '</g>' +
-    '<g clip-path="url(#hz)"><g class="sun"><circle cx="0" cy="0" r="27" fill="url(#sg)" stroke="#14213D" stroke-width="2.6"/>' +
-    '<g stroke="#FFF4E2" stroke-width="3">' + [-10, -3, 4].map((y, i) => '<path d="M' + (-26 + i * 2) + ' ' + y + ' H' + (26 - i * 2) + '"/>').join("") + '</g></g></g>' +
-    '<path d="M-72 4 H72" stroke="#14213D" stroke-width="3.4" stroke-linecap="round"/>' +
-    '<path d="M-12 4 L-40 22 H40 L12 4 Z" fill="#14213D"/>' +
-    '<path d="M0 7 V10 M0 13 V17 M0 19 V22" stroke="#FFB43A" stroke-width="2.6"/>' +
-    '<g class="sp">' + STAR(-54, -26, 0.75, "#FFB43A") + STAR(56, -30, 0.6, "#EF5A4E") + STAR(-36, -44, 0.5, "#F46B1F") + '</g></svg>';
-  // mini map: winding road, travelled part in orange, little car, pin at the end
-  const MAP_D = "M12 64 C44 66 50 24 86 28 S132 70 166 58 S206 38 222 42";
-  const CAR = '<g class="car"><rect x="-12" y="-7" width="24" height="14" rx="5" fill="#F46B1F" stroke="#14213D" stroke-width="2"/>' +
-    '<rect x="1" y="-5" width="6" height="10" rx="2" fill="#14213D"/><rect x="-9" y="-5" width="4" height="10" rx="1.5" fill="#3C5A8C"/>' +
-    '<rect x="-9" y="-10" width="6" height="3" rx="1.2" fill="#14213D"/><rect x="4" y="-10" width="6" height="3" rx="1.2" fill="#14213D"/>' +
-    '<rect x="-9" y="7" width="6" height="3" rx="1.2" fill="#14213D"/><rect x="4" y="7" width="6" height="3" rx="1.2" fill="#14213D"/></g>';
-  const MAP = '<svg viewBox="0 0 240 84" width="240" height="84">' +
-    '<g fill="none" stroke="#E2CDA6" stroke-width="2"><path d="M0 18 C40 10 70 26 120 12 S200 8 240 16"/><path d="M0 44 C30 38 60 52 96 46"/>' +
-    '<path d="M150 82 C170 70 210 76 240 66"/></g>' +
-    '<path d="M196 84 C202 74 214 72 222 62 L240 60 V84 Z" fill="#9CC3D9" opacity="0.7"/>' +
-    '<path d="' + MAP_D + '" fill="none" stroke="#14213D" stroke-width="12" stroke-linecap="round"/>' +
-    '<path class="done" d="' + MAP_D + '" fill="none" stroke="#F46B1F" stroke-width="7" stroke-linecap="round"/>' +
-    '<path d="' + MAP_D + '" fill="none" stroke="#FFF4E2" stroke-width="2.2" stroke-dasharray="6 6"/>' +
-    '<circle cx="12" cy="64" r="6.5" fill="#FFF4E2" stroke="#14213D" stroke-width="2.4"/>' +
-    '<ellipse class="sh" cx="222" cy="42" rx="8" ry="3" fill="#14213D" opacity="0.3"/>' +
-    '<g transform="translate(222 42)"><g class="pin">' + PIN("#EF5A4E", "#FFF4E2") + '</g></g>' + CAR + '</svg>';
-  const MARKPIN = '<svg viewBox="-32 -78 64 84" width="64" height="84"><ellipse class="rg2" cx="0" cy="0" rx="16" ry="5" fill="none" stroke="#FFF4E2" stroke-width="3"/>' +
-    '<ellipse cx="0" cy="0" rx="10" ry="3.4" fill="#14213D" opacity="0.4"/>' +
-    '<g class="pin"><g transform="scale(2)">' + PIN("#F46B1F", "#FFF4E2") + '</g></g></svg>';
-  const RULECAR = '<svg viewBox="-16 -23 32 46" width="32" height="46"><g transform="rotate(90)"><g transform="scale(1.55)">' + CAR + '</g></g></svg>';
-
-  // ------------------------------------------------------------ hook: route card (route draws, pin drops on "car wash")
-  function route(L) {
-    const b = el("div", "bk rt");
-    stripes(b);
-    const mp = el("div", "map", b, ROUTE);
-    el("div", "kick", b, L.kick);
-    const m = el("div", "rg m", b, L.main.replace("car wash!", "<em>car wash!</em>"));
-    fit(b, m, 38, 28, 236);
-    put(b, L, L.px, L.py, 1, 0.8);
-    const pin = mp.querySelector(".pin"), sh = mp.querySelector(".sh"), sp = mp.querySelector(".sp");
-    tl.set(b, { opacity: 1 }, L.t0);
-    tl.fromTo(b, { opacity: 0, y: -30, rotation: -5, scale: 0.88 }, { opacity: 1, y: 0, rotation: -1.5, scale: 1, duration: 0.42,
-              ease: "back.out(1.7)" }, L.t0);
-    drawPath(mp.querySelector(".mp"), L.t0 + 0.25, Math.max(0.6, L.pin - L.t0 - 0.5), "power1.inOut");
-    tl.set([pin, sh, sp], { opacity: 0 }, 0);
+  // ------------------------------------------------------------ hook tag: SATU KERETA / Semerbak! (black, top band)
+  function hook(L) {
+    const b = el("div", "tg hk");
+    b.style.padding = "114px 34px 26px";
+    el("div", "kick", b, L.kick).style.fontSize = "26px";
+    const hm = el("div", "ub m", b, L.main.replace("!", "<em>!</em>"));
+    hm.style.fontSize = "60px";
+    fit(b, hm, 60, 46, L.maxw);
+    const sk = skin(b, false);
+    const sp = sparkLayer(b, sk.W, sk.H, [[sk.W - 10, sk.ey + 26, 1.25, PINK], [16, sk.H - 30, 0.95, WHITE],
+                                          [sk.W - 34, sk.H - 4, 0.7, ROSE], [26, sk.ey + 34, 0.6, WHITE]]);
+    const mist = el("div", "spk", b, '<svg width="' + sk.W + '" height="' + sk.H + '" viewBox="0 0 ' + sk.W + ' ' + sk.H + '"><g class="mist">' +
+      DOTS([[sk.W + 10, sk.H * 0.55, 6], [sk.W + 26, sk.H * 0.45, 4.6], [sk.W + 22, sk.H * 0.68, 4], [sk.W + 34, sk.H * 0.58, 3.2]], WHITE) + '</g></svg>');
+    putPad(b, L, L.px, L.py, 40, 1, 0.8);
+    swingIn(b, L.t0, sk.W);
+    sheen(sk, L.t0 + 0.35);
+    const stars = sp.querySelectorAll("g[class^=s]"), m = mist.querySelector(".mist");
+    tl.set(stars, { opacity: 0 }, 0);
     tl.set(m, { opacity: 0 }, 0);
-    tl.fromTo(m, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.26, ease: "power2.out" }, L.t0 + 0.2);
-    tl.to(m, { scale: 1.05, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "0% 50%" }, L.main_at);
-    // "car wash": the pin drops onto the end of the route
-    tl.fromTo(pin, { opacity: 0, y: -34 }, { opacity: 1, y: 0, duration: 0.3, ease: "bounce.out" }, L.pin);
-    tl.fromTo(sh, { opacity: 0, scale: 0.2, svgOrigin: "160 28" }, { opacity: 0.28, scale: 1, duration: 0.3, ease: "power2.out" }, L.pin);
-    tl.fromTo(sp, { opacity: 0, scale: 0.3, svgOrigin: "160 20" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, L.pin + 0.2);
-    tl.to(m.querySelector("em"), { color: CORAL, duration: 0.12, yoyo: true, repeat: 1 }, L.pin + 0.05);
-    tl.to(b, { opacity: 0, y: -16, rotation: 0, duration: 0.2, ease: "power1.in" }, L.t1 - 0.2);
-  }
-
-  // ------------------------------------------------------------ spray pill: puffs + 1/2 counter, then the product name
-  function spray(L) {
-    const b = el("div", "bk pl sp");
-    const ic = el("span", "ic", b, SPRAYIC);
-    const cnt = el("span", "cnt", ic, "<b>1</b><b>2</b>");
-    const [n1, n2] = cnt.querySelectorAll("b");
-    const stk = el("span", "stk", b);
-    const s1 = el("span", "tx s1", stk, L.main1);
-    const s2 = el("span", "s2", stk, '<span class="kick">' + L.kick2 + '</span><span class="dv"></span><span class="tx">' + L.main2 + '</span>');
-    put(b, L, CX, L.py, 1.2, 0.6);
-    popIn(b, L.t0, -24);
-    tl.set([s2, cnt, n2], { opacity: 0 }, 0);
-    tl.set(s1, { opacity: 1 }, L.t0);
-    const mist = ic.querySelector(".mist");
-    tl.set(mist, { opacity: 0 }, 0);
-    L.puffs.forEach((t, i) => {
-      tl.fromTo(mist, { opacity: 0, x: 8, scale: 0.4, svgOrigin: "10 11" }, { opacity: 1, x: 0, scale: 1, duration: 0.18, ease: "power2.out" }, t);
-      tl.to(mist, { x: -6, opacity: 0, duration: 0.24, ease: "power1.in" }, t + 0.2);
-      if (i === 0) tl.fromTo(cnt, { opacity: 0, scale: 0.3 }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(3)" }, t);
-      else {
-        tl.to(n1, { opacity: 0, duration: 0.06 }, t);
-        tl.fromTo(n2, { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)" }, t);
-        tl.fromTo(cnt, { scale: 1.3 }, { scale: 1, duration: 0.22, ease: "back.out(3)" }, t);
-      }
+    L.puffs.forEach(t => {
+      tl.fromTo(m, { opacity: 0, x: -14, scale: 0.5, svgOrigin: sk.W + " " + (sk.H * 0.56) }, { opacity: 1, x: 0, scale: 1, duration: 0.16, ease: "power2.out" }, t);
+      tl.to(m, { x: 16, opacity: 0, duration: 0.28, ease: "power1.in" }, t + 0.18);
     });
-    tl.to(cnt, { opacity: 0, scale: 0.4, duration: 0.14 }, L.swap - 0.14);
-    tl.to(s1, { opacity: 0, y: -14, duration: 0.14, ease: "power1.in" }, L.swap - 0.14);
-    tl.fromTo(s2, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out" }, L.swap);
-    tl.fromTo(ic, { rotation: -14 }, { rotation: 0, duration: 0.3, ease: "back.out(3)" }, L.swap);
-    tl.fromTo(mist, { opacity: 0, x: 8, scale: 0.4 }, { opacity: 1, x: 0, scale: 1, duration: 0.2, ease: "power2.out" }, L.swap + 0.06);
-    tl.to(mist, { x: -6, opacity: 0, duration: 0.3, ease: "power1.in" }, L.swap + 0.4);
-    fadeOut(b, L.t1);
-  }
-
-  // ------------------------------------------------------------ sunset card: BAU WANGI / Semerbak! (the sun rises)
-  function sunset(L) {
-    const b = el("div", "bk sn");
-    stripes(b);
-    const sv = el("div", "sv", b, SUNSET);
-    el("div", "kick", b, L.kick);
-    const m = el("div", "rg m", b);
-    const w0 = el("span", "", m, L.main0), w1 = el("span", "", m, L.main);
-    fit(b, m, 52, 34, 250);
-    put(b, L, L.px, L.py, 1, 0.8);
-    popIn(b, L.t0, -30);
-    const sun = sv.querySelector(".sun"), rays = sv.querySelector(".rays"), sp = sv.querySelector(".sp");
-    tl.set([rays, sp, w0, w1], { opacity: 0 }, 0);
-    tl.set(sun, { y: 24 }, 0);
-    tl.to(sun, { y: 14, duration: 0.6, ease: "power1.out" }, L.t0 + 0.2);
-    // "bau wangi" -> "semerbak": the word swaps as the sun comes up
-    tl.fromTo(w0, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.24, ease: "power2.out" }, L.t0 + 0.18);
-    tl.to(w0, { opacity: 0, y: -12, duration: 0.12, ease: "power1.in" }, L.hit - 0.12);
-    tl.fromTo(w1, { opacity: 0, y: 10, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: "back.out(2)" }, L.hit);
-    tl.to(sun, { y: 0, duration: 0.45, ease: "back.out(1.6)" }, L.hit);
-    tl.fromTo(rays, { opacity: 0, scale: 0.6, svgOrigin: "0 0" }, { opacity: 1, scale: 1, duration: 0.36, ease: "back.out(2.2)" }, L.hit + 0.12);
-    tl.to(rays, { rotation: 10, svgOrigin: "0 0", duration: 1.4, ease: "sine.inOut" }, L.hit + 0.48);
-    tl.fromTo(sp, { opacity: 0, scale: 0.3, svgOrigin: "0 -20" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, L.hit + 0.2);
-    tl.to(b, { opacity: 0, duration: 0.14 }, L.t1 - 0.14);
-  }
-
-  // ------------------------------------------------------------ two-state pill: breeze "Dah segar" -> wheel "Rasa tenang"
-  function list(L) {
-    const b = el("div", "bk pl ls");
-    const ic = el("span", "ic", b);
-    const icons = L.rows.map(r => el("span", "", ic, r.icon === "breeze" ? BREEZE : WHEEL));
-    const stk = el("span", "stk", b);
-    const tx = L.rows.map(r => el("span", "tx", stk, r.txt));
-    put(b, L, CX, L.py, 1.2, 0.6);
-    popIn(b, L.t0, -24);
-    icons.forEach((n, i) => tl.set(n, { opacity: i ? 0 : 1 }, 0));
-    tx.forEach((t, i) => tl.set(t, { opacity: i ? 0 : 1 }, L.t0));
-    const bz = icons[0].querySelectorAll("path");
-    bz.forEach((p, i) => tl.fromTo(p, { x: -8, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, L.t0 + 0.2 + i * 0.1));
-    tl.to(bz, { x: 3, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut", stagger: 0.12 }, L.t0 + 0.6);
-    L.rows.forEach((r, i) => {
-      if (i) {
-        tl.to([tx[i - 1], icons[i - 1]], { opacity: 0, y: -14, duration: 0.14, ease: "power1.in" }, r.at - 0.14);
-        tl.fromTo(tx[i], { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.18, ease: "power2.out" }, r.at);
-        tl.fromTo(icons[i], { opacity: 0, y: 14, rotation: -60 }, { opacity: 1, y: 0, rotation: 0, duration: 0.3, ease: "back.out(2.4)" }, r.at);
-      }
-      tl.fromTo(ic, { scale: 1.2 }, { scale: 1, duration: 0.24, ease: "back.out(3)" }, r.at + 0.04);
+    stars.forEach((s, i) => {
+      const bb = [[sk.W - 10, sk.ey + 26], [16, sk.H - 30], [sk.W - 34, sk.H - 4], [26, sk.ey + 34]][i];
+      tl.fromTo(s, { opacity: 0, scale: 0.2, svgOrigin: bb[0] + " " + bb[1] }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, L.t0 + 0.45 + i * 0.08);
+      tl.to(s, { rotation: 45, svgOrigin: bb[0] + " " + bb[1], duration: 1.2, ease: "sine.inOut" }, L.t0 + 0.75 + i * 0.08);
     });
-    const wh = icons[icons.length - 1].querySelector(".wh");
-    tl.to(wh, { rotation: 16, svgOrigin: "20 20", duration: 0.5, yoyo: true, repeat: 1, ease: "sine.inOut" }, L.rows[L.rows.length - 1].at + 0.34);
-    fadeOut(b, L.t1);
+    // second spray shot: the tag re-swings, sheen + sparkles flash
+    tl.fromTo(b, { rotation: 5 }, { rotation: 0, duration: 1.0, ease: "elastic.out(1, 0.35)" }, L.hit);
+    sheen(sk, L.hit + 0.05);
+    tl.fromTo(stars, { scale: 1.5 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }, L.hit + 0.05);
+    swingOut(b, L.t1);
   }
 
-  // ------------------------------------------------------------ mini-map card: BOLEH / jalan jauh (car drives to the pin)
-  function trip(L) {
-    const b = el("div", "bk tr");
-    stripes(b);
-    const mv = el("div", "mv", b, MAP);
-    const row = el("div", "row", b, '<span class="kick">' + L.kick + '</span>');
-    const m = el("span", "rg m", row, L.main);
-    fit(b, m, 42, 30, 320);
-    put(b, L, L.px, L.py, 1, 0.8);
-    popIn(b, L.t0, -30);
-    const road = mv.querySelector(".done"), car = mv.querySelector(".car"), pin = mv.querySelector(".pin"), sh = mv.querySelector(".sh");
-    // car follows the road: keyframes sampled from the path (deterministic, no plugins)
-    const N = 24, len = road.getTotalLength(), d = Math.max(0.5, L.arrive - L.drive), kf = [];
-    const at = s => road.getPointAtLength(Math.min(len, Math.max(0, s)));
-    for (let i = 0; i <= N; i++) {
-      const s = len * i / N, p = at(s), q = at(s + 2), r = at(s - 2);
-      kf.push({ x: p.x, y: p.y, rotation: Math.atan2(q.y - r.y, q.x - r.x) * 180 / Math.PI, duration: d / N, ease: "none" });
-    }
-    const p0 = at(0), p1 = at(2);
-    tl.set(car, { x: p0.x, y: p0.y, rotation: Math.atan2(p1.y - p0.y, p1.x - p0.x) * 180 / Math.PI, transformOrigin: "50% 50%" }, 0);
-    tl.to(car, { keyframes: kf, ease: "power1.inOut" }, L.drive);
-    drawPath(road, L.drive, d, "power1.inOut");
-    tl.set([pin, sh], { opacity: 0 }, 0);
-    tl.fromTo(pin, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.3, ease: "bounce.out" }, L.t0 + 0.25);
-    tl.fromTo(sh, { opacity: 0 }, { opacity: 0.3, duration: 0.2 }, L.t0 + 0.3);
-    tl.to(pin, { y: -8, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.out" }, L.arrive);
-    tl.fromTo(m, { scale: 1 }, { scale: 1.07, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut", transformOrigin: "0% 60%" }, L.arrive);
-    tl.to(b, { opacity: 0, duration: 0.14 }, L.t1 - 0.14);
+  // ------------------------------------------------------------ pink tag: SANGAT-SANGAT / Berguna! (door-pocket close-up)
+  function tag(L) {
+    const b = el("div", "tg pk");
+    b.style.padding = "114px 34px 26px";
+    el("div", "kick", b, L.kick).style.fontSize = "26px";
+    el("div", "ub m", b, L.main).style.fontSize = "62px";
+    const sk = skin(b, true);
+    const sp = sparkLayer(b, sk.W, sk.H, [[sk.W - 8, sk.ey + 22, 1.2, WHITE], [12, sk.H - 26, 1.0, PINK], [sk.W - 30, sk.H - 2, 0.65, WHITE]]);
+    putPad(b, L, L.px, L.py, 40, 1, 0.8);
+    swingIn(b, L.t0, sk.W);
+    sheen(sk, L.t0 + 0.3);
+    const stars = sp.querySelectorAll("g[class^=s]");
+    tl.set(stars, { opacity: 0 }, 0);
+    stars.forEach((s, i) => {
+      const bb = [[sk.W - 8, sk.ey + 22], [12, sk.H - 26], [sk.W - 30, sk.H - 2]][i];
+      tl.fromTo(s, { opacity: 0, scale: 0.2, svgOrigin: bb[0] + " " + bb[1] }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.6)" }, L.hit + i * 0.09);
+      tl.to(s, { rotation: 45, svgOrigin: bb[0] + " " + bb[1], duration: 1.3, ease: "sine.inOut" }, L.hit + 0.3 + i * 0.09);
+    });
+    tl.fromTo(b.querySelector(".m"), { scale: 1 }, { scale: 1.08, duration: 0.13, yoyo: true, repeat: 1, ease: "sine.inOut" }, L.hit);
+    sheen(sk, L.hit + 0.1);
+    swingOut(b, L.t1);
   }
 
-  // ------------------------------------------------------------ pin pill: Guna hat ni saja! (pin bounces on "saja")
-  function pinpill(L) {
-    const b = el("div", "bk pl pp");
-    const ic = el("span", "ic", b, PINIC);
+  // ------------------------------------------------------------ glossy pill (bottom band): spray / bubbles icon + text
+  function pill(L) {
+    const b = el("div", "pl");
+    const ic = el("span", "ic", b, L.icon === "spray" ? SPRAYIC : BUBBLES);
+    if (L.kick) { el("span", "kick", b, L.kick); el("span", "dv", b); }
     el("span", "tx", b, L.main);
     put(b, L, CX, L.py, 1.2, 0.6);
-    popIn(b, L.t0, -24);
-    const pin = ic.querySelector(".pin"), rg = ic.querySelector(".rg2");
-    tl.fromTo(pin, { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "bounce.out" }, L.t0 + 0.1);
-    tl.set(rg, { opacity: 0 }, 0);
-    tl.to(pin, { y: -7, duration: 0.12, yoyo: true, repeat: 1, ease: "sine.out" }, L.hit);
-    tl.fromTo(rg, { opacity: 1, scale: 0.4, svgOrigin: "20 35" }, { opacity: 0, scale: 1.8, duration: 0.45, ease: "power2.out" }, L.hit + 0.1);
-    fadeOut(b, L.t1);
+    tl.set(b, { opacity: 1 }, L.t0);
+    tl.fromTo(b, { y: 22, opacity: 0, scale: 0.92 }, { y: 0, opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, L.t0);
+    if (L.icon === "spray") {
+      const mist = ic.querySelector(".mist");
+      tl.set(mist, { opacity: 0 }, 0);
+      L.puffs.forEach(t => {
+        tl.fromTo(mist, { opacity: 0, x: 8, scale: 0.4, svgOrigin: "10 11" }, { opacity: 1, x: 0, scale: 1, duration: 0.18, ease: "power2.out" }, t);
+        tl.to(mist, { x: -6, opacity: 0, duration: 0.26, ease: "power1.in" }, t + 0.2);
+        tl.fromTo(ic, { rotation: -12 }, { rotation: 0, duration: 0.3, ease: "back.out(3)" }, t);
+      });
+    } else {
+      const bs = ["b0", "b1", "b2"].map(c => ic.querySelector("." + c));
+      tl.set(bs, { opacity: 0 }, 0);
+      bs.forEach((n, i) => tl.fromTo(n, { opacity: 0, scale: 0.2, y: 8, svgOrigin: "20 26" }, { opacity: 1, scale: 1, y: 0, duration: 0.26, ease: "back.out(2.4)" }, L.puffs[0] + i * 0.1));
+      tl.to(bs, { y: -2, duration: 0.5, yoyo: true, repeat: 2, ease: "sine.inOut", stagger: 0.12 }, L.puffs[0] + 0.4);
+      // "car wash": bubbles pop and re-form
+      tl.to(bs[1], { scale: 1.6, opacity: 0, svgOrigin: "29 12", duration: 0.16, ease: "power2.out" }, L.puffs[1]);
+      tl.to(bs[2], { scale: 1.6, opacity: 0, svgOrigin: "30 30", duration: 0.16, ease: "power2.out" }, L.puffs[1] + 0.16);
+      tl.fromTo([bs[1], bs[2]], { scale: 0.2, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.24, ease: "back.out(2.4)", stagger: 0.08 }, L.puffs[1] + 0.42);
+      tl.fromTo(ic, { scale: 1.2 }, { scale: 1, duration: 0.26, ease: "back.out(3)" }, L.puffs[1]);
+    }
+    tl.to(b, { opacity: 0, y: -8, duration: 0.16, ease: "power1.in" }, L.t1 - 0.16);
+  }
+
+  // ------------------------------------------------------------ car-shaped freshener charm (swings in, scent waves on "semerbak")
+  function charm(L) {
+    const W = 170, H = 250, cx = 85;
+    const CHST = [[30, 150, 1.1, "#FFFFFF"], [162, 96, 0.9, "#FF2E8B"], [140, 34, 0.7, "#FFFFFF"], [36, 60, 0.6, "#FF6FB1"]];
+    const car = '<g class="car"><path d="M30 196 C30 176 44 170 56 168 L70 146 C74 140 80 138 88 138 H110 C118 138 124 142 128 148 L140 168 C152 170 160 178 160 196 V204 C160 210 156 214 150 214 H40 C34 214 30 210 30 204 Z" fill="url(#chf)" stroke="#121014" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M76 166 L84 150 C86 147 88 146 92 146 H98 V166 Z" fill="#FFD6E8" stroke="#121014" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M106 166 V146 H110 C114 146 117 148 119 151 L127 166 Z" fill="#FFD6E8" stroke="#121014" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M42 180 C48 176 60 174 70 174" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.75"/>' +
+      '<circle cx="62" cy="214" r="13" fill="#121014"/><circle cx="62" cy="214" r="5" fill="#D9D4DE"/>' +
+      '<circle cx="130" cy="214" r="13" fill="#121014"/><circle cx="130" cy="214" r="5" fill="#D9D4DE"/>' +
+      '<circle cx="95" cy="130" r="8" fill="#050406" stroke="#D9D4DE" stroke-width="4"/></g>';
+    const waves = '<g class="wv" fill="none" stroke-linecap="round" stroke-width="5">' +
+      '<path class="w0" d="M26 120 C16 108 34 98 24 86 C16 76 30 66 24 56" stroke="#FF2E8B"/>' +
+      '<path class="w1" d="M148 118 C158 106 140 96 150 84 C158 74 144 64 150 54" stroke="#FFFFFF"/>' +
+      '<path class="w2" d="M170 150 C182 140 168 128 178 118" stroke="#FF6FB1"/></g>';
+    const svg = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '"><defs>' +
+      '<linearGradient id="chf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8CC2"/><stop offset="0.5" stop-color="#FF2E8B"/><stop offset="1" stop-color="#C5105F"/></linearGradient></defs>' +
+      '<g class="sw"><path d="M' + cx + ' 2 C' + (cx - 6) + ' 40 ' + (cx + 6) + ' 80 95 122" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="' + cx + '" cy="2" r="4.5" fill="#FFFFFF" stroke="#121014" stroke-width="1.6"/>' + car + '</g>' + waves +
+      '<g class="st">' + CHST.map(p => '<g>' + STAR(p[0], p[1], p[2], p[3]) + '</g>').join("") + '</g></svg>';
+    const b = el("div", "ch", fx, svg);
+    const K = 1.08;
+    b.style.width = W * K + "px"; b.style.height = H * K + "px";
+    b.querySelector("svg").setAttribute("width", W * K); b.querySelector("svg").setAttribute("height", H * K);
+    // footprint includes the swing (+-30px) and the scent waves
+    const w = W * K + 60, h = H * K + 12;
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px: L.px, py: L.py, wy: 1, wx: 0.8 });
+    b.style.left = (p.x + 30) + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    const sw = b.querySelector(".sw"), wv = b.querySelectorAll(".wv path"), st = b.querySelectorAll(".st > g"), carg = b.querySelector(".car");
+    tl.set(b, { opacity: 1 }, L.t0);
+    tl.fromTo(b, { y: -40, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power2.out" }, L.t0);
+    tl.set(sw, { rotation: -10, svgOrigin: cx + " 2" }, L.t0);
+    tl.to(sw, { rotation: 0, svgOrigin: cx + " 2", duration: 1.4, ease: "elastic.out(1, 0.3)" }, L.t0);
+    tl.set([...wv, ...st], { opacity: 0 }, 0);
+    // "semerbak": the car bounces, scent waves rise, sparkles pop
+    tl.fromTo(carg, { scale: 1 }, { scale: 1.12, svgOrigin: "95 180", duration: 0.12, yoyo: true, repeat: 1, ease: "sine.inOut" }, L.hit);
+    tl.to(sw, { rotation: 6, svgOrigin: cx + " 2", duration: 0.12, ease: "power1.out" }, L.hit);
+    tl.to(sw, { rotation: 0, svgOrigin: cx + " 2", duration: 1.0, ease: "elastic.out(1, 0.35)" }, L.hit + 0.12);
+    wv.forEach((p, i) => {
+      const len = p.getTotalLength();
+      p.style.strokeDasharray = len + " " + len;
+      tl.fromTo(p, { opacity: 1, strokeDashoffset: len, y: 10 }, { strokeDashoffset: 0, y: 0, duration: 0.42, ease: "power2.out" }, L.hit + 0.04 + i * 0.07);
+      tl.to(p, { y: -14, opacity: 0.0, duration: 0.6, ease: "power1.in" }, L.hit + 0.9 + i * 0.07);
+    });
+    st.forEach((s, i) => {
+      tl.fromTo(s, { opacity: 0, scale: 0.2, svgOrigin: CHST[i][0] + " " + CHST[i][1] }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2.6)" }, L.hit + 0.1 + i * 0.07);
+    });
+    tl.to(b, { opacity: 0, y: -14, duration: 0.2, ease: "power1.in" }, L.t1 - 0.2);
   }
 
   // ------------------------------------------------------------ end-card panel (top band, must be clear)
   function panel(L) {
-    const b = el("div", "bk pn");
-    stripes(b);
-    el("span", "kick", b, L.head);
-    el("span", "dv", b);
-    const mn = el("div", "rg mn", b, L.main);
+    const b = el("div", "tg pn");
+    b.style.padding = "112px 30px 20px";
+    el("div", "kick", b, L.head);
+    const mn = el("div", "ub m", b, L.main);
     let pick = null;
-    for (const fs of [50, 44, 40, 36]) {
+    for (const fs of [40, 36, 32]) {
       mn.style.fontSize = fs + "px";
-      const w0 = b.offsetWidth + 14, h0 = b.offsetHeight + 14;
+      const w0 = b.offsetWidth + 80, h0 = b.offsetHeight + 12;
       const p0 = place(w0, h0, { t0: L.t0, t1: L.t1, heads: L.heads, px: CX, py: L.py, wy: 1.1, wx: 0.5 });
       if (!pick || p0.c < pick.p.c) pick = { fs, w: w0, h: h0, p: p0 };
       if (p0.clear) { pick = { fs, w: w0, h: h0, p: p0 }; break; }
@@ -473,36 +450,40 @@
     mn.style.fontSize = pick.fs + "px";
     if (!pick.p.clear || pick.p.y + pick.h > KO[1]) { b.remove(); L.placed = { skipped: true }; return L.placed; }
     const p = pick.p;
-    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    b.style.left = (p.x + 40) + "px"; b.style.top = p.y + "px";
     reserve(L.t0, L.t1, p.x, p.y, pick.w, pick.h);
     L.placed = { x: p.x, y: p.y, w: pick.w, h: pick.h, clear: p.clear };
-    popIn(b, L.t0, -30);
-    tl.fromTo(mn, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, L.t0 + 0.2);
+    const sk = skin(b, false);
+    swingIn(b, L.t0, sk.W);
+    sheen(sk, L.t0 + 0.4);
     tl.to(b, { opacity: 0, duration: 0.14 }, L.t1 - 0.14);
     return L.placed;
   }
 
-  // ------------------------------------------------------------ map-pin drop on cuts (top corners, face-aware)
+  // ------------------------------------------------------------ sparkle burst on cuts (top corners, face-aware)
   function mark(M) {
     const w = 64, h = 84;
     const hb = (M.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
-    const spots = [[S.l + 4, S.t + 8], [S.r - w, S.t + 8]];
+    const spots = [[S.r - w, S.t + 8], [S.l + 4, S.t + 8]];
     const spot = spots.find(([x, y]) => hb.every(b => ovl([x, y, x + w, y + h], b) === 0) &&
                                       placed.filter(p => p.t0 < M.t + 0.75 && M.t < p.t1).every(p => ovl([x, y, x + w, y + h], p.r) === 0));
     if (!spot) { M.placed = { skipped: true }; return; }
     const [x, y] = spot;
-    const r = el("div", "mk", fx, MARKPIN);
+    const r = el("div", "mk", fx, '<svg viewBox="-32 -42 64 84" width="64" height="84">' +
+      '<g class="a">' + STAR(0, 0, 1.9, "#FF2E8B") + '</g><g class="b">' + STAR(-20, -26, 0.8, "#FFFFFF") + '</g>' +
+      '<g class="c">' + STAR(20, 24, 0.7, "#FFFFFF") + '</g><g class="d">' + DOTS([[22, -22, 3.4], [-22, 22, 3], [26, 4, 2.4]], "#FFD6E8") + '</g></svg>');
     r.style.left = x + "px"; r.style.top = y + "px";
     reserve(M.t, M.t + 0.75, x, y, w, h);
     M.placed = { x, y, w, h };
-    const pin = r.querySelector(".pin"), rg = r.querySelector(".rg2");
+    const [a, b2, c, d] = ["a", "b", "c", "d"].map(k => r.querySelector("." + k));
     tl.set(r, { opacity: 1 }, M.t);
-    tl.fromTo(pin, { y: -44, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "bounce.out" }, M.t);
-    tl.fromTo(rg, { opacity: 0.9, scale: 0.3, svgOrigin: "0 0" }, { opacity: 0, scale: 1.7, duration: 0.45, ease: "power2.out" }, M.t + 0.22);
-    tl.to(r, { opacity: 0, duration: 0.2 }, M.t + 0.62);
+    tl.fromTo(a, { scale: 0.1, rotation: -40, svgOrigin: "0 0" }, { scale: 1, rotation: 0, svgOrigin: "0 0", duration: 0.32, ease: "back.out(2.4)" }, M.t);
+    tl.fromTo([b2, c], { scale: 0, svgOrigin: "0 0" }, { scale: 1, svgOrigin: "0 0", duration: 0.3, ease: "back.out(2.4)", stagger: 0.06 }, M.t + 0.08);
+    tl.fromTo(d, { scale: 0.3, opacity: 1, svgOrigin: "0 0" }, { scale: 1.5, opacity: 0, svgOrigin: "0 0", duration: 0.5, ease: "power2.out" }, M.t + 0.1);
+    tl.to(r, { opacity: 0, duration: 0.2 }, M.t + 0.6);
   }
 
-  // ------------------------------------------------------------ progress strip: navy road, orange travelled part, little car
+  // ------------------------------------------------------------ progress: scent-strip gauge, the pink fill rises
   function ruler() {
     const [x0, top, x1, bot] = E.rule_box;
     const r = el("div", "", fx);
@@ -510,10 +491,8 @@
     r.style.left = x0 + "px"; r.style.top = top + "px"; r.style.height = (bot - top) + "px";
     el("div", "ax", r);
     const f = el("div", "fill", r);
-    const car = el("div", "car", r, RULECAR);
-    tl.fromTo(f, { clipPath: "inset(0px 0px 100% 0px)" }, { clipPath: "inset(0px 0px 0% 0px)", duration: E.total, ease: "none" }, 0);
-    car.style.top = "-23px";
-    tl.fromTo(car, { y: 0 }, { y: bot - top, duration: E.total, ease: "none" }, 0);
+    el("div", "eye", r);
+    tl.fromTo(f, { clipPath: "inset(100% 0px 0px 0px)" }, { clipPath: "inset(0% 0px 0px 0px)", duration: E.total, ease: "none" }, 0);
     // visible only outside the face windows (edit.py ruler_off)
     let t = 0.05;
     const off = E.ruler_off.concat([[E.total + 1, E.total + 2]]);
@@ -527,22 +506,37 @@
     });
   }
 
-  // ------------------------------------------------------------ end card: (panel if the top band is clear) + orange CTA
+  // ------------------------------------------------------------ end card: (panel if the top band is clear) + pink CTA
   function endcard(N) {
-    const t = { t0: N.t0 + 0.2, t1: N.t1 + 1, main: N.main, head: N.head, no: N.no, heads: N.heads, py: S.t + 90 };
+    const t = { t0: N.t0 + 0.2, t1: N.t1 + 1, main: N.main, head: N.head, no: N.no, heads: N.heads, py: S.t + 120 };
     const tp = panel(t);
     const box = el("div", "cta");
     let kr = null;
     if (tp.skipped) kr = el("div", "ck2", box, '<span class="ci">' + SPRAYIC + '</span><span class="kick">' + N.head + '</span>');
-    const btn = el("div", "bk rg btn", box, N.cta);
+    const btn = el("div", "ub btn", box, '<span class="cl"><span class="gl"></span><span class="sh"></span></span><span class="t">' + N.cta + '</span>');
     const cw = box.offsetWidth + 12, ch = box.offsetHeight + 14;
     const pc = place(cw, ch, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: E.cap_y - 10, wy: 1.2, wx: 0.6 });
     box.style.left = pc.x + "px"; box.style.top = pc.y + "px";
     reserve(N.t0, N.t1 + 1, pc.x, pc.y, cw, ch);
     N.placed = { tab: tp, cta: { x: pc.x, y: pc.y, w: cw, h: ch, clear: pc.clear } };
+    const sh = btn.querySelector(".sh");
     tl.set(box, { opacity: 1 }, N.t0);
-    tl.fromTo(btn, { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, N.t0);
-    if (kr) tl.fromTo(kr, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, N.t0 + 0.2);
+    tl.fromTo(btn, { y: 24, opacity: 0, scale: 0.9 }, { y: 0, opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2)" }, N.t0);
+    if (kr) {
+      tl.fromTo(kr, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, N.t0 + 0.2);
+      const mist = kr.querySelector(".mist");
+      tl.set(mist, { opacity: 0 }, 0);
+      [N.t0 + 0.5, N.t0 + 1.6].forEach(tt => {
+        tl.fromTo(mist, { opacity: 0, x: 8, scale: 0.4, svgOrigin: "10 11" }, { opacity: 1, x: 0, scale: 1, duration: 0.18, ease: "power2.out" }, tt);
+        tl.to(mist, { x: -6, opacity: 0, duration: 0.26, ease: "power1.in" }, tt + 0.2);
+      });
+    }
+    const bw = btn.offsetWidth;
+    tl.set(sh, { opacity: 0 }, 0);
+    [N.pulse, N.pulse2 + 0.9].forEach(tt => {
+      tl.fromTo(sh, { x: -50, opacity: 1 }, { x: bw + 10, duration: 0.55, ease: "power2.inOut" }, tt);
+      tl.set(sh, { opacity: 0 }, tt + 0.56);
+    });
     tl.to(btn, { scale: 1.06, duration: 0.14, yoyo: true, repeat: 1, ease: "sine.inOut" }, N.pulse);
     tl.to(btn, { scale: 1.035, duration: 0.32, yoyo: true, repeat: 3, ease: "sine.inOut" }, N.pulse2);
   }
@@ -550,7 +544,7 @@
   function build() {
     ruler();
     E.captions.forEach(caption);
-    const by = { route, spray, sunset, list, trip, pin: pinpill };
+    const by = { hook, tag, pill, charm };
     E.labels.forEach(L => by[L.style](L));
     E.marks.forEach(mark);
     endcard(E.end);
@@ -559,8 +553,8 @@
     tl.to({}, { duration: 0 }, E.total);
     window.__timelines["main"] = tl;
   }
-  Promise.all([document.fonts.load('800 30px "Hanken Grotesk"'), document.fonts.load('900 30px "Hanken Grotesk"'),
-               document.fonts.load('400 30px "Righteous"')]).then(build);
+  Promise.all([document.fonts.load('800 30px "Red Hat Display"'), document.fonts.load('900 30px "Red Hat Display"'),
+               document.fonts.load('900 30px "Unbounded"'), document.fonts.load('800 30px "Unbounded"')]).then(build);
 })();
 </script>
 </body>
