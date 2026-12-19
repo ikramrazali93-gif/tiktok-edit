@@ -3,87 +3,87 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1536" />
-<title>probiotik-7 cover</title>
-<!-- Cover 1080x1536 for probiotik, video 7 ("Kenali ringkas"), "minimal clean lab" look: frame IMG_4859 24.95s (she
-     holds the jar and makes a finger heart), teal viewfinder crop marks in the frame corners, a white specimen title
-     card above her head (mono kicker "KENALI RINGKAS" + "Probiotik" + monoline jar) and a numeric chip row below her
-     hands ("30 kapsul" / "1 botol" / "Farmasi"). White, pale aqua, teal. Main text inside the 3:4 area; face and jar
-     left clear. Sora + IBM Plex Mono (OFL, licences here).
+<title>triion-2 cover</title>
+<!-- Cover 1080x1536 for triion, video 2 ("Jangan biar kereta bau busuk"), "car-wash foam" look: frame IMG_6978 26.55s
+     (thumbs up, spray bottle beside her face), an aqua car-wash sign below her hands ("JANGAN BIAR KERETA" /
+     "BAU BUSUK!" with stink squiggles, foam bubbles on its top edge, a squeegee parked at its right end), a white
+     chip "spray pewangi kereta" under it, soap bubbles in the top-right and bottom-left corners. White, aqua, deep
+     aqua, navy. Main text inside the 3:4 area; face, veil and bottle left clear. Titan One + M PLUS Rounded 1c (OFL, licences here).
      Render: cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap -->
 <script src="gsap.min.js"></script>
 <style>
-  @font-face { font-family: "Sora"; src: url("sora-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
-  @font-face { font-family: "Sora"; src: url("sora-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
-  @font-face { font-family: "IBM Plex Mono"; src: url("ibm-plex-mono-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
-  :root { --white: #FFFFFF; --aquaP: #E4F7F5; --aquaM: #C9EEEA; --aqua: #8FDCD5; --teal: #17A398; --tealD: #0D7A72; --ink: #10303A; }
+  @font-face { font-family: "Titan One"; src: url("titan-one-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "M PLUS Rounded 1c"; src: url("m-plus-rounded-1c-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  :root { --white: #FFFFFF; --foam: #F2FCFE; --aquaL: #C4F2F8; --aquaM: #8FE4F0; --aqua: #34CFE3; --aquaD: #0B95B8;
+          --navy: #0B3954; --lemon: #FFF1A0; --rubber: #1C2A35; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--aquaP); }
-  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Sora", sans-serif; color: var(--ink); }
-  #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1536px; object-fit: cover; object-position: 50% 6%; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--aquaL); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "M PLUS Rounded 1c", sans-serif; color: var(--navy); }
+  #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1536px; object-fit: cover; object-position: 50% 39%; }
   svg { display: block; overflow: visible; }
-  .card { position: absolute; background: var(--white); border: 3px solid var(--aqua); border-radius: 28px;
-          box-shadow: 0 2px 0 rgba(16, 48, 58, 0.06), 0 22px 44px rgba(16, 48, 58, 0.30); }
-  .cm { position: absolute; width: 24px; height: 24px; border: 0 solid var(--teal); }
-  .cm.tl { left: -13px; top: -13px; border-left-width: 4px; border-top-width: 4px; border-top-left-radius: 6px; }
-  .cm.tr { right: -13px; top: -13px; border-right-width: 4px; border-top-width: 4px; border-top-right-radius: 6px; }
-  .cm.bl { left: -13px; bottom: -13px; border-left-width: 4px; border-bottom-width: 4px; border-bottom-left-radius: 6px; }
-  .cm.br { right: -13px; bottom: -13px; border-right-width: 4px; border-bottom-width: 4px; border-bottom-right-radius: 6px; }
-  .kk { font-family: "IBM Plex Mono", monospace; font-weight: 600; letter-spacing: 3px; line-height: 1; color: var(--tealD); white-space: nowrap; }
-  #top { left: 84px; right: 88px; top: 54px; padding: 20px 34px 22px 22px; display: flex; gap: 26px; align-items: center; }
-  #top .ic { width: 140px; height: 140px; flex: none; border-radius: 26px; background: var(--aquaP); padding: 18px; }
-  #top .ic svg { width: 104px; height: 104px; }
-  #top .kk { font-size: 28px; }
-  #top .h1 { margin-top: 8px; font-weight: 800; font-size: 112px; line-height: 0.98; color: var(--tealD); letter-spacing: -2px; white-space: nowrap; }
-  #chips { left: 50%; transform: translateX(-50%); top: 1300px; padding: 34px 22px 22px; }
-  #chips .tab { position: absolute; left: 28px; top: -22px; background: var(--teal); color: var(--white); padding: 10px 18px 8px;
-                border-radius: 13px; font-size: 22px; }
-  #chips .row { display: flex; gap: 16px; }
-  .chip { position: relative; display: flex; align-items: center; gap: 12px; padding: 16px 28px 16px 18px; background: var(--white);
-          border: 3px solid var(--teal); border-radius: 20px; font-weight: 700; font-size: 44px; line-height: 1; white-space: nowrap; }
-  .chip .ic { width: 52px; height: 52px; flex: none; }
-  .chip .ic svg { width: 52px; height: 52px; }
-  .chip .bd { position: absolute; right: -12px; top: -15px; width: 38px; height: 38px; }
-  .vf { position: absolute; width: 64px; height: 64px; border: 0 solid rgba(255, 255, 255, 0.92); filter: drop-shadow(0 0 4px rgba(16, 48, 58, 0.45)); }
-  .v1 { left: 34px; top: 34px; border-left-width: 5px; border-top-width: 5px; border-top-left-radius: 10px; }
-  .v2 { right: 34px; top: 34px; border-right-width: 5px; border-top-width: 5px; border-top-right-radius: 10px; }
-  .v3 { left: 34px; bottom: 34px; border-left-width: 5px; border-bottom-width: 5px; border-bottom-left-radius: 10px; }
-  .v4 { right: 34px; bottom: 34px; border-right-width: 5px; border-bottom-width: 5px; border-bottom-right-radius: 10px; }
+  .ti { font-family: "Titan One", sans-serif; font-weight: 400; }
+
+  #sign { position: absolute; left: 50%; transform: translateX(-50%); top: 1000px; padding: 26px 54px 24px; text-align: center; }
+  #sign .bgp { position: absolute; inset: 0; border-radius: 46px; background: linear-gradient(180deg, #52DAEC 0%, #22B8D6 58%, #129FC2 100%);
+               border: 6px solid var(--white); box-shadow: 0 0 0 4px var(--aquaM), 0 24px 46px rgba(11, 57, 84, 0.38); }
+  #sign .fb { position: absolute; border-radius: 50%; background: var(--foam); border: 4px solid var(--white); box-shadow: 0 0 0 3px var(--aquaM); }
+  #sign .fb::after { content: ""; position: absolute; left: 22%; top: 18%; width: 30%; height: 22%; border-radius: 50%; background: rgba(196, 242, 248, 0.9); }
+  #sign .l1 { position: relative; font-size: 62px; line-height: 1.04; color: var(--white); white-space: nowrap; text-shadow: 0 3px 0 rgba(11, 57, 84, 0.28); }
+  #sign .l2 { position: relative; display: inline-flex; align-items: center; gap: 14px; margin-top: 6px; font-size: 100px; line-height: 1;
+              color: var(--lemon); white-space: nowrap; text-shadow: 0 4px 0 rgba(11, 57, 84, 0.32); }
+  #sign .stk { width: 54px; height: 74px; }
+  #sq { position: absolute; width: 40px; height: 230px; }
+  #sq .hn { position: absolute; left: -34px; top: 50%; width: 52px; height: 18px; margin-top: -9px; border-radius: 9px; background: var(--navy); }
+  #sq .hd { position: absolute; left: 10px; top: 0; bottom: 0; width: 19px; border-radius: 10px; background: linear-gradient(90deg, #52DAEC, #0B95B8);
+            border: 2px solid var(--white); box-shadow: 0 6px 14px rgba(11, 57, 84, 0.35); }
+  #sq .rb { position: absolute; left: 28px; top: 6px; bottom: 6px; width: 9px; border-radius: 5px; background: var(--rubber); }
+
+  #chip { position: absolute; left: 50%; transform: translateX(-50%); top: 1338px; display: flex; align-items: center; gap: 12px;
+          background: var(--white); border: 4px solid var(--aquaM); border-radius: 999px; padding: 10px 34px 10px 16px;
+          font-weight: 800; font-size: 44px; line-height: 1; white-space: nowrap; box-shadow: 0 14px 30px rgba(11, 57, 84, 0.30); }
+  #chip .ic { width: 30px; height: 55px; }
+
+  .eb { position: absolute; border-radius: 50%; border: 4px solid rgba(255, 255, 255, 0.95);
+        background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, 0.95) 0 14%, rgba(196, 242, 248, 0.45) 38%, rgba(143, 228, 240, 0.2) 72%);
+        box-shadow: 0 0 10px rgba(11, 57, 84, 0.30), inset 0 0 10px rgba(52, 207, 227, 0.45); }
+  .eb::before { content: ""; position: absolute; inset: -4px; border-radius: 50%;
+                background: conic-gradient(from 200deg, rgba(255, 159, 216, 0.6), rgba(255, 241, 160, 0.55), rgba(143, 228, 240, 0.6), rgba(190, 170, 255, 0.5), rgba(255, 159, 216, 0.6));
+                -webkit-mask: radial-gradient(circle, transparent calc(50% - 9px), #000 calc(50% - 3px)); mask: radial-gradient(circle, transparent calc(50% - 9px), #000 calc(50% - 3px)); }
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
   <img id="photo" src="frame.jpg" alt="" />
-  <div class="vf v1"></div><div class="vf v2"></div><div class="vf v3"></div><div class="vf v4"></div>
-  <div class="card" id="top">
-    <i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i>
-    <div class="ic"><svg viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="9" rx="2.6" fill="none" stroke="#17A398" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M16 14 V17 C13 18.5 12 20.5 12 23 V38 C12 41 14 43 17 43 H31 C34 43 36 41 36 38 V23 C36 20.5 35 18.5 32 17 V14" fill="none" stroke="#17A398" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M12 26 H36 V35 H12 Z" fill="#C9EEEA"/><path d="M12 26 H36 M12 35 H36" fill="none" stroke="#17A398" stroke-width="3" stroke-linecap="round"/></svg></div>
-    <div>
-      <div class="kk">KENALI RINGKAS</div>
-      <div class="h1">Probiotik</div>
-    </div>
+  <!-- soap bubbles in the corners (top-right above the car boot lid, bottom-left beside the sign) -->
+  <i class="eb" style="left: 930px; top: 70px; width: 96px; height: 96px;"></i>
+  <i class="eb" style="left: 880px; top: 182px; width: 52px; height: 52px;"></i>
+  <i class="eb" style="left: 978px; top: 196px; width: 40px; height: 40px;"></i>
+  <i class="eb" style="left: 40px; top: 880px; width: 70px; height: 70px;"></i>
+  <i class="eb" style="left: 112px; top: 932px; width: 38px; height: 38px;"></i>
+  <i class="eb" style="left: 30px; top: 1440px; width: 46px; height: 46px;"></i>
+  <div id="sign">
+    <div class="bgp"></div>
+    <i class="fb" style="left: 34px; top: -26px; width: 50px; height: 50px;"></i>
+    <i class="fb" style="left: 76px; top: -38px; width: 66px; height: 66px;"></i>
+    <i class="fb" style="left: 136px; top: -20px; width: 38px; height: 38px;"></i>
+    <div class="l1 ti">JANGAN BIAR KERETA</div>
+    <div class="l2 ti">BAU BUSUK!
+      <svg class="stk" viewBox="0 0 40 54"><g fill="none" stroke="#0B3954" stroke-width="3.6" stroke-linecap="round" opacity="0.8">
+        <path d="M8 50 C2 43 14 38 8 30 C2 22 14 18 9 10"/><path d="M21 46 C15 39 27 34 21 26 C15 18 27 14 22 5"/>
+        <path d="M33 50 C27 43 39 38 33 30 C27 22 39 18 34 11"/></g></svg></div>
   </div>
-  <div class="card" id="chips">
-    <i class="cm tl"></i><i class="cm tr"></i><i class="cm bl"></i><i class="cm br"></i>
-    <div class="kk tab">SPEC</div>
-    <div class="row">
-      <div class="chip"><div class="ic"><svg viewBox="0 0 48 48"><g transform="rotate(-38 24 24)"><path d="M24 16 H15 C10.6 16 7 19.6 7 24 C7 28.4 10.6 32 15 32 H24 Z" fill="#C9EEEA"/>
-        <rect x="7" y="16" width="34" height="16" rx="8" fill="none" stroke="#17A398" stroke-width="3"/><path d="M24 16 V32" stroke="#17A398" stroke-width="3"/></g></svg></div>30 kapsul
-        <svg class="bd" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#17A398" stroke="#FFFFFF" stroke-width="2.5"/><path d="M9 15.5 L13.2 19.5 L21 11" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="chip"><div class="ic"><svg viewBox="0 0 48 48"><rect x="14" y="5" width="20" height="9" rx="2.6" fill="none" stroke="#17A398" stroke-width="3"/>
-        <path d="M16 14 V17 C13 18.5 12 20.5 12 23 V38 C12 41 14 43 17 43 H31 C34 43 36 41 36 38 V23 C36 20.5 35 18.5 32 17 V14" fill="none" stroke="#17A398" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M12 26 H36 V35 H12 Z" fill="#C9EEEA"/><path d="M12 26 H36 M12 35 H36" stroke="#17A398" stroke-width="3"/></svg></div>1 botol
-        <svg class="bd" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#17A398" stroke="#FFFFFF" stroke-width="2.5"/><path d="M9 15.5 L13.2 19.5 L21 11" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-      <div class="chip"><div class="ic"><svg viewBox="0 0 48 48"><path d="M10 21 V41 H38 V21" fill="none" stroke="#17A398" stroke-width="3" stroke-linejoin="round"/><path d="M20 41 V31 H28 V41" fill="none" stroke="#17A398" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M6 17 L10 7 H38 L42 17 Z" fill="#C9EEEA"/><path d="M6 17 L10 7 H38 L42 17 M6 17 H42 M16.5 7 L14.5 17 M24 7 V17 M31.5 7 L33.5 17" fill="none" stroke="#17A398" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M6 17 C6 20 8 22 10.5 22 C13 22 15 20 15 17 C15 20 17 22 19.5 22 C22 22 24 20 24 17 C24 20 26 22 28.5 22 C31 22 33 20 33 17 C33 20 35 22 37.5 22 C40 22 42 20 42 17" fill="none" stroke="#17A398" stroke-width="3" stroke-linecap="round"/></svg></div>Farmasi
-        <svg class="bd" viewBox="0 0 30 30"><circle cx="15" cy="15" r="14" fill="#17A398" stroke="#FFFFFF" stroke-width="2.5"/><path d="M9 15.5 L13.2 19.5 L21 11" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-    </div>
-  </div>
+  <div id="sq"><div class="hn"></div><div class="hd"></div><div class="rb"></div></div>
+  <div id="chip"><div class="ic"><svg viewBox="0 0 50 92"><path d="M9 6 H35 L42 12 V15 H31 V21 H15 V15 H9 Z" fill="#26313B"/>
+      <path d="M16 21 L11 33" stroke="#26313B" stroke-width="4.5" stroke-linecap="round"/><rect x="16" y="21" width="15" height="11" fill="#26313B"/>
+      <path d="M14 32 H33 C37 32 40 35 40 39 V85 C40 88 38 90 35 90 H12 C9 90 7 88 7 85 V39 C7 35 10 32 14 32 Z" fill="#161B21"/>
+      <path d="M7 66 H40 V85 C40 88 38 90 35 90 H12 C9 90 7 88 7 85 Z" fill="#F25FA8"/>
+      <rect x="11" y="42" width="25" height="18" rx="3" fill="#FFFFFF"/><rect x="11" y="49" width="25" height="4" fill="#34CFE3"/></svg></div>spray pewangi kereta</div>
 </div>
 <script>
-  Promise.all([document.fonts.load('700 30px "Sora"'), document.fonts.load('800 30px "Sora"'), document.fonts.load('600 30px "IBM Plex Mono"')]).then(() => {
+  Promise.all([document.fonts.load('400 30px "Titan One"'), document.fonts.load('800 30px "M PLUS Rounded 1c"')]).then(() => {
+    // park the squeegee on the sign's right end (as if it just wiped the sign clean)
+    const s = document.getElementById("sign").getBoundingClientRect(), q = document.getElementById("sq");
+    q.style.left = (s.right - 22) + "px"; q.style.top = (s.top + s.height / 2 - 115) + "px";
     const tl = gsap.timeline({ paused: true });
     tl.to({}, { duration: 1 }, 0);
     window.__timelines["cover"] = tl;

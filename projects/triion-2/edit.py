@@ -11,7 +11,7 @@ round soap-bubble badges in the top-left gutter beside her head ("JADI SARANG LI
 spray bottle, "Spray pewangi kereta"); squeegee wipes down the left edge strip on the jump cuts; soap bubbles rising
 in the bottom-left edge strip; a thin rinse-line progress bar just under the clean centre with a mini squeegee riding
 its front; end card = kicker chip "SPRAY PEWANGI KERETA" + aqua "TEKAN BEG KUNING 🛒" button with foam bubbles.
-Titan One + Outfit 600/700/800 (OFL, bundled); white, aqua, deep aqua, navy ink.
+Titan One + M PLUS Rounded 1c 700/800 (OFL, bundled); white, aqua, deep aqua, navy ink.
 User rules: MORE than 15s; keep the CENTRE (x 160-920, y 480-1340) free of text and animation; never cover her face
 (white hijab + face veil + glasses); no price / promo / urgency lines; no safety / health claims ("water based,
 jadi tak bahaya" is cut); generic product name only (no brand); few compact labels; no full-screen wipes (squeegee
@@ -253,7 +253,7 @@ def graphics():
     sfx += [("bubbles", 0.03, 0.20), ("squeak", 0.06, 0.12)]
     # "jadi sarang lipas" bubble
     b0 = tl(4.62) - 0.08
-    lab("bubble", b0, tl(7.30), kind="roach", d=220, lines=[("k", "JADI"), ("m", "SARANG"), ("l", "LIPAS?")],
+    lab("bubble", b0, tl(7.30), kind="roach", d=226, lines=[("k", "JADI"), ("m", "SARANG"), ("l", "LIPAS?")],
         sound="pop", vol=0.26)
     sfx += [("pop", tl(7.30) - 0.14, 0.12)]
     # "Ni spray ni je." tag
@@ -263,12 +263,12 @@ def graphics():
     sfx += [("tick", tl(9.64) - 0.02, 0.22)]
     # "fresh … car wash" bubble pair
     f0, c0 = tl(11.86) - 0.06, tl(13.16) - 0.06
-    lab("duo", f0, tl(13.66), a=dict(kind="sparkle", d=140, lines=[("m", "FRESH")]),
-        b=dict(kind="car", d=132, lines=[("s", "CAR"), ("s", "WASH")]), b_at=c0, sound="pop", vol=0.24)
+    lab("duo", f0, tl(13.66), a=dict(kind="sparkle", d=142, lines=[("f", "FRESH")]),
+        b=dict(kind="car", d=136, lines=[("s", "CAR"), ("s", "WASH")]), b_at=c0, sound="pop", vol=0.24)
     sfx += [("ding", f0 + 0.08, 0.08), ("pop", c0, 0.22), ("bubbles", c0 + 0.04, 0.14)]
     # "sangat-sangat berguna" bubble, check on "berguna"
     s0, ck = tl(26.10) - 0.06, tl(26.80) - 0.02
-    lab("bubble", s0, tl(28.10), kind="thumb", d=146, lines=[("s", "SANGAT"), ("s", "BERGUNA")], check_at=ck,
+    lab("bubble", s0, tl(28.10), kind="thumb", d=144, lines=[("s2", "SANGAT"), ("s2", "BERGUNA")], check_at=ck,
         sound="pop", vol=0.24)
     sfx += [("tick", ck, 0.24)]
     # squeegee wipes on the jump cuts (left edge strip only)

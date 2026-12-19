@@ -1,16 +1,15 @@
-# Caption: probiotik, video 7 ("Kenali ringkas", minimal clean lab)
+# Caption: triion, video 2 ("Jangan biar kereta bau busuk", car-wash foam)
 
-Kenali ringkas 🧪 30 kapsul dalam satu botol, dan memang ada jual dekat farmasi 💚
-Botol kecil, senang simpan dalam laci atau bawa dalam beg.
+Jangan biar kereta bau busuk sampai orang tak lalu nak naik 🚗🫧 Sembur sikit, bau dia fresh macam baru keluar car wash ✨
 
-Tip ringkas:
-▪ Simpan di tempat sejuk dan kering, jauh dari cahaya matahari terus.
-▪ Tutup penutup botol rapat-rapat setiap kali lepas ambil.
-▪ Baca label pada botol untuk cara ambil yang betul.
-▪ Semak logo halal dan tarikh luput pada pek.
-▪ Kalau mengandung atau tengah makan ubat, elok tanya ahli farmasi dulu.
+Tip guna spray pewangi kereta:
+▪ Sembur dari jarak lebih kurang 20–30cm, jangan terlalu rapat dengan kain.
+▪ Biar kusyen dan karpet kering sendiri sebelum duduk.
+▪ Cuba dulu sikit kat tempat tersorok untuk tengok kesan pada kain.
+▪ Lepas sembur, buka tingkap sekejap bagi angin keluar masuk.
+▪ Jangan tinggal botol kena cahaya matahari terus dalam kereta.
 
-Korang biasa beli suplemen kat farmasi atau online? 👇
+Bau apa yang paling susah nak hilang dalam kereta korang? 👇
 👉 Tekan beg kuning 🛒
 
-#probiotik #probiotic #suplemen #kapsul #farmasi #produkhalal #infoproduk #rutinharian #tipssimpan #tiktokshopmalaysia #begkuning #fypmalaysia
+#pewangikereta #spraypewangi #keretawangi #baukereta #carcare #keretabersih #tipskereta #dalamkereta #carinterior #tiktokshopmalaysia #begkuning #fypmalaysia

@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "historyId": "ef2e2d7e-085f-4b4a-a1a6-876f5c8e810b",
+  "currentRevision": null,
+  "pendingChanges": false,
+  "files": {
+    "PLUS-JAKARTA-SANS-OFL.txt": {
+      "hash": "e07fd1167c2aaaa6fb965dd66e1e73b13c9c95b76b2d648b6e938780f30b37af",
+      "content": "/root/.cache/hyperframes/history/ef2e2d7e-085f-4b4a-a1a6-876f5c8e810b/blobs/e0/e07fd1167c2aaaa6fb965dd66e1e73b13c9c95b76b2d648b6e938780f30b37af"
+    },
+    "YESEVA-ONE-OFL.txt": {
+      "hash": "36d7d2c80f70535a822509f16e0719c15994bdc2e0de5f601bb3aa63281070db",
+      "content": "/root/.cache/hyperframes/history/ef2e2d7e-085f-4b4a-a1a6-876f5c8e810b/blobs/36/36d7d2c80f70535a822509f16e0719c15994bdc2e0de5f601bb3aa63281070db"
+    },
+    "data.js": {
+      "hash": "28f44ae2faaa5d8d08151daaf2db31f86a81ce9dc8f562ababf51313032512eb",
+      "content": "/root/.cache/hyperframes/history/ef2e2d7e-085f-4b4a-a1a6-876f5c8e810b/blobs/28/28f44ae2faaa5d8d08151daaf2db31f86a81ce9dc8f562ababf51313032512eb"
+    },
+    "gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "/root/.cache/hyperframes/history/ef2e2d7e-085f-4b4a-a1a6-876f5c8e810b/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "index.html": {
+      "hash": "37d9363e71bf7be146e6afda5d01754ec3dc876db96393d3340a97f841254cc5",
+      "content": "/root/.cache/hyperframes/history/ef2e2d7e-085f-4b4a-a1a6-876f5c8e810b/blobs/37/37d9363e71bf7be146e6afda5d01754ec3dc876db96393d3340a97f841254cc5"
+    },
+    "package-lock.json": {
+      "hash": "30fb83c301516508534444c2ec33d4aa434de076d371c3fa819d2eb3cc1e7480",
+      "content": "/root/.cache/hyperframes/history/ef2e2d7e-085f-4b4a-a1a6-876f5c8e810b/blobs/30/30fb83c301516508534444c2ec33d4aa434de076d371c3fa819d2eb3cc1e7480"
+    },
+    "package.json": {
+      "hash": "a9755f36b47e39e6a4e0f9f9b97f40c80fa424906e881b9312c41d2decf9d56c",
+      "content": "/root/.cache/hyperframes/history/ef2e2d7e-085f-4b4a-a1a6-876f5c8e810b/blobs/a9/a9755f36b47e39e6a4e0f9f9b97f40c80fa424906e881b9312c41d2decf9d56c"
+    },
+    "plus-jakarta-sans-latin-600-normal.woff2": {
+      "hash": "8872bb5c9111df9bd3162c2394aee6354d782b13408a4dd5bbf65c48207206e6",
+      "content": "/root/.cache/hyperframes/history/ef2e2d7e-085f-4b4a-a1a6-876f5c8e810b/blobs/88/8872bb5c9111df9bd3162c2394aee6354d782b13408a4dd5bbf65c48207206e6"
+    },
+    "plus-jakarta-sans-latin-700-normal.woff2": {
+      "hash": "2050755bf475817c96ac7d914c7f07cc3c2d11ff4b3fb4747b8d41de584aad17",
+      "content": "/root/.cache/hyperframes/history/ef2e2d7e-085f-4b4a-a1a6-876f5c8e810b/blobs/20/2050755bf475817c96ac7d914c7f07cc3c2d11ff4b3fb4747b8d41de584aad17"
+    },
+    "plus-jakarta-sans-latin-800-normal.woff2": {
+      "hash": "5f301a8ef9c266c8b596e6793d3cc826daeff9849c5af035f5386439137955ad",
+      "content": "/root/.cache/hyperframes/history/ef2e2d7e-085f-4b4a-a1a6-876f5c8e810b/blobs/5f/5f301a8ef9c266c8b596e6793d3cc826daeff9849c5af035f5386439137955ad"
+    },
+    "yeseva-one-latin-400-normal.woff2": {
+      "hash": "593184b5936b6c88f68a1ac5d03e1e505478de7f61caaa2f8377a50a804c211b",
+      "content": "/root/.cache/hyperframes/history/ef2e2d7e-085f-4b4a-a1a6-876f5c8e810b/blobs/59/593184b5936b6c88f68a1ac5d03e1e505478de7f61caaa2f8377a50a804c211b"
+    },
+    "base.mp4": {
+      "hash": "e58475e750ba2726e18e682b2cdba5165297ac6d70612bc6d72af4597c29cc80",
+      "content": "/root/.cache/hyperframes/history/ef2e2d7e-085f-4b4a-a1a6-876f5c8e810b/blobs/e5/e58475e750ba2726e18e682b2cdba5165297ac6d70612bc6d72af4597c29cc80"
+    }
+  },
+  "revisions": {},
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "renders": {
+    "latest": {
+      "id": "f4f842b4-5016-43b7-b542-1792907998f0",
+      "completedAt": 1797640753169,
+      "output": "/tmp/claude-0/-home-user-tiktok-edit/e13a842d-03d7-5b65-8ccb-553016c42c9a/scratchpad/work137/out/hf.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
+}
