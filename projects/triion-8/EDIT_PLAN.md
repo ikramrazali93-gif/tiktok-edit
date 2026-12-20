@@ -1,53 +1,53 @@
-# Triion, video 6 ("Satu kereta semerbak", hanging air-freshener tag): edit plan, preview v1 (HyperFrames)
+# Triion, video 8 ("Tak kenal maka tak cinta", love-letter pastel): edit plan, preview v1 (HyperFrames)
 
-Voice source: IMG_6982 (work140, 22.0s, she sits in the car) → Preview: **16.06s** (> 15s), 720×1280, 30fps, voice −11.5 LUFS
-(speech part −12.1, music-only parts ≈ −17). Usable speech is only 8.0s, so muted spraying / product b-roll of the same product
-(IMG_6983 = work141, IMG_6980 = work138, picture only) under a generated music bed carries the rest.
-Cover `cover.jpg` (1080×1536, IMG_6982 2.8s) · Caption `CAPTION.md` · Safe zone: right 165, bottom 435, top 165.
-Product: car-care odour spray, generic name only ("spray pewangi kereta"); brand never written.
-Engine = triion-5 (data + theme; `edit.py` clips take an optional 5th field = picture source, head boxes are per source;
-label functions restyled; new music bed + `shine` SFX in `sfx.py`).
+Source: IMG_6984 (work142, 48.2s, she sits in the car with the bottle) → Preview: **32.48s**, 720×1280, 30fps, voice −11.5 LUFS
+(whole file −12.1 with the music-only end card). Cover `cover.jpg` (1080×1536, IMG_6984 0.9s) · Caption `CAPTION.md` ·
+Safe zone: right 165, bottom 435, top 165. Product: car-care odour spray, generic name only ("spray pewangi kereta"); brand never written.
+Engine = triion-6 (data + theme only; `--comp-only` flag added to refresh `comp/data.js` for layout checks; `box_off()` generalises
+`ruler_off()` so the envelope corners fade out near her head; `env()` tries one-line then two-line layouts and keeps the first that is clear).
 
 ## Look
 | Item | Value |
 |---|---|
-| Colours | hot pink `#FF2E8B` / `#D6156E`, rose `#FF6FB1`, blush `#FFD6E8`, glossy black `#121014` / `#2B2530`, silver eyelets `#D9D4DE` |
-| Fonts | **Unbounded** 800/900 (tag titles, CTA) + **Red Hat Display** 700/800/900 (captions, kickers); OFL, licences in `fonts/`, `comp/`, `cover/` |
-| Tags | hanging air-freshener tags: string from the top safe line, keyhole tab with a silver eyelet, glossy body (black with pink rim or pink with ink rim), dashed stitch, gloss sheen sweeps across; they drop and swing to rest |
-| Labels (5 + end card) | hook tag "SATU KERETA / Semerbak!" (mist puffs, sparkles, re-swing on the 2nd spray shot) · pill "SPRAY \| pewangi kereta" (mist puffs on "spray", "saja") · pink car-shaped freshener charm (no text) swings in on "satu kereta", scent waves + sparkles on "semerbak" · bubble pill "Fresh macam car wash!" (bubbles pop on "car wash") · pink tag "SANGAT-SANGAT / Berguna!" over the door-pocket close-up · end: black chip "SPRAY PEWANGI KERETA" + pink glossy `TEKAN BEG KUNING 🛒` (sheen sweeps) |
-| Other | glossy black caption tags with a pink rim + eyelet, pink block on the spoken word, keywords rose; sparkle burst on the 9.35s cut; scent-strip progress gauge (pink fill rises) at the lower-left edge; music 118 bpm A major glossy pop (kick, offbeat bass, pumped pad, bell arp); psst / pop / tick / ding / shine / whoosh |
+| Colours | rose `#F2799F` / deep rose `#D8457A`, blush `#FFD3DE` / `#FFC0D0`, cream paper `#FFF8F3`, rose ink `#8A2A4E`, wine `#6B1E3C` |
+| Fonts | **Courgette** 400 (script titles) + **Mulish** 700/800/900 (captions, kickers); OFL, licences in `fonts/`, `comp/`, `cover/` |
+| Labels (7 + end card) | envelope "ORANG KATA / Tak kenal, maka tak cinta" (flap flips open, letter peeks out, heart wax seal pops on "cinta") · postage stamp "KALAU DAH KENAL / Berkali-kali repeat order" (postmark stamped on "repeat order") · pill "SPRAY ♡ pewangi kereta" (mist + hearts on "spray", "bumbung", "sofa") · pill "DUA SPRAY ♡ bau macam car wash!" (two hearts count in) · envelope "SANGAT-SANGAT / Berguna!" · lined note with washi tape "ADA BAU?" (ayam goreng, ikan, kepam, kasut, kusyen peluh written in on her words) · envelope "NI UNTUK KITA / Kurangkan bau tu" (two lines, top right) · end: closed envelope "SPRAY PEWANGI KERETA / Tak kenal maka tak cinta ♡" + rose `TEKAN BEG KUNING 🛒` |
+| Other | captions = cream letter slips, rose border + dashed stitch + heart seal, rose block on the spoken word, keywords deep rose; heart bursts on "Dah wangi dah" and "Yang ni"; rose envelope corners at the 4 safe-frame corners; thin rose ribbon progress line with a travelling heart on the top safe edge; music 88 bpm F major music-box bed (heartbeat thump, warm pad); pop / tick / ding / shine / whoosh / psst / pow |
 
-Centre (160–920 × 480–1340) clear; head boxes (white hijab crown to below the face veil, glasses) every 0.5s per source from the
-gridded proxy sheets (work140 hg1-3.jpg, hx1/hx2.jpg), 44px margin; tags keep an extra 40px either side for their swing; no
-full-screen wipes. Checked with `check.py` + `tools/sheet.sh` (all clear).
+Centre (160–920 × 480–1340) clear; head boxes (white hijab crown to below the face veil, glasses) every 1s (+11.5s) from the gridded
+proxy sheets (work142 hg1/hg2.jpg, lean.jpg), 44px margin; no full-screen wipes. Checked with `check.py`, `tools/sheet.sh` and a
+headless read of `window.__placement` (every caption / label / end-card part `clear`).
 
 ## Order
 | TL | Source | Line | Graphics |
 |---|---|---|---|
-| 0.00 | IMG_6983 25.00–26.25 + IMG_6980 4.85–5.95, muted | cold open: she sprays the back seat, then a cushion | ⭐ HOOK tag |
-| 2.35 | IMG_6982 5.14–7.32 | "Ini spray saja dalam kereta." | product pill |
-| 4.53 | 7.62–12.44 (punch-in 1.08) | "Terus bau satu kereta semerbak, fresh macam baru keluar daripada car wash." | car charm · bubble pill |
-| 9.35 | 12.80–13.82 | "Sangat-sangat berguna." | sparkle |
-| 10.37 | IMG_6980 19.45–21.85, muted | close-up: the bottle slips into the door pocket | pink tag |
-| 12.77 | IMG_6982 0.95–3.75 at 0.85×, muted | she points at the bottle (veil hides the lips) | end card |
+| 0.00 | 2.19–6.50 + 7.30–8.80 (punch-in 1.06) | "Orang kata kalau tak kenal maka tak cinta. Kalau dah kenal, berkali-kali repeat order." | ⭐ HOOK envelope → stamp |
+| 5.81 | 9.80–12.02 + 12.68–14.12 | "Spray je dekat mana? Dekat atas bumbung ke? Dekat sofa ke?" | product pill |
+| 9.47 | 16.82–18.10 | "Dah wangi dah." | heart burst |
+| 10.75 | 21.92–25.54 | "Kan? Dua spray saja tadi dah bau macam baru keluar daripada car wash." | DUA SPRAY pill |
+| 14.37 | 25.88–26.52 + 27.30–35.39 | "Yang ni sangat-sangat berguna kalau anak makan, tumpah ayam goreng ke apa. Kalau ada bau, bau ikan, kalau bau kepam, bau kasut." | Berguna envelope · note |
+| 23.10 | 36.77–42.08 | "Kusyen ni masam-masam peluh kan? Ha, ni untuk kita kurangkan bau tu, apa, boleh spray ni." | note (kusyen) · Kurangkan envelope |
+| 28.41 | 0.40–2.17 | "Nak cuba satu dulu pun boleh." (her opener, moved to the end as a soft CTA) | end envelope |
+| 30.18 | 45.60–47.90, muted | she holds the bottle up (veil hides the lips) | TEKAN BEG KUNING |
 
-## Cut (IMG_6982)
-0.0–5.1 "Jangan simpan, jangan terlalu (hijau?). Terus cekap sebelum harganya berubah tahu." (price / urgency; its picture
-0.95–3.75 reused muted, no text on screen) · 13.84–14.1 "apa" · 14.1–18.1 "Ada bayi ke apa ke dia selamat sebab dia water-based"
-(safety claim) · 18.8–21.1 "Terus cekap, terus cekap. Jangan tunggu lama-lama." (urgency) · pauses 7.32–7.62, 12.44–12.80.
-Retx (medium on the preview): "Ini sepray saja dalam reta. Teribau satu reta semerebak fresh macam baru kulak daripada car wash.
-Sangat-sangat berguna." – no clipped words, no price / promo / safety words.
+## Cut (IMG_6984)
+0.0–0.4 lead-in · 6.5–7.3 "hmm" · 8.8–9.8 "Apa tu?" (unclear) · 12.0–12.7 "Haa" · 14.1–16.8 "Allah. Spray dekat sofa ke? Haa" (repeat) ·
+18.1–21.9 "Dah bau macam bau keluar daripada car wash. Haa" (weaker of the two car-wash lines) · 26.5–27.3 pause ·
+35.4–36.8 "bau… apa tu" + pause (unclear) · 42.1–48.2 "In sya Allah… ter… ter… Wangi (dah reta / nak kita) ambil tu je laju-laju sebelum
+harga promo ni tamat" (price / urgency; "wangi" runs straight into the next words, so it does not stand cleanly; picture 45.6–47.9 reused muted).
+"Nak cuba satu dulu pun boleh" helps as the closing soft CTA (no price / urgency) but would weaken the opener, so it moved to the end.
 
 ## Uncertain
-"**semerbak**" (medium "semerbuk/semerebak", large-v3 "semua bau") · "**keluar**" (medium "kulak", large-v3 "pulang"; her
-northern "keluaq", cf. IMG_6981) · "**saja**" (medium; large-v3 "je") · "kereta" is her northern "reta".
+"**anak makan**" (medium "anak hampir makan", large-v3 "anak apa makan", preview re-transcription "anak nak makan": a short word may sit
+between) · "**tumpah**" (large-v3 "tumpuh", medium "tu hampir") · "**Kalau** ada bau" / "**kalau** bau kepam" (all runs "Kau", once "ke": read as fast "kalau") ·
+"**kepam**" (all "kepamis") · "**baru** keluar" (both "bau keluar/kelak", her northern "baru keluaq") · "**peluh**" (large-v3; medium "perlu") ·
+"**Kan?**" / "**Dua**" timing at 21.9–22.8 (merged in the envelope).
 
 ## Render
 ```
 python3 sfx.py <work>/sfx
-python3 edit.py <work140>/proxy.mp4 <work140>/transcript.json <work>/sfx <work>/out            # preview (~1 min)
-python3 edit.py <work140>/master1080.mp4 <work140>/transcript.json <work>/sfx <work>/final --final
+python3 edit.py <work142>/proxy.mp4 <work142>/transcript.json <work>/sfx <work>/out            # preview (~2 min)
+python3 edit.py <work142>/master1080.mp4 <work142>/transcript.json <work>/sfx <work>/final --final
 python3 check.py <work>/out <work>/check.jpg
 cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap  # frame-00 -> ../cover.jpg
 ```
-(b-roll is read from the sibling work141/ and work138/ dirs, same file name as the clip given.)

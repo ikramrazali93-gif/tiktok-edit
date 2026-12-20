@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "historyId": "207dc73e-4bf9-4e6d-a7ac-050ba0c31c4c",
+  "currentRevision": "2d176043-ca33-4485-a861-afb65b139e49",
+  "pendingChanges": false,
+  "files": {
+    "COURGETTE-OFL.txt": {
+      "hash": "36a16817537dc209c0267c4f27473007a0ed48f9e3faefbcaab30968c51e5200",
+      "content": "/root/.cache/hyperframes/history/207dc73e-4bf9-4e6d-a7ac-050ba0c31c4c/blobs/36/36a16817537dc209c0267c4f27473007a0ed48f9e3faefbcaab30968c51e5200"
+    },
+    "MULISH-OFL.txt": {
+      "hash": "e8c2c25954b4ff44e44ad6b2d900d0b3936a593a4579e8d65b2788aac7ebf8ca",
+      "content": "/root/.cache/hyperframes/history/207dc73e-4bf9-4e6d-a7ac-050ba0c31c4c/blobs/e8/e8c2c25954b4ff44e44ad6b2d900d0b3936a593a4579e8d65b2788aac7ebf8ca"
+    },
+    "courgette-latin-400-normal.woff2": {
+      "hash": "405773c896e1955562d347744121c4bdfb078188d311b13fcb6471444d191400",
+      "content": "/root/.cache/hyperframes/history/207dc73e-4bf9-4e6d-a7ac-050ba0c31c4c/blobs/40/405773c896e1955562d347744121c4bdfb078188d311b13fcb6471444d191400"
+    },
+    "frame.jpg": {
+      "hash": "3e0ff153fbdfde4ed1a43612f8fe2381ea0e53292a43bf90353376d32d392937",
+      "content": "/root/.cache/hyperframes/history/207dc73e-4bf9-4e6d-a7ac-050ba0c31c4c/blobs/3e/3e0ff153fbdfde4ed1a43612f8fe2381ea0e53292a43bf90353376d32d392937"
+    },
+    "gsap.min.js": {
+      "hash": "92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb",
+      "content": "/root/.cache/hyperframes/history/207dc73e-4bf9-4e6d-a7ac-050ba0c31c4c/blobs/92/92bb9a96476f983d212a2bc4f54c889039c1696dd4461d40a736860938570fbb"
+    },
+    "index.html": {
+      "hash": "e80d250f7bf46383524935fb7bb12dbd53b943ac28b3256e76efdbad405e7568",
+      "content": "/root/.cache/hyperframes/history/207dc73e-4bf9-4e6d-a7ac-050ba0c31c4c/blobs/e8/e80d250f7bf46383524935fb7bb12dbd53b943ac28b3256e76efdbad405e7568"
+    },
+    "mulish-latin-800-normal.woff2": {
+      "hash": "f8578c5487d03f94f75ed5d51ff994cfc368ede64576eea1173f93b3ad5a6449",
+      "content": "/root/.cache/hyperframes/history/207dc73e-4bf9-4e6d-a7ac-050ba0c31c4c/blobs/f8/f8578c5487d03f94f75ed5d51ff994cfc368ede64576eea1173f93b3ad5a6449"
+    },
+    "mulish-latin-900-normal.woff2": {
+      "hash": "994de9ca5eefec67908068fd2281f8160bbb02e385574b77aba2ecee7c63ec67",
+      "content": "/root/.cache/hyperframes/history/207dc73e-4bf9-4e6d-a7ac-050ba0c31c4c/blobs/99/994de9ca5eefec67908068fd2281f8160bbb02e385574b77aba2ecee7c63ec67"
+    }
+  },
+  "revisions": {
+    "2d176043-ca33-4485-a861-afb65b139e49": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797726797875,
+      "endedAt": 1797726797876,
+      "files": {
+        "index.html": {
+          "before": "/root/.cache/hyperframes/history/207dc73e-4bf9-4e6d-a7ac-050ba0c31c4c/blobs/72/72ccd75ccdda896dfc96ba8dac5a13a2724d61ce85017c6b6556cf25bcae1339",
+          "after": "/root/.cache/hyperframes/history/207dc73e-4bf9-4e6d-a7ac-050ba0c31c4c/blobs/e8/e80d250f7bf46383524935fb7bb12dbd53b943ac28b3256e76efdbad405e7568"
+        }
+      }
+    }
+  },
+  "checks": {
+    "latest": null,
+    "revisions": {},
+    "unversioned": []
+  },
+  "snapshots": {
+    "latest": {
+      "revision": null,
+      "id": "7928ba9e-d849-4984-85f3-c9b32f121631-0"
+    },
+    "revisions": {},
+    "unversioned": [
+      {
+        "scope": "full",
+        "id": "7928ba9e-d849-4984-85f3-c9b32f121631-0",
+        "image": "/home/user/tiktok-edit/projects/triion-8/cover/snap/frame-00-at-0.5s.png",
+        "time": 0.5,
+        "metadata": {
+          "width": 1080,
+          "height": 1536,
+          "zoomScale": 1,
+          "browserGpuMode": "auto",
+          "warnings": [],
+          "partial": false
+        },
+        "createdAt": 1797726799227,
+        "contentHash": "c699b3279528138fa44b31f2f1a63c46377130a4ec10d8b3dc23acf9cbf13232",
+        "revision": null,
+        "inputFingerprint": "48b3e9f99d0fad02bdc83550d96cfabbf337f9d88c4fcc9c21e53e82968e029d",
+        "inputScope": "local-project-files",
+        "attribution": "inputs-changed"
+      }
+    ]
+  }
+}

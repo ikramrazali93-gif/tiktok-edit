@@ -3,121 +3,141 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=1080, height=1536" />
-<title>triion-6 cover</title>
-<!-- Cover 1080x1536 for Triion, video 6 ("Satu kereta semerbak", hanging air-freshener tag look): frame from IMG_6982
-     2.8s (she sits in the car and points at the bottle). Glossy black hook tag "SPRAY PEWANGI KERETA / Satu kereta /
-     Semerbak!" hanging on its string (bottom-left), a pink tag "Fresh macam / car wash!" (bottom-right), a little pink
-     car-shaped freshener charm hanging in the top-right corner beside the bottle, a thin pink inner frame with sparkles at
-     the corners. Hot pink + glossy black; Unbounded + Red Hat Display (OFL, licences here). Main text inside the 3:4 area
-     (y 48-1488); face, veil, glasses and the bottle left clear.
+<title>triion-8 cover</title>
+<!-- Cover 1080x1536 for Triion, video 8 ("Tak kenal maka tak cinta", love-letter pastel look): frame from IMG_6984 0.9s
+     (she looks at the camera and holds the bottle up beside her face). Opened envelope "ORANG KATA / Tak kenal, maka tak
+     cinta" across the top (above her head, the letter peeking out, a rose heart wax seal), a postage stamp "KALAU DAH
+     KENAL / Berkali-kali repeat order" with a postmark (bottom-right), a paper pill "SPRAY PEWANGI KERETA" (bottom-left),
+     a thin rose inner frame with envelope corners and little hearts. Rose + blush + cream; Courgette + Mulish (OFL,
+     licences here). Main text inside the 3:4 area (y 48-1488); face, veil, glasses and the bottle left clear.
      Render: cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap -->
 <script src="gsap.min.js"></script>
 <style>
-  @font-face { font-family: "Unbounded"; src: url("unbounded-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
-  @font-face { font-family: "Red Hat Display"; src: url("red-hat-display-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
-  :root { --ink: #121014; --pink: #FF2E8B; --pinkd: #D6156E; --rose: #FF6FB1; --white: #FFFFFF; }
+  @font-face { font-family: "Courgette"; src: url("courgette-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+  @font-face { font-family: "Mulish"; src: url("mulish-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  @font-face { font-family: "Mulish"; src: url("mulish-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  :root { --paper: #FFF8F3; --paper2: #FFEEF2; --blush: #FFD3DE; --blush2: #FFC0D0; --rose: #F2799F; --rosed: #D8457A;
+          --ink: #8A2A4E; --wine: #6B1E3C; --white: #FFFFFF; }
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--ink); }
-  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Red Hat Display", sans-serif; color: var(--white); }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--paper); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Mulish", sans-serif; color: var(--ink); }
   #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1536px; object-fit: cover; object-position: 50% 20%; }
   svg { display: block; overflow: visible; }
-  .ub { font-family: "Unbounded", sans-serif; font-weight: 900; }
-  .kick { font-weight: 900; font-size: 26px; letter-spacing: 4.5px; text-transform: uppercase; white-space: nowrap; color: var(--rose); }
-  /* edges: soft dark vignette at the bottom for legibility, thin pink inner frame, corner sparkles */
-  #shade { position: absolute; left: 0; right: 0; bottom: 0; height: 560px;
-           background: linear-gradient(180deg, rgba(18, 16, 20, 0) 0%, rgba(18, 16, 20, 0.45) 55%, rgba(18, 16, 20, 0.7) 100%); }
-  #frame { position: absolute; left: 18px; right: 18px; top: 18px; bottom: 18px; border: 4px solid var(--pink); border-radius: 26px;
-           box-shadow: 0 0 0 3px rgba(18, 16, 20, 0.55), inset 0 0 0 3px rgba(18, 16, 20, 0.35); }
-  #spk { position: absolute; inset: 0; }
-  .tg { position: absolute; isolation: isolate; text-align: center; }
-  .tg > .skin { position: absolute; left: 0; top: 0; z-index: -1; filter: drop-shadow(0 16px 22px rgba(18, 16, 20, 0.5)); }
-  #title { left: 50px; top: 1040px; padding: 120px 44px 34px; transform-origin: 50% 0; transform: rotate(-2deg); }
-  #title .t1 { font-size: 44px; line-height: 1.05; margin-top: 12px; white-space: nowrap; color: var(--white); }
-  #title .t2 { font-size: 82px; line-height: 1.0; margin-top: 4px; white-space: nowrap; letter-spacing: -1px;
-               text-shadow: 0 0 26px rgba(255, 46, 139, 0.6); }
-  #title .t2 em { font-style: normal; color: var(--pink); }
-  #fresh { right: 46px; top: 1150px; padding: 112px 26px 24px; transform-origin: 50% 0; transform: rotate(4deg); }
-  #fresh .kick { color: var(--ink); font-size: 20px; letter-spacing: 3px; }
-  #fresh .m { font-size: 34px; line-height: 1.05; margin-top: 6px; white-space: nowrap; color: var(--ink); }
-  #charm { position: absolute; right: 44px; top: 40px; width: 190px; height: 280px; transform-origin: 50% 0; transform: rotate(6deg); }
+  .sc { font-family: "Courgette", cursive; font-weight: 400; }
+  .kick { font-weight: 900; font-size: 28px; letter-spacing: 5px; text-transform: uppercase; white-space: nowrap; color: var(--rosed); }
+  #shade { position: absolute; left: 0; right: 0; bottom: 0; height: 520px;
+           background: linear-gradient(180deg, rgba(255, 211, 222, 0) 0%, rgba(255, 211, 222, 0.30) 60%, rgba(255, 192, 208, 0.55) 100%); }
+  #frame { position: absolute; left: 18px; right: 18px; top: 18px; bottom: 18px; border: 5px solid var(--rose); border-radius: 28px;
+           box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.75), inset 0 0 0 3px rgba(255, 255, 255, 0.6); }
+  #deco { position: absolute; inset: 0; }
+  .card { position: absolute; isolation: isolate; }
+  .card > .skin { position: absolute; left: 0; top: 0; z-index: -1; filter: drop-shadow(0 14px 20px rgba(107, 30, 60, 0.4)); }
+  #title { left: 64px; top: 52px; width: 952px; padding: 92px 40px 30px; text-align: center; }
+  #title .m { font-size: 76px; line-height: 1.06; margin-top: 6px; white-space: nowrap; text-shadow: 0 2px 0 rgba(255, 255, 255, 0.8); }
+  #stamp { right: 58px; top: 1150px; padding: 30px 200px 30px 44px; transform: rotate(-3deg); transform-origin: 50% 50%; }
+  #stamp .kick { font-size: 24px; }
+  #stamp .m { font-size: 54px; line-height: 1.06; margin-top: 4px; white-space: nowrap; }
+  #chip { position: absolute; left: 60px; top: 1382px; display: flex; align-items: center; gap: 14px; padding: 6px 30px 6px 6px;
+          border-radius: 999px; background: linear-gradient(180deg, #FFFDFB, var(--paper2)); border: 3px solid var(--rose);
+          box-shadow: 0 5px 0 rgba(216, 69, 122, 0.25), 0 10px 18px rgba(107, 30, 60, 0.3); transform: rotate(-1.5deg); }
+  #chip .ic { width: 54px; height: 54px; border-radius: 50%; background: var(--blush); border: 3px solid var(--rosed); display: grid; place-items: center; }
+  #chip .ic svg { width: 38px; height: 38px; }
+  #chip .kick { font-size: 26px; letter-spacing: 4px; }
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
   <img id="photo" src="frame.jpg" alt="" />
   <div id="shade"></div>
-  <div id="charm"></div>
-  <div class="tg" id="title">
-    <div class="kick">Spray pewangi kereta</div>
-    <div class="ub t1">Satu kereta</div>
-    <div class="ub t2">Semerbak<em>!</em></div>
+  <div class="card" id="title">
+    <div class="kick">Orang kata</div>
+    <div class="sc m">Tak kenal, maka tak cinta</div>
   </div>
-  <div class="tg" id="fresh">
-    <div class="kick">Fresh macam</div>
-    <div class="ub m">car wash!</div>
+  <div class="card" id="stamp">
+    <div class="kick">Kalau dah kenal</div>
+    <div class="sc m">Berkali-kali repeat order</div>
   </div>
+  <div id="chip"><span class="ic"></span><span class="kick">Spray pewangi kereta</span></div>
   <div id="frame"></div>
-  <div id="spk"></div>
+  <div id="deco"></div>
 </div>
 <script>
-  const STAR = (x, y, k, c) => '<path transform="translate(' + x + ' ' + y + ') scale(' + k + ')" d="M0 -12 C1.4 -3.4 3.4 -1.4 12 0 C3.4 1.4 1.4 3.4 0 12 C-1.4 3.4 -3.4 1.4 -12 0 C-3.4 -1.4 -1.4 -3.4 0 -12 Z" fill="' + c + '" stroke="#121014" stroke-width="' + (1.4 / k) + '" stroke-linejoin="round"/>';
-  let uid = 0;
-  // same tag skin as the video (string + keyhole tab with eyelet + glossy body + stitch)
-  function skin(b, pink) {
-    const W = b.offsetWidth, H = b.offsetHeight, id = "cv" + (uid++);
-    const BT = 100, R = 30, TW = 20, r = 30, x0 = 4, x1 = W - 4, y0 = BT, y1 = H - 5, cx = W / 2;
-    const d = "M" + (x0 + r) + " " + y0 + " H" + (cx - TW) + " A" + R + " " + R + " 0 1 1 " + (cx + TW) + " " + y0 +
-      " H" + (x1 - r) + " A" + r + " " + r + " 0 0 1 " + x1 + " " + (y0 + r) + " V" + (y1 - r) + " A" + r + " " + r + " 0 0 1 " +
-      (x1 - r) + " " + y1 + " H" + (x0 + r) + " A" + r + " " + r + " 0 0 1 " + x0 + " " + (y1 - r) + " V" + (y0 + r) +
-      " A" + r + " " + r + " 0 0 1 " + (x0 + r) + " " + y0 + " Z";
-    const ey = y0 - 20;
-    const f0 = pink ? "#FF7DB9" : "#3A3140", f1 = pink ? "#FF2E8B" : "#17131A", f2 = pink ? "#D6156E" : "#0B090D";
-    const st = pink ? "#121014" : "#FF2E8B";
+  const PAPER = "#FFF8F3", PAPER2 = "#FFEEF2", BLUSH = "#FFD3DE", BLUSH2 = "#FFC0D0", ROSE = "#F2799F", ROSED = "#D8457A",
+        INK = "#8A2A4E", WINE = "#6B1E3C", LINE = "#F7BCCB", WHITE = "#FFFFFF";
+  const HEARTD = "M0 7.5 C-9 0.5 -12.5 -4.5 -8.6 -8.6 C-5.6 -11.6 -1.6 -10.4 0 -6.6 C1.6 -10.4 5.6 -11.6 8.6 -8.6 C12.5 -4.5 9 0.5 0 7.5 Z";
+  const HEART = (x, y, k, c, st, sw, rot) => '<path transform="translate(' + x + ' ' + y + ') rotate(' + (rot || 0) + ') scale(' + k + ')" d="' + HEARTD + '" fill="' + c +
+    '" stroke="' + (st || WINE) + '" stroke-width="' + ((sw || 1.6) / k) + '" stroke-linejoin="round"/>';
+  function SEAL(r, id) {
+    let bumps = "";
+    for (let i = 0; i < 12; i++) {
+      const a = i / 12 * Math.PI * 2;
+      bumps += '<circle cx="' + (Math.cos(a) * r * 0.86).toFixed(1) + '" cy="' + (Math.sin(a) * r * 0.86).toFixed(1) + '" r="' + (r * 0.26).toFixed(1) + '"/>';
+    }
+    return '<defs><radialGradient id="' + id + '" cx="0.38" cy="0.34" r="0.75"><stop offset="0" stop-color="#F98CB0"/>' +
+      '<stop offset="0.6" stop-color="#D8457A"/><stop offset="1" stop-color="#A92A58"/></radialGradient></defs>' +
+      '<g fill="url(#' + id + ')" stroke="#8E2049" stroke-width="1.8">' + bumps + '<circle r="' + (r * 0.9).toFixed(1) + '"/></g>' +
+      '<circle r="' + (r * 0.66).toFixed(1) + '" fill="none" stroke="#B83265" stroke-width="2.4" opacity="0.8"/>' +
+      '<path transform="scale(' + (r / 26).toFixed(3) + ')" d="' + HEARTD + '" fill="#FFF3F6" opacity="0.95"/>';
+  }
+  const SPRAYIC = '<svg viewBox="0 0 40 40"><g>' + [[5, 8, 2.6], [2.5, 14, 2.2], [7, 18, 2]].map(([x, y, r]) => '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#fff" stroke="' + WINE + '" stroke-width="1.2"/>').join("") + '</g>' +
+    '<rect x="15" y="5" width="15" height="8" rx="2.5" fill="' + WINE + '"/><rect x="9" y="7" width="7" height="3.4" rx="1.2" fill="' + WINE + '"/>' +
+    '<path d="M24 13 L21.5 19" stroke="' + WINE + '" stroke-width="2.6" stroke-linecap="round"/>' +
+    '<rect x="19" y="12" width="7" height="5" fill="' + WINE + '"/><rect x="15" y="17" width="15" height="21" rx="4" fill="' + WINE + '"/>' +
+    '<path transform="translate(22.5 28) scale(0.36)" d="' + HEARTD + '" fill="#F78DAF"/></svg>';
+  // same opened-envelope skin as the video (flap up, letter peeking, heart seal on the hinge, corner folds)
+  function envSkin(b, FH) {
+    const W = b.offsetWidth, H = b.offsetHeight, id = "cv";
+    const x0 = 4, x1 = W - 4, y0 = FH, y1 = H - 5, cx = W / 2, r = 20, C = 50;
     b.insertAdjacentHTML("afterbegin", '<svg class="skin" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
-      '<defs><linearGradient id="' + id + 'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + f0 + '"/>' +
-      '<stop offset="0.5" stop-color="' + f1 + '"/><stop offset="1" stop-color="' + f2 + '"/></linearGradient>' +
-      '<linearGradient id="' + id + 'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="' + (pink ? 0.5 : 0.28) + '"/>' +
-      '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
-      '<clipPath id="' + id + 'c"><path d="' + d + '"/></clipPath></defs>' +
-      '<path d="M' + cx + ' 3 C' + (cx - 6) + ' ' + (ey * 0.35) + ' ' + (cx + 6) + ' ' + (ey * 0.65) + ' ' + cx + ' ' + (ey - 7) + '" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>' +
-      '<circle cx="' + cx + '" cy="3" r="6" fill="#FFFFFF" stroke="#121014" stroke-width="2"/>' +
-      '<path d="' + d + '" fill="url(#' + id + 'f)" stroke="' + st + '" stroke-width="5" stroke-linejoin="round"/>' +
-      '<g clip-path="url(#' + id + 'c)"><path d="M' + (x0 + 16) + ' ' + (y0 + 10) + ' H' + (x1 - 16) + ' V' + (y0 + (y1 - y0) * 0.42) + ' Q' + cx + ' ' + (y0 + (y1 - y0) * 0.52) + ' ' + (x0 + 16) + ' ' + (y0 + (y1 - y0) * 0.42) + ' Z" fill="url(#' + id + 'g)"/>' +
-      '<g transform="skewX(-18)"><rect x="' + (W * 0.72) + '" y="' + (ey - 30) + '" width="34" height="' + (H + 60) + '" fill="#fff" opacity="0.28"/></g></g>' +
-      '<path d="' + d + '" fill="none" stroke="' + (pink ? "#FFFFFF" : "#FF6FB1") + '" stroke-width="2" stroke-dasharray="2.5 9" stroke-linecap="round" opacity="0.65" transform="translate(' + cx + ' ' + (y0 + (y1 - y0) / 2) + ') scale(' + ((W - 26) / W) + ' ' + ((H - y0 - 22) / (H - y0)) + ') translate(' + (-cx) + ' ' + (-(y0 + (y1 - y0) / 2)) + ')"/>' +
-      '<circle cx="' + cx + '" cy="' + ey + '" r="11" fill="#050406" stroke="#D9D4DE" stroke-width="5.5"/>' +
-      '<circle cx="' + (cx - 3) + '" cy="' + (ey - 3.5) + '" r="2.6" fill="#fff" opacity="0.9"/></svg>');
-    return { W, H };
+      '<defs><linearGradient id="' + id + 'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDFB"/><stop offset="1" stop-color="' + PAPER2 + '"/></linearGradient>' +
+      '<linearGradient id="' + id + 'p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE3EA"/><stop offset="1" stop-color="' + BLUSH2 + '"/></linearGradient></defs>' +
+      '<path d="M' + (x0 + 10) + ' ' + y0 + ' L' + cx + ' 4 L' + (x1 - 10) + ' ' + y0 + ' Z" fill="url(#' + id + 'p)" stroke="' + ROSED + '" stroke-width="4" stroke-linejoin="round"/>' +
+      '<rect x="' + (x0 + 46) + '" y="' + (y0 - 30) + '" width="' + (W - 100) + '" height="54" rx="6" fill="' + PAPER + '" stroke="' + ROSE + '" stroke-width="2.5"/>' +
+      '<path d="M' + (x0 + 66) + ' ' + (y0 - 14) + ' H' + (cx - 56) + ' M' + (cx + 56) + ' ' + (y0 - 14) + ' H' + (x1 - 66) + '" stroke="' + LINE + '" stroke-width="3" stroke-linecap="round"/>' +
+      '<rect x="' + x0 + '" y="' + y0 + '" width="' + (x1 - x0) + '" height="' + (y1 - y0) + '" rx="' + r + '" fill="url(#' + id + 'f)" stroke="' + ROSED + '" stroke-width="4.5"/>' +
+      '<rect x="' + (x0 + 12) + '" y="' + (y0 + 12) + '" width="' + (x1 - x0 - 24) + '" height="' + (y1 - y0 - 24) + '" rx="12" fill="none" stroke="' + ROSE + '" stroke-width="2.2" stroke-dasharray="9 7" opacity="0.6"/>' +
+      '<path d="M' + (x0 + 12) + ' ' + (y1 - 12 - C) + ' L' + (x0 + 12) + ' ' + (y1 - 12) + ' L' + (x0 + 12 + C) + ' ' + (y1 - 12) + ' Z" fill="' + BLUSH2 + '" stroke="' + ROSE + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<path d="M' + (x1 - 12) + ' ' + (y1 - 12 - C) + ' L' + (x1 - 12) + ' ' + (y1 - 12) + ' L' + (x1 - 12 - C) + ' ' + (y1 - 12) + ' Z" fill="' + BLUSH2 + '" stroke="' + ROSE + '" stroke-width="2.4" stroke-linejoin="round"/>' +
+      HEART(x0 + 29, y1 - 29, 0.55, WHITE, ROSED, 1.4) + HEART(x1 - 29, y1 - 29, 0.55, WHITE, ROSED, 1.4) +
+      '<g transform="translate(' + cx + ' ' + y0 + ')">' + SEAL(32, id + "s") + '</g>' +
+      HEART(x0 + 70, 40, 0.9, "#F78DAF", WINE, 1.8, -14) + HEART(x1 - 60, 30, 0.75, WHITE, ROSED, 1.8, 12) + HEART(x1 - 26, 64, 0.5, "#F78DAF", WINE, 1.6) + '</svg>');
+  }
+  function stampSkin(b) {
+    const W = b.offsetWidth, H = b.offsetHeight;
+    let holes = "";
+    const pr = 8, step = 26;
+    for (let x = step / 2; x < W; x += step) holes += '<circle cx="' + x + '" cy="0" r="' + pr + '"/><circle cx="' + x + '" cy="' + H + '" r="' + pr + '"/>';
+    for (let y = step / 2; y < H; y += step) holes += '<circle cx="0" cy="' + y + '" r="' + pr + '"/><circle cx="' + W + '" cy="' + y + '" r="' + pr + '"/>';
+    const pmx = W - 88, pmy = H / 2;
+    b.insertAdjacentHTML("afterbegin", '<svg class="skin" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '"><defs>' +
+      '<mask id="stm"><rect width="' + W + '" height="' + H + '" fill="#fff"/><g fill="#000">' + holes + '</g></mask>' +
+      '<linearGradient id="stf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF6F8"/><stop offset="1" stop-color="#FFE1E9"/></linearGradient></defs>' +
+      '<rect width="' + W + '" height="' + H + '" fill="#fff" mask="url(#stm)"/>' +
+      '<rect x="14" y="14" width="' + (W - 28) + '" height="' + (H - 28) + '" rx="7" fill="url(#stf)" stroke="' + ROSE + '" stroke-width="3.5"/>' +
+      '<rect x="22" y="22" width="' + (W - 44) + '" height="' + (H - 44) + '" rx="4" fill="none" stroke="' + BLUSH2 + '" stroke-width="2.4"/>' +
+      HEART(pmx, pmy, 2.2, "#F78DAF", ROSED, 2.2) +
+      '<g fill="none" stroke="' + WINE + '" stroke-width="3.6" opacity="0.75" transform="rotate(-10 ' + pmx + ' ' + pmy + ')">' +
+      '<circle cx="' + pmx + '" cy="' + pmy + '" r="54"/><circle cx="' + pmx + '" cy="' + pmy + '" r="45" stroke-width="2"/>' +
+      '<path d="M' + (pmx - 84) + ' ' + (pmy - 34) + ' q12 -9 24 0 t24 0 t24 0" stroke-width="2.8"/>' +
+      '<path d="M' + (pmx - 88) + ' ' + (pmy + 34) + ' q12 -9 24 0 t24 0 t24 0" stroke-width="2.8"/></g></svg>');
+  }
+  function corner(x, y, rot) {
+    return '<g transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')"><path d="M0 0 L60 0 L0 60 Z" fill="' + BLUSH + '" fill-opacity="0.9" stroke="' + ROSED + '" stroke-width="3" stroke-linejoin="round"/>' +
+      HEART(18, 18, 0.7, "#F78DAF", WINE, 1.4) + '</g>';
   }
   function build() {
-    const t = skin(document.getElementById("title"), false);
-    skin(document.getElementById("fresh"), true);
-    document.getElementById("charm").innerHTML = '<svg viewBox="0 0 170 250" width="190" height="280"><defs>' +
-      '<linearGradient id="chf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8CC2"/><stop offset="0.5" stop-color="#FF2E8B"/><stop offset="1" stop-color="#C5105F"/></linearGradient></defs>' +
-      '<path d="M85 2 C79 40 91 80 95 122" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>' +
-      '<circle cx="85" cy="2" r="4.5" fill="#FFFFFF" stroke="#121014" stroke-width="1.6"/>' +
-      '<path d="M30 196 C30 176 44 170 56 168 L70 146 C74 140 80 138 88 138 H110 C118 138 124 142 128 148 L140 168 C152 170 160 178 160 196 V204 C160 210 156 214 150 214 H40 C34 214 30 210 30 204 Z" fill="url(#chf)" stroke="#121014" stroke-width="4" stroke-linejoin="round"/>' +
-      '<path d="M76 166 L84 150 C86 147 88 146 92 146 H98 V166 Z" fill="#FFD6E8" stroke="#121014" stroke-width="3" stroke-linejoin="round"/>' +
-      '<path d="M106 166 V146 H110 C114 146 117 148 119 151 L127 166 Z" fill="#FFD6E8" stroke="#121014" stroke-width="3" stroke-linejoin="round"/>' +
-      '<path d="M42 180 C48 176 60 174 70 174" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.75"/>' +
-      '<circle cx="62" cy="214" r="13" fill="#121014"/><circle cx="62" cy="214" r="5" fill="#D9D4DE"/>' +
-      '<circle cx="130" cy="214" r="13" fill="#121014"/><circle cx="130" cy="214" r="5" fill="#D9D4DE"/>' +
-      '<circle cx="95" cy="130" r="8" fill="#050406" stroke="#D9D4DE" stroke-width="4"/>' +
-      '<g fill="none" stroke-linecap="round" stroke-width="5"><path d="M24 118 C14 106 32 96 22 84 C14 74 28 64 22 54" stroke="#FF2E8B"/>' +
-      '<path d="M150 116 C160 104 142 94 152 82 C160 72 146 62 152 52" stroke="#FFFFFF"/></g>' +
-      STAR(28, 150, 1.0, "#FFFFFF") + STAR(160, 132, 0.8, "#FF2E8B") + '</svg>';
-    document.getElementById("spk").innerHTML = '<svg width="1080" height="1536" viewBox="0 0 1080 1536">' +
-      STAR(36, 1500, 1.5, "#FF2E8B") + STAR(70, 1466, 0.7, "#FFFFFF") + STAR(1044, 1500, 1.3, "#FFFFFF") + STAR(1010, 1470, 0.7, "#FF2E8B") +
-      STAR(36, 36, 1.2, "#FF2E8B") + '</svg>';
-    // sparkles on the title tag corners
-    const ti = document.getElementById("title");
-    ti.insertAdjacentHTML("beforeend", '<svg style="position:absolute;left:0;top:0" width="' + t.W + '" height="' + t.H + '">' +
-      STAR(t.W - 14, 128, 1.8, "#FF2E8B") + STAR(t.W + 18, 160, 0.9, "#FFFFFF") + STAR(18, t.H - 30, 1.3, "#FFFFFF") + '</svg>');
+    envSkin(document.getElementById("title"), 64);
+    stampSkin(document.getElementById("stamp"));
+    document.querySelector("#chip .ic").innerHTML = SPRAYIC;
+    document.getElementById("deco").innerHTML = '<svg width="1080" height="1536" viewBox="0 0 1080 1536">' +
+      corner(26, 26, 0) + corner(1054, 26, 90) + corner(1054, 1510, 180) + corner(26, 1510, 270) +
+      HEART(40, 1110, 1.1, "#F78DAF", WINE, 1.8, -12) + HEART(70, 1160, 0.6, WHITE, ROSED, 1.6) +
+      HEART(1040, 1060, 0.9, WHITE, ROSED, 1.8, 14) + HEART(1010, 1100, 0.55, "#F78DAF", WINE, 1.6) + '</svg>';
     const tl = gsap.timeline({ paused: true });
     tl.to({}, { duration: 1 }, 0);
     window.__timelines["cover"] = tl;
   }
-  Promise.all([document.fonts.load('900 30px "Red Hat Display"'), document.fonts.load('900 30px "Unbounded"')]).then(build);
+  Promise.all([document.fonts.load('400 30px "Courgette"'), document.fonts.load('900 30px "Mulish"')]).then(build);
 </script>
 </body>
 </html>

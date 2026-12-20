@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1536" />
+<title>triion-9 cover</title>
+<!-- Cover 1080x1536 for triion, video 9 ("Standby satu dalam kereta, balik kampung"), "highway road signs" look:
+     frame IMG_6985 26.3s (she holds the spray bottle up beside her, inside the car; top of the frame kept), a small
+     green exit sign "KELUAR / BALIK KAMPUNG?" with an exit arrow over the car window (top-left), a big green guide
+     sign "STANDBY SATU / DALAM KERETA" with a route shield "1" across her lap, an amber plate "spray pewangi kereta",
+     kampung skyline silhouettes (rumah kampung + coconut trees) at the bottom corners on an asphalt road with a white
+     dashed lane. Main text inside the 3:4 area (y 48-1488); face, veil and bottle left clear. Overpass 900 + Big
+     Shoulders Display 900 (OFL, licences here).
+     Render: cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap -->
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Overpass"; src: url("overpass-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  @font-face { font-family: "Big Shoulders Display"; src: url("big-shoulders-display-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  :root { --green: #00754A; --greenK: #0A2A1C; --amber: #FFC20E; --white: #FFFFFF; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: #0A2A1C; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Overpass", sans-serif; color: var(--white); }
+  #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1536px; object-fit: cover; object-position: 50% 0%; }
+  #shade { position: absolute; left: 0; right: 0; top: 1060px; bottom: 0;
+            background: linear-gradient(180deg, rgba(10, 42, 28, 0) 0%, rgba(10, 42, 28, 0.35) 55%, rgba(10, 42, 28, 0.65) 100%); }
+  svg { display: block; overflow: visible; }
+  .bs { font-family: "Big Shoulders Display", sans-serif; font-weight: 900; }
+  .sgn { position: absolute; }
+  .sgn > * { position: relative; z-index: 1; }
+  .sgn > .plate { position: absolute; left: 0; top: 0; z-index: 0;
+                  filter: drop-shadow(0 5px 0 rgba(0, 40, 24, 0.55)) drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45)); }
+  #exit { left: 44px; top: 96px; padding: 20px 26px 24px 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  #exit .tab { font-size: 32px; letter-spacing: 3px; line-height: 1; color: var(--greenK); background: var(--amber); border-radius: 8px; padding: 6px 14px 4px; }
+  #exit .row { display: flex; align-items: center; gap: 14px; }
+  #exit .ar { width: 70px; height: 70px; }
+  #exit .tx { font-size: 58px; line-height: 0.96; letter-spacing: 1px; }
+  #big { left: 50%; transform: translateX(-50%); top: 1196px; padding: 26px 168px 30px 50px; text-align: left; }
+  #big .t1, #big .t2 { font-weight: 900; font-size: 74px; line-height: 1.02; white-space: nowrap; letter-spacing: -0.5px; }
+  #big .t2 { color: var(--amber); }
+  #big .sh { position: absolute; z-index: 2; right: 26px; top: 50%; width: 120px; height: 130px; margin-top: -64px; }
+  #big .lane { position: absolute; z-index: 2; left: 40px; right: 40px; bottom: 15px; height: 6px;
+               background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0 22px, transparent 22px 36px); }
+  #chip { left: 50%; transform: translateX(-50%); top: 1128px; display: flex; align-items: center; gap: 12px;
+           padding: 12px 30px 10px 26px; font-size: 40px; letter-spacing: 2px; line-height: 1; white-space: nowrap; color: var(--greenK); }
+  #chip .ic { width: 22px; height: 40px; }
+  #road { position: absolute; left: 0; right: 0; top: 1500px; height: 36px; background: linear-gradient(180deg, #3A4045, #1C2023); }
+  #road i { position: absolute; left: 0; right: 0; top: 16px; height: 5px;
+            background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0 34px, transparent 34px 58px); }
+  .kp { position: absolute; width: 190px; height: 241px; top: 1262px; }
+  .kp svg { filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.45)); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <linearGradient id="sgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B8857"/><stop offset="1" stop-color="#006A42"/></linearGradient>
+    <linearGradient id="sgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD43D"/><stop offset="1" stop-color="#F7B500"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <g id="kpS">
+      <path d="M30 190 C33 150 36 110 44 52 L49 53 C43 110 41 150 39 190 Z"/>
+      <path d="M46 50 C30 36 14 38 2 50 C16 44 30 44 44 54 Z"/><path d="M46 50 C36 30 22 22 8 24 C22 30 34 38 44 54 Z"/>
+      <path d="M47 50 C52 30 64 20 80 20 C66 28 56 38 49 54 Z"/><path d="M47 50 C64 40 82 42 92 54 C80 50 64 50 49 55 Z"/>
+      <path d="M46 51 C44 32 48 16 58 6 C54 20 52 34 49 53 Z"/><path d="M47 52 C56 56 62 66 62 80 C57 68 52 62 45 57 Z"/>
+      <path d="M45 52 C34 56 28 66 28 80 C33 68 38 62 46 57 Z"/>
+      <path d="M126 190 C127 168 129 146 134 112 L137 113 C133 146 132 168 131 190 Z"/>
+      <path d="M135 110 C126 100 116 100 106 108 C116 104 126 105 134 114 Z"/><path d="M135 110 C144 100 154 100 150 104 C146 106 140 108 136 114 Z"/>
+      <path d="M135 110 C132 98 136 88 144 82 C140 92 138 100 136 112 Z"/><path d="M135 110 C128 94 118 88 110 88 C120 94 128 102 134 113 Z"/>
+      <path d="M58 136 L101 94 L148 136 Z"/>
+      <path fill-rule="evenodd" d="M72 134 H130 V160 H72 Z M84 140 H96 V152 H84 Z M106 140 H118 V152 H106 Z"/>
+      <path d="M74 160 H80 V190 H74 Z M96 160 H102 V190 H96 Z M120 160 H126 V190 H120 Z"/>
+      <path d="M58 190 L76 160 L81 162 L64 190 Z"/>
+    </g>
+  </defs></svg>
+  <img id="photo" src="frame.jpg" alt="" />
+  <div id="shade"></div>
+  <div id="road"><i></i></div>
+  <div class="kp" style="left:-8px"><svg viewBox="0 0 150 190" width="190" height="241"><use href="#kpS" fill="#F6F2E4" stroke="#F6F2E4" stroke-width="7" stroke-linejoin="round"/><use href="#kpS" fill="#0F3B2B"/></svg></div>
+  <div class="kp" style="right:-8px; transform: scaleX(-1)"><svg viewBox="0 0 150 190" width="190" height="241"><use href="#kpS" fill="#F6F2E4" stroke="#F6F2E4" stroke-width="7" stroke-linejoin="round"/><use href="#kpS" fill="#0F3B2B"/></svg></div>
+  <div id="exit" class="sgn">
+    <div class="tab bs">KELUAR</div>
+    <div class="row"><div class="ar"><svg viewBox="0 0 56 56"><path d="M12 46 L42 16" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>
+      <path d="M22 13 H44 V35" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="tx bs">BALIK<br>KAMPUNG?</div></div>
+  </div>
+  <div id="chip" class="sgn bs"><div class="ic"><svg viewBox="0 0 50 92"><path d="M9 6 H35 L42 12 V15 H31 V21 H15 V15 H9 Z" fill="#0A2A1C"/>
+      <path d="M16 21 L11 33" stroke="#0A2A1C" stroke-width="4.5" stroke-linecap="round"/><rect x="16" y="21" width="15" height="11" fill="#0A2A1C"/>
+      <path d="M14 32 H33 C37 32 40 35 40 39 V85 C40 88 38 90 35 90 H12 C9 90 7 88 7 85 V39 C7 35 10 32 14 32 Z" fill="#0A2A1C"/>
+      <path d="M7.8 66 H39.2 V85 C39.2 88 37.5 89.2 35 89.2 H12 C9.5 89.2 7.8 88 7.8 85 Z" fill="#F25FA8"/>
+      <rect x="11" y="42" width="25" height="16" rx="3" fill="#FFFFFF"/></svg></div><span>SPRAY PEWANGI KERETA</span></div>
+  <div id="big" class="sgn">
+    <div class="t1">STANDBY SATU</div>
+    <div class="t2">DALAM KERETA</div>
+    <div class="sh"><svg viewBox="0 0 96 104"><path d="M8 6 H88 V40 C88 70 70 90 48 100 C26 90 8 70 8 40 Z" fill="#FFFFFF" stroke="#003A24" stroke-width="4"/>
+      <path d="M15 13 H81 V40 C81 65 66 82 48 91 C30 82 15 65 15 40 Z" fill="none" stroke="#00754A" stroke-width="4"/>
+      <rect x="15" y="13" width="66" height="15" fill="#00754A"/>
+      <text x="48" y="80" text-anchor="middle" font-family="Big Shoulders Display" font-weight="900" font-size="60" fill="#00754A">1</text></svg></div>
+    <div class="lane"></div>
+  </div>
+</div>
+<script>
+  function signPlate(parent, o = {}) {
+    const w = parent.offsetWidth, h = parent.offsetHeight, r = o.r ?? 22, ins = o.ins ?? 10, k = o.kind || "green";
+    const F = { green: ["url(#sgG)", "#003A24", "#FFFFFF"], amber: ["url(#sgA)", "#7A5A00", "#0A2A1C"] }[k];
+    const s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    s.setAttribute("width", w); s.setAttribute("height", h); s.setAttribute("class", "plate");
+    let html = `<rect x="1.5" y="1.5" width="${w - 3}" height="${h - 3}" rx="${r}" fill="${F[0]}" stroke="${F[1]}" stroke-width="3"/>` +
+               `<rect x="${ins}" y="${ins}" width="${w - 2 * ins}" height="${h - 2 * ins}" rx="${Math.max(5, r - ins + 2)}" fill="none" stroke="${F[2]}" stroke-width="${o.bw ?? 6}"/>` +
+               `<rect x="${ins + 4}" y="${ins + 4}" width="${w - 2 * ins - 8}" height="${(h - 2 * ins) * 0.42}" rx="${Math.max(4, r - ins)}" fill="url(#sheen)"/>`;
+    if (o.bolts)
+      for (const [bx, by] of [[ins + 18, ins + 18], [w - ins - 18, ins + 18], [ins + 18, h - ins - 18], [w - ins - 18, h - ins - 18]])
+        html += `<circle cx="${bx}" cy="${by}" r="5.5" fill="#DCE4E0" stroke="#4E5B56" stroke-width="2"/>`;
+    s.innerHTML = html;
+    parent.insertBefore(s, parent.firstChild);
+  }
+  Promise.all([document.fonts.load('900 30px "Overpass"'), document.fonts.load('900 30px "Big Shoulders Display"')]).then(() => {
+    signPlate(document.getElementById("exit"), { r: 18, ins: 8, bw: 5 });
+    signPlate(document.getElementById("big"), { r: 24, ins: 11, bw: 6, bolts: true });
+    signPlate(document.getElementById("chip"), { kind: "amber", r: 12, ins: 6, bw: 3.5 });
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 1 }, 0);
+    window.__timelines["cover"] = tl;
+  });
+</script>
+</body>
+</html>

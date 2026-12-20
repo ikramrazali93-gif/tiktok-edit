@@ -1,40 +1,40 @@
-"""Edit for the car-care odour spray ("spray pewangi kereta"), Triion folder video 6, "air-freshener tag" look.
-Angle: SATU KERETA SEMERBAK. Voice source IMG_6982 (work140: master1080.mp4 / proxy.mp4), she sits in the car with the
-bottle. Only ~8s of it is usable, so the video is built to > 15s with silent spraying / product footage under a
-generated music bed (the b-roll is muted; no speech is taken from it):
-  cold open (muted): IMG_6983 she sprays the back seat (pink bottle) + IMG_6980 she sprays a cushion
-  -> "Ini spray saja dalam kereta. Terus bau satu kereta semerbak, fresh macam baru keluar daripada car wash.
-      Sangat-sangat berguna."  (IMG_6982 5.14-13.82, two pauses trimmed)
-  -> (muted) IMG_6980 close-up: she slips the bottle into the door pocket
-  -> end card over IMG_6982 0.95-3.75 (she points at the bottle, muted, 0.85x).
-CUT from IMG_6982: 0-5.1 "Jangan simpan, jangan terlalu (hijau?). Terus cekap sebelum harganya berubah tahu." (price /
-urgency), "apa" filler, 13.9-18.1 "Ada bayi ke apa ke dia selamat sebab dia water-based" (safety claim), 18.8-21.1 "Terus
-cekap, terus cekap. Jangan tunggu lama-lama." (urgency). Their pictures carry no price / claim text; only 0.95-3.75 is reused.
-The graphics layer is a HyperFrames (HTML + GSAP) composition in a hanging air-freshener language: glossy black and hot
-pink tags that hang on a string from the top safe line and swing in, a gloss sheen sweeping across them, scent waves,
-mist dots and four-point sparkles, all at the edges:
-a hook tag "SATU KERETA / Semerbak!" over the spray cold open, a product pill "SPRAY | pewangi kereta" (mist puffs on
-"spray"), a little car-shaped freshener charm that swings in on "satu kereta" and bursts into scent waves on "semerbak", a
-bubble pill "Fresh macam car wash!", a pink tag "SANGAT-SANGAT / Berguna!" over the door-pocket close-up, sparkle bursts
-on cuts, a small scent-strip progress gauge at the lower-left edge, and the end card (chip "SPRAY PEWANGI KERETA" + pink
-"TEKAN BEG KUNING 🛒").
-Unbounded 800/900 + Red Hat Display 700/800/900 (OFL, bundled); hot pink + glossy black, white, blush.
+"""Edit for the car-care odour spray ("spray pewangi kereta"), Triion folder video 8, "love-letter pastel" look.
+Angle: TAK KENAL MAKA TAK CINTA. Single source IMG_6984 (work142: master1080.mp4 / proxy.mp4, 48.2s), she sits in the
+car with the bottle and talks to the camera:
+  "Orang kata kalau tak kenal maka tak cinta. Kalau dah kenal, berkali-kali repeat order."   (hook, "hmm" cut)
+  -> "Spray je dekat mana? Dekat atas bumbung ke? Dekat sofa ke?"  -> "Dah wangi dah."
+  -> "Kan? Dua spray saja tadi dah bau macam baru keluar daripada car wash."  (the stronger of the two car-wash lines)
+  -> "Yang ni sangat-sangat berguna kalau anak makan, tumpah ayam goreng ke apa. Kalau ada bau, bau ikan, kalau bau
+      kepam, bau kasut. Kusyen ni masam-masam peluh kan? Ha, ni untuk kita kurangkan bau tu, apa, boleh spray ni."
+  -> "Nak cuba satu dulu pun boleh."  (her opener, moved to the end as a soft CTA)  -> end card (muted 45.6-47.9 picture)
+CUT: "Apa tu?" (unclear), "Haa", "bau... apa tu" (unclear), "Allah. Spray dekat sofa ke?" (repeat), the first car-wash line 18.9-21.4 (weaker repeat),
+pauses, "In sya Allah... ter.. ter.. wangi (dah reta / nak kita)" (no clean gap before the
+next words) and 45.2-48.2 "ambil tu laju-laju sebelum harga promo ni tamat" (price / urgency; its picture is reused muted
+under the end card, no text on screen).
+The graphics layer is a HyperFrames (HTML + GSAP) composition in a love-letter stationery language: cream letter paper,
+blush envelopes whose flap opens, a rose heart wax seal, postage stamps with a postmark, little hearts, a thin rose ribbon
+progress line at the top edge and rose envelope corners at the four corners of the safe frame, all at the edges:
+envelope "ORANG KATA / Tak kenal, maka tak cinta", stamp "KALAU DAH KENAL / Berkali-kali repeat order", pill "SPRAY |
+pewangi kereta" (hearts on "bumbung", "sofa"), pill "DUA SPRAY | bau macam car wash!", envelope "SANGAT-SANGAT /
+Berguna!", a lined note "ADA BAU?" (ayam goreng, ikan, kepam, kasut, kusyen peluh, written in one by one), envelope
+"NI UNTUK KITA / Kurangkan bau tu", heart bursts on cuts, end card (envelope "SPRAY PEWANGI KERETA / Tak kenal maka tak
+cinta" + rose "TEKAN BEG KUNING 🛒").
+Courgette 400 (script titles) + Mulish 700/800/900 (captions, kickers) - OFL, bundled; rose + blush + cream, deep rose ink.
 Every word on screen is hers or the generic product name; no label promises the smell is gone for good.
 User rules: MORE than 15s; keep the CENTRE (x 160-920, y 480-1340) free of text and animation; never cover a face
 (her white hijab + face veil + glasses); no price / promo / stock / urgency lines; generic product name only;
 NO safety / health claims; few compact labels; no full-screen wipes.
 
-Pipeline (all times in BLOCKS are source times of the clip named in the 5th field, default IMG_6982 = the proxy given):
+Pipeline (all times in BLOCKS are source times of IMG_6984):
   1. base.mp4      - cut/zoomed video + cleaned voice (v2 chain, -11.5 LUFS) + music bed + SFX   (ffmpeg)
-  2. comp/data.js  - captions, labels, sparkle marks, end card + head boxes for each (this script)
+  2. comp/data.js  - captions, labels, heart marks, end card + head boxes for each (this script)
   3. hf.mp4        - comp/index.html rendered by HyperFrames with base.mp4 as its muted video layer; the
                      composition places every graphic itself, scanning the safe area for the spot nearest its
                      preferred position that keeps a margin clear of every head box in its time window
   4. preview.mp4 / final.mp4 - hf.mp4 video + base.mp4 audio (preview is scaled to 720x1280)
 
-Usage: python3 edit.py <work140/proxy.mp4|work140/master1080.mp4> <transcript.json> <sfx_dir> <out_dir> [--final]
-         [--no-render | --graphics-only]
-       (the b-roll is read from the sibling work dirs work141/ and work138/, same file name as the one given)
+Usage: python3 edit.py <work142/proxy.mp4|work142/master1080.mp4> <transcript.json> <sfx_dir> <out_dir> [--final]
+         [--no-render | --graphics-only | --graphics-only --comp-only]
 Needs: ffmpeg, Node 18+, `npm install` inside comp/ (pins hyperframes), Chrome/Chromium for HyperFrames
 (set HYPERFRAMES_BROWSER_PATH to use a preinstalled one).
 """
@@ -50,90 +50,110 @@ RW, RH = (1080, 1920) if FINAL else (720, 1280)   # base.mp4 size
 VOICE_LUFS = -11.5
 # TikTok UI safe zone in 1080x1920 px: right column (profile/like/comment/share), bottom caption, top tabs
 SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
-# picture sources: the voice clip (argv) + muted b-roll of the same product from the sibling work dirs
-_ROOT = os.path.dirname(os.path.dirname(PROXY))
-SRCS = {"6982": PROXY,
-        "6983": os.path.join(_ROOT, "work141", os.path.basename(PROXY)),
-        "6980": os.path.join(_ROOT, "work138", os.path.basename(PROXY))}
+SRC = "6984"
+SRCS = {SRC: PROXY}
 
 # ---------------------------------------------------------------- EDL
-# IMG_6982 (22.0s, lav mic). Voice kept: 5.14-13.82 (two pauses trimmed). Everything else of it is cut.
-#   5.14- 7.32  "Ini spray saja dalam kereta."  ("saja": medium; large-v3 "je" - the envelope shows two syllables;
-#               "kereta": she says northern "reta")                      (7.32-7.62 pause trimmed)
-#   7.62-12.44  "Terus bau satu kereta semerbak, fresh macam baru keluar daripada car wash." ("semerbak": medium
-#               "semerbuk", large-v3 "semua bau"; "keluar": medium "kulak", large-v3 "pulang" = her northern "keluaq",
-#               cf. IMG_6981/6984 "bau macam baru keluar daripada car wash")  (12.44-12.80 pause trimmed)
-#  12.80-13.82  "Sangat-sangat berguna."  ("apa" tag 13.84-14.10 CUT)
-#  CUT: 0.00-5.10 "Jangan simpan, jangan terlalu (hijau?). Terus cekap sebelum harganya berubah tahu." (price/urgency);
-#       13.84-18.10 "apa. Ada bayi ke apa ke dia selamat sebab dia water-based." (safety claim); 18.80-21.10 "Terus
-#       cekap, terus cekap. Jangan tunggu lama-lama." (urgency)
-#   0.95- 3.75  her pointing at the bottle (picture of the cut opener, no text on screen), MUTED (the veil hides the
-#               lips), 0.85x, under the end card
-# b-roll (muted, music + SFX only): IMG_6983 25.00-26.25 she sprays the back seat; IMG_6980 4.85-5.95 she sprays a
-#   cushion; IMG_6980 19.45-21.85 she slips the bottle into the door pocket (close-up, no face)
-# v: list of (src_in, src_out, speed, zoom[, source]); a: 'same' (follow v at 1x), None (silence) or list of (src_in, src_out)
+# IMG_6984 (48.2s, lav mic). Boundaries set on the 10ms energy envelope (dips / silences), words from medium + large-v3
+# (work142/lv3.json; large-v3 runs ~0.2s early here).
+#   2.19- 6.50  "Orang kata kalau tak kenal maka tak cinta. Kalau dah kenal,"   (6.50-7.30 "hmm" + pause CUT)
+#   7.30- 8.80  "berkali-kali repeat order."                ("Apa tu?" 9.04-9.50 CUT: unclear, medium p=0.10)
+#   9.80-12.02  "Spray je dekat mana? Dekat atas bumbung ke?"  (she tilts the camera to the roof lining)
+#  12.68-14.12  "Dekat sofa ke?"   ("Haa" before it CUT; 14.2-16.8 "Allah. Spray dekat sofa ke? Haa" CUT: repeat)
+#  16.82-18.10  "Dah wangi dah."   (18.9-21.9 "Dah bau macam bau keluar daripada car wash. Haa" CUT: weaker repeat)
+#  21.92-25.54  "Kan? Dua spray saja tadi dah bau macam baru keluar daripada car wash." ("baru keluar": both models
+#               hear "bau keluar/kelak" = her northern "baru keluaq")
+#  25.88-26.52  "Yang ni"   (pause 26.52-27.30 CUT)
+#  27.30-35.39  "sangat-sangat berguna kalau anak makan, tumpah ayam goreng ke apa. Kalau ada bau, bau ikan, kalau
+#               bau kepam, bau kasut."  (one shot, split at 29.04 for the labels; "anak makan": medium "anak hampir
+#               makan", large-v3 "anak apa makan", preview re-transcription "anak nak makan"; "tumpah": large-v3
+#               "tumpuh", medium "tu hampir"; "Kalau" x2: medium / large-v3 / re-transcription "Kau" (once "ke") = fast "kalau";
+#               "kepam": all "kepamis")       (35.4-36.77 "bau... apa tu" + pause CUT: unclear, "bau/so" filler)
+#  36.77-42.08  "Kusyen ni masam-masam peluh kan? Ha, ni untuk kita kurangkan bau tu, apa, boleh spray ni."
+#               ("peluh": large-v3; medium "perlu"; "apa" filler before "boleh" kept: no clean gap)
+#   0.40- 2.17  "Nak cuba satu dulu pun boleh."  (her opener, used as the soft CTA before the end card)
+#  45.60-47.90  end card picture, MUTED (she holds the bottle up; the veil hides the lips)
+#  CUT: 42.1-48.2 "In sya Allah... ter.. ter.. Wangi (dah reta / nak kita) ambil tu je laju-laju sebelum harga promo
+#       ni tamat" ("wangi" runs into the next words without a gap; price / urgency)
+# v: list of (src_in, src_out, speed, zoom); a: 'same' (follow v at 1x), None (silence) or list of (src_in, src_out)
 BLOCKS = [
-    # COLD OPEN (muted): the pink bottle sprays the back seat, then a cushion
-    dict(name="cold", a=None, v=[(25.00, 26.25, 1, 1.0, "6983"), (4.85, 5.95, 1, 1.0, "6980")]),
-    # "Ini spray saja dalam kereta."
-    dict(name="s1", a="same", v=[(5.14, 7.32, 1, 1.0)]),
-    # "Terus bau satu kereta semerbak, fresh macam baru keluar daripada car wash."  (punch-in hides the jump)
-    dict(name="s2", a="same", v=[(7.62, 12.44, 1, 1.08)]),
-    # "Sangat-sangat berguna."
-    dict(name="s3", a="same", v=[(12.80, 13.82, 1, 1.0)]),
-    # (muted) close-up: the bottle goes into the door pocket
-    dict(name="door", a=None, v=[(19.45, 21.85, 1, 1.0, "6980")]),
-    # end card: she points at the bottle, 0.85x, music only
-    dict(name="cta", a=None, v=[(0.95, 3.75, 0.85, 1.0)]),
+    dict(name="hook", a="same", v=[(2.19, 6.50, 1, 1.0), (7.30, 8.80, 1, 1.06)]),
+    dict(name="q", a="same", v=[(9.80, 12.02, 1, 1.0), (12.68, 14.12, 1, 1.06)]),
+    dict(name="wangi", a="same", v=[(16.82, 18.10, 1, 1.0)]),
+    dict(name="dua", a="same", v=[(21.92, 25.54, 1, 1.06)]),
+    dict(name="guna", a="same", v=[(25.88, 26.52, 1, 1.0), (27.30, 29.04, 1, 1.06)]),
+    dict(name="bau", a="same", v=[(29.04, 35.39, 1, 1.06)]),      # continues the same shot (no jump)
+    dict(name="kusyen", a="same", v=[(36.77, 42.08, 1, 1.06)]),
+    dict(name="cuba", a="same", v=[(0.40, 2.17, 1, 1.0)]),
+    dict(name="cta", a=None, v=[(45.60, 47.90, 1, 1.0)]),
 ]
 
-# hand-checked words (source times) from the energy envelope + medium + large-v3 (work140/lv3.txt)
+# hand-checked words (source times): medium timings snapped to the energy envelope, spelling from medium + large-v3
 WORDS = [
-    ("Ini", 5.22, 5.40), ("spray", 5.40, 5.80), ("saja", 5.86, 6.42), ("dalam", 6.44, 6.64), ("kereta.", 6.66, 7.26),
-    ("Terus", 7.66, 8.18), ("bau", 8.20, 8.44), ("satu", 8.46, 8.70), ("kereta", 8.72, 9.38),
-    ("semerbak,", 9.58, 10.20), ("fresh", 10.38, 10.58), ("macam", 10.60, 10.84), ("baru", 10.86, 11.16),
-    ("keluar", 11.18, 11.42), ("daripada", 11.42, 11.72), ("car", 11.84, 12.02), ("wash.", 12.02, 12.40),
-    ("Sangat-sangat", 12.86, 13.32), ("berguna.", 13.32, 13.80),
+    ("Orang", 2.20, 2.64), ("kata", 2.66, 3.16), ("kalau", 3.20, 3.56), ("tak", 3.58, 3.82), ("kenal,", 3.84, 4.28),
+    ("maka", 4.30, 4.62), ("tak", 4.64, 4.82), ("cinta.", 4.84, 5.36),
+    ("Kalau", 5.46, 5.74), ("dah", 5.76, 5.94), ("kenal,", 5.96, 6.46),
+    ("berkali-kali", 7.32, 8.10), ("repeat", 8.12, 8.44), ("order.", 8.46, 8.76),
+    ("Spray", 9.84, 10.24), ("je", 10.24, 10.36), ("dekat", 10.36, 10.60), ("mana?", 10.60, 10.86),
+    ("Dekat", 10.90, 11.14), ("atas", 11.14, 11.38), ("bumbung", 11.38, 11.84), ("ke?", 11.85, 12.00),
+    ("Dekat", 12.77, 13.28), ("sofa", 13.30, 13.80), ("ke?", 13.84, 14.10),
+    ("Dah", 16.84, 17.08), ("wangi", 17.10, 17.62), ("dah.", 17.66, 18.06),
+    ("Kan?", 21.94, 22.30), ("Dua", 22.32, 22.80), ("spray", 22.86, 23.12), ("saja", 23.12, 23.40),
+    ("tadi", 23.40, 23.62), ("dah", 23.62, 24.00), ("bau", 24.00, 24.20), ("macam", 24.20, 24.42),
+    ("baru", 24.42, 24.72), ("keluar", 24.72, 24.88), ("daripada", 24.88, 25.10), ("car", 25.10, 25.30),
+    ("wash.", 25.30, 25.46),
+    ("Yang", 25.90, 26.12), ("ni", 26.12, 26.50), ("sangat-sangat", 27.34, 27.96), ("berguna", 27.98, 28.40),
+    ("kalau", 28.43, 28.62), ("anak", 28.62, 29.02),
+    ("makan,", 29.10, 29.90), ("tumpah", 29.92, 30.45), ("ayam", 30.46, 30.66), ("goreng", 30.66, 31.13),
+    ("ke", 31.18, 31.34), ("apa.", 31.46, 31.67), ("Kalau", 31.74, 31.88),
+    ("ada", 31.88, 32.18), ("bau,", 32.18, 32.68), ("bau", 32.70, 33.00), ("ikan,", 33.00, 33.54), ("kalau", 33.58, 33.76),
+    ("bau", 33.78, 34.02), ("kepam,", 34.04, 34.58), ("bau", 34.60, 34.80),
+    ("kasut.", 34.82, 35.38),
+    ("Kusyen", 36.80, 37.20), ("ni", 37.20, 37.38),
+    ("masam-masam", 37.40, 37.88), ("peluh", 37.95, 38.15), ("kan?", 38.16, 38.34),
+    ("Ha,", 38.70, 38.98), ("ni", 38.98, 39.10), ("untuk", 39.10, 39.36), ("kita", 39.36, 39.70),
+    ("kurangkan", 39.70, 40.60), ("bau", 40.60, 40.82), ("tu,", 40.86, 41.08), ("apa,", 41.12, 41.30),
+    ("boleh", 41.56, 41.72), ("spray", 41.72, 41.90), ("ni.", 41.90, 42.04),
+    ("Nak", 0.48, 0.74), ("cuba", 0.74, 1.06), ("satu", 1.06, 1.34), ("dulu", 1.34, 1.60), ("pun", 1.60, 1.86),
+    ("boleh.", 1.86, 2.16),
 ]
-BREAK_BEFORE = {8.46, 10.38, 11.18}   # forced caption chunk starts (source times)
-KEYWORDS = {"SPRAY", "SEMERBAK", "FRESH", "CAR", "WASH", "BERGUNA"}
+BREAK_BEFORE = {4.30, 7.32, 23.62, 24.88, 28.43, 29.92, 31.74, 33.58, 37.40, 39.70, 41.12}  # forced chunk starts
+KEYWORDS = {"CINTA", "REPEAT", "ORDER", "SPRAY", "SOFA", "WANGI", "DUA", "CAR", "WASH", "BERGUNA", "KASUT", "KUSYEN",
+            "KURANGKAN", "CUBA"}
 
 # ---------------------------------------------------------------- heads (face avoidance)
 # Head boxes (her white hijab crown to below the face veil, incl. glasses) read once from the gridded proxy sheets
-# (work140 hg1-3.jpg every 0.5s + hx1/hx2.jpg at 360x640), fractions of the frame (x0, y0, x1, y1) at source times of
-# that source, padded HP. IMG_6982: she sits left (head top-left, bottle right); 8.0-9.5 the camera swings right while
-# she sprays (only the edge of her face at the left). IMG_6983 / IMG_6980 b-roll: her face at the right edge;
-# IMG_6980 19.45-21.85 is a close-up of the door pocket (no face).
+# (work142 hg1.jpg / hg2.jpg, every 1s, 0.1 grid), fractions of the frame (x0, y0, x1, y1) at source times, padded HP.
+# She sits at the left: head x 0-0.63, crown y 0.20-0.47, veil bottom y 0.53-0.66 (11-12s she leans down; 11.5 added from a 0.5s check).
 _RAW = [
-    ("6982", 0.75, (0.00, 0.06, 0.50, 0.45)), ("6982", 1.00, (0.00, 0.10, 0.45, 0.45)),
-    ("6982", 1.50, (0.00, 0.08, 0.48, 0.45)), ("6982", 2.00, (0.00, 0.06, 0.48, 0.44)),
-    ("6982", 2.50, (0.00, 0.06, 0.46, 0.44)), ("6982", 3.00, (0.00, 0.06, 0.48, 0.44)),
-    ("6982", 3.50, (0.00, 0.06, 0.48, 0.45)), ("6982", 4.00, (0.00, 0.08, 0.45, 0.45)),
-    ("6982", 5.00, (0.00, 0.09, 0.44, 0.45)), ("6982", 5.50, (0.00, 0.10, 0.42, 0.45)),
-    ("6982", 6.00, (0.00, 0.11, 0.42, 0.46)), ("6982", 6.50, (0.00, 0.13, 0.44, 0.48)),
-    ("6982", 7.00, (0.00, 0.19, 0.36, 0.50)), ("6982", 7.50, (0.00, 0.21, 0.32, 0.52)),
-    ("6982", 8.00, (0.00, 0.16, 0.30, 0.48)), ("6982", 8.50, (0.00, 0.18, 0.18, 0.46)),
-    ("6982", 9.00, (0.00, 0.00, 0.28, 0.42)), ("6982", 9.50, (0.00, 0.00, 0.32, 0.34)),
-    ("6982", 10.00, (0.00, 0.02, 0.48, 0.44)), ("6982", 10.50, (0.02, 0.05, 0.54, 0.44)),
-    ("6982", 11.00, (0.06, 0.08, 0.56, 0.44)), ("6982", 11.50, (0.04, 0.08, 0.56, 0.44)),
-    ("6982", 12.00, (0.04, 0.04, 0.55, 0.44)), ("6982", 12.50, (0.06, 0.04, 0.58, 0.44)),
-    ("6982", 13.00, (0.10, 0.08, 0.62, 0.44)), ("6982", 13.50, (0.12, 0.06, 0.62, 0.45)),
-    ("6982", 14.00, (0.14, 0.06, 0.62, 0.45)),
-    ("6983", 25.00, (0.72, 0.08, 1.00, 0.48)), ("6983", 25.40, (0.82, 0.08, 1.00, 0.45)),
-    ("6983", 25.80, (0.82, 0.08, 1.00, 0.45)), ("6983", 26.25, (0.66, 0.03, 1.00, 0.45)),
-    ("6980", 4.75, (0.58, 0.04, 1.00, 0.50)), ("6980", 5.25, (0.62, 0.03, 1.00, 0.50)),
-    ("6980", 5.75, (0.66, 0.03, 1.00, 0.50)), ("6980", 6.10, (0.70, 0.00, 1.00, 0.50)),
+    (0, (0.08, 0.27, 0.56, 0.54)), (1, (0.04, 0.28, 0.52, 0.55)), (2, (0.06, 0.28, 0.52, 0.55)),
+    (3, (0.02, 0.29, 0.50, 0.56)), (4, (0.00, 0.28, 0.50, 0.57)), (5, (0.02, 0.26, 0.54, 0.55)),
+    (6, (0.02, 0.27, 0.50, 0.55)), (7, (0.00, 0.32, 0.46, 0.58)), (8, (0.00, 0.28, 0.48, 0.58)),
+    (9, (0.02, 0.24, 0.50, 0.56)), (10, (0.00, 0.30, 0.42, 0.60)), (11, (0.06, 0.43, 0.50, 0.65)), (11.5, (0.10, 0.47, 0.52, 0.66)),
+    (12, (0.08, 0.42, 0.50, 0.64)), (13, (0.00, 0.28, 0.44, 0.56)), (14, (0.02, 0.26, 0.44, 0.55)),
+    (15, (0.08, 0.24, 0.50, 0.54)), (16, (0.12, 0.21, 0.62, 0.54)), (17, (0.18, 0.20, 0.63, 0.53)),
+    (18, (0.08, 0.26, 0.54, 0.56)), (19, (0.00, 0.37, 0.58, 0.68)), (20, (0.06, 0.26, 0.48, 0.56)),
+    (21, (0.04, 0.33, 0.42, 0.60)), (22, (0.04, 0.28, 0.44, 0.57)), (23, (0.08, 0.28, 0.50, 0.56)),
+    (24, (0.17, 0.37, 0.60, 0.62)), (25, (0.06, 0.36, 0.52, 0.62)), (26, (0.17, 0.33, 0.58, 0.60)),
+    (27, (0.15, 0.32, 0.58, 0.60)), (28, (0.08, 0.39, 0.54, 0.62)), (29, (0.02, 0.35, 0.46, 0.60)),
+    (30, (0.04, 0.35, 0.48, 0.60)), (31, (0.02, 0.35, 0.46, 0.60)), (32, (0.00, 0.33, 0.38, 0.62)),
+    (33, (0.02, 0.28, 0.38, 0.58)), (34, (0.04, 0.28, 0.46, 0.58)), (35, (0.02, 0.29, 0.42, 0.60)),
+    (36, (0.02, 0.29, 0.42, 0.60)), (37, (0.02, 0.30, 0.42, 0.60)), (38, (0.04, 0.27, 0.46, 0.60)),
+    (39, (0.04, 0.27, 0.42, 0.58)), (40, (0.00, 0.25, 0.38, 0.56)), (41, (0.02, 0.23, 0.42, 0.55)),
+    (42, (0.04, 0.26, 0.42, 0.56)), (43, (0.06, 0.21, 0.48, 0.53)), (44, (0.06, 0.22, 0.44, 0.54)),
+    (45, (0.02, 0.22, 0.42, 0.54)), (46, (0.04, 0.23, 0.42, 0.55)), (47, (0.04, 0.23, 0.44, 0.55)),
+    (48, (0.04, 0.23, 0.44, 0.55)),
 ]
 HP = 0.03
-HEADS = [(s, t, (b[0] - HP, b[1] - HP, b[2] + HP, b[3] + HP)) for s, t, b in _RAW]
-HEAD_PAD = 0.5          # samples are 0.5s apart: look a little further either side
-# preferred centres (px): tags hang from the top band away from her head, pills low, captions lower
-TOP_Y, LOW_Y, CAP_Y = 290, 1372, 1446
+HEADS = [(SRC, float(t), (b[0] - HP, b[1] - HP, b[2] + HP, b[3] + HP)) for t, b in _RAW]
+HEAD_PAD = 0.6          # samples are 1s apart: every window also takes the neighbouring samples
+# preferred centres (px): letters sit in the top band above her head, pills low, captions lower
+TOP_Y, LOW_Y, CAP_Y = 300, 1372, 1446
 # centre keep-out (user rule: "kurangkan text dan animation bahagian tengah video")
 KEEP_OUT = (160, 480, 920, 1340)
-MUSIC_VOL, MUSIC_DUCK = 0.75, 0.08   # music.wav gain alone (it carries ~7s of b-roll) / under the voice
-# scent-strip progress gauge at the lower-left edge (px): hidden whenever a head box comes within MARGIN of it
-RULE_BOX = (SAFE_L, 1120, SAFE_L + 26, 1330)
+MUSIC_VOL, MUSIC_DUCK = 0.70, 0.08   # music.wav gain alone (end card) / under the voice
+# rose ribbon progress line along the top safe edge (px): above her head at all times
+RULE_BOX = (SAFE_L, SAFE_T + 2, CW - SAFE_R, SAFE_T + 10)
 
 
 # ---------------------------------------------------------------- timeline
@@ -146,7 +166,7 @@ def build_timeline():
         for v in b["v"]:
             s, e, sp, z = v[:4]
             d = (e - s) / sp
-            vclips.append(dict(s=s, e=e, sp=sp, z=z, t=t + dur, d=d, block=b["name"], src=v[4] if len(v) > 4 else "6982"))
+            vclips.append(dict(s=s, e=e, sp=sp, z=z, t=t + dur, d=d, block=b["name"], src=v[4] if len(v) > 4 else SRC))
             dur += d
         al = [v[:2] for v in b["v"]] if b["a"] == "same" else b["a"]
         if al is None:
@@ -226,31 +246,33 @@ def caption_chunks(words):
     if cur:
         chunks.append(cur)
     out = []
-    chunks = [ch for ch in chunks if ch[0]["s"] < BT["door"]["t0"] - 0.1]
+    chunks = [ch for ch in chunks if ch[0]["s"] < BT["cta"]["t0"] - 0.1]
     for i, ch in enumerate(chunks):
         last = i + 1 == len(chunks)
         end = ch[-1]["e"] + (0.55 if last else 0.22)   # last line ends at the file end: hold it into the end card
         if i + 1 < len(chunks):
             end = min(end, chunks[i + 1][0]["s"])
-        end = min(end, BT["door"]["t0"] + 0.05)   # speech ends at the door-pocket cut; its tag carries the last line
+        end = min(end, BT["cta"]["t0"] - 0.08)   # speech ends at the end-card cut; clear of the CTA slot
         out.append(dict(t0=ch[0]["s"], t1=end, y=CAP_Y, heads=heads_for(ch[0]["s"], end),
-                        words=[dict(w=x["w"].strip(","), s=x["s"], e=x["e"],
-                                    key=x["w"].upper().strip(",.?!") in KEYWORDS) for x in ch]))
+                        words=[dict(w=x["w"].rstrip(",") if j + 1 == len(ch) else x["w"], s=x["s"], e=x["e"],
+                                    key=x["w"].upper().strip(",.?!") in KEYWORDS) for j, x in enumerate(ch)]))
     return out
 
 
 # ---------------------------------------------------------------- graphics (data for comp/index.html)
 def graphics():
-    """Few, compact labels (user rule), hanging air-freshener language, her words or the generic product name:
-      - cold open (muted spray shots, her face at the right edge): black glossy hook tag "SATU KERETA / Semerbak!"
-        swings in on its string top-left, mist puffs + sparkles on the sprays, re-swings on the second shot
-      - "Ini spray saja dalam kereta": product pill "SPRAY | pewangi kereta" (mist puffs on "spray", "saja")
-      - "Terus bau satu kereta semerbak": a little car-shaped freshener charm swings in (top right) on "satu kereta"
-        and bursts into scent waves + sparkles on "semerbak" (no text)
-      - "fresh macam baru keluar daripada car wash": bubble pill "Fresh macam car wash!" (bubbles pop on "car wash")
-      - door-pocket close-up (muted): pink glossy tag "SANGAT-SANGAT / Berguna!" (her last line)
-      - end card: chip "SPRAY PEWANGI KERETA" + pink "TEKAN BEG KUNING 🛒" button
-    Nothing is drawn in the centre KEEP_OUT box; cuts get small sparkle bursts (top corners, face-aware)."""
+    """Few, compact labels (user rule), love-letter stationery, her words or the generic product name:
+      - hook: envelope "ORANG KATA / Tak kenal, maka tak cinta" (flap opens, heart seal pops on "cinta")
+      - "Kalau dah kenal, berkali-kali repeat order": postage stamp, postmark stamped on "repeat order"
+      - "Spray je dekat mana? ... bumbung ke? ... sofa ke?": pill "SPRAY | pewangi kereta", hearts on "bumbung", "sofa"
+      - "Dah wangi dah": heart burst
+      - "Dua spray saja tadi ... car wash": pill "DUA SPRAY | bau macam car wash!" (two hearts count in)
+      - "sangat-sangat berguna": envelope "SANGAT-SANGAT / Berguna!"
+      - smells: lined note "ADA BAU?" with ayam goreng, ikan, kepam, kasut, kusyen peluh written in on her words
+      - "ni untuk kita kurangkan bau tu": envelope "NI UNTUK KITA / Kurangkan bau tu"
+      - "Nak cuba satu dulu pun boleh" + end: envelope "SPRAY PEWANGI KERETA / Tak kenal maka tak cinta" + rose
+        "TEKAN BEG KUNING 🛒" button
+    Nothing is drawn in the centre KEEP_OUT box; cuts get small heart bursts (top corners, face-aware)."""
     labels, marks, sfx = [], [], []
 
     def lab(style, t0, t1, sound="pop", vol=0.26, **kw):
@@ -262,41 +284,58 @@ def graphics():
         marks.append(dict(t=t, n=n, heads=heads_for(t, t + 0.75)))
         sfx.append((sound, t - 0.04, vol))
 
-    cold2 = BT["cold"]["t0"] + 1.25            # second cold-open shot (the cushion)
-    # HOOK tag (top-left, her face is at the right edge in both spray shots)
-    lab("hook", 0.0, bend("cold") - 0.03, kick="SATU KERETA", main="Semerbak!", hit=cold2,
-        puffs=[0.22, 0.62, cold2 + 0.22, cold2 + 0.6], px=SAFE_L + 260, py=SAFE_T, maxw=560, sound="whoosh", vol=0.12)
-    sfx += [("psst", 0.20, 0.16), ("psst", 0.60, 0.14), ("pop", 0.30, 0.18), ("shine", 0.62, 0.10),
-            ("psst", cold2 + 0.20, 0.15), ("psst", cold2 + 0.58, 0.13), ("ding", cold2 + 0.05, 0.10)]
-    # product pill (bottom band): puffs on "spray", "saja"
-    lab("pill", tl(5.22) - 0.06, bend("s1") - 0.04, icon="spray", kick="SPRAY", main="pewangi kereta",
-        puffs=[tl(5.42), tl(5.88)], py=LOW_Y, sound="pop", vol=0.18)
-    sfx += [("psst", tl(5.42), 0.12), ("tick", tl(5.44), 0.10), ("psst", tl(5.88), 0.10)]
-    # car charm (top right): swings in on "satu kereta", scent waves + sparkles on "semerbak"
-    lab("charm", tl(8.46) - 0.10, tl(10.24), hit=tl(9.58) - 0.02, px=CW - SAFE_R - 140, py=SAFE_T,
-        sound="whoosh", vol=0.10)
-    sfx += [("tick", tl(8.72), 0.10), ("ding", tl(9.58), 0.14), ("shine", tl(9.62), 0.12)]
-    # bubble pill (bottom band): bubbles pop on "car wash"
-    lab("pill", tl(10.38) - 0.06, bend("s2") - 0.04, icon="bubbles", main="Fresh macam car wash!",
-        puffs=[tl(10.40), tl(11.86)], py=LOW_Y, sound="pop", vol=0.18)
-    sfx += [("pop", tl(11.86), 0.12), ("pop", tl(12.04), 0.10)]
-    mark(BT["s3"]["t0"], "01")
-    # pink tag over the door-pocket close-up (no face): her last line
-    d0 = BT["door"]["t0"]
-    lab("tag", d0 + 0.06, bend("door") - 0.05, kick="SANGAT-SANGAT", main="Berguna!", hit=d0 + 0.75,
-        px=SAFE_L + 260, py=SAFE_T, sound="whoosh", vol=0.14)
-    sfx += [("pop", d0 + 0.30, 0.16), ("ding", d0 + 0.77, 0.12)]
+    # hook envelope (top band, above her head)
+    lab("env", 0.0, tl(5.40), kick="ORANG KATA", main="Tak kenal, maka tak cinta", hit=tl(4.84),
+        px=CW / 2 - 40, py=TOP_Y, sound="whoosh", vol=0.12)
+    sfx += [("pop", 0.34, 0.16), ("ding", tl(4.86), 0.12), ("shine", tl(4.90), 0.08)]
+    # postage stamp: "Kalau dah kenal, berkali-kali repeat order" (postmark on "repeat order")
+    lab("stamp", tl(5.42), bend("hook") - 0.03, kick="KALAU DAH KENAL", main="Berkali-kali repeat order",
+        hit=tl(8.12), px=CW / 2, py=TOP_Y, sound="pop", vol=0.22)
+    sfx += [("tick", tl(7.34), 0.10), ("pow", tl(8.12), 0.10), ("ding", tl(8.46), 0.10)]
+    # product pill (top band): hearts on "spray", "bumbung", "sofa"
+    q0 = BT["q"]["t0"]
+    lab("pill", q0 + 0.02, bend("q") - 0.04, icon="spray", kick="SPRAY", main="pewangi kereta",
+        puffs=[tl(9.86), tl(11.40), tl(13.32)], px=CW / 2, py=TOP_Y, sound="pop", vol=0.18)
+    sfx += [("psst", tl(9.88), 0.12), ("tick", tl(11.42), 0.10), ("tick", tl(13.34), 0.10)]
+    # "Dah wangi dah": heart burst
+    mark(BT["wangi"]["t0"] + 0.04, "01", sound="ding", vol=0.12)
+    sfx += [("shine", BT["wangi"]["t0"] + 0.30, 0.08)]
+    # "Dua spray saja tadi ... car wash" pill (bottom band): two hearts count in on "Dua", "spray"; bubbles on "car wash"
+    lab("pill", tl(22.30), bend("dua") - 0.04, icon="hearts", kick="DUA SPRAY", main="bau macam car wash!",
+        puffs=[tl(22.34), tl(22.88), tl(25.12)], px=CW / 2, py=LOW_Y, sound="pop", vol=0.18)
+    sfx += [("psst", tl(22.90), 0.12), ("pop", tl(22.36), 0.10), ("pop", tl(25.14), 0.10)]
+    # "Yang ni sangat-sangat berguna": envelope (top band)
+    g0 = BT["guna"]["t0"]
+    lab("env", g0 + 0.02, bend("guna") - 0.03, kick="SANGAT-SANGAT", main="Berguna!", hit=tl(27.98),
+        px=CW / 2 + 60, py=TOP_Y, sound="whoosh", vol=0.12)
+    sfx += [("pop", g0 + 0.36, 0.14), ("ding", tl(28.00), 0.12)]
+    mark(g0 + 0.02, "02", sound="shine", vol=0.08)
+    # lined note: the smells she lists, each written in on her word
+    lab("note", tl(30.30), tl(38.36) + 0.10, kick="ADA BAU?",
+        items=[["ayam goreng", tl(30.46)], ["ikan", tl(33.00)], ["kepam", tl(34.04)], ["kasut", tl(34.82)],
+               ["kusyen peluh", tl(36.80)]],
+        px=CW / 2, py=TOP_Y, sound="pop", vol=0.18)
+    sfx += [("tick", tl(30.48), 0.10), ("tick", tl(33.02), 0.10), ("tick", tl(34.06), 0.10),
+            ("tick", tl(34.84), 0.10), ("tick", tl(36.82), 0.10)]
+    # "ni untuk kita kurangkan bau tu, boleh spray ni": envelope (top band)
+    lab("env", tl(38.98) - 0.04, bend("kusyen") - 0.03, kick="NI UNTUK KITA", main="Kurangkan bau tu",
+        hit=tl(39.72), px=CW / 2 - 40, py=TOP_Y, sound="whoosh", vol=0.12)
+    sfx += [("pop", tl(39.30), 0.14), ("ding", tl(39.74), 0.10), ("psst", tl(41.74), 0.12)]
+    # end card: envelope panel over "Nak cuba satu dulu pun boleh", CTA button on the muted end shot
+    p0 = BT["cuba"]["t0"] + 0.10
     e0 = BT["cta"]["t0"]
-    c0 = e0 + 0.06
-    end = dict(t0=c0, t1=TOTAL, main="Satu kereta semerbak", head="SPRAY PEWANGI KERETA", no="",
-               cta="TEKAN BEG KUNING 🛒", heads=heads_for(c0, TOTAL), pulse=c0 + 0.55, pulse2=c0 + 1.15)
-    sfx += [("whoosh", e0 - 0.04, 0.16), ("pop", c0 + 0.02, 0.30), ("shine", c0 + 0.5, 0.10), ("ding", c0 + 0.57, 0.14)]
+    c0 = e0 + 0.04
+    end = dict(t0=c0, t1=TOTAL, pt0=p0, main="Tak kenal maka tak cinta", head="SPRAY PEWANGI KERETA", no="",
+               cta="TEKAN BEG KUNING 🛒", heads=heads_for(c0, TOTAL), pheads=heads_for(p0, TOTAL),
+               pulse=c0 + 0.55, pulse2=c0 + 1.15)
+    sfx += [("whoosh", p0 - 0.04, 0.12), ("ding", p0 + 0.45, 0.10),
+            ("pop", c0 + 0.02, 0.30), ("shine", c0 + 0.5, 0.10), ("ding", c0 + 0.57, 0.14)]
     return labels, marks, end, sfx
 
 
-def ruler_off():
-    """Time ranges where the left-strip progress line would come within 44px of a head box: it fades out there."""
-    x0, y0, x1, y1 = RULE_BOX
+def box_off(box):
+    """Time ranges where a fixed edge decoration (px box) would come within 44px of a head box: it fades out there."""
+    x0, y0, x1, y1 = box
     off, cur = [], None
     n = int(TOTAL / 0.1) + 1
     for i in range(n):
@@ -310,6 +349,16 @@ def ruler_off():
     if cur is not None:
         cur[1] = TOTAL; off.append(cur)
     return [[round(a, 2), round(b, 2)] for a, b in off]
+
+
+def ruler_off():
+    return box_off(RULE_BOX)
+
+
+# envelope corners (comp corners(): 58px squares at the four corners of the safe frame, TL, TR, BR, BL)
+_CT, _CB = SAFE_T + 24, CH - SAFE_B - 60
+CORNERS = [(SAFE_L + 2, _CT, SAFE_L + 60, _CT + 58), (CW - SAFE_R - 60, _CT, CW - SAFE_R - 2, _CT + 58),
+           (CW - SAFE_R - 60, _CB, CW - SAFE_R - 2, _CB + 58), (SAFE_L + 2, _CB, SAFE_L + 60, _CB + 58)]
 
 
 # ---------------------------------------------------------------- render
@@ -414,7 +463,7 @@ if __name__ == "__main__":
     labels, marks, end, sfx = graphics()
     data = dict(total=TOTAL, fps=FPS, w=CW, h=CH,
                 safe=dict(l=SAFE_L, r=CW - SAFE_R, t=SAFE_T, b=CH - SAFE_B), cap_y=CAP_Y, keep_out=KEEP_OUT,
-                captions=caption_chunks(words), labels=labels, marks=marks, end=end, ruler_off=ruler_off(),
+                captions=caption_chunks(words), labels=labels, marks=marks, end=end, ruler_off=ruler_off(), corner_off=[box_off(b) for b in CORNERS],
                 rule_box=RULE_BOX,
                 blocks=[dict(name=b["name"], t0=b["t0"], dur=b["dur"]) for b in BLOCKS])
     with open(os.path.join(OUT, "edl.json"), "w") as f:
@@ -429,4 +478,6 @@ if __name__ == "__main__":
     if "--graphics-only" not in sys.argv:      # --graphics-only: reuse out/base.mp4, re-render the overlay layer
         render_base(sfx)
     write_comp(data)
+    if "--comp-only" in sys.argv:              # --comp-only: refresh comp/data.js (layout checks), no render
+        sys.exit(0)
     render_hyperframes()

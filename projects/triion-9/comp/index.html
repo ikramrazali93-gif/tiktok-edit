@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>triion-9</title>
+<!-- Triion series video 9 ("Standby satu dalam kereta, balik kampung"; IMG_6985), "highway road signs" look:
+     captions are green expressway guide signs (white retro-reflective border, corner bolts, white Overpass type,
+     amber marker box behind the spoken word, white dashed lane line as the timer); the hook is two bigger gantry
+     signs (the second turns over like a rotating sign) with a route shield "1" thumped on "satu" and a kampung
+     pictogram + exit arrow drawn on "kampung"; road-sign labels at the edges only: destination guide sign "KELUAR /
+     BALIK KAMPUNG / KEMAS KERETA" with arrows and a round prohibition sign over a car-wash pictogram with the plate
+     "TAK PAYAH / CAR WASH" (top-left, her head sits right); supplementary plates on two caption signs ("SPRAY PEWANGI
+     KERETA", "BAU KEPAM" struck through); green check plates on "hilang" / "berguna"; kampung skyline silhouette
+     (rumah kampung on stilts + coconut trees) at the left end of an asphalt-road progress line on which a little car
+     drives home to the kampung; a yellow chevron board swings in at the left edge on the jump cut; end card = green
+     sign "SPRAY PEWANGI KERETA" with a kampung pictogram + amber "TEKAN BEG KUNING 🛒" sign. Overpass 700/800/900 +
+     Big Shoulders Display 800/900 (OFL, licences next to the fonts). Nothing is drawn in the centre keep-out box and
+     every graphic keeps 44px clear of her head boxes (placement below). -->
+<script src="gsap.min.js"></script>
+<script src="data.js"></script>
+<style>
+  @font-face { font-family: "Overpass"; src: url("overpass-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+  @font-face { font-family: "Overpass"; src: url("overpass-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Overpass"; src: url("overpass-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  @font-face { font-family: "Big Shoulders Display"; src: url("big-shoulders-display-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+  @font-face { font-family: "Big Shoulders Display"; src: url("big-shoulders-display-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  @font-face { font-family: "Noto Color Emoji"; src: local("Noto Color Emoji"); }
+  :root { --green: #00754A; --greenD: #00512F; --greenK: #0A2A1C; --white: #FFFFFF; --mist: #E6EEEA; --amber: #FFC20E;
+          --amberD: #C98F00; --red: #D7262E; --asphalt: #2C3135; --asphaltD: #1C2023; --sil: #0F3B2B; --cream: #F6F2E4; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden;
+          font-family: "Overpass", "Noto Color Emoji", sans-serif; color: var(--white); }
+  #bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  #fx { position: absolute; inset: 0; pointer-events: none; }
+  svg { display: block; overflow: visible; }
+  .bs { font-family: "Big Shoulders Display", "Noto Color Emoji", sans-serif; font-weight: 900; }
+  .plate { position: absolute; left: 0; top: 0; z-index: 0; filter: drop-shadow(0 3px 0 rgba(0, 40, 24, 0.55)) drop-shadow(0 10px 16px rgba(0, 0, 0, 0.40)); }
+  .sgn { position: relative; }
+  .sgn > * { position: relative; z-index: 1; }
+  .sgn > .plate { position: absolute; left: 0; top: 0; z-index: 0; }
+
+  /* captions: green guide sign, amber marker box behind the spoken word, white dashed lane line timer */
+  .cap { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-wrap: wrap; justify-content: center;
+         column-gap: 13px; align-items: baseline; padding: 18px 34px 26px 34px; font-weight: 800; font-size: 44px;
+         line-height: 1.12; white-space: nowrap; color: var(--white); letter-spacing: 0.2px; }
+  .cap > .plate { position: absolute; left: 0; top: 0; z-index: 0; }
+  .cap.st { padding-right: 98px; }
+  .cap.slim { padding: 11px 26px 18px 26px; font-size: 38px; }
+  .cap.slim.st { padding-right: 84px; }
+  .cap .hl { position: absolute; left: 0; top: 0; z-index: 1; background: var(--amber); border-radius: 7px; width: 10px;
+             box-shadow: 0 3px 0 var(--amberD); }
+  .cap .word { position: relative; z-index: 2; display: inline-block; }
+  .cap .br { flex-basis: 100%; height: 0; }
+  .cap .bar { position: absolute; z-index: 2; left: 30px; right: 30px; bottom: 13px; height: 5px; transform-origin: 0 50%;
+              background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0 18px, transparent 18px 30px); }
+  .cap.slim .bar { left: 24px; right: 24px; bottom: 9px; height: 4px; }
+  /* hook: two bigger gantry signs, route shield / exit pictogram slot on the right end */
+  .cap.hook { font-weight: 900; font-size: 48px; line-height: 1.1; row-gap: 0; padding: 20px 136px 28px 38px; letter-spacing: -0.2px; }
+  .cap.hook .bar { left: 34px; right: 34px; bottom: 14px; }
+  .stp { position: absolute; z-index: 3; right: 18px; top: 50%; width: 96px; height: 104px; margin-top: -54px; }
+  .cap:not(.hook) .stp { width: 62px; height: 66px; margin-top: -36px; right: 18px; }
+  .cap.slim .stp { width: 54px; height: 58px; margin-top: -31px; right: 14px; }
+  .stp.slot { opacity: 0.55; }
+  /* supplementary plate on top of a caption sign */
+  .tab { position: absolute; z-index: 4; left: 22px; bottom: 100%; margin-bottom: -8px; display: flex; align-items: center; gap: 9px;
+         padding: 6px 16px 5px 14px; font-family: "Big Shoulders Display"; font-weight: 900; font-size: 30px; line-height: 1;
+         letter-spacing: 1.6px; color: var(--greenK); white-space: nowrap; transform-origin: 30% 100%; }
+  .tab > .plate { position: absolute; left: 0; top: 0; z-index: 0; }
+  .tab > span, .tab > .ic { position: relative; z-index: 1; }
+  .tab .ic { width: 15px; height: 28px; flex: none; }
+  .tab .sk { position: absolute; z-index: 3; left: 10px; right: 10px; top: 50%; height: 5px; margin-top: -3px; border-radius: 3px;
+             background: var(--red); transform-origin: 0 50%; transform: scaleX(0); }
+
+  /* label wrapper */
+  .wrp { position: absolute; left: 0; top: 0; opacity: 0; }
+
+  /* destination guide sign */
+  .guide { padding: 16px 22px 18px 18px; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .gtab { font-family: "Big Shoulders Display"; font-weight: 900; font-size: 25px; letter-spacing: 2px; line-height: 1;
+          color: var(--greenK); background: var(--amber); border-radius: 6px; padding: 5px 10px 3px; }
+  .grow { display: flex; align-items: center; gap: 12px; }
+  .gar { width: 48px; height: 48px; flex: none; }
+  .gtx { font-family: "Big Shoulders Display"; font-weight: 900; font-size: 37px; line-height: 0.98; letter-spacing: 1px; color: var(--white); }
+  .gdiv { align-self: stretch; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, 0.85); }
+
+  /* prohibition sign + plate */
+  .nost { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .nost .disc { width: 150px; height: 150px; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.25)) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.38)); }
+  .nplate { padding: 9px 14px 8px; display: flex; flex-direction: column; align-items: center; }
+  .npl { font-family: "Big Shoulders Display"; font-weight: 900; font-size: 31px; line-height: 1.0; letter-spacing: 1.4px; color: var(--greenK); white-space: nowrap; }
+  .npl + .npl { color: var(--red); }
+
+  /* kampung skyline silhouette (left end of the road) */
+  .kpg { position: absolute; left: 0; top: 0; opacity: 0; }
+  .kpg svg { filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.45)); }
+
+  /* chevron board (jump cut) */
+  .mt { position: absolute; left: 0; top: 0; width: 64px; opacity: 0; }
+
+  /* asphalt-road progress line + little car */
+  #road { position: absolute; height: 12px; border-radius: 3px; background: linear-gradient(180deg, #3A4045, var(--asphaltD));
+          box-shadow: 0 0 0 1.5px rgba(246, 242, 228, 0.55), 0 2px 6px rgba(0, 0, 0, 0.5); overflow: hidden; }
+  #road .lane { position: absolute; left: 0; right: 0; top: 5px; height: 2px;
+                background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0 12px, transparent 12px 22px); }
+  #road .fill { position: absolute; inset: 0; transform-origin: 100% 50%; background: linear-gradient(180deg, rgba(255, 194, 14, 0.55), rgba(201, 143, 0, 0.5)); }
+  .car { position: absolute; left: 0; top: 0; width: 40px; height: 20px; }
+
+  /* end card: green kicker sign + amber CTA sign */
+  .cta { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 4px; }
+  .cta .kr { display: flex; align-items: center; gap: 10px; padding: 9px 24px 8px 18px; font-weight: 900; font-size: 27px;
+             line-height: 1.1; letter-spacing: 1.5px; color: var(--white); white-space: nowrap; }
+  .cta .kr .ic { width: 64px; height: 32px; flex: none; }
+  .cta .btn { overflow: hidden; display: flex; align-items: center; gap: 12px; color: var(--greenK);
+              padding: 15px 38px 14px 34px; font-weight: 900; font-size: 39px; line-height: 1; white-space: nowrap; }
+  .cta .btn > span { position: relative; }
+  .cta .sh { position: absolute; top: -20px; bottom: -20px; left: -80px; width: 46px; background: rgba(255, 255, 255, 0.45); transform: skewX(-20deg); z-index: 2; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="23.820" data-width="1080" data-height="1920">
+  <video id="bg" class="clip" src="base.mp4" data-start="0" data-duration="23.820" muted playsinline></video>
+  <svg width="0" height="0" style="position:absolute"><defs>
+    <linearGradient id="sgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0B8857"/><stop offset="1" stop-color="#006A42"/></linearGradient>
+    <linearGradient id="sgA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD43D"/><stop offset="1" stop-color="#F7B500"/></linearGradient>
+    <linearGradient id="sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.16"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <!-- kampung skyline: coconut trees + rumah kampung on stilts (shapes only; fill/stroke come from <use>) -->
+    <g id="kpS">
+      <path d="M30 190 C33 150 36 110 44 52 L49 53 C43 110 41 150 39 190 Z"/>
+      <path d="M46 50 C30 36 14 38 2 50 C16 44 30 44 44 54 Z"/><path d="M46 50 C36 30 22 22 8 24 C22 30 34 38 44 54 Z"/>
+      <path d="M47 50 C52 30 64 20 80 20 C66 28 56 38 49 54 Z"/><path d="M47 50 C64 40 82 42 92 54 C80 50 64 50 49 55 Z"/>
+      <path d="M46 51 C44 32 48 16 58 6 C54 20 52 34 49 53 Z"/><path d="M47 52 C56 56 62 66 62 80 C57 68 52 62 45 57 Z"/>
+      <path d="M45 52 C34 56 28 66 28 80 C33 68 38 62 46 57 Z"/>
+      <path d="M126 190 C127 168 129 146 134 112 L137 113 C133 146 132 168 131 190 Z"/>
+      <path d="M135 110 C126 100 116 100 106 108 C116 104 126 105 134 114 Z"/><path d="M135 110 C144 100 154 100 150 104 C146 106 140 108 136 114 Z"/>
+      <path d="M135 110 C132 98 136 88 144 82 C140 92 138 100 136 112 Z"/><path d="M135 110 C128 94 118 88 110 88 C120 94 128 102 134 113 Z"/>
+      <path d="M58 136 L101 94 L148 136 Z"/>
+      <path fill-rule="evenodd" d="M72 134 H130 V160 H72 Z M84 140 H96 V152 H84 Z M106 140 H118 V152 H106 Z"/>
+      <path d="M74 160 H80 V190 H74 Z M96 160 H102 V190 H96 Z M120 160 H126 V190 H120 Z"/>
+      <path d="M58 190 L76 160 L81 162 L64 190 Z"/>
+    </g>
+  </defs></svg>
+  <div id="fx"></div>
+</div>
+<script>
+(function () {
+  const E = window.EDIT, S = E.safe, CX = (S.l + S.r) / 2, MAXW = S.r - S.l - 30;
+  const KO = E.keep_out;
+  const WHITE = "#FFFFFF", AMBER = "#FFC20E", INKG = "#0A2A1C", RED = "#D7262E";
+  const SVGNS = "http://www.w3.org/2000/svg";
+  const ROAD_Y = 1352;
+  const fx = document.getElementById("fx");
+  const tl = gsap.timeline({ paused: true });
+  const el = (tag, cls, parent, html) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (html !== undefined) n.innerHTML = html;
+    (parent || fx).appendChild(n);
+    return n;
+  };
+
+  // ------------------------------------------------------------ face- and centre-aware placement
+  const MARGIN = 44;
+  const placed = [];
+  const ovl = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) *
+                        Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  function place(w, h, o) {
+    const heads = (o.heads || []).map(b => [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]);
+    const avoid = o.isCaption ? [] : placed.filter(p => p.t0 < o.t1 && o.t0 < p.t1).map(p => p.r);
+    const x0 = S.l, x1 = Math.max(S.l, S.r - w), y0 = S.t + 4, y1 = Math.max(y0, S.b - h);
+    let best = null;
+    for (let y = y0; y <= y1; y += 2) {
+      for (let x = x0; x <= x1; x += 4) {
+        const r = [x, y, x + w, y + h];
+        let c = Math.abs(y + h / 2 - o.py) * (o.wy || 1) + Math.abs(x + w / 2 - o.px) * (o.wx || 0.6);
+        for (const hb of heads) { const a = ovl(r, hb); if (a > 0) c += 1e7 + a * 10; }
+        { const a = ovl(r, KO); if (a > 0) c += (o.isCaption ? 1e6 : 1e7) + a * 10; }   // captions: centre only as a last resort
+        for (const ar of avoid) { const a = ovl(r, ar); if (a > 0) c += 1e6 + a * 5; }
+        if (!best || c < best.c) best = { x, y, c };
+      }
+    }
+    best.clear = best.c < 1e6;
+    return best;
+  }
+  const reserve = (t0, t1, x, y, w, h) => placed.push({ t0, t1, r: [x - 6, y - 6, x + w + 6, y + h + 6] });
+  function put(b, L, px, py, wy, wx) {
+    const w = b.offsetWidth, h = b.offsetHeight;
+    const p = place(w, h, { t0: L.t0, t1: L.t1, heads: L.heads, px, py, wy, wx });
+    b.style.left = p.x + "px"; b.style.top = p.y + "px";
+    reserve(L.t0, L.t1, p.x, p.y, w, h);
+    L.placed = { x: p.x, y: p.y, w, h, clear: p.clear };
+    return p;
+  }
+  const drawPath = (p, t, d = 0.35, ease = "power1.inOut") => {
+    const len = p.getTotalLength();
+    p.style.strokeDasharray = len + " " + len;
+    tl.set(p, { strokeDashoffset: len }, 0);
+    tl.to(p, { strokeDashoffset: 0, duration: d, ease }, t);
+  };
+
+
+  // ------------------------------------------------------------ road sign plate (green guide / amber / white)
+  function signPlate(parent, w, h, o = {}) {
+    const r = o.r ?? 16, ins = o.ins ?? 7, k = o.kind || "green";
+    const F = { green: ["url(#sgG)", "#003A24", "#FFFFFF"], amber: ["url(#sgA)", "#7A5A00", "#0A2A1C"],
+                white: ["#FFFFFF", "#6E7B76", "#0A2A1C"] }[k];
+    const s = document.createElementNS(SVGNS, "svg");
+    s.setAttribute("width", w); s.setAttribute("height", h); s.setAttribute("class", "plate");
+    let html = `<rect x="1" y="1" width="${w - 2}" height="${h - 2}" rx="${r}" fill="${F[0]}" stroke="${F[1]}" stroke-width="2.5"/>` +
+               `<rect x="${ins}" y="${ins}" width="${w - 2 * ins}" height="${h - 2 * ins}" rx="${Math.max(4, r - ins + 2)}" fill="none" stroke="${F[2]}" stroke-width="${o.bw ?? 4.5}"/>`;
+    if (o.sheen !== false)
+      html += `<rect x="${ins + 3}" y="${ins + 3}" width="${w - 2 * ins - 6}" height="${(h - 2 * ins) * 0.42}" rx="${Math.max(3, r - ins)}" fill="url(#sheen)"/>`;
+    if (o.bolts)
+      for (const [bx, by] of [[ins + 13, ins + 13], [w - ins - 13, ins + 13], [ins + 13, h - ins - 13], [w - ins - 13, h - ins - 13]])
+        html += `<circle cx="${bx}" cy="${by}" r="4" fill="#DCE4E0" stroke="#4E5B56" stroke-width="1.5"/>`;
+    s.innerHTML = html;
+    parent.insertBefore(s, parent.firstChild);
+    return s;
+  }
+
+  const ICON = {
+    bottle: '<svg viewBox="0 0 50 92"><path d="M9 6 H35 L42 12 V15 H31 V21 H15 V15 H9 Z" fill="#0A2A1C"/>' +
+            '<path d="M16 21 L11 33" stroke="#0A2A1C" stroke-width="4.5" stroke-linecap="round"/><rect x="16" y="21" width="15" height="11" fill="#0A2A1C"/>' +
+            '<path d="M14 32 H33 C37 32 40 35 40 39 V85 C40 88 38 90 35 90 H12 C9 90 7 88 7 85 V39 C7 35 10 32 14 32 Z" fill="#0A2A1C"/>' +
+            '<path d="M7.8 66 H39.2 V85 C39.2 88 37.5 89.2 35 89.2 H12 C9.5 89.2 7.8 88 7.8 85 Z" fill="#F25FA8"/>' +
+            '<rect x="11" y="42" width="25" height="16" rx="3" fill="#FFFFFF"/></svg>',
+    exitArrow: '<svg viewBox="0 0 56 56"><path class="k" d="M12 46 L42 16" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>' +
+               '<path class="k" d="M22 13 H44 V35" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    upArrow: '<svg viewBox="0 0 56 56"><path class="k" d="M28 50 V12" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round"/>' +
+             '<path class="k" d="M13 26 L28 10 L43 26" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    // round prohibition sign: red ring + slash over a car-wash pictogram (car + suds)
+    noWash: '<svg viewBox="0 0 150 150"><circle cx="75" cy="75" r="67" fill="#FFFFFF" stroke="#D7262E" stroke-width="15"/>' +
+            '<g fill="#14181A"><path d="M38 96 L46 79 Q49 73 56 73 H94 Q101 73 104 79 L112 96 Q118 97 118 103 V109 Q118 113 114 113 H36 Q32 113 32 109 V103 Q32 97 38 96 Z"/>' +
+            '<circle cx="53" cy="114" r="9"/><circle cx="97" cy="114" r="9"/></g>' +
+            '<path d="M53 80 H73 V94 H48 Z M78 80 H96 L101 94 H78 Z" fill="#FFFFFF"/>' +
+            '<g fill="none" stroke="#14181A" stroke-width="3.5"><circle cx="56" cy="52" r="8"/><circle cx="76" cy="44" r="10"/><circle cx="95" cy="54" r="7"/>' +
+            '<circle cx="66" cy="62" r="4.5"/><circle cx="86" cy="64" r="4"/></g>' +
+            '<path class="k" d="M30 30 L120 120" stroke="#D7262E" stroke-width="15" stroke-linecap="butt"/></svg>',
+    // route shield "1"
+    shield: '<svg viewBox="0 0 96 104"><path d="M8 6 H88 V40 C88 70 70 90 48 100 C26 90 8 70 8 40 Z" fill="#FFFFFF" stroke="#003A24" stroke-width="4"/>' +
+            '<path d="M15 13 H81 V40 C81 65 66 82 48 91 C30 82 15 65 15 40 Z" fill="none" stroke="#00754A" stroke-width="4"/>' +
+            '<rect x="15" y="13" width="66" height="15" fill="#00754A"/>' +
+            '<text x="48" y="80" text-anchor="middle" font-family="Big Shoulders Display" font-weight="900" font-size="60" fill="#00754A">1</text></svg>',
+    slotShield: '<svg viewBox="0 0 96 104"><path d="M8 6 H88 V40 C88 70 70 90 48 100 C26 90 8 70 8 40 Z" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="8 7"/></svg>',
+    // kampung pictogram (white) + exit arrow, for the second hook sign
+    exit: '<svg viewBox="0 0 96 104"><g fill="#FFFFFF"><path d="M6 66 L30 44 L56 66 Z"/><path fill-rule="evenodd" d="M12 66 H50 V82 H12 Z M20 70 H28 V78 H20 Z M34 70 H42 V78 H34 Z"/>' +
+          '<path d="M14 82 H18 V98 H14 Z M29 82 H33 V98 H29 Z M44 82 H48 V98 H44 Z"/>' +
+          '<path d="M66 98 C67 86 68 74 71 54 L74 55 C71 74 71 86 70 98 Z"/>' +
+          '<path d="M72 53 C64 45 56 46 50 52 C58 49 64 50 71 56 Z M72 53 C80 45 88 46 92 52 C86 50 80 50 73 56 Z M72 53 C70 44 73 37 79 33 C76 40 75 46 73 55 Z"/></g>' +
+          '<path class="k" d="M52 38 L82 8" fill="none" stroke="#FFC20E" stroke-width="8" stroke-linecap="round"/>' +
+          '<path class="k" d="M62 6 H84 V28" fill="none" stroke="#FFC20E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    slotExit: '<svg viewBox="0 0 96 104"><rect x="4" y="4" width="88" height="96" rx="12" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="8 7"/></svg>',
+    // white check plate (sign symbol)
+    ok: '<svg viewBox="0 0 62 66"><rect x="3" y="5" width="56" height="56" rx="9" fill="#FFFFFF" stroke="#003A24" stroke-width="2.5"/>' +
+        '<rect x="8" y="10" width="46" height="46" rx="6" fill="none" stroke="#00754A" stroke-width="2.5"/>' +
+        '<path class="k" d="M17 34 L27 44 L46 22" fill="none" stroke="#00754A" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    car: '<svg viewBox="0 0 40 20"><path d="M3 13 L6 7 Q8 4 12 4 H25 Q29 4 31 7 L35 11 Q39 12 39 15 V16 Q39 17 38 17 H2 Q1 17 1 16 V15 Q1 13 3 13 Z" fill="#FFFFFF" stroke="#0A2A1C" stroke-width="1.4"/>' +
+         '<path d="M9 7.5 H17 V11.5 H7.5 Z M19.5 7.5 H26 L29.5 11.5 H19.5 Z" fill="#00754A"/>' +
+         '<circle cx="10" cy="17" r="3.4" fill="#14181A"/><circle cx="30" cy="17" r="3.4" fill="#14181A"/>' +
+         '<rect x="1.5" y="12" width="3" height="2" rx="1" fill="#FFC20E"/></svg>',
+    // yellow chevron board on a post (left edge strip, jump cut)
+    chevron: '<svg viewBox="0 0 64 120"><path d="M32 -60 V14" stroke="#A7B0B5" stroke-width="5" stroke-linecap="round"/>' +
+             '<rect x="3" y="12" width="58" height="96" rx="7" fill="#FFC20E" stroke="#14181A" stroke-width="3"/>' +
+             '<path class="k" d="M18 28 L40 60 L18 92" fill="none" stroke="#14181A" stroke-width="10" stroke-linejoin="miter"/>' +
+             '<path d="M8 18 H56" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="4"/></svg>',
+    // kampung skyline pictogram for the end card sign (white)
+    sky: '<svg viewBox="0 0 150 190" preserveAspectRatio="xMidYMax meet"><use href="#kpS" fill="#FFFFFF"/></svg>',
+  };
+  const KAMPUNG = '<svg viewBox="0 0 150 190" width="150" height="190"><use href="#kpS" fill="#F6F2E4" stroke="#F6F2E4" stroke-width="7" stroke-linejoin="round"/>' +
+                  '<g class="sw"><use href="#kpS" fill="#0F3B2B"/></g></svg>';
+
+  function thump(st, t, big) {
+    tl.set(st, { opacity: 0 }, 0);
+    tl.fromTo(st, { opacity: 0, scale: big ? 2.2 : 1.9, rotation: -14 },
+              { opacity: 1, scale: 1, rotation: 0, duration: 0.16, ease: "power4.in" }, t);
+    tl.to(st, { scale: 1.08, duration: 0.06, yoyo: true, repeat: 1, ease: "sine.out" }, t + 0.16);
+  }
+
+  // ------------------------------------------------------------ captions (guide signs; the hook = two gantry signs)
+  let hookSigns = 0;
+  function caption(C) {
+    const hasStamp = !!C.stamp;
+    const build = slim => {
+      const cap = el("div", "cap" + (C.hook ? " hook" : "") + (slim ? " slim" : "") + (hasStamp ? " st" : ""));
+      const hl = el("div", "hl", cap);
+      const bar = el("div", "bar", cap);
+      const spans = [];
+      C.words.forEach(w => { if (w.br) el("i", "br", cap); spans.push(el("span", "word" + (w.key ? " key" : ""), cap, w.w)); });
+      // explicit width = widest line (max-content would put every line on one row and over-shrink the font)
+      const fitW = () => {
+        const cs = getComputedStyle(cap), gap = parseFloat(cs.columnGap) || 12;
+        const lines = [[]];
+        C.words.forEach((w, i) => { if (w.br && lines[lines.length - 1].length) lines.push([]); lines[lines.length - 1].push(spans[i]); });
+        const lw = Math.max(...lines.map(L => L.reduce((a, s) => a + s.offsetWidth, 0) + gap * (L.length - 1)));
+        const W = Math.ceil(lw + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 4);
+        cap.style.width = W + "px";
+        return W;
+      };
+      let fs = C.hook ? 48 : (slim ? 38 : 44);
+      while (fitW() > MAXW && fs > 30) { fs -= 2; cap.style.fontSize = fs + "px"; }
+      let tab = null, th = 0;
+      if (C.tab) {
+        tab = el("div", "tab", cap);
+        if (C.tab.icon) el("div", "ic", tab, ICON[C.tab.icon]);
+        el("span", "", tab, C.tab.text);
+        if (C.tab.strike) el("div", "sk", tab);
+        th = tab.offsetHeight - 8;
+      }
+      return { cap, hl, bar, spans, tab, th };
+    };
+    let B = build(false);
+    let cw = B.cap.offsetWidth, ch = B.cap.offsetHeight;
+    let p = place(cw, ch + B.th, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+    if (!p.clear && !C.hook) {                 // no room for the full sign: try the slim sign
+      const B2 = build(true);
+      const w2 = B2.cap.offsetWidth, h2 = B2.cap.offsetHeight;
+      const p2 = place(w2, h2 + B2.th, { t0: C.t0, t1: C.t1, heads: C.heads, px: CX, py: C.y, wy: 1.4, wx: 0.8, isCaption: true });
+      if (p2.c < p.c) { B.cap.remove(); B = B2; cw = w2; ch = h2; p = p2; } else B2.cap.remove();
+    }
+    const { cap, hl, bar, spans, tab, th } = B;
+    const base = i => (C.words[i].key ? AMBER : WHITE);
+    spans.forEach((s, i) => { s.style.color = base(i); });
+    signPlate(cap, cw, ch, { r: C.hook ? 18 : 16, ins: C.hook ? 8 : 7, bolts: true });
+    if (tab) {
+      const tw = tab.offsetWidth, tht = tab.offsetHeight;
+      signPlate(tab, tw, tht, { kind: C.tab.strike ? "white" : "amber", r: 8, ins: 4, bw: 2.5, sheen: false });
+    }
+    let st = null;
+    if (hasStamp && C.hook) el("div", "stp slot", cap, C.stamp.kind === "exit" ? ICON.slotExit : ICON.slotShield);
+    if (hasStamp) st = el("div", "stp", cap, ICON[C.stamp.kind]);
+    cap.style.left = p.x + "px";
+    const y = p.y + th;
+    reserve(C.t0 - 0.05, C.t1 + 0.05, p.x, p.y, cw + 6, ch + th + 6);
+    C.placed = { x: p.x, y: p.y, w: cw + 6, h: ch + th + 6, clear: p.clear };
+    const pos = s => ({ x: s.offsetLeft - 8, y: s.offsetTop + 2, width: s.offsetWidth + 16 });
+    hl.style.height = (spans[0].offsetHeight - 2) + "px";
+    tl.set(cap, { y }, 0);
+    if (C.hook && hookSigns++ === 0) {                           // first gantry sign drops in and settles
+      tl.fromTo(cap, { opacity: 0, y: y - 70 }, { opacity: 1, y, duration: 0.42, ease: "bounce.out" }, C.t0);
+      tl.fromTo(cap, { rotation: -2.5, transformOrigin: "50% 0%" }, { rotation: 0, duration: 0.7, ease: "elastic.out(1, 0.4)" }, C.t0 + 0.2);
+    } else if (C.hook) {                                           // turns over like a rotating sign
+      tl.fromTo(cap, { opacity: 0, rotationX: -90, transformPerspective: 900, transformOrigin: "50% 50%" },
+                { opacity: 1, rotationX: 0, duration: 0.24, ease: "power2.out" }, C.t0);
+    } else {
+      tl.fromTo(cap, { opacity: 0, y: y + 12, scaleY: 0.9, transformOrigin: "50% 100%" },
+                { opacity: 1, y, scaleY: 1, duration: 0.22, ease: "back.out(2)" }, C.t0);
+    }
+    tl.fromTo(bar, { scaleX: 0 }, { scaleX: 1, duration: Math.max(0.2, C.t1 - C.t0 - 0.1), ease: "none" }, C.t0);
+    tl.set(hl, { ...pos(spans[0]), opacity: 0 }, 0);
+    tl.set(hl, { opacity: 1 }, Math.max(C.t0, C.words[0].s - 0.02));
+    if (tab) {
+      tl.set(tab, { opacity: 0 }, 0);
+      tl.fromTo(tab, { opacity: 0, scaleY: 0.2, y: 10 }, { opacity: 1, scaleY: 1, y: 0, duration: 0.26, ease: "back.out(2.6)" }, C.tab.at);
+      if (C.tab.strike) {
+        const sk = tab.querySelector(".sk");
+        tl.fromTo(sk, { scaleX: 0 }, { scaleX: 1, duration: 0.22, ease: "power2.out" }, C.tab.strike);
+        tl.to(tab.querySelector("span"), { opacity: 0.55, duration: 0.15 }, C.tab.strike + 0.1);
+      }
+    }
+    if (st) {
+      const k = st.querySelectorAll(".k");
+      if (C.stamp.kind === "exit") {
+        tl.set(st, { opacity: 0 }, 0);
+        tl.fromTo(st, { opacity: 0, scale: 0.4, y: 14 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2.4)" }, C.stamp.at);
+        k.forEach((pth, j) => drawPath(pth, C.stamp.at + 0.12 + j * 0.1, 0.18, "power2.out"));
+      } else {
+        thump(st, C.stamp.at, C.hook);
+        k.forEach(pth => drawPath(pth, C.stamp.at + 0.1, 0.16, "power2.out"));
+      }
+    }
+    const nextHook = C.hook && E.captions[E.captions.indexOf(C) + 1] && E.captions[E.captions.indexOf(C) + 1].hook;
+    if (nextHook) {
+      tl.to(cap, { rotationX: 90, transformPerspective: 900, transformOrigin: "50% 50%", duration: 0.12, ease: "power2.in" }, C.t1 - 0.12);
+      tl.set(cap, { opacity: 0 }, C.t1);
+    } else {
+      tl.to(cap, { opacity: 0, duration: 0.12 }, C.t1 - 0.12);
+    }
+    C.words.forEach((w, i) => {
+      const s = spans[i], nxt = i + 1 < C.words.length ? C.words[i + 1].s : C.t1 + 0.2;
+      tl.to(hl, { ...pos(s), duration: 0.12, ease: "power2.out" }, w.s);
+      tl.set(s, { color: INKG }, w.s);
+      tl.set(s, { color: base(i) }, nxt);
+      tl.fromTo(s, { y: -3 }, { y: 0, duration: 0.18, ease: "power2.out" }, w.s);
+    });
+  }
+
+  // ------------------------------------------------------------ destination guide sign (top band)
+  function guide(L) {
+    const wr = el("div", "wrp");
+    const b = el("div", "sgn guide", wr);
+    const tb = el("div", "gtab", b, L.tab);
+    const rows = L.rows.map((R, i) => {
+      if (i) el("div", "gdiv", b);
+      const r = el("div", "grow", b);
+      const ar = el("div", "gar", r, R.arrow === "exit" ? ICON.exitArrow : ICON.upArrow);
+      const tx = el("div", "gtx", r, R.text.join("<br>"));
+      return { ar, tx };
+    });
+    const w = b.offsetWidth, h = b.offsetHeight;
+    signPlate(b, w, h, { r: 14, ins: 6, bw: 4 });
+    put(wr, L, S.l + w / 2 + 6, S.t + 24 + h / 2, 0.9, 0.5);
+    tl.set(wr, { opacity: 1 }, L.t0);
+    tl.fromTo(b, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.34, ease: "back.out(1.8)" }, L.t0);
+    tl.fromTo(b, { rotation: -3, transformOrigin: "50% 0%" }, { rotation: 0, duration: 0.6, ease: "elastic.out(1, 0.45)" }, L.t0 + 0.1);
+    tl.fromTo(tb, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.24, ease: "back.out(3)" }, L.t0 + 0.12);
+    rows.forEach((R, i) => {
+      const t = L.row_at[i];
+      tl.fromTo(R.tx, { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.22, ease: "power3.out" }, t);
+      R.ar.querySelectorAll(".k").forEach((pth, j) => drawPath(pth, t + j * 0.09, 0.16, "power2.out"));
+    });
+    tl.to(wr, { opacity: 0, y: -14, duration: 0.18, ease: "power1.in" }, L.t1 - 0.18);
+  }
+
+  // ------------------------------------------------------------ round prohibition sign + plate (top band)
+  function noentry(L) {
+    const wr = el("div", "wrp");
+    const b = el("div", "nost", wr);
+    const disc = el("div", "disc", b, ICON.noWash);
+    const pl = el("div", "sgn nplate", b);
+    L.lines.forEach(t => el("div", "npl", pl, t));
+    signPlate(pl, pl.offsetWidth, pl.offsetHeight, { kind: "white", r: 10, ins: 5, bw: 3, sheen: false });
+    const w = b.offsetWidth, h = b.offsetHeight;
+    put(wr, L, S.l + w / 2 + 6, S.t + 24 + h / 2, 0.9, 0.5);
+    tl.set(wr, { opacity: 1 }, L.t0);
+    tl.fromTo(disc, { opacity: 0, x: -70, rotation: -150 }, { opacity: 1, x: 0, rotation: 0, duration: 0.45, ease: "back.out(1.6)" }, L.t0);
+    tl.fromTo(pl, { opacity: 0, scaleY: 0.2, transformOrigin: "50% 0%" }, { opacity: 1, scaleY: 1, duration: 0.24, ease: "back.out(2.4)" }, L.t0 + 0.2);
+    drawPath(disc.querySelector(".k"), L.slash_at, 0.18, "power2.in");
+    tl.to(disc, { scale: 1.1, duration: 0.1, yoyo: true, repeat: 1, ease: "sine.out" }, L.slash_at + 0.16);
+    tl.to(wr, { opacity: 0, y: -16, duration: 0.18, ease: "power1.in" }, L.t1 - 0.18);
+  }
+
+  // ------------------------------------------------------------ kampung skyline at the left end of the road (fixed)
+  function kampung(L) {
+    const W = 150, H = 190, X = 6, Y = ROAD_Y - 6 - H + 4;
+    const k = el("div", "kpg", fx, KAMPUNG);
+    k.style.left = X + "px"; k.style.top = Y + "px";
+    const r = [X, Y, X + W, Y + H];
+    const clear = !(L.heads || []).some(b => ovl(r, [b[0] - MARGIN, b[1] - MARGIN, b[2] + MARGIN, b[3] + MARGIN]) > 0) && ovl(r, KO) === 0;
+    L.placed = { x: X, y: Y, w: W, h: H, clear };
+    reserve(L.t0, L.t1, X, Y, W, H);
+    tl.fromTo(k, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.6)" }, L.t0);
+    tl.to(k, { opacity: 0, y: 20, duration: 0.25 }, L.t1);
+  }
+
+  // ------------------------------------------------------------ chevron board swinging in at the left edge (cut)
+  function mark(M) {
+    const X0 = 20, W = 64, yB = 1150;
+    let yA = KO[1] + 10;
+    (M.heads || []).forEach(h => { if (h[0] - MARGIN < X0 + W && h[2] + MARGIN > X0) yA = Math.max(yA, h[3] + MARGIN); });
+    const H = 120;
+    M.placed = { x: X0, y: yA, w: W, h: H, clear: yB - yA >= H };
+    if (yB - yA < H) return;
+    const y = Math.min(yB - H, yA + 60);
+    const m = el("div", "mt", fx, ICON.chevron);
+    m.style.left = X0 + "px"; m.style.top = y + "px"; m.style.height = H + "px";
+    M.placed.y = y;
+    tl.set(m, { opacity: 1 }, M.t);
+    tl.fromTo(m, { y: -24, rotation: 18, transformOrigin: "32px -60px" },
+              { y: 0, rotation: 0, duration: 0.7, ease: "elastic.out(1, 0.4)" }, M.t);
+    drawPath(m.querySelector(".k"), M.t + 0.12, 0.2, "power2.out");
+    tl.to(m, { opacity: 0, y: -30, duration: 0.2, ease: "power1.in" }, M.t + 0.95);
+  }
+
+  // ------------------------------------------------------------ asphalt road progress line; the car drives home (right -> left)
+  function road(tIn, tOut) {
+    const Y = ROAD_Y, X0 = 20, X1 = S.r - 4;
+    const r = el("div", "", fx); r.id = "road";
+    r.style.left = X0 + "px"; r.style.top = (Y - 6) + "px"; r.style.width = (X1 - X0) + "px";
+    const f = el("div", "fill", r);
+    el("div", "lane", r);
+    const car = el("div", "car", fx, ICON.car);
+    const cx0 = X1 - 44, cx1 = 160;                 // the car ends at the kampung's door step
+    car.style.left = cx0 + "px"; car.style.top = (Y - 22) + "px";
+    tl.set([r, car], { opacity: 0 }, 0);
+    tl.to([r, car], { opacity: 1, duration: 0.3 }, tIn);
+    tl.to([r, car], { opacity: 0, duration: 0.25 }, tOut);              // the end card takes the band
+    tl.set(car, { scaleX: -1 }, 0);
+    const span = X1 - X0, f0 = (X1 - cx0 - 20) / span, f1 = (X1 - cx1 - 20) / span;
+    tl.fromTo(f, { scaleX: f0 }, { scaleX: f1, duration: tOut - tIn, ease: "none" }, tIn);
+    tl.fromTo(car, { x: 0 }, { x: cx1 - cx0, duration: tOut - tIn, ease: "none" }, tIn);
+    const nb = Math.floor((tOut - tIn) / 0.3);
+    tl.fromTo(car, { y: 0 }, { y: -1.5, duration: 0.15, yoyo: true, repeat: nb * 2 - 1, ease: "sine.inOut" }, tIn);
+  }
+
+  // ------------------------------------------------------------ end card: green kicker sign + amber CTA sign (bottom band)
+  function endcard(N) {
+    const box = el("div", "cta");
+    const kr = el("div", "sgn kr", box);
+    el("div", "ic", kr, ICON.sky);
+    el("span", "", kr, N.kicker);
+    const btn = el("div", "sgn btn", box);
+    el("span", "", btn, N.cta);
+    const sh = el("div", "sh", btn);
+    signPlate(kr, kr.offsetWidth, kr.offsetHeight, { r: 12, ins: 5, bw: 3.5 });
+    signPlate(btn, btn.offsetWidth, btn.offsetHeight, { kind: "amber", r: 14, ins: 6, bw: 4, bolts: true });
+    const cw = box.offsetWidth + 8, ch = box.offsetHeight + 8;
+    const pc = place(cw, ch, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: E.cap_y - 16, wy: 1.2, wx: 0.6 });
+    box.style.left = pc.x + "px"; box.style.top = pc.y + "px";
+    reserve(N.t0, N.t1 + 1, pc.x, pc.y, cw, ch);
+    N.placed = { cta: { x: pc.x, y: pc.y, w: cw, h: ch, clear: pc.clear } };
+    tl.set(box, { opacity: 1 }, N.t0);
+    tl.fromTo(kr, { opacity: 0, y: -50 }, { opacity: 1, y: 0, duration: 0.4, ease: "bounce.out" }, N.t0);
+    tl.fromTo(btn, { opacity: 0, y: 18, scale: 0.85 }, { opacity: 1, y: 0, scale: 1, duration: 0.34, ease: "back.out(2)" }, N.t0 + 0.12);
+    tl.to(btn, { scale: 1.06, duration: 0.16, yoyo: true, repeat: 1, ease: "sine.inOut" }, N.pulse);
+    tl.fromTo(sh, { x: 0 }, { x: btn.offsetWidth + 160, duration: 0.6, ease: "power2.inOut" }, N.pulse + 0.05);
+    tl.to(btn, { scale: 1.035, duration: 0.3, yoyo: true, repeat: 1, ease: "sine.inOut" }, N.pulse2);
+  }
+
+  function build() {
+    E.captions.forEach(caption);
+    const lastHook = E.captions.filter(c => c.hook).pop();
+    road(lastHook.t1 + 0.05, E.end.t0 - 0.1);
+    const by = { guide, noentry, kampung };
+    E.labels.forEach(L => by[L.style](L));
+    endcard(E.end);
+    E.marks.forEach(mark);
+    window.__placement = { captions: E.captions.map(c => c.placed), labels: E.labels.map(l => l.placed),
+                           marks: E.marks.map(m => m.placed), end: E.end.placed };
+    tl.to({}, { duration: 0 }, E.total);
+    window.__timelines["main"] = tl;
+  }
+  Promise.all([document.fonts.load('700 30px "Overpass"'), document.fonts.load('800 30px "Overpass"'),
+               document.fonts.load('900 30px "Overpass"'), document.fonts.load('800 30px "Big Shoulders Display"'),
+               document.fonts.load('900 30px "Big Shoulders Display"')]).then(build);
+})();
+</script>
+</body>
+</html>

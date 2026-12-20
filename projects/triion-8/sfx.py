@@ -1,16 +1,16 @@
-"""Generated SFX + music bed for triion-6 ("hanging air-freshener tag" look). No licensed audio: everything
+"""Generated SFX + music bed for triion-8 ("love-letter pastel" look). No licensed audio: everything
 is synthesised here with numpy. Usage: python3 sfx.py <sfx_dir>
-  tick   - crisp short click (product pill, charm string)
-  pop    - short pop (tags / pills landing, bubbles, CTA)
-  pow    - spare (not used by default)
+  tick   - crisp short click (note items written in, pill hearts)
+  pop    - short pop (letters / pills landing, hearts, CTA)
+  pow    - soft thump (postmark stamped on the stamp)
   boing  - spare (not used by default)
-  whoosh - quick filtered air swish (tags swinging in, end card)
-  ding   - light two-partial chime (semerbak, sparkles, CTA)
-  psst   - short spray mist burst (cold-open sprays, pill puffs)
+  whoosh - quick filtered air swish (envelopes sliding in, end card)
+  ding   - light two-partial chime (heart seals, hearts, CTA)
+  psst   - short spray mist burst (on her spoken "spray")
   beep   - spare (not used by default)
-  shine  - glossy rising sparkle (cut sparkles, hook, CTA)
-  music  - glossy pop bed, 118 bpm in A major (A - F#m - D - E): soft four-on-the-floor kick, pumping offbeat bass,
-           side-chained pad, bright bell arpeggio on 8ths, snaps on 2 and 4, light 16th shaker
+  shine  - rising sparkle (heart bursts, CTA)
+  music  - soft love-letter bed, 88 bpm in F major (F - Dm - Bb - C): warm sine pad, music-box arpeggio on 8ths,
+           heartbeat thump on 1 and 3 (double beat), round bass on 1, brushed shaker on 8ths
 """
 import numpy as np, wave, sys, os
 
@@ -117,51 +117,46 @@ def shine():
     return x
 
 
-def music(d=24.0, bpm=118):
+def music(d=36.0, bpm=88):
     beat = 60 / bpm; bar = 4 * beat; n = int(d * SR); x = np.zeros(n); tt_all = np.arange(n) / SR
-    roots = [110.00, 92.50, 73.42, 82.41]                                       # A - F#m - D - E
-    chords = [[440.00, 554.37, 659.25], [369.99, 440.00, 554.37], [293.66, 369.99, 440.00], [329.63, 415.30, 493.88]]
-    arps = [[880.00, 1108.73, 1318.51, 1108.73], [739.99, 880.00, 1108.73, 880.00],
-            [739.99, 880.00, 1174.66, 880.00], [830.61, 987.77, 1318.51, 987.77]]
-    pump = 1 - 0.62 * np.exp(-(tt_all % beat) * 9)                              # side-chain feel on the pad
+    roots = [87.31, 73.42, 58.27, 65.41]                                        # F - Dm - Bb - C
+    chords = [[349.23, 440.00, 523.25], [293.66, 349.23, 440.00], [233.08, 293.66, 349.23], [261.63, 329.63, 392.00]]
+    arps = [[698.46, 880.00, 1046.50, 880.00], [587.33, 698.46, 880.00, 698.46],
+            [587.33, 698.46, 932.33, 698.46], [523.25, 659.25, 783.99, 659.25]]
     nb = int(np.ceil(d / bar))
     for b in range(nb):
         o = int(b * bar * SR)
         r = roots[b % 4]
         bl = min(int(bar * SR), n - o)
-        if bl > 0:                                                              # pad: soft saw-ish chord, pumped
+        if bl > 0:                                                              # pad: warm sines, slow swell
             bt = np.arange(bl) / SR
-            pad = sum(sum(np.sin(2 * np.pi * f * h * bt + h) / h ** 1.6 for h in (1, 2, 3, 4)) for f in chords[b % 4])
-            x[o:o + bl] += pad * pump[o:o + bl] * np.minimum(1, bt / 0.05) * 0.018
-        for k in range(4):                                                      # kick on every beat
-            ko = o + int(k * beat * SR); kl = min(int(0.28 * SR), n - ko)
-            if kl > 0:
-                kt = np.arange(kl) / SR
-                f = 46 + 70 * np.exp(-kt * 32)
-                x[ko:ko + kl] += np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-kt * 11) * 0.30
-            bo = o + int((k + 0.5) * beat * SR); bl2 = min(int(beat * 0.42 * SR), n - bo)   # offbeat bass
-            if bl2 > 0:
-                bt2 = np.arange(bl2) / SR
-                s = np.sin(2 * np.pi * r * bt2) + 0.35 * np.sin(2 * np.pi * 2 * r * bt2) + 0.12 * np.sin(2 * np.pi * 3 * r * bt2)
-                x[bo:bo + bl2] += s * np.exp(-bt2 * 6) * np.minimum(1, bt2 * 400) * 0.16
-        for k in range(8):                                                      # bell arpeggio on 8ths
-            f = arps[b % 4][k % 4] * (1 if (k // 4) % 2 == 0 else 1.5)
-            mo = o + int(k * beat / 2 * SR); ml = min(int(0.4 * SR), n - mo)
+            pad = sum(np.sin(2 * np.pi * f * bt) + 0.3 * np.sin(2 * np.pi * 2 * f * bt + 0.5) for f in chords[b % 4])
+            env = np.minimum(1, bt / 0.4) * (0.75 + 0.25 * np.sin(2 * np.pi * bt / bar))
+            x[o:o + bl] += pad * env * 0.016
+            bs = np.sin(2 * np.pi * r * bt) + 0.25 * np.sin(2 * np.pi * 2 * r * bt)     # round bass on 1 (+ 3)
+            x[o:o + bl] += bs * (np.exp(-bt * 2.2) + np.where(bt > 2 * beat, np.exp(-(bt - 2 * beat) * 2.6), 0) * 0.7) * \
+                np.minimum(1, bt * 300) * 0.07
+        for k in (0, 2):                                                        # heartbeat thump (lub-dub)
+            for off, g in ((0.0, 0.20), (0.22, 0.12)):
+                ko = o + int((k * beat + off) * SR); kl = min(int(0.22 * SR), n - ko)
+                if kl > 0:
+                    kt = np.arange(kl) / SR
+                    f = 52 + 40 * np.exp(-kt * 30)
+                    x[ko:ko + kl] += np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-kt * 14) * g
+        for k in range(8):                                                      # music-box arpeggio on 8ths
+            f = arps[b % 4][k % 4] * (1 if (k // 4) % 2 == 0 else 2 ** (2 / 12) if b % 2 else 1.5)
+            mo = o + int(k * beat / 2 * SR); ml = min(int(0.9 * SR), n - mo)
             if ml > 0:
                 mt = np.arange(ml) / SR
-                s = (np.sin(2 * np.pi * f * mt) + 0.25 * np.sin(2 * np.pi * 4.0 * f * mt) * np.exp(-mt * 30)) * np.exp(-mt * 8)
-                x[mo:mo + ml] += s * np.minimum(1, mt * 900) * (0.05 if k % 2 == 0 else 0.032)
-        for k in (1, 3):                                                        # snaps on 2 and 4
-            co = o + int(k * beat * SR); cl = min(int(0.12 * SR), n - co)
-            if cl > 0:
-                ct = np.arange(cl) / SR
-                x[co:co + cl] += hp(rng.standard_normal(cl), 0.45) * np.exp(-ct * 70) * 0.07
-        for k in range(16):                                                     # light 16th shaker
-            so = o + int(k * beat / 4 * SR); sl = min(int(0.05 * SR), n - so)
+                s = (np.sin(2 * np.pi * f * mt) + 0.35 * np.sin(2 * np.pi * 3.0 * f * mt) * np.exp(-mt * 12)
+                     + 0.12 * np.sin(2 * np.pi * 5.4 * f * mt) * np.exp(-mt * 30)) * np.exp(-mt * 4.5)
+                x[mo:mo + ml] += s * np.minimum(1, mt * 1200) * (0.045 if k % 2 == 0 else 0.03)
+        for k in range(8):                                                      # brushed shaker on 8ths
+            so = o + int(k * beat / 2 * SR); sl = min(int(0.09 * SR), n - so)
             if sl > 0:
                 st = np.arange(sl) / SR
-                x[so:so + sl] += np.diff(rng.standard_normal(sl + 1)) * np.exp(-st * 70) * (0.016 if k % 2 else 0.009)
-    fade = np.minimum(1, tt_all / 0.25) * np.minimum(1, (d - tt_all) / 1.2)
+                x[so:so + sl] += lp(hp(rng.standard_normal(sl), 0.5), 0.35) * np.exp(-st * 40) * (0.02 if k % 2 else 0.012)
+    fade = np.minimum(1, tt_all / 0.4) * np.minimum(1, (d - tt_all) / 1.2)
     return x * fade
 
 
