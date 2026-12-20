@@ -57,19 +57,19 @@
               background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.92) 0 18px, transparent 18px 30px); }
   .cap.slim .bar { left: 24px; right: 24px; bottom: 9px; height: 4px; }
   /* hook: two bigger gantry signs, route shield / exit pictogram slot on the right end */
-  .cap.hook { font-weight: 900; font-size: 48px; line-height: 1.1; row-gap: 0; padding: 20px 136px 28px 38px; letter-spacing: -0.2px; }
-  .cap.hook .bar { left: 34px; right: 34px; bottom: 14px; }
-  .stp { position: absolute; z-index: 3; right: 18px; top: 50%; width: 96px; height: 104px; margin-top: -54px; }
+  .cap.hook { font-weight: 900; font-size: 46px; line-height: 1.05; row-gap: 0; padding: 16px 130px 25px 36px; letter-spacing: -0.2px; }
+  .cap.hook .bar { left: 32px; right: 32px; bottom: 12px; }
+  .stp { position: absolute; z-index: 3; right: 18px; top: 50%; width: 92px; height: 100px; margin-top: -52px; }
   .cap:not(.hook) .stp { width: 62px; height: 66px; margin-top: -36px; right: 18px; }
   .cap.slim .stp { width: 54px; height: 58px; margin-top: -31px; right: 14px; }
   .stp.slot { opacity: 0.55; }
   /* supplementary plate on top of a caption sign */
-  .tab { position: absolute; z-index: 4; left: 22px; bottom: 100%; margin-bottom: -8px; display: flex; align-items: center; gap: 9px;
-         padding: 6px 16px 5px 14px; font-family: "Big Shoulders Display"; font-weight: 900; font-size: 30px; line-height: 1;
+  .tab { position: absolute; z-index: 4; left: 22px; bottom: 100%; margin-bottom: -15px; display: flex; align-items: center; gap: 9px;
+         padding: 6px 18px 5px 15px; font-family: "Big Shoulders Display"; font-weight: 900; font-size: 35px; line-height: 1;
          letter-spacing: 1.6px; color: var(--greenK); white-space: nowrap; transform-origin: 30% 100%; }
   .tab > .plate { position: absolute; left: 0; top: 0; z-index: 0; }
   .tab > span, .tab > .ic { position: relative; z-index: 1; }
-  .tab .ic { width: 15px; height: 28px; flex: none; }
+  .tab .ic { width: 17px; height: 32px; flex: none; }
   .tab .sk { position: absolute; z-index: 3; left: 10px; right: 10px; top: 50%; height: 5px; margin-top: -3px; border-radius: 3px;
              background: var(--red); transform-origin: 0 50%; transform: scaleX(0); }
 
@@ -105,15 +105,15 @@
   #road .lane { position: absolute; left: 0; right: 0; top: 5px; height: 2px;
                 background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.9) 0 12px, transparent 12px 22px); }
   #road .fill { position: absolute; inset: 0; transform-origin: 100% 50%; background: linear-gradient(180deg, rgba(255, 194, 14, 0.55), rgba(201, 143, 0, 0.5)); }
-  .car { position: absolute; left: 0; top: 0; width: 40px; height: 20px; }
+  .car { position: absolute; left: 0; top: 0; width: 46px; height: 23px; }
 
   /* end card: green kicker sign + amber CTA sign */
-  .cta { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; align-items: center; gap: 9px; padding: 4px; }
-  .cta .kr { display: flex; align-items: center; gap: 10px; padding: 9px 24px 8px 18px; font-weight: 900; font-size: 27px;
+  .cta { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; align-items: center; gap: 7px; padding: 2px; }
+  .cta .kr { display: flex; align-items: center; gap: 10px; padding: 8px 24px 6px 18px; font-weight: 900; font-size: 27px;
              line-height: 1.1; letter-spacing: 1.5px; color: var(--white); white-space: nowrap; }
   .cta .kr .ic { width: 64px; height: 32px; flex: none; }
   .cta .btn { overflow: hidden; display: flex; align-items: center; gap: 12px; color: var(--greenK);
-              padding: 15px 38px 14px 34px; font-weight: 900; font-size: 39px; line-height: 1; white-space: nowrap; }
+              padding: 14px 40px 12px 36px; font-weight: 900; font-size: 42px; line-height: 1; white-space: nowrap; }
   .cta .btn > span { position: relative; }
   .cta .sh { position: absolute; top: -20px; bottom: -20px; left: -80px; width: 46px; background: rgba(255, 255, 255, 0.45); transform: skewX(-20deg); z-index: 2; }
 </style>
@@ -149,7 +149,7 @@
   const KO = E.keep_out;
   const WHITE = "#FFFFFF", AMBER = "#FFC20E", INKG = "#0A2A1C", RED = "#D7262E";
   const SVGNS = "http://www.w3.org/2000/svg";
-  const ROAD_Y = 1352;
+  const ROAD_Y = 1357;
   const fx = document.getElementById("fx");
   const tl = gsap.timeline({ paused: true });
   const el = (tag, cls, parent, html) => {
@@ -297,7 +297,7 @@
         cap.style.width = W + "px";
         return W;
       };
-      let fs = C.hook ? 48 : (slim ? 38 : 44);
+      let fs = C.hook ? 46 : (slim ? 38 : 44);
       while (fitW() > MAXW && fs > 30) { fs -= 2; cap.style.fontSize = fs + "px"; }
       let tab = null, th = 0;
       if (C.tab) {
@@ -305,7 +305,7 @@
         if (C.tab.icon) el("div", "ic", tab, ICON[C.tab.icon]);
         el("span", "", tab, C.tab.text);
         if (C.tab.strike) el("div", "sk", tab);
-        th = tab.offsetHeight - 8;
+        th = tab.offsetHeight - 15;
       }
       return { cap, hl, bar, spans, tab, th };
     };
@@ -331,7 +331,7 @@
     if (hasStamp) st = el("div", "stp", cap, ICON[C.stamp.kind]);
     cap.style.left = p.x + "px";
     const y = p.y + th;
-    reserve(C.t0 - 0.05, C.t1 + 0.05, p.x, p.y, cw + 6, ch + th + 6);
+    reserve(C.t0 - 0.05, C.t1, p.x, p.y, cw + 6, ch + th + 6);   // ends with the sign (the end card follows at once)
     C.placed = { x: p.x, y: p.y, w: cw + 6, h: ch + th + 6, clear: p.clear };
     const pos = s => ({ x: s.offsetLeft - 8, y: s.offsetTop + 2, width: s.offsetWidth + 16 });
     hl.style.height = (spans[0].offsetHeight - 2) + "px";
@@ -470,8 +470,8 @@
     const f = el("div", "fill", r);
     el("div", "lane", r);
     const car = el("div", "car", fx, ICON.car);
-    const cx0 = X1 - 44, cx1 = 160;                 // the car ends at the kampung's door step
-    car.style.left = cx0 + "px"; car.style.top = (Y - 22) + "px";
+    const cx0 = X1 - 50, cx1 = 160;                 // the car ends at the kampung's door step
+    car.style.left = cx0 + "px"; car.style.top = (Y - 23) + "px";
     tl.set([r, car], { opacity: 0 }, 0);
     tl.to([r, car], { opacity: 1, duration: 0.3 }, tIn);
     tl.to([r, car], { opacity: 0, duration: 0.25 }, tOut);              // the end card takes the band
@@ -494,7 +494,7 @@
     const sh = el("div", "sh", btn);
     signPlate(kr, kr.offsetWidth, kr.offsetHeight, { r: 12, ins: 5, bw: 3.5 });
     signPlate(btn, btn.offsetWidth, btn.offsetHeight, { kind: "amber", r: 14, ins: 6, bw: 4, bolts: true });
-    const cw = box.offsetWidth + 8, ch = box.offsetHeight + 8;
+    const cw = box.offsetWidth + 4, ch = box.offsetHeight + 4;
     const pc = place(cw, ch, { t0: N.t0, t1: N.t1, heads: N.heads, px: CX, py: E.cap_y - 16, wy: 1.2, wx: 0.6 });
     box.style.left = pc.x + "px"; box.style.top = pc.y + "px";
     reserve(N.t0, N.t1 + 1, pc.x, pc.y, cw, ch);
