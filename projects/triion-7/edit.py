@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Edit for the car odour spray ("spray pewangi kereta"), triion series video 7 ("Wajib ada satu dalam kereta"),
 "glovebox essentials kit" look. Single take IMG_6983 (inside the car); the promo opener 0-13.7s is cut:
-"Ya Allah, yang ni saya memang wajiblah, kena ada satu dalam kereta. | Letak je dekat dalam kereta ni. | Nak makan
-apa-apa kat dalam kereta, | Kita ambil terus spray je. Spray dekat sofa macam tu. [spray] Dah wangi, spray kat atas ni
+"Ya Allah, yang ni saya memang wajib dah, kena ada satu dalam kereta. | Letak je dekat dalam kereta ni. | Nak makan
+apa-apa kat dalam kereta, | Kita ambik terus spray je. Spray dekat sofa macam tu. [spray] Dah wangi, spray kat atas ni
 pun boleh. | Dah wangi."
 The graphics layer is a HyperFrames (HTML + GSAP) composition: captions are manila luggage tags (khaki card, punched
 eyelet with a red string loop, dark-brown ink, red marker box behind the spoken word, red stitched timer line); the
-hook is two bigger luggage tags with a red rubber stamp "WAJIB" thumped on as she says "wajiblah"; compact kit labels
+hook is two bigger luggage tags with a red rubber stamp "WAJIB" thumped on as she says "wajib"; compact kit labels
 at the edges only: a hanging product tag ("LETAK DALAM KERETA" stamp, generic bottle, "Spray pewangi kereta", a
 checklist row "MAKAN APA-APA?" ticked on "makan"), a narrow vertical tag "AMBIL TERUS SPRAY JE!" in the top-right
 gutter, a "SPRAY DEKAT SOFA" tag with a seat icon and tick; red check stamps on "wangi" / "boleh" inside the captions;
@@ -48,11 +48,12 @@ SAFE_L, SAFE_R, SAFE_T, SAFE_B = 60, 165, 165, 435
 # Source = IMG_6983 (33.5s; voice ends 32.2, the last 1.3s is silent). Cut points from 20 ms voice-band energy +
 # voicing (autocorrelation) + hiss tracks; words from Whisper medium (full clip) + large-v3 (13.5-32s) on those runs.
 #    0.00-13.74  CUT promo opener ("Promo ni bila-bila masa je boleh tamat… harga… grab sekarang tahu") - price/urgency
-#   13.74-16.96  ⭐ HOOK "Ya Allah, yang ni saya memang wajiblah, kena ada satu dalam kereta."   (voice 13.82-16.90)
+#   13.74-16.96  ⭐ HOOK "Ya Allah, yang ni saya memang wajib dah, kena ada satu dalam kereta."   (voice 13.82-16.90;
+#                "dah": medium x2, large-v3 "wajiblah")
 #   16.96-18.97  "Letak je dekat dalam kereta ni."   (quiet 16.90-17.20 kept: she reaches down to the cup holder)
 #   18.97-21.20  "Nak makan apa-apa kat dalam kereta,"   (cup-holder close-up; 21.20 = end of "kereta")
 #   21.20-21.50  CUT breath + blurry camera swing
-#   21.50-23.48  "Kita ambil terus spray je."
+#   21.50-23.48  "Kita ambik terus spray je."
 #   23.48-26.24  "Spray dekat sofa macam tu."   (she sprays the back seat)
 #   26.24-27.12  silent spray b-roll (natural "psst" of the trigger)
 #   27.12-28.68  "Dah wangi,"
@@ -78,13 +79,13 @@ BLOCKS = [
 # hand-checked words (source times): voiced runs of the 20 ms voicing track + both Whisper word times
 WORDS = [
     ("Ya", 13.82, 14.08), ("Allah,", 14.10, 14.46), ("yang", 14.48, 14.66), ("ni", 14.68, 14.82), ("saya", 14.86, 15.04),
-    ("memang", 15.06, 15.32), ("wajiblah,", 15.34, 15.78),
+    ("memang", 15.06, 15.32), ("wajib", 15.34, 15.64), ("dah,", 15.66, 15.78),
     ("kena", 15.80, 15.96), ("ada", 15.98, 16.12), ("satu", 16.14, 16.32), ("dalam", 16.34, 16.52), ("kereta.", 16.54, 16.90),
     ("Letak", 17.22, 17.76), ("je", 17.78, 17.94), ("dekat", 17.96, 18.14), ("dalam", 18.16, 18.34), ("kereta", 18.36, 18.68),
     ("ni.", 18.70, 18.94),
     ("Nak", 19.00, 19.32), ("makan", 19.36, 19.90), ("apa-apa", 19.94, 20.46), ("kat", 20.48, 20.64), ("dalam", 20.66, 20.80),
     ("kereta,", 20.82, 21.16),
-    ("Kita", 21.54, 21.76), ("ambil", 21.78, 22.24), ("terus", 22.38, 22.68), ("spray", 22.78, 23.14), ("je.", 23.16, 23.40),
+    ("Kita", 21.54, 21.76), ("ambik", 21.78, 22.24), ("terus", 22.38, 22.68), ("spray", 22.78, 23.14), ("je.", 23.16, 23.40),
     ("Spray", 23.56, 23.94), ("dekat", 23.96, 24.30), ("sofa", 24.32, 25.06), ("macam", 25.08, 25.56), ("tu.", 25.60, 26.20),
     ("Dah", 27.16, 27.72), ("wangi,", 27.76, 28.60),
     ("spray", 28.74, 28.90), ("kat", 28.92, 29.10), ("atas", 29.12, 29.30), ("ni", 29.32, 29.44), ("pun", 29.46, 29.56),
@@ -93,20 +94,22 @@ WORDS = [
 ]
 HOOK_END = 16.95       # the hook sentence is two bigger luggage tags
 HOOK_SPLIT = {15.80}   # second hook tag starts at "kena"
-HOOK_BR = {15.06, 16.34}   # "Ya Allah, yang ni saya | memang wajiblah," / "kena ada satu | dalam kereta."
-BREAK_BEFORE = {20.48, 21.54, 23.56, 25.08, 28.74, 29.32}
+HOOK_BR = {15.06, 16.34}   # "Ya Allah, yang ni saya | memang wajib dah," / "kena ada satu | dalam kereta."
+BREAK_BEFORE = {20.48, 21.54, 23.56, 25.08, 28.74, 29.58}
                        # "Nak makan apa-apa | kat dalam kereta," / "Kita ambil terus spray je." / "Spray dekat sofa |
                        # macam tu." /
-                       # "Dah wangi, | spray kat atas | ni pun boleh."
+                       # "Dah wangi, | spray kat atas ni pun | boleh." ("boleh." goes to the top band: the camera
+                       # tilts up to the roof and her head drops through the bottom band)
 SKIP_CHUNKS = set()
-KEYWORDS = {"WAJIBLAH", "SATU", "SOFA", "WANGI", "ATAS", "BOLEH"}
+KEYWORDS = {"WAJIB", "SATU", "SOFA", "WANGI", "ATAS", "BOLEH"}
 STAMPS = {27.76: "wangi", 29.58: "boleh", 31.20: "wangi"}   # red check stamp on the caption tag on these words
 
 # ---------------------------------------------------------------- her head (face avoidance)
 # Head box (hijab crown to below the face veil, incl. glasses) read once from 0.4s gridded 216x384 proxy strips
 # (work dir hg/s0-s5.jpg + tail.jpg), fractions of the frame (x0, y0, x1, y1), padded HP. She sits on the left for
 # the hook; 18.7-21.1 is the cup-holder close-up (no head); 25.1-25.9 the back-seat spray (head at the top-right
-# edge); 30.3-31.1 the camera tilts up to the roof, so her head is LOW in the frame.
+# edge); 29.6-31.1 the camera tilts up to the roof, so her head drops LOW in the frame (dense samples 29.5-30.06
+# from 180x320 gridded frames, work dir hg/z2.jpg).
 _RAW = [
     (13.9, (0.00, 0.08, 0.50, 0.50)), (14.3, (0.00, 0.08, 0.50, 0.50)), (14.7, (0.00, 0.00, 0.52, 0.48)),
     (15.1, (0.00, 0.00, 0.50, 0.48)), (15.5, (0.00, 0.06, 0.58, 0.52)), (15.9, (0.00, 0.06, 0.60, 0.52)),
@@ -118,8 +121,10 @@ _RAW = [
     (25.1, (0.76, 0.00, 1.00, 0.33)), (25.5, (0.78, 0.00, 1.00, 0.33)), (25.9, (0.78, 0.00, 1.00, 0.33)),
     (26.3, (0.66, 0.00, 1.00, 0.36)), (26.7, (0.30, 0.00, 0.78, 0.35)), (27.1, (0.35, 0.00, 0.82, 0.36)),
     (27.5, (0.38, 0.04, 0.88, 0.42)), (27.9, (0.30, 0.06, 0.80, 0.46)), (28.3, (0.25, 0.10, 0.72, 0.46)),
-    (28.7, (0.22, 0.14, 0.68, 0.48)), (29.1, (0.22, 0.14, 0.72, 0.50)), (29.5, (0.22, 0.14, 0.72, 0.50)),
-    (29.9, (0.30, 0.30, 0.78, 0.66)), (30.3, (0.28, 0.58, 0.78, 0.92)), (30.7, (0.28, 0.60, 0.78, 0.96)),
+    (28.7, (0.22, 0.14, 0.68, 0.48)), (29.1, (0.20, 0.16, 0.66, 0.46)), (29.5, (0.20, 0.18, 0.64, 0.44)),
+    (29.55, (0.26, 0.20, 0.63, 0.44)), (29.7, (0.18, 0.27, 0.55, 0.49)), (29.8, (0.36, 0.32, 0.70, 0.54)),
+    (29.9, (0.40, 0.36, 0.75, 0.62)), (30.0, (0.40, 0.47, 0.80, 0.74)), (30.06, (0.40, 0.50, 0.80, 0.77)),
+    (30.83, (0.28, 0.55, 0.80, 0.94)), (30.3, (0.28, 0.58, 0.78, 0.92)), (30.7, (0.28, 0.60, 0.78, 0.96)),
     (31.1, (0.30, 0.48, 0.80, 0.86)), (31.5, (0.24, 0.28, 0.72, 0.62)), (31.9, (0.22, 0.26, 0.85, 0.56)),
     (32.1, (0.22, 0.18, 0.74, 0.50)), (32.5, (0.30, 0.20, 0.90, 0.50)), (32.9, (0.27, 0.19, 0.87, 0.50)),
     (33.3, (0.19, 0.17, 0.80, 0.50)),
@@ -234,7 +239,7 @@ def caption_chunks(words):
             end = min(end, chunks[i + 1][0]["s"])
         end = min(end, BT["cta"]["t0"])   # the CTA line is "captioned" by the end card in the same band
         stamp = None
-        if hook:      # the red "WAJIB" stamp thumps on with "wajiblah" and stays on the second hook tag
+        if hook:      # the red "WAJIB" stamp thumps on with "wajib" and stays on the second hook tag
             wj = [x for x in words if x["w"].upper().startswith("WAJIB")][0]
             stamp = dict(text="WAJIB", at=wj["s"] - 0.03 if wj in ch else None)
         for x in ch:
@@ -249,7 +254,7 @@ def caption_chunks(words):
 # ---------------------------------------------------------------- graphics (data for comp/index.html)
 def graphics():
     """Few, compact kit labels at the edges (user rule), her words or the generic product name only:
-      - hook: two bigger luggage tags (captions.hook); a red "WAJIB" rubber stamp thumps on as she says "wajiblah"
+      - hook: two bigger luggage tags (captions.hook); a red "WAJIB" rubber stamp thumps on as she says "wajib"
       - "Letak je … dalam kereta ni. Nak makan apa-apa": hanging product tag (top band, head out of frame): stamp
         "LETAK DALAM KERETA", generic bottle, "Spray pewangi kereta", checklist row "MAKAN APA-APA?" ticked on "makan"
       - "spray je": narrow vertical tag "AMBIL TERUS / SPRAY JE!" in the top-right gutter, tick on "je"
@@ -269,7 +274,7 @@ def graphics():
         marks.append(dict(t=t, heads=heads_for(t, t + 0.9)))
         sfx.append((sound, t - 0.02, vol))
 
-    # hook tags: swing in on the string, stamp on "wajiblah", second tag flips in on "kena"
+    # hook tags: swing in on the string, stamp on "wajib", second tag flips in on "kena"
     sfx += [("whoosh", 0.0, 0.09), ("pop", 0.10, 0.12), ("stamp", tl(15.34) - 0.03, 0.30), ("pop", tl(15.80) - 0.06, 0.10)]
     # hanging product tag (head out of frame from 18.4)
     p0 = tl(18.75)

@@ -111,8 +111,8 @@
 
   /* end card: kicker tag + red stitched button */
   .cta { position: absolute; left: 0; top: 0; opacity: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 4px; }
-  .cta .kr { position: relative; display: flex; align-items: center; gap: 8px; padding: 6px 18px 6px 46px; font-weight: 900;
-             font-size: 22px; line-height: 1.1; letter-spacing: 2px; color: var(--ink); white-space: nowrap; }
+  .cta .kr { position: relative; display: flex; align-items: center; gap: 8px; padding: 7px 20px 7px 46px; font-weight: 900;
+             font-size: 25px; line-height: 1.1; letter-spacing: 2px; color: var(--ink); white-space: nowrap; }
   .cta .kr > * { position: relative; z-index: 1; }
   .cta .kr > .plate { position: absolute; z-index: 0; }
   .cta .kr .ic { width: 16px; height: 30px; }
@@ -281,8 +281,18 @@
       const bar = el("div", "bar", cap);
       const spans = [];
       C.words.forEach(w => { if (w.br) el("i", "br", cap); spans.push(el("span", "word" + (w.key ? " key" : ""), cap, w.w)); });
+      // explicit width = widest line (max-content would put every line on one row and over-shrink the font)
+      const fitW = () => {
+        const cs = getComputedStyle(cap), gap = parseFloat(cs.columnGap) || 12;
+        const lines = [[]];
+        C.words.forEach((w, i) => { if (w.br && lines[lines.length - 1].length) lines.push([]); lines[lines.length - 1].push(spans[i]); });
+        const lw = Math.max(...lines.map(L => L.reduce((a, s) => a + s.offsetWidth, 0) + gap * (L.length - 1)));
+        const W = Math.ceil(lw + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 4);
+        cap.style.width = W + "px";
+        return W;
+      };
       let fs = C.hook ? 46 : (slim ? 38 : 44);
-      while (cap.offsetWidth > MAXW && fs > 30) { fs -= 2; cap.style.fontSize = fs + "px"; }
+      while (fitW() > MAXW && fs > 30) { fs -= 2; cap.style.fontSize = fs + "px"; }
       return { cap, hl, bar, spans };
     };
     let B = build(false);
@@ -300,6 +310,8 @@
     const ex = cap.classList.contains("slim") ? 28 : (C.hook ? 36 : 34);
     tagPlate(cap, cw, ch, { ex, c: C.hook ? 30 : undefined });
     let st = null;
+    if (hasStamp && C.hook && C.stamp.at !== null)       // empty dashed stamp slot until "wajib" is stamped
+      el("div", "stp", cap, '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#B9A36B" stroke-width="3" stroke-dasharray="8 7"/></svg>');
     if (hasStamp) st = el("div", "stp", cap, stampSVG(C.stamp.text));
     cap.style.left = p.x + "px";
     reserve(C.t0 - 0.05, C.t1 + 0.05, p.x, p.y, cw + 6, ch + 6);

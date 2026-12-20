@@ -1,48 +1,45 @@
-# Triion, video 4 ("Ramai dah pesan: spray kat sofa, cushion", car dashboard HUD): edit plan, preview v1 (HyperFrames)
+# Triion, video 7 ("Wajib ada satu dalam kereta", glovebox essentials kit): edit plan, preview v1 (HyperFrames)
 
-Source: IMG_6980 (work138, 31.4s, inside the car, watermelon cushion on her lap) → Preview: **24.18s** (> 15s), 720×1280,
-30fps, voice −11.5 LUFS (−12.3 integrated with music). Cover `cover.jpg` (1080×1536, IMG_6980 16.7s, bottle held up beside
-her face, eyes open). Caption `CAPTION.md`. Safe zone: right 165, bottom 435, top 165 (1080×1920). Engine = triion-2 (data +
-theme only; `modes` / `gauge` / `meter` / `tag` / `status` / `warn` label styles, HUD plates, speedo hook, scan beams, speed
-tape and odometer progress are new).
+Source: IMG_6983 (work141, 33.5s; voice ends 32.2) → Preview: **19.13s** (> 15s), 720×1280, 30fps, voice −11.5 LUFS.
+Cover `cover.jpg` (1080×1536, IMG_6983 15.95s, bottle held up beside her face). Caption `CAPTION.md`. Safe zone: right 165,
+bottom 435, top 165 (1080×1920). Engine = triion-4 (edit.py / check.py / sfx.py; data + theme; caption width now fitted to the
+widest line, captions avoid the centre as a last resort, slim caption fallback when the full tag has no clear spot).
 
 ## Look
 | Item | Value |
 |---|---|
-| Colours | smoked black glass `#051018` / `#0C2432`, neon cyan `#2BF0FF` (mid `#17C9E2`, deep `#0A7E93`), ice white `#E8FDFF`, mute `#6F8C99`; amber `#FFB52E` only for warning lights, red `#FF4D5E` only for the speedo red line |
-| Fonts | **Orbitron** 700/900 (hook, gauges, meter, CTA) + **Chakra Petch** 600/700 (captions, rows, chips); OFL, licences in `fonts/`, `comp/`, `cover/` |
-| Hook | two-line HUD display in the bottom band ("Ramai dah / repeat order tau ni.") with a mini speedometer: needle revs into the red line across "repeat order"; a cyan beam scans it on and off |
-| Labels (6 + end card) | mode panel "SPRAY KAT" (SOFA / CUSHION LEDs light as spoken) · round gauge "FRESH" / "BAU KERETA" (arc sweeps on "ter-refresh") · level meter "WANGI" (bars step up on "wangi-wangi") · product readout "SENANG SIMPAN" chip + generic bottle + "Spray pewangi kereta" · status dial "SANGAT / BERGUNA" (check on "berguna") · amber warning lights MAKAN / BAU BUSUK / BAU SAMPAH, scanned off on "spray je", then cyan "DAH BAU FRESH" · end: kicker "SPRAY PEWANGI KERETA" + engine-start `TEKAN BEG KUNING 🛒` button |
-| Other | HUD caption plates (chamfered, corner brackets, solid cyan bar on the spoken word, scan-line timer); cyan scan beam down the left edge strip on 4 jump cuts; slow speed tape in the bottom-left edge strip; thin odometer progress line at y 1348 with a glowing chevron; music 100 bpm A minor night-drive bed (pulsing 8th bass, soft square arp, `sfx.py`); blip / count / scan / warn / tick / ding / whoosh |
+| Colours | manila `#EFE4C6` / `#E2D3AB`, khaki `#B9A36B` / `#8C7A45`, olive `#6B5E33`, signal red `#D62828` (deep `#A11A1F`), dark-brown ink `#2A2117`, cream `#FBF6E8` |
+| Fonts | **Alfa Slab One** 400 (labels, stamps, CTA) + **Work Sans** 700/800/900 (captions, rows); OFL, licences in `fonts/`, `comp/`, `cover/` |
+| Captions | manila luggage tags (cut corners, metal eyelet, red string loop, stitched border), red marker box on the spoken word, red stitched timer |
+| Hook | two bigger tags: "Ya Allah, yang ni saya / memang wajib dah," (swings in on its string) → flips to "kena ada satu / dalam kereta."; red "WAJIB" rubber stamp thumps into a dashed slot on "wajib" |
+| Labels (5 + end card) | hanging product tag (stamp "LETAK DALAM KERETA", generic bottle, "Spray pewangi kereta", checklist row "MAKAN APA-APA?" ticked on "makan") · vertical top-right tag "AMBIL TERUS / SPRAY / JE!" + check stamp · "SPRAY DEKAT / SOFA" tag with seat icon + check stamp · red check stamps inside the caption tags on "wangi" ×2 / "boleh" · 3-box KIT checklist in the bottom-left edge strip (ticks at the beats) · end: kicker tag "SPRAY PEWANGI KERETA" + red stitched `TEKAN BEG KUNING 🛒` button |
+| Other | mini tags swing down the left edge strip on the 2 jump cuts; khaki webbing strap with red stitching + buckle = progress line at y 1350; music 108 bpm D major road-trip bed (marimba pluck, `sfx.py`); pop / stamp / tick / whoosh / ding |
 
-Instruments live in the top-left gutter beside her head (she sits close on the right; free width 252–447px), so they are
-compact. Centre (160–920 × 480–1340) clear; head boxes read once from 0.4s gridded 216×384 proxy strips (`_RAW`, pad 0.03),
-44px margin; no full-screen wipes. check.py + tools/sheet.sh: all clear.
+Centre (160–920 × 480–1340) clear; head boxes from 0.4s gridded 216×384 proxy strips + zoomed 180×320 frames for the tight
+windows (21.9–23.4, 25.2–26.2, dense 29.2–30.06; work dir `hg/`), pad 0.03, 44px margin; no full-screen wipes.
+check.py + tools/sheet.sh (v4): all clear.
 
 ## Order (source times)
 | TL | Source | Line | Graphics |
 |---|---|---|---|
-| 0.00 | 1.58–3.90 | ⭐ HOOK "Ramai dah repeat order tau ni." | hook display + speedo |
-| 2.32 | 4.18–6.88 | "Spray dekat sofa, cushion kereta ni." | SPRAY KAT panel |
-| 5.02 | 7.44–10.44 | "Bau kereta ter-refresh, tak ada lagi bau kepam." | scan · FRESH gauge |
-| 8.02 | 11.92–13.94 | "Spray kat bantal macam ni," | scan |
-| 10.04 | 14.72–21.54 | "dah wangi-wangi. Senang je, simpan kat tepi ni, kat dalam kereta. Sangat-sangat berguna. Nak makan, bau busuk," | WANGI meter · product card · status dial · warning lights |
-| 16.86 | 22.92–24.48 | "bau sampah ke, apa-apa," | scan · BAU SAMPAH light |
-| 18.42 | 26.12–26.74 | "spray je," | scan · lights off |
-| 19.04 | 27.31–30.70 | "dah bau fresh. Tak adalah malu kalau orang naik kereta kita kan." | DAH BAU FRESH |
-| 22.43 | 30.70–31.40 @0.4x | silent tail | end card |
+| 0.00 | 13.74–16.96 | ⭐ HOOK "Ya Allah, yang ni saya memang wajib dah, kena ada satu dalam kereta." | hook tags + WAJIB stamp |
+| 3.22 | 16.96–18.97 | "Letak je dekat dalam kereta ni." | product tag from 18.75 (head out of frame) |
+| 5.23 | 18.97–21.20 | "Nak makan apa-apa kat dalam kereta," | MAKAN APA-APA? tick |
+| 7.46 | 21.50–23.48 | "Kita ambik terus spray je." | mini tag (cut) · SPRAY JE! tag |
+| 9.44 | 23.48–26.24 | "Spray dekat sofa macam tu." | SOFA tag (25.15–26.25) |
+| 12.20 | 26.24–27.12 | silent spray b-roll (natural trigger "psst") | — |
+| 13.08 | 27.12–30.06 | "Dah wangi, spray kat atas ni pun boleh." | ✓ stamps; "boleh." in the top band (camera tilts up) |
+| 16.02 | 30.83–32.22 | "Dah wangi." | mini tag (cut) · ✓ stamp (slim tag, top band) |
+| 17.41 | 32.22–33.50 @0.75x | silent tail, bottle held up | end card |
 
 ## Cut
-3.90–4.18 pause · 6.88–7.44 "Haa," · 10.44–11.92 "tu. Tu dia," · 13.94–14.72 "haa, kan" (fillers) ·
-21.54–22.92 "luk-luk dalam kereta ke," (unclear word, both Whisper models "luk-luk") ·
-24.48–26.12 "jadi sarang lipas ke, ba…" (unclear tail + pause) · 26.74–27.31 "haa" (filler).
-No price / promo / scarcity / safety lines in this clip. Retx (medium, preview): every kept word present, hook unclipped
-("ramai dari pi order tu, ni spray…"), no price words.
+0–13.74 whole promo opener ("Promo ni bila-bila masa je boleh tamat… sayanglah kalau tak grab sekarang sebab harga dia tengah
+jimat… harga… grab sekarang tahu") · 21.20–21.50 breath + blurry camera swing · 30.06–30.83 "Okay," (filler).
+Retx (medium, preview): every kept word present ("Ya Allah…" hook start and final "dah wangi" unclipped), no price words.
 
 ## Uncertain
-"**repeat order**" in the hook (large-v3 ×3 "dah repeat order tau doh, ni"; medium "daripada pesan" / "dari pi order";
-captioned "tau ni" without "doh") · "**ter-refresh**" (large-v3; medium "terlalu fresh" / "tu, ni fresh") · "**kepam**"
-(both models "kepamis") · "**Nak** makan" (large-v3 + medium on preview; medium on source "anak").
+"wajib **dah**" (medium ×2 "dah"; large-v3 "wajiblah") · "**Nak** makan" (medium "I not" / "I nak"; large-v3 "Nak" p 0.12)
+· "apa-apa **kat** dalam" (both models "kau"; captioned "kat") · "**ambik**" (medium; large-v3 "ambil") · "Letak **je**" (medium "saja"/"aje").
 
 ## Render
 ```
@@ -52,3 +49,4 @@ python3 edit.py <work>/master1080.mp4 transcript.json <work>/sfx <work>/final --
 python3 check.py <work>/out <work>/check.jpg
 cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap  # frame-00 -> ../cover.jpg
 ```
+`transcript.json` = Whisper medium (full clip); `transcript_large-v3_13.5-32s.json` = large-v3 on 13.5–32s (times relative to 13.5s).

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1536" />
+<title>triion-6 cover</title>
+<!-- Cover 1080x1536 for Triion, video 6 ("Satu kereta semerbak", hanging air-freshener tag look): frame from IMG_6982
+     2.8s (she sits in the car and points at the bottle). Glossy black hook tag "SPRAY PEWANGI KERETA / Satu kereta /
+     Semerbak!" hanging on its string (bottom-left), a pink tag "Fresh macam / car wash!" (bottom-right), a little pink
+     car-shaped freshener charm hanging in the top-right corner beside the bottle, a thin pink inner frame with sparkles at
+     the corners. Hot pink + glossy black; Unbounded + Red Hat Display (OFL, licences here). Main text inside the 3:4 area
+     (y 48-1488); face, veil, glasses and the bottle left clear.
+     Render: cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap -->
+<script src="gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Unbounded"; src: url("unbounded-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  @font-face { font-family: "Red Hat Display"; src: url("red-hat-display-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+  :root { --ink: #121014; --pink: #FF2E8B; --pinkd: #D6156E; --rose: #FF6FB1; --white: #FFFFFF; }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1536px; overflow: hidden; background: var(--ink); }
+  #root { width: 100%; height: 100%; position: relative; overflow: hidden; font-family: "Red Hat Display", sans-serif; color: var(--white); }
+  #photo { position: absolute; left: 0; top: 0; width: 1080px; height: 1536px; object-fit: cover; object-position: 50% 20%; }
+  svg { display: block; overflow: visible; }
+  .ub { font-family: "Unbounded", sans-serif; font-weight: 900; }
+  .kick { font-weight: 900; font-size: 26px; letter-spacing: 4.5px; text-transform: uppercase; white-space: nowrap; color: var(--rose); }
+  /* edges: soft dark vignette at the bottom for legibility, thin pink inner frame, corner sparkles */
+  #shade { position: absolute; left: 0; right: 0; bottom: 0; height: 560px;
+           background: linear-gradient(180deg, rgba(18, 16, 20, 0) 0%, rgba(18, 16, 20, 0.45) 55%, rgba(18, 16, 20, 0.7) 100%); }
+  #frame { position: absolute; left: 18px; right: 18px; top: 18px; bottom: 18px; border: 4px solid var(--pink); border-radius: 26px;
+           box-shadow: 0 0 0 3px rgba(18, 16, 20, 0.55), inset 0 0 0 3px rgba(18, 16, 20, 0.35); }
+  #spk { position: absolute; inset: 0; }
+  .tg { position: absolute; isolation: isolate; text-align: center; }
+  .tg > .skin { position: absolute; left: 0; top: 0; z-index: -1; filter: drop-shadow(0 16px 22px rgba(18, 16, 20, 0.5)); }
+  #title { left: 50px; top: 1040px; padding: 120px 44px 34px; transform-origin: 50% 0; transform: rotate(-2deg); }
+  #title .t1 { font-size: 44px; line-height: 1.05; margin-top: 12px; white-space: nowrap; color: var(--white); }
+  #title .t2 { font-size: 82px; line-height: 1.0; margin-top: 4px; white-space: nowrap; letter-spacing: -1px;
+               text-shadow: 0 0 26px rgba(255, 46, 139, 0.6); }
+  #title .t2 em { font-style: normal; color: var(--pink); }
+  #fresh { right: 46px; top: 1150px; padding: 112px 26px 24px; transform-origin: 50% 0; transform: rotate(4deg); }
+  #fresh .kick { color: var(--ink); font-size: 20px; letter-spacing: 3px; }
+  #fresh .m { font-size: 34px; line-height: 1.05; margin-top: 6px; white-space: nowrap; color: var(--ink); }
+  #charm { position: absolute; right: 44px; top: 40px; width: 190px; height: 280px; transform-origin: 50% 0; transform: rotate(6deg); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="cover" data-start="0" data-duration="1" data-width="1080" data-height="1536">
+  <img id="photo" src="frame.jpg" alt="" />
+  <div id="shade"></div>
+  <div id="charm"></div>
+  <div class="tg" id="title">
+    <div class="kick">Spray pewangi kereta</div>
+    <div class="ub t1">Satu kereta</div>
+    <div class="ub t2">Semerbak<em>!</em></div>
+  </div>
+  <div class="tg" id="fresh">
+    <div class="kick">Fresh macam</div>
+    <div class="ub m">car wash!</div>
+  </div>
+  <div id="frame"></div>
+  <div id="spk"></div>
+</div>
+<script>
+  const STAR = (x, y, k, c) => '<path transform="translate(' + x + ' ' + y + ') scale(' + k + ')" d="M0 -12 C1.4 -3.4 3.4 -1.4 12 0 C3.4 1.4 1.4 3.4 0 12 C-1.4 3.4 -3.4 1.4 -12 0 C-3.4 -1.4 -1.4 -3.4 0 -12 Z" fill="' + c + '" stroke="#121014" stroke-width="' + (1.4 / k) + '" stroke-linejoin="round"/>';
+  let uid = 0;
+  // same tag skin as the video (string + keyhole tab with eyelet + glossy body + stitch)
+  function skin(b, pink) {
+    const W = b.offsetWidth, H = b.offsetHeight, id = "cv" + (uid++);
+    const BT = 100, R = 30, TW = 20, r = 30, x0 = 4, x1 = W - 4, y0 = BT, y1 = H - 5, cx = W / 2;
+    const d = "M" + (x0 + r) + " " + y0 + " H" + (cx - TW) + " A" + R + " " + R + " 0 1 1 " + (cx + TW) + " " + y0 +
+      " H" + (x1 - r) + " A" + r + " " + r + " 0 0 1 " + x1 + " " + (y0 + r) + " V" + (y1 - r) + " A" + r + " " + r + " 0 0 1 " +
+      (x1 - r) + " " + y1 + " H" + (x0 + r) + " A" + r + " " + r + " 0 0 1 " + x0 + " " + (y1 - r) + " V" + (y0 + r) +
+      " A" + r + " " + r + " 0 0 1 " + (x0 + r) + " " + y0 + " Z";
+    const ey = y0 - 20;
+    const f0 = pink ? "#FF7DB9" : "#3A3140", f1 = pink ? "#FF2E8B" : "#17131A", f2 = pink ? "#D6156E" : "#0B090D";
+    const st = pink ? "#121014" : "#FF2E8B";
+    b.insertAdjacentHTML("afterbegin", '<svg class="skin" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">' +
+      '<defs><linearGradient id="' + id + 'f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + f0 + '"/>' +
+      '<stop offset="0.5" stop-color="' + f1 + '"/><stop offset="1" stop-color="' + f2 + '"/></linearGradient>' +
+      '<linearGradient id="' + id + 'g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="' + (pink ? 0.5 : 0.28) + '"/>' +
+      '<stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>' +
+      '<clipPath id="' + id + 'c"><path d="' + d + '"/></clipPath></defs>' +
+      '<path d="M' + cx + ' 3 C' + (cx - 6) + ' ' + (ey * 0.35) + ' ' + (cx + 6) + ' ' + (ey * 0.65) + ' ' + cx + ' ' + (ey - 7) + '" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>' +
+      '<circle cx="' + cx + '" cy="3" r="6" fill="#FFFFFF" stroke="#121014" stroke-width="2"/>' +
+      '<path d="' + d + '" fill="url(#' + id + 'f)" stroke="' + st + '" stroke-width="5" stroke-linejoin="round"/>' +
+      '<g clip-path="url(#' + id + 'c)"><path d="M' + (x0 + 16) + ' ' + (y0 + 10) + ' H' + (x1 - 16) + ' V' + (y0 + (y1 - y0) * 0.42) + ' Q' + cx + ' ' + (y0 + (y1 - y0) * 0.52) + ' ' + (x0 + 16) + ' ' + (y0 + (y1 - y0) * 0.42) + ' Z" fill="url(#' + id + 'g)"/>' +
+      '<g transform="skewX(-18)"><rect x="' + (W * 0.72) + '" y="' + (ey - 30) + '" width="34" height="' + (H + 60) + '" fill="#fff" opacity="0.28"/></g></g>' +
+      '<path d="' + d + '" fill="none" stroke="' + (pink ? "#FFFFFF" : "#FF6FB1") + '" stroke-width="2" stroke-dasharray="2.5 9" stroke-linecap="round" opacity="0.65" transform="translate(' + cx + ' ' + (y0 + (y1 - y0) / 2) + ') scale(' + ((W - 26) / W) + ' ' + ((H - y0 - 22) / (H - y0)) + ') translate(' + (-cx) + ' ' + (-(y0 + (y1 - y0) / 2)) + ')"/>' +
+      '<circle cx="' + cx + '" cy="' + ey + '" r="11" fill="#050406" stroke="#D9D4DE" stroke-width="5.5"/>' +
+      '<circle cx="' + (cx - 3) + '" cy="' + (ey - 3.5) + '" r="2.6" fill="#fff" opacity="0.9"/></svg>');
+    return { W, H };
+  }
+  function build() {
+    const t = skin(document.getElementById("title"), false);
+    skin(document.getElementById("fresh"), true);
+    document.getElementById("charm").innerHTML = '<svg viewBox="0 0 170 250" width="190" height="280"><defs>' +
+      '<linearGradient id="chf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8CC2"/><stop offset="0.5" stop-color="#FF2E8B"/><stop offset="1" stop-color="#C5105F"/></linearGradient></defs>' +
+      '<path d="M85 2 C79 40 91 80 95 122" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round"/>' +
+      '<circle cx="85" cy="2" r="4.5" fill="#FFFFFF" stroke="#121014" stroke-width="1.6"/>' +
+      '<path d="M30 196 C30 176 44 170 56 168 L70 146 C74 140 80 138 88 138 H110 C118 138 124 142 128 148 L140 168 C152 170 160 178 160 196 V204 C160 210 156 214 150 214 H40 C34 214 30 210 30 204 Z" fill="url(#chf)" stroke="#121014" stroke-width="4" stroke-linejoin="round"/>' +
+      '<path d="M76 166 L84 150 C86 147 88 146 92 146 H98 V166 Z" fill="#FFD6E8" stroke="#121014" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M106 166 V146 H110 C114 146 117 148 119 151 L127 166 Z" fill="#FFD6E8" stroke="#121014" stroke-width="3" stroke-linejoin="round"/>' +
+      '<path d="M42 180 C48 176 60 174 70 174" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity="0.75"/>' +
+      '<circle cx="62" cy="214" r="13" fill="#121014"/><circle cx="62" cy="214" r="5" fill="#D9D4DE"/>' +
+      '<circle cx="130" cy="214" r="13" fill="#121014"/><circle cx="130" cy="214" r="5" fill="#D9D4DE"/>' +
+      '<circle cx="95" cy="130" r="8" fill="#050406" stroke="#D9D4DE" stroke-width="4"/>' +
+      '<g fill="none" stroke-linecap="round" stroke-width="5"><path d="M24 118 C14 106 32 96 22 84 C14 74 28 64 22 54" stroke="#FF2E8B"/>' +
+      '<path d="M150 116 C160 104 142 94 152 82 C160 72 146 62 152 52" stroke="#FFFFFF"/></g>' +
+      STAR(28, 150, 1.0, "#FFFFFF") + STAR(160, 132, 0.8, "#FF2E8B") + '</svg>';
+    document.getElementById("spk").innerHTML = '<svg width="1080" height="1536" viewBox="0 0 1080 1536">' +
+      STAR(36, 1500, 1.5, "#FF2E8B") + STAR(70, 1466, 0.7, "#FFFFFF") + STAR(1044, 1500, 1.3, "#FFFFFF") + STAR(1010, 1470, 0.7, "#FF2E8B") +
+      STAR(36, 36, 1.2, "#FF2E8B") + '</svg>';
+    // sparkles on the title tag corners
+    const ti = document.getElementById("title");
+    ti.insertAdjacentHTML("beforeend", '<svg style="position:absolute;left:0;top:0" width="' + t.W + '" height="' + t.H + '">' +
+      STAR(t.W - 14, 128, 1.8, "#FF2E8B") + STAR(t.W + 18, 160, 0.9, "#FFFFFF") + STAR(18, t.H - 30, 1.3, "#FFFFFF") + '</svg>');
+    const tl = gsap.timeline({ paused: true });
+    tl.to({}, { duration: 1 }, 0);
+    window.__timelines["cover"] = tl;
+  }
+  Promise.all([document.fonts.load('900 30px "Red Hat Display"'), document.fonts.load('900 30px "Unbounded"')]).then(build);
+</script>
+</body>
+</html>

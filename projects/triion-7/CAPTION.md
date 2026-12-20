@@ -1,15 +1,15 @@
-# Caption: triion, video 4 ("Ramai dah pesan: spray kat sofa, cushion", car dashboard HUD)
+# Caption: triion, video 7 ("Wajib ada satu dalam kereta", glovebox essentials kit)
 
-Bukan untuk tempat duduk je 👀 Sofa, cushion dan bantal dalam kereta pun boleh sembur. Lepas makan dalam kereta atau angkut sampah, sembur sikit, bau kereta rasa fresh balik 🚗✨
+Benda kecil yang memang patut ada dalam kit kereta 🚗🧳 Simpan satu botol spray pewangi kereta, lepas makan dalam kereta ke, lepas angkut barang ke, sembur sikit kat sofa dan kusyen, terus rasa segar balik ✨
 
-Cara guna spray pewangi kereta kat fabrik:
-▪ Sembur dari jarak lebih kurang 20–30cm, sekata atas kusyen atau bantal, jangan sampai basah lencun.
-▪ Biar fabrik kering sendiri dulu sebelum duduk atau peluk bantal tu.
-▪ Kali pertama, cuba sikit kat tempat tersorok untuk tengok kesan pada kain.
+Tip guna spray pewangi kereta:
+▪ Sembur dari jarak lebih kurang 20–30cm, sekata, jangan sampai kain basah lencun.
+▪ Biar fabrik kering sendiri dulu sebelum duduk balik.
+▪ Kali pertama guna, cuba sikit kat tempat tersorok dulu untuk tengok kesan pada kain.
 ▪ Lepas sembur, buka tingkap atau pintu sekejap bagi angin keluar masuk.
-▪ Simpan botol kat poket pintu, jangan biar kena cahaya matahari terus atas dashboard.
+▪ Simpan botol dalam poket pintu atau tempat letak cawan, jangan biar kena cahaya matahari terus atas dashboard.
 
-Korang selalu sembur kat mana: tempat duduk, cushion atau but kereta? 👇
+Dalam kit kereta korang, apa 3 barang yang wajib ada? 👇
 👉 Tekan beg kuning 🛒
 
-#pewangikereta #spraypewangi #keretawangi #baukereta #kusyenkereta #carcare #keretabersih #tipskereta #dalamkereta #carinterior #tiktokshopmalaysia #fypmalaysia
+#pewangikereta #spraypewangi #keretawangi #barangwajibkereta #keperluankereta #baukereta #tipskereta #dalamkereta #carcare #carinterior #tiktokshopmalaysia #fypmalaysia
