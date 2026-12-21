@@ -101,3 +101,5 @@ cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o sna
 ```
 Work dir: scratchpad `work115/` (master1080.mp4, proxy.mp4, sfx/, out/edl.json). `transcript.json` = IMG_4867,
 Whisper medium (perkataan dalam `OVERRIDE` disemak dengan large-v3 per potongan + envelope kekuatan bunyi).
+
+Final: **17.5s**, 1080×1920, 30fps, H.264 SDR (HLG → bt709), -12.2 LUFS, sudah render (HyperFrames)

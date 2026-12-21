@@ -48,3 +48,5 @@ python3 check.py <work>/out <work>/check.jpg
 cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap  # frame-00 -> ../cover.jpg
 ```
 `transcript.json` = Whisper medium (full clip); `transcript_large-v3.json` = large-v3 (full clip).
+
+Final: **23.8s**, 1080×1920, 30fps, H.264 SDR (HLG → bt709), -12.2 LUFS, sudah render (HyperFrames)

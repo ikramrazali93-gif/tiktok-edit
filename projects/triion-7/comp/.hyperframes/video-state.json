@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "a5901d20-dda7-450d-a217-3f693d56aef6",
-  "currentRevision": "766851f6-a7af-4654-841f-901a2ce3f019",
+  "currentRevision": "264c342f-61a3-4591-9207-db3365c2f07a",
   "pendingChanges": false,
   "files": {
     "ALFA-SLAB-ONE-OFL.txt": {
@@ -49,8 +49,8 @@
       "content": "/root/.cache/hyperframes/history/a5901d20-dda7-450d-a217-3f693d56aef6/blobs/dd/ddfa9ae98ca963a33f7da6f412616359e47477e2232c29228aff8c4cd38f6a2f"
     },
     "base.mp4": {
-      "hash": "0b8258691172db5b7aab85deb7a604a7a25b82354c139231ce34bab0887eee0b",
-      "content": "/root/.cache/hyperframes/history/a5901d20-dda7-450d-a217-3f693d56aef6/blobs/0b/0b8258691172db5b7aab85deb7a604a7a25b82354c139231ce34bab0887eee0b"
+      "hash": "912a4661d791c661f0df7cc16e0cdf4a575b46db37fa3525bcaab0110d232458",
+      "content": "/root/.cache/hyperframes/history/a5901d20-dda7-450d-a217-3f693d56aef6/blobs/91/912a4661d791c661f0df7cc16e0cdf4a575b46db37fa3525bcaab0110d232458"
     }
   },
   "revisions": {
@@ -102,6 +102,21 @@
           "after": "/root/.cache/hyperframes/history/a5901d20-dda7-450d-a217-3f693d56aef6/blobs/b1/b1d83efd6d6984ae18eff1eaac89866ab60a0347ba266410cbe4645973b6226d"
         }
       }
+    },
+    "264c342f-61a3-4591-9207-db3365c2f07a": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797856966856,
+      "endedAt": 1797856966857,
+      "files": {
+        "base.mp4": {
+          "before": "/root/.cache/hyperframes/history/a5901d20-dda7-450d-a217-3f693d56aef6/blobs/0b/0b8258691172db5b7aab85deb7a604a7a25b82354c139231ce34bab0887eee0b",
+          "after": "/root/.cache/hyperframes/history/a5901d20-dda7-450d-a217-3f693d56aef6/blobs/91/912a4661d791c661f0df7cc16e0cdf4a575b46db37fa3525bcaab0110d232458"
+        }
+      }
     }
   },
   "checks": {
@@ -116,15 +131,15 @@
   },
   "renders": {
     "latest": {
-      "id": "dd13f981-dd81-4c4a-bb51-a9e1b6b084e8",
-      "completedAt": 1797725082831,
-      "output": "/tmp/claude-0/-home-user-tiktok-edit/e13a842d-03d7-5b65-8ccb-553016c42c9a/scratchpad/work141/out/hf.mp4",
+      "id": "73bd81d7-543c-4ba4-858b-742041105888",
+      "completedAt": 1797857050812,
+      "output": "/tmp/claude-0/-home-user-tiktok-edit/e13a842d-03d7-5b65-8ccb-553016c42c9a/scratchpad/work141/final/hf.mp4",
       "status": "completed",
-      "revision": "766851f6-a7af-4654-841f-901a2ce3f019"
+      "revision": "264c342f-61a3-4591-9207-db3365c2f07a"
     },
     "retainedRevisions": [
-      "766851f6-a7af-4654-841f-901a2ce3f019",
-      "757e2e2c-2673-48e8-a3bd-42df10b41e30"
+      "264c342f-61a3-4591-9207-db3365c2f07a",
+      "766851f6-a7af-4654-841f-901a2ce3f019"
     ]
   },
   "pendingArtifactCleanup": []

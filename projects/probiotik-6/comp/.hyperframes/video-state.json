@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "d8756593-482a-4abb-ac7a-b1c6d8e59b70",
-  "currentRevision": "25a413c8-169f-4b7a-86a2-5d01299c7a8a",
+  "currentRevision": "46c603a2-195d-46ae-af95-349d4443a693",
   "pendingChanges": false,
   "files": {
     "PACIFICO-OFL.txt": {
@@ -45,8 +45,8 @@
       "content": "/root/.cache/hyperframes/history/d8756593-482a-4abb-ac7a-b1c6d8e59b70/blobs/89/896b6ebb8cd10aca90bdff88a5a1b648cbc0d50751740bd5a6d012007aef9ebe"
     },
     "base.mp4": {
-      "hash": "7f8f40c5c238330298864afcbe0200dd34c9c471096a0bd9d32a3db707aa32c0",
-      "content": "/root/.cache/hyperframes/history/d8756593-482a-4abb-ac7a-b1c6d8e59b70/blobs/7f/7f8f40c5c238330298864afcbe0200dd34c9c471096a0bd9d32a3db707aa32c0"
+      "hash": "08ad45af17a76d9276f16e0203d4b5b0c68ffc8dbed61eb276db96081560e146",
+      "content": "/root/.cache/hyperframes/history/d8756593-482a-4abb-ac7a-b1c6d8e59b70/blobs/08/08ad45af17a76d9276f16e0203d4b5b0c68ffc8dbed61eb276db96081560e146"
     }
   },
   "revisions": {
@@ -117,6 +117,21 @@
           "after": "/root/.cache/hyperframes/history/d8756593-482a-4abb-ac7a-b1c6d8e59b70/blobs/ca/caf57668cc8c094b06f4b2aa37287d89b6ec6382d48fcfb4de0547c50866cb19"
         }
       }
+    },
+    "46c603a2-195d-46ae-af95-349d4443a693": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797855924601,
+      "endedAt": 1797855924602,
+      "files": {
+        "base.mp4": {
+          "before": "/root/.cache/hyperframes/history/d8756593-482a-4abb-ac7a-b1c6d8e59b70/blobs/7f/7f8f40c5c238330298864afcbe0200dd34c9c471096a0bd9d32a3db707aa32c0",
+          "after": "/root/.cache/hyperframes/history/d8756593-482a-4abb-ac7a-b1c6d8e59b70/blobs/08/08ad45af17a76d9276f16e0203d4b5b0c68ffc8dbed61eb276db96081560e146"
+        }
+      }
     }
   },
   "checks": {
@@ -131,15 +146,15 @@
   },
   "renders": {
     "latest": {
-      "id": "8785fabf-0813-4bc1-b645-da064049d87b",
-      "completedAt": 1797594180709,
-      "output": "/tmp/claude-0/-home-user-tiktok-edit/e13a842d-03d7-5b65-8ccb-553016c42c9a/scratchpad/work129_probiotik-6/out/hf.mp4",
+      "id": "01b072e5-c8b1-4224-aefc-cfdd87060d08",
+      "completedAt": 1797855983162,
+      "output": "/tmp/claude-0/-home-user-tiktok-edit/e13a842d-03d7-5b65-8ccb-553016c42c9a/scratchpad/work129_probiotik-6/final/hf.mp4",
       "status": "completed",
-      "revision": "25a413c8-169f-4b7a-86a2-5d01299c7a8a"
+      "revision": "46c603a2-195d-46ae-af95-349d4443a693"
     },
     "retainedRevisions": [
-      "25a413c8-169f-4b7a-86a2-5d01299c7a8a",
-      "e6fdb934-083b-4b17-a98e-db98cd7d5291"
+      "46c603a2-195d-46ae-af95-349d4443a693",
+      "25a413c8-169f-4b7a-86a2-5d01299c7a8a"
     ]
   },
   "pendingArtifactCleanup": []

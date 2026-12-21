@@ -121,3 +121,5 @@ pecah baris.
 
 **Masa render:** di container ni (4 CPU), pipeline preview penuh ~2m (HyperFrames capture 24.9s / 747 frame ~1m 20s);
 render grafik sahaja ~2m 30s.
+
+Final: **24.9s**, 1080×1920, 30fps, H.264 SDR (HLG → bt709), -11.6 LUFS, sudah render (HyperFrames)

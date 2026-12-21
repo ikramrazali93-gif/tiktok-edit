@@ -111,3 +111,5 @@ cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o sna
 ```
 Work dir: scratchpad `work107/` (master1080.mp4, proxy.mp4, sfx/, out/edl.json). `transcript.json` = IMG_4845 +
 IMG_4851 (+19.86s), Whisper medium.
+
+Final: **20.6s**, 1080×1920, 30fps, H.264 SDR (HLG → bt709), -11.5 LUFS, sudah render (HyperFrames)

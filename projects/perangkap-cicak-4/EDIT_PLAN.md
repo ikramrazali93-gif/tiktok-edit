@@ -94,3 +94,5 @@ cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o sna
 Work dir: scratchpad `work117/` (master1080.mp4, proxy.mp4, sfx/, out/edl.json). `transcript.json` = IMG_4869,
 Whisper medium; perkataan dalam `WORDS` disemak dengan large-v3 per potongan + envelope kekuatan bunyi.
 Render penuh ~3 min 13s (capture HyperFrames 1m51s); graphics-only ~1.5 min.
+
+Final: **23.6s**, 1080×1920, 30fps, H.264 SDR (HLG → bt709), -11.7 LUFS, sudah render (HyperFrames)

@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "94c48977-b2a6-4051-b658-744a91bd520c",
-  "currentRevision": "e34af90f-4e55-48e2-a477-0ae873684684",
+  "currentRevision": "6658b676-95c1-4080-83cb-84b7700b54a5",
   "pendingChanges": false,
   "files": {
     "BRICOLAGE-GROTESQUE-OFL.txt": {
@@ -45,8 +45,8 @@
       "content": "/root/.cache/hyperframes/history/94c48977-b2a6-4051-b658-744a91bd520c/blobs/a9/a9755f36b47e39e6a4e0f9f9b97f40c80fa424906e881b9312c41d2decf9d56c"
     },
     "base.mp4": {
-      "hash": "15c4f6eecd2d0df88dd3350a38ccb21ecbc61a432ff11edf24dc8cd3bd22dcba",
-      "content": "/root/.cache/hyperframes/history/94c48977-b2a6-4051-b658-744a91bd520c/blobs/15/15c4f6eecd2d0df88dd3350a38ccb21ecbc61a432ff11edf24dc8cd3bd22dcba"
+      "hash": "d36e63ae77075835643e28743350e1f86527afdaf3ac08d0bd88d298b945b936",
+      "content": "/root/.cache/hyperframes/history/94c48977-b2a6-4051-b658-744a91bd520c/blobs/d3/d36e63ae77075835643e28743350e1f86527afdaf3ac08d0bd88d298b945b936"
     }
   },
   "revisions": {
@@ -110,6 +110,21 @@
           "after": "/root/.cache/hyperframes/history/94c48977-b2a6-4051-b658-744a91bd520c/blobs/6b/6be47cea41fd40b0f96d5f864d27b1ca7c6f9b9a8fba5fe3caa69034b7971daa"
         }
       }
+    },
+    "6658b676-95c1-4080-83cb-84b7700b54a5": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797856136615,
+      "endedAt": 1797856136615,
+      "files": {
+        "base.mp4": {
+          "before": "/root/.cache/hyperframes/history/94c48977-b2a6-4051-b658-744a91bd520c/blobs/15/15c4f6eecd2d0df88dd3350a38ccb21ecbc61a432ff11edf24dc8cd3bd22dcba",
+          "after": "/root/.cache/hyperframes/history/94c48977-b2a6-4051-b658-744a91bd520c/blobs/d3/d36e63ae77075835643e28743350e1f86527afdaf3ac08d0bd88d298b945b936"
+        }
+      }
     }
   },
   "checks": {
@@ -124,15 +139,15 @@
   },
   "renders": {
     "latest": {
-      "id": "da315b0c-de34-4efb-a268-8b70347a231e",
-      "completedAt": 1797596130510,
-      "output": "/tmp/claude-0/-home-user-tiktok-edit/e13a842d-03d7-5b65-8ccb-553016c42c9a/scratchpad/work135_triion-1/out/hf.mp4",
+      "id": "33584468-284a-4647-94d7-ed483073018a",
+      "completedAt": 1797856216622,
+      "output": "/tmp/claude-0/-home-user-tiktok-edit/e13a842d-03d7-5b65-8ccb-553016c42c9a/scratchpad/work135_triion-1/final/hf.mp4",
       "status": "completed",
-      "revision": "e34af90f-4e55-48e2-a477-0ae873684684"
+      "revision": "6658b676-95c1-4080-83cb-84b7700b54a5"
     },
     "retainedRevisions": [
-      "e34af90f-4e55-48e2-a477-0ae873684684",
-      "787f3943-6f94-4ce6-8b06-f96996b9888c"
+      "6658b676-95c1-4080-83cb-84b7700b54a5",
+      "e34af90f-4e55-48e2-a477-0ae873684684"
     ]
   },
   "pendingArtifactCleanup": []

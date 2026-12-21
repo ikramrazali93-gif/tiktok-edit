@@ -52,3 +52,5 @@ python3 check.py <work>/out <work>/check.jpg
 cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap  # frame-00 -> ../cover.jpg
 ```
 (`<work>` = the combined work dir; rebuild it with `python3 -I build_comb.py <scratchpad> <work>` if the scratchpad was cleared.)
+
+Final: **20.6s**, 1080×1920, 30fps, H.264 SDR (HLG → bt709), -11.8 LUFS, sudah render (HyperFrames)

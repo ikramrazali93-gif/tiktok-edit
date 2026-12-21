@@ -51,3 +51,5 @@ python3 check.py <work>/out <work>/check.jpg
 cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap  # frame-00 -> ../cover.jpg
 ```
 (b-roll is read from the sibling work141/ and work138/ dirs, same file name as the clip given.)
+
+Final: **16.1s**, 1080×1920, 30fps, H.264 SDR (HLG → bt709), -12.0 LUFS, sudah render (HyperFrames)

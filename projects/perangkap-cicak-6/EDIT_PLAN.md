@@ -48,3 +48,5 @@ python3 check.py <work>/out <work>/check.jpg
 cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap   # -> ../cover.jpg (frame.jpg = 8.2s)
 ```
 Work dir: scratchpad `work119/`. Render: penuh 76s + 170s, grafik sahaja 102s + 90s + 82s.
+
+Final: **18.4s**, 1080×1920, 30fps, H.264 SDR (HLG → bt709), -11.5 LUFS, sudah render (HyperFrames)

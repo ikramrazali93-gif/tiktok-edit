@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "0de34659-208e-4c76-81f3-4fd4b27233e4",
-  "currentRevision": "532f30eb-effb-4380-b5f9-1842342f0dd2",
+  "currentRevision": "cec9b982-26c2-49df-8dcc-913cb773621e",
   "pendingChanges": false,
   "files": {
     "COURGETTE-OFL.txt": {
@@ -49,8 +49,8 @@
       "content": "/root/.cache/hyperframes/history/0de34659-208e-4c76-81f3-4fd4b27233e4/blobs/0e/0e9a882d5d89be1fbc5abd6fc96c97f83072a1850e99083613fe1b46873b6faa"
     },
     "base.mp4": {
-      "hash": "45d77f0de83d32dd28f31e06ba54d924a7b1500a16a2051578777438341e9bbc",
-      "content": "/root/.cache/hyperframes/history/0de34659-208e-4c76-81f3-4fd4b27233e4/blobs/45/45d77f0de83d32dd28f31e06ba54d924a7b1500a16a2051578777438341e9bbc"
+      "hash": "66bc2f403388c8537c4513c2fe60b9141db0dd6dcf1866cb42c381bf8144e6b5",
+      "content": "/root/.cache/hyperframes/history/0de34659-208e-4c76-81f3-4fd4b27233e4/blobs/66/66bc2f403388c8537c4513c2fe60b9141db0dd6dcf1866cb42c381bf8144e6b5"
     }
   },
   "revisions": {
@@ -114,6 +114,21 @@
           "after": "/root/.cache/hyperframes/history/0de34659-208e-4c76-81f3-4fd4b27233e4/blobs/fe/fee3003ea04676e6d228080dc69f542111c3db47ea18d98e616de3de2c17583f"
         }
       }
+    },
+    "cec9b982-26c2-49df-8dcc-913cb773621e": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797857128007,
+      "endedAt": 1797857128008,
+      "files": {
+        "base.mp4": {
+          "before": "/root/.cache/hyperframes/history/0de34659-208e-4c76-81f3-4fd4b27233e4/blobs/45/45d77f0de83d32dd28f31e06ba54d924a7b1500a16a2051578777438341e9bbc",
+          "after": "/root/.cache/hyperframes/history/0de34659-208e-4c76-81f3-4fd4b27233e4/blobs/66/66bc2f403388c8537c4513c2fe60b9141db0dd6dcf1866cb42c381bf8144e6b5"
+        }
+      }
     }
   },
   "checks": {
@@ -128,15 +143,15 @@
   },
   "renders": {
     "latest": {
-      "id": "a9d46e38-8d56-4070-be45-d17f0f2967d6",
-      "completedAt": 1797726937323,
-      "output": "/tmp/claude-0/-home-user-tiktok-edit/e13a842d-03d7-5b65-8ccb-553016c42c9a/scratchpad/work142/out/hf.mp4",
+      "id": "ab2c1341-9a96-4278-847a-73b71708fa58",
+      "completedAt": 1797857260242,
+      "output": "/tmp/claude-0/-home-user-tiktok-edit/e13a842d-03d7-5b65-8ccb-553016c42c9a/scratchpad/work142/final/hf.mp4",
       "status": "completed",
-      "revision": "532f30eb-effb-4380-b5f9-1842342f0dd2"
+      "revision": "cec9b982-26c2-49df-8dcc-913cb773621e"
     },
     "retainedRevisions": [
-      "532f30eb-effb-4380-b5f9-1842342f0dd2",
-      "97dbf53d-03b6-4e09-b889-14a28f9ccfa5"
+      "cec9b982-26c2-49df-8dcc-913cb773621e",
+      "532f30eb-effb-4380-b5f9-1842342f0dd2"
     ]
   },
   "pendingArtifactCleanup": []

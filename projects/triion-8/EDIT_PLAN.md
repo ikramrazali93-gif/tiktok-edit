@@ -51,3 +51,5 @@ python3 edit.py <work142>/master1080.mp4 <work142>/transcript.json <work>/sfx <w
 python3 check.py <work>/out <work>/check.jpg
 cd cover && npx --prefix ../comp hyperframes snapshot . --at 0.5 --no-end -o snap  # frame-00 -> ../cover.jpg
 ```
+
+Final: **32.5s**, 1080×1920, 30fps, H.264 SDR (HLG → bt709), -12.2 LUFS, sudah render (HyperFrames)
